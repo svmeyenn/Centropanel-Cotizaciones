@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requerirVendedor } from "@/lib/sesion";
 import { BUCKET_OC, nombreSeguro } from "@/lib/finanzas/almacen";
 import type { ItemBuscado } from "@/app/necesidades/acciones";
+import { reversarEgreso, borrarEgreso } from "@/app/egresos/acciones";
 
 function refrescar(id?: number) {
   revalidatePath("/compras");
@@ -228,11 +229,63 @@ export async function reversarFacturaOC(id: number, motivo: string) {
 export async function reversarRecepcionesOC(id: number, motivo: string) {
   return llamar("oc_reversar_recepciones", { p_oc: id, p_motivo: motivo }, id);
 }
-export async function recibirOC(id: number, lineas: { id_detalle: number; cantidad: number }[], guia: string) {
-  return llamar("oc_recibir", { p_oc: id, p_lineas: lineas, p_guia: guia }, id);
+export async function recibirOC(id: number, lineas: { id_detalle: number; cantidad: number }[], guia: string, fecha: string, notas: string) {
+  return llamar("oc_recibir", { p_oc: id, p_lineas: lineas, p_guia: guia, p_fecha: fecha || null, p_notas: notas }, id);
 }
-export async function facturarOC(id: number, numero: string, fecha: string, monto: number) {
-  return llamar("oc_facturar", { p_oc: id, p_numero: numero, p_fecha: fecha || null, p_monto: monto }, id);
+export async function facturarOC(
+  id: number,
+  f: { numero: string; fecha: string; total: number; neto: number | null; iva: number | null; cierra: boolean; guias: number[] }
+) {
+  if (!f.numero.trim()) return { error: "Indique el numero de factura." };
+  if (!(f.total > 0)) return { error: "Indique el total de la factura." };
+  const r = await llamar(
+    "oc_registrar_factura",
+    { p_oc: id, p_numero: f.numero, p_fecha: f.fecha || null, p_total: f.total, p_neto: f.neto, p_iva: f.iva, p_cierra: f.cierra, p_guias: f.guias },
+    id
+  );
+  if (r.ok) revalidatePath("/egresos");
+  return r;
+}
+export async function reversarFacturaDocOC(idOc: number, idFactura: number, motivo: string) {
+  const r = await llamar("oc_factura_reversar", { p_factura: idFactura, p_motivo: motivo }, idOc);
+  if (r.ok) revalidatePath("/egresos");
+  return r;
+}
+export async function reversarGuiaOC(idOc: number, idGuia: number, motivo: string) {
+  return llamar("oc_reversar_guia", { p_guia: idGuia, p_motivo: motivo }, idOc);
+}
+
+// Pago ya hecho: vuelve a Pendiente con la regla de Egresos (solo Administrador, no conciliado, sin rendiciones).
+export async function reversarPagoOC(idOc: number, idMov: number, motivo: string) {
+  await requerirVendedor();
+  const supabase = await createClient();
+  const { data: m } = await supabase.from("movimientos").select("id_oc, estado_pago").eq("id_mov", idMov).maybeSingle();
+  if (!m || Number(m.id_oc) !== idOc) return { error: "El pago no es de esta orden." };
+  if (m.estado_pago !== "Pagado") return { error: "Ese pago aun no se paga: anulelo en vez de reversarlo." };
+  const fd = new FormData();
+  fd.set("id_mov", String(idMov));
+  fd.set("motivo", motivo);
+  const r = await reversarEgreso(null, fd);
+  if (!r.ok) return { error: r.mensaje ?? "No se pudo reversar el pago." };
+  refrescar(idOc);
+  return { ok: true };
+}
+
+// Pago solicitado y aun no pagado: se borra la solicitud (misma accion de Egresos).
+export async function anularPagoOC(idOc: number, idMov: number) {
+  await requerirVendedor();
+  const supabase = await createClient();
+  const { data: m } = await supabase.from("movimientos").select("id_oc, estado_pago, fecha").eq("id_mov", idMov).maybeSingle();
+  if (!m || Number(m.id_oc) !== idOc) return { error: "El pago no es de esta orden." };
+  if (m.estado_pago === "Pagado" || m.fecha) return { error: "Ese pago ya se hizo: reverselo en vez de anularlo." };
+  const r = await borrarEgreso(idMov);
+  if (!r.ok) return { error: r.mensaje ?? "No se pudo anular el pago." };
+  // borrarEgreso no avisa cuando RLS no deja borrar (0 filas): se comprueba.
+  const { data: sigue } = await supabase.from("movimientos").select("id_mov").eq("id_mov", idMov).maybeSingle();
+  if (sigue) return { error: "Su perfil no permite anular este pago (requiere permiso de pagar gastos)." };
+  refrescar(idOc);
+  revalidatePath("/egresos");
+  return { ok: true };
 }
 
 // Elimina una orden en borrador; si salio de una solicitud, esta queda adjudicada y sin orden.
@@ -251,7 +304,7 @@ export async function borrarOC(id: number) {
 // deja ligarlo a una orden ya autorizada.
 export async function solicitarPagoOC(
   idOc: number,
-  d: { monto: number; id_cuenta: number; id_categoria: number; documento: string; habilitado?: boolean }
+  d: { monto: number; id_cuenta: number; id_categoria: number; documento: string; habilitado?: boolean; id_oc_factura?: number | null }
 ) {
   const v = await requerirVendedor();
   if (!(d.monto > 0)) return { error: "Indique el monto." };
@@ -268,10 +321,13 @@ export async function solicitarPagoOC(
   // Un pago ya solicitado cierra la solicitud: pedir otro exige habilitarlo a
   // proposito, para no duplicar el pago por un doble clic o una pantalla vieja.
   if (!d.habilitado) {
-    const { count } = await supabase
+    let q = supabase
       .from("movimientos")
       .select("id_mov", { count: "exact", head: true })
-      .eq("id_oc", idOc);
+      .eq("id_oc", idOc)
+      .is("fecha", null);
+    q = d.id_oc_factura ? q.eq("id_oc_factura", d.id_oc_factura) : q.is("id_oc_factura", null);
+    const { count } = await q;
     if (count)
       return { error: "Esta orden ya tiene un pago solicitado. Habilite una nueva solicitud para pedir otro." };
   }
@@ -290,6 +346,7 @@ export async function solicitarPagoOC(
     estado_pago: "Pendiente",
     id_vendedor: v.id,
     id_oc: idOc,
+    id_oc_factura: d.id_oc_factura ?? null,
   });
   if (error) return { error: error.message };
   refrescar(idOc);
@@ -322,13 +379,38 @@ export async function actualizarCabeceraOC(
 // Archivos de una orden (cotizacion del proveedor, guia, orden firmada...). El navegador sube el archivo directo
 // al deposito privado --sin pasar por el limite de la peticion-- y aca solo se registra y se entrega un enlace
 // firmado de diez minutos.
-export async function registrarAdjuntoOC(idOc: number, a: { ruta: string; nombre: string; tipo_mime: string; tamano: number }): Promise<{ ok?: boolean; error?: string }> {
+export async function registrarAdjuntoOC(
+  idOc: number,
+  a: { ruta: string; nombre: string; tipo_mime: string; tamano: number },
+  vinculo?: { id_guia?: number; id_factura?: number }
+): Promise<{ ok?: boolean; error?: string }> {
   const v = await requerirVendedor();
   if (!a.ruta.startsWith(`ordenes/${idOc}/`)) return { error: "Ruta de archivo no valida." };
   const supabase = await createClient();
-  const { error } = await supabase
-    .from("oc_adjuntos")
-    .insert({ id_oc: idOc, nombre: a.nombre, ruta: a.ruta, tipo_mime: a.tipo_mime || null, tamano: a.tamano, id_vendedor: v.id });
+  if (vinculo?.id_guia) {
+    const { data } = await supabase.from("oc_guias").select("id").eq("id", vinculo.id_guia).eq("id_oc", idOc).maybeSingle();
+    if (!data) {
+      await supabase.storage.from(BUCKET_OC).remove([a.ruta]);
+      return { error: "La guia no es de esta orden." };
+    }
+  }
+  if (vinculo?.id_factura) {
+    const { data } = await supabase.from("oc_facturas").select("id").eq("id", vinculo.id_factura).eq("id_oc", idOc).maybeSingle();
+    if (!data) {
+      await supabase.storage.from(BUCKET_OC).remove([a.ruta]);
+      return { error: "La factura no es de esta orden." };
+    }
+  }
+  const { error } = await supabase.from("oc_adjuntos").insert({
+    id_oc: idOc,
+    nombre: a.nombre,
+    ruta: a.ruta,
+    tipo_mime: a.tipo_mime || null,
+    tamano: a.tamano,
+    id_vendedor: v.id,
+    id_guia: vinculo?.id_guia ?? null,
+    id_factura: vinculo?.id_factura ?? null,
+  });
   if (error) {
     await supabase.storage.from(BUCKET_OC).remove([a.ruta]);
     return { error: error.message };

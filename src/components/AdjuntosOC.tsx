@@ -13,6 +13,8 @@ export interface AdjuntoOC {
   nombre: string;
   tamano: number | null;
   subido_en: string;
+  id_guia?: number | null;
+  id_factura?: number | null;
 }
 
 const TOPE = 25 * 1024 * 1024;
@@ -26,8 +28,28 @@ const peso = (b: number | null) =>
 
 // Archivos de la orden: cotizacion del proveedor, orden firmada, guia, lo que respalde la compra. Sube el
 // navegador directo al deposito privado; para abrirlos se pide un enlace que dura diez minutos.
-export default function AdjuntosOC({ idOc, adjuntos, puedeEditar }: { idOc: number; adjuntos: AdjuntoOC[]; puedeEditar: boolean }) {
+export default function AdjuntosOC({
+  idOc,
+  adjuntos,
+  puedeEditar,
+  guias = [],
+  facturas = [],
+}: {
+  idOc: number;
+  adjuntos: AdjuntoOC[];
+  puedeEditar: boolean;
+  guias?: { id: number; numero: string }[];
+  facturas?: { id: number; numero: string }[];
+}) {
   const router = useRouter();
+  // A que corresponde el archivo que se sube: la orden, una guia ("g:ID") o una factura ("f:ID").
+  const [corresponde, setCorresponde] = useState("");
+  const rotulo = (a: AdjuntoOC) =>
+    a.id_guia
+      ? `guia ${guias.find((g) => g.id === a.id_guia)?.numero ?? a.id_guia}`
+      : a.id_factura
+        ? `factura ${facturas.find((f) => f.id === a.id_factura)?.numero ?? a.id_factura}`
+        : "";
   const entrada = useRef<HTMLInputElement>(null);
   const [subiendo, setSubiendo] = useState(false);
   const [error, setError] = useState("");
@@ -49,7 +71,12 @@ export default function AdjuntosOC({ idOc, adjuntos, puedeEditar }: { idOc: numb
         const { error: e } = await supabase.storage.from(BUCKET_OC).upload(ruta, f, { contentType: f.type || undefined, upsert: false });
         if (e) fallas.push(`"${f.name}": ${e.message}`);
         else {
-          const r = await registrarAdjuntoOC(idOc, { ruta, nombre: f.name, tipo_mime: f.type, tamano: f.size });
+          const vinculo = corresponde.startsWith("g:")
+            ? { id_guia: Number(corresponde.slice(2)) }
+            : corresponde.startsWith("f:")
+              ? { id_factura: Number(corresponde.slice(2)) }
+              : undefined;
+          const r = await registrarAdjuntoOC(idOc, { ruta, nombre: f.name, tipo_mime: f.type, tamano: f.size }, vinculo);
           if (r.error) fallas.push(`"${f.name}": ${r.error}`);
         }
       }
@@ -91,6 +118,24 @@ export default function AdjuntosOC({ idOc, adjuntos, puedeEditar }: { idOc: numb
       <div className="p-3 space-y-2 text-xs">
         {puedeEditar && (
           <div className="flex flex-wrap items-center gap-2">
+            {(guias.length > 0 || facturas.length > 0) && (
+              <label className="flex items-center gap-1">
+                <span className="font-semibold">Corresponde a</span>
+                <select className="border border-gray-300 rounded px-1 py-0.5 text-xs" value={corresponde} onChange={(e) => setCorresponde(e.target.value)}>
+                  <option value="">Orden</option>
+                  {guias.map((g) => (
+                    <option key={`g${g.id}`} value={`g:${g.id}`}>
+                      Guia {g.numero}
+                    </option>
+                  ))}
+                  {facturas.map((f) => (
+                    <option key={`f${f.id}`} value={`f:${f.id}`}>
+                      Factura {f.numero}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <input
               ref={entrada}
               id="oc-adjuntos-archivo"
@@ -116,6 +161,7 @@ export default function AdjuntosOC({ idOc, adjuntos, puedeEditar }: { idOc: numb
                 </button>
                 <span className="text-gray-500">
                   {peso(a.tamano)} · {fecha(a.subido_en)}
+                  {rotulo(a) ? ` · ${rotulo(a)}` : ""}
                 </span>
                 {puedeEditar &&
                   (confirmando === a.id ? (

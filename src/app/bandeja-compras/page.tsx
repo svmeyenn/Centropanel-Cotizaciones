@@ -51,8 +51,8 @@ const PASO_OC: Record<string, string> = {
   "Pendiente aprobacion": "Aprobar",
   Aprobada: "Enviar al proveedor",
   Enviada: "Registrar recepcion",
-  "Recibida parcial": "Registrar recepcion",
-  Recibida: "Registrar factura y pago",
+  "Recibida parcial": "Registrar recepcion o factura",
+  Recibida: "Registrar factura",
   Facturada: "Pagar",
 };
 
@@ -78,7 +78,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
     conPais(
       supabase
         .from("ordenes_compra")
-        .select("id, num_oc, id_pais, estado, fecha, total, id_proyecto, proyectos(nombre), entidades!ordenes_compra_id_proveedor_fkey(razon_social)")
+        .select("id, num_oc, id_pais, estado, fecha, total, factura_monto, id_proyecto, proyectos(nombre), entidades!ordenes_compra_id_proveedor_fkey(razon_social)")
         .in("estado", Object.keys(ETAPA_OC)),
       idPaisActivo
     ).order("id", { ascending: false }),
@@ -124,7 +124,11 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
       cliente: clienteDe.get(Number(o.id)) ?? null,
       proyecto: uno<{ nombre: string }>(o.proyectos)?.nombre ?? null,
       contraparte: uno<{ razon_social: string }>(o.entidades)?.razon_social ?? "",
-      estado: o.estado as string,
+      estado:
+        (o.estado as string) +
+        (o.estado !== "Pagada" && Number(o.factura_monto) > 0 && Number(o.total) > 0
+          ? ` · facturado ${Math.round((100 * Number(o.factura_monto)) / Number(o.total))}%`
+          : ""),
       colorEstado: COLOR_ESTADO[o.estado as string] ?? "",
       monto: dinero(Number(o.total), monedaDelPais(Number(o.id_pais))),
       desde: (o.fecha as string | null) ?? null,

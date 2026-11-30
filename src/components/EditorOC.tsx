@@ -24,7 +24,10 @@ import {
   rechazarOC,
   recibirOC,
   reversarAprobacionOC,
-  reversarFacturaOC,
+  reversarFacturaDocOC,
+  reversarGuiaOC,
+  reversarPagoOC,
+  anularPagoOC,
   reversarRecepcionesOC,
   solicitarPagoOC,
 } from "@/app/compras/acciones";
@@ -48,9 +51,6 @@ export interface OcDatos {
   total: number;
   id_partida: number | null;
   motivo_rechazo: string | null;
-  factura_numero: string | null;
-  factura_fecha: string | null;
-  factura_monto: number | null;
   moneda: string;
   subtotal: number;
   descuento_tipo: "pct" | "monto";
@@ -76,29 +76,66 @@ const input = "border border-gray-300 rounded px-2 py-1 text-xs w-full";
 const boton = "bg-verde text-white text-xs font-semibold px-3 py-1 rounded disabled:opacity-40";
 const botonGris = "bg-gray-200 text-gray-700 text-xs font-semibold px-3 py-1 rounded disabled:opacity-40";
 const num = (t: string) => Number(t.replace(/\./g, "").replace(",", ".")) || 0;
+const hoyLocal = () => new Date().toLocaleDateString("en-CA");
+const ESTADOS_RECIBIBLES = ["Aprobada", "Enviada", "Recibida parcial", "Recibida", "Facturada", "Pagada"];
+
+export interface GuiaOC {
+  id: number;
+  numero: string | null;
+  fecha: string;
+  notas: string | null;
+  id_factura: number | null;
+  lineas: { descripcion: string; cantidad: number }[];
+}
+export interface FacturaOC {
+  id: number;
+  numero: string;
+  fecha: string;
+  neto: number;
+  iva: number;
+  total: number;
+  cierra_oc: boolean;
+}
+export interface PagoOC {
+  id_mov: number;
+  monto: number;
+  fecha: string | null;
+  estado_pago: string;
+  documento: string | null;
+  comentario: string | null;
+  anticipo_oc: boolean;
+  id_oc_factura: number | null;
+}
 
 export default function EditorOC({
   oc,
   lineas,
   partidas,
-  recepciones,
+  guias,
+  facturas,
   pagos,
   cuentas,
   categorias,
   puedeAprobar,
   puedeCrear,
   esAdmin,
+  esAdministrador,
+  puedePagar,
 }: {
   oc: OcDatos;
   lineas: Linea[];
   partidas: { id: number; nombre: string }[];
-  recepciones: { id: number; fecha: string; cantidad: number; guia: string | null; descripcion: string }[];
-  pagos: { id_mov: number; monto: number; fecha: string | null; estado_pago: string; documento: string | null }[];
+  guias: GuiaOC[];
+  facturas: FacturaOC[];
+  pagos: PagoOC[];
   cuentas: { id: number; alias: string }[];
   categorias: { id: number; nombre: string }[];
   puedeAprobar: boolean;
   puedeCrear: boolean;
   esAdmin: boolean;
+  // Reversar un pago hecho lo exige la base (solo Administrador); anular uno pendiente exige permiso de pagar gastos.
+  esAdministrador: boolean;
+  puedePagar: boolean;
 }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -163,16 +200,55 @@ export default function EditorOC({
   }
   const [rec, setRec] = useState<Record<number, string>>({});
   const [guia, setGuia] = useState("");
-  const [fac, setFac] = useState({ numero: "", fecha: "", monto: String(oc.total) });
+  const [fechaGuia, setFechaGuia] = useState(hoyLocal());
+  const [notasGuia, setNotasGuia] = useState("");
+  const dec = m === "CLP" ? 0 : 2;
+  const redondear = (n: number) => Number(n.toFixed(dec));
+  const facturado = facturas.reduce((a, f) => a + f.total, 0);
+  const cerrada = facturas.some((f) => f.cierra_oc);
+  const pctFact = oc.total > 0 ? Math.round((100 * facturado) / oc.total) : 0;
+  const pagadoDe = (idFactura: number | null) =>
+    pagos.filter((p) => p.id_oc_factura === idFactura && (p.fecha || p.estado_pago === "Pagado")).reduce((a, p) => a + p.monto, 0);
+  const saldoDe = (f: FacturaOC) => f.total - pagos.filter((p) => p.id_oc_factura === f.id).reduce((a, p) => a + p.monto, 0);
+  // Guias que cubre la factura nueva: por defecto todas las que aun no tienen factura.
+  const guiasLibres = guias.filter((g) => !g.id_factura);
+  const [guiasSel, setGuiasSel] = useState<number[] | null>(null);
+  const selIds = guiasSel ?? guiasLibres.map((g) => g.id);
+  const factorNeto = oc.subtotal > 0 ? oc.subtotal_neto / oc.subtotal : 1;
+  const sumaGuias = guias
+    .filter((g) => selIds.includes(g.id))
+    .reduce(
+      (a, g) =>
+        a +
+        g.lineas.reduce((b, l) => b + l.cantidad * (lineas.find((x) => x.descripcion === l.descripcion)?.costo_unitario ?? 0), 0),
+      0
+    );
+  const totalSugerido =
+    selIds.length > 0 && sumaGuias > 0
+      ? redondear(sumaGuias * factorNeto * (1 + oc.iva_pct))
+      : Math.max(0, redondear(oc.total - facturado));
+  const [fac, setFac] = useState({ numero: "", fecha: hoyLocal(), total: "", neto: "", iva: "", cierra: false });
+  const facTotal = fac.total !== "" ? num(fac.total) : totalSugerido;
+  const facNetoCalc = redondear(facTotal / (1 + oc.iva_pct));
+  const facNeto = fac.neto !== "" ? num(fac.neto) : facNetoCalc;
+  const facIva = fac.iva !== "" ? num(fac.iva) : redondear(facTotal - facNeto);
   const solicitado = pagos.reduce((a, p) => a + p.monto, 0);
-  // Con un pago ya solicitado, pedir otro exige habilitarlo a proposito.
+  // Con un pago pendiente de la misma factura, pedir otro exige habilitarlo a proposito.
   const [pagoHabilitado, setPagoHabilitado] = useState(false);
-  const [pago, setPago] = useState({
-    monto: String(Math.max(0, (oc.factura_monto ?? oc.total) - solicitado)),
+  const facturasConSaldo = facturas.filter((f) => saldoDe(f) > 0.009);
+  const [pago, setPago] = useState<{ monto: string; cuenta: string; categoria: string; documento: string; factura: number | null }>({
+    monto: "",
     cuenta: "",
     categoria: "",
     documento: "",
+    factura: null,
   });
+  // 0 = sin factura (a cuenta).
+  const facSel = pago.factura !== null ? pago.factura : (facturasConSaldo[0]?.id ?? 0);
+  const facPago = facturas.find((f) => f.id === facSel);
+  const pagoSugerido = facPago ? Math.max(0, redondear(saldoDe(facPago))) : Math.max(0, redondear(oc.total - solicitado));
+  const pagoMonto = pago.monto !== "" ? pago.monto : String(pagoSugerido);
+  const pendienteDeFactura = pagos.some((p) => !p.fecha && p.estado_pago !== "Pagado" && p.id_oc_factura === (facSel || null));
 
   function ejecutar(f: () => Promise<{ error?: string } | undefined>, despues?: () => void) {
     setError(null);
@@ -186,9 +262,13 @@ export default function EditorOC({
     });
   }
 
-  const recibible = ["Aprobada", "Enviada", "Recibida parcial"].includes(oc.estado);
-  const facturable = ["Recibida", "Recibida parcial"].includes(oc.estado);
-  const pagable = ["Aprobada", "Enviada", "Recibida parcial", "Recibida", "Facturada"].includes(oc.estado);
+  const pendienteRecibir = lineas.some((l) => l.recibido < l.unidades);
+  const recibible = ESTADOS_RECIBIBLES.includes(oc.estado) && pendienteRecibir;
+  // Se puede facturar antes de recibir, desde que la orden esta aprobada.
+  const facturable = ["Aprobada", "Enviada", "Recibida parcial", "Recibida"].includes(oc.estado);
+  const pagable =
+    ["Aprobada", "Enviada", "Recibida parcial", "Recibida", "Facturada"].includes(oc.estado) ||
+    (oc.estado === "Pagada" && facturasConSaldo.length > 0);
   const anulable = ["Borrador", "Pendiente aprobacion", "Rechazada", "Aprobada", "Enviada"].includes(oc.estado);
 
   return (
@@ -251,28 +331,16 @@ export default function EditorOC({
             {editando ? "Cerrar edicion" : "Editar cabecera"}
           </button>
         )}
-        {(oc.estado === "Facturada" || oc.estado === "Pagada") && esAdmin && (
+        {guias.length > 0 && !guias.some((g) => g.id_factura) && esAdmin && (
           <button
             className={botonGris}
             disabled={pendiente}
             onClick={() => {
-              const motivo = prompt("Motivo para reversar la factura (se borra la factura y el egreso pendiente del saldo; los pagos hechos hay que reversarlos antes en Egresos):");
-              if (motivo) ejecutar(() => reversarFacturaOC(oc.id, motivo));
-            }}
-          >
-            Reversar factura
-          </button>
-        )}
-        {(oc.estado === "Recibida" || oc.estado === "Recibida parcial") && esAdmin && (
-          <button
-            className={botonGris}
-            disabled={pendiente}
-            onClick={() => {
-              const motivo = prompt("Motivo para reversar las recepciones (se borran todas y la orden vuelve a Enviada):");
+              const motivo = prompt("Motivo para reversar todas las guias (se borran sus recepciones y la orden vuelve a Enviada):");
               if (motivo) ejecutar(() => reversarRecepcionesOC(oc.id, motivo));
             }}
           >
-            Reversar recepciones
+            Reversar todas las guias
           </button>
         )}
         {/* El Administrador anula en cualquier estado y con todo lo que salio de la orden;
@@ -598,6 +666,14 @@ export default function EditorOC({
             <span className="block font-semibold mb-1">Guia de despacho</span>
             <input className={input} value={guia} onChange={(e) => setGuia(e.target.value)} />
           </label>
+          <label className="text-xs">
+            <span className="block font-semibold mb-1">Fecha</span>
+            <input type="date" className={input} max={hoyLocal()} value={fechaGuia} onChange={(e) => setFechaGuia(e.target.value)} />
+          </label>
+          <label className="text-xs">
+            <span className="block font-semibold mb-1">Notas</span>
+            <input className={input} value={notasGuia} onChange={(e) => setNotasGuia(e.target.value)} />
+          </label>
           <button
             className={boton}
             disabled={pendiente}
@@ -606,7 +682,7 @@ export default function EditorOC({
                 .map(([id, c]) => ({ id_detalle: Number(id), cantidad: num(c) }))
                 .filter((x) => x.cantidad > 0);
               if (l.length === 0) return setError("Anote las cantidades recibidas.");
-              ejecutar(() => recibirOC(oc.id, l, guia), () => { setRec({}); setGuia(""); });
+              ejecutar(() => recibirOC(oc.id, l, guia, fechaGuia, notasGuia), () => { setRec({}); setGuia(""); setNotasGuia(""); setFechaGuia(hoyLocal()); });
             }}
           >
             Registrar recepcion
@@ -614,57 +690,251 @@ export default function EditorOC({
         </div>
       )}
 
-      {recepciones.length > 0 && (
-        <div className="bg-white border border-gray-200 rounded p-3 text-xs">
-          <div className="font-semibold mb-1">Recepciones</div>
-          {recepciones.map((r) => (
-            <div key={r.id}>
-              {fmtFecha(r.fecha)} · {fmtUnid(r.cantidad)} de {r.descripcion}
-              {r.guia ? ` · guia ${r.guia}` : ""}
-            </div>
-          ))}
+      {guias.length > 0 && (
+        <div className="bg-white border border-gray-200 rounded p-3 text-xs space-y-2">
+          <div className="font-semibold">Guias y recepciones</div>
+          {guias.map((g) => {
+            const enFactura = facturas.find((f) => f.id === g.id_factura);
+            return (
+              <div key={g.id} className="border border-gray-200 rounded p-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-semibold">
+                    Guia {g.numero ?? "sin numero"} · {fmtFecha(g.fecha)}
+                    {enFactura ? ` · en factura ${enFactura.numero}` : ""}
+                  </span>
+                  {esAdmin && (
+                    <button
+                      className="ml-auto text-red-700 underline disabled:opacity-40 disabled:no-underline"
+                      disabled={pendiente || Boolean(enFactura)}
+                      title={enFactura ? `Reverse primero la factura ${enFactura.numero}` : undefined}
+                      onClick={() => {
+                        const motivo = prompt(`Motivo para reversar la guia ${g.numero ?? "sin numero"} (se borran sus recepciones):`);
+                        if (motivo) ejecutar(() => reversarGuiaOC(oc.id, g.id, motivo));
+                      }}
+                    >
+                      Reversar guia
+                    </button>
+                  )}
+                </div>
+                {g.notas && <div className="text-gray-600">{g.notas}</div>}
+                {g.lineas.map((l, i) => (
+                  <div key={i}>
+                    {fmtUnid(l.cantidad)} de {l.descripcion}
+                  </div>
+                ))}
+              </div>
+            );
+          })}
         </div>
       )}
 
-      {facturable && puedeCrear && (
-        <div className="bg-white border border-gray-200 rounded p-3 grid grid-cols-2 md:grid-cols-4 gap-2 items-end">
-          <label className="text-xs">
-            <span className="block font-semibold mb-1">Factura del proveedor *</span>
-            <input className={input} value={fac.numero} onChange={(e) => setFac({ ...fac, numero: e.target.value })} />
-          </label>
-          <label className="text-xs">
-            <span className="block font-semibold mb-1">Fecha</span>
-            <input type="date" className={input} value={fac.fecha} onChange={(e) => setFac({ ...fac, fecha: e.target.value })} />
-          </label>
-          <label className="text-xs">
-            <span className="block font-semibold mb-1">Monto</span>
-            <input className={input} inputMode="decimal" value={fac.monto} onChange={(e) => setFac({ ...fac, monto: e.target.value })} />
-          </label>
-          <button className={boton} disabled={pendiente} onClick={() => ejecutar(() => facturarOC(oc.id, fac.numero, fac.fecha, num(fac.monto)))}>
-            Registrar factura
-          </button>
-        </div>
-      )}
-      {oc.factura_numero && (
-        <div className="text-xs text-gray-700">
-          Factura {oc.factura_numero}
-          {oc.factura_fecha ? ` del ${fmtFecha(oc.factura_fecha)}` : ""} por {dinero(oc.factura_monto ?? 0, m)}.
+      {(facturas.length > 0 || (facturable && puedeCrear)) && (
+        <div className="bg-white border border-gray-200 rounded p-3 text-xs space-y-2">
+          <div className="font-semibold">
+            Facturas del proveedor · Facturado {dinero(facturado, m)} de {dinero(oc.total, m)} ({pctFact}%)
+            {cerrada && <span className="ml-2 px-1.5 py-0.5 rounded bg-gray-200 text-gray-700 font-semibold">Cerrada</span>}
+          </div>
+          {facturas.length > 0 && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="text-gray-500">
+                    <th className="pr-2">Numero</th>
+                    <th className="pr-2">Fecha</th>
+                    <th className="pr-2 text-right">Neto</th>
+                    <th className="pr-2 text-right">{oc.impuesto}</th>
+                    <th className="pr-2 text-right">Total</th>
+                    <th className="pr-2">Guias</th>
+                    <th className="pr-2 text-right">Pagado</th>
+                    <th className="pr-2 text-right">Pendiente</th>
+                    <th className="pr-2 text-right">Saldo</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {facturas.map((f) => {
+                    const pend = pagos.filter((p) => p.id_oc_factura === f.id && !p.fecha && p.estado_pago !== "Pagado").reduce((a, p) => a + p.monto, 0);
+                    return (
+                      <tr key={f.id} className="border-t border-gray-100">
+                        <td className="pr-2 font-semibold">
+                          {f.numero}
+                          {f.cierra_oc ? " (cierra)" : ""}
+                        </td>
+                        <td className="pr-2">{fmtFecha(f.fecha)}</td>
+                        <td className="pr-2 text-right">{dinero(f.neto, m)}</td>
+                        <td className="pr-2 text-right">{dinero(f.iva, m)}</td>
+                        <td className="pr-2 text-right">{dinero(f.total, m)}</td>
+                        <td className="pr-2">{guias.filter((g) => g.id_factura === f.id).map((g) => g.numero ?? "s/n").join(", ") || "-"}</td>
+                        <td className="pr-2 text-right">{dinero(pagadoDe(f.id), m)}</td>
+                        <td className="pr-2 text-right">{dinero(pend, m)}</td>
+                        <td className="pr-2 text-right">{dinero(saldoDe(f), m)}</td>
+                        <td className="text-right">
+                          {esAdmin && (
+                            <button
+                              className="text-red-700 underline disabled:opacity-40"
+                              disabled={pendiente}
+                              onClick={() => {
+                                const motivo = prompt(`Motivo para reversar la factura ${f.numero} (se borra la factura y su egreso pendiente; los pagos hechos hay que reversarlos antes):`);
+                                if (motivo) ejecutar(() => reversarFacturaDocOC(oc.id, f.id, motivo));
+                              }}
+                            >
+                              Reversar
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {facturable && puedeCrear && (
+            <div className="border-t border-gray-200 pt-2 space-y-2">
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
+                <label className="text-xs">
+                  <span className="block font-semibold mb-1">Numero *</span>
+                  <input className={input} value={fac.numero} onChange={(e) => setFac({ ...fac, numero: e.target.value })} />
+                </label>
+                <label className="text-xs">
+                  <span className="block font-semibold mb-1">Fecha</span>
+                  <input type="date" className={input} value={fac.fecha} onChange={(e) => setFac({ ...fac, fecha: e.target.value })} />
+                </label>
+                <label className="text-xs">
+                  <span className="block font-semibold mb-1">Total</span>
+                  <input className={input} inputMode="decimal" value={fac.total !== "" ? fac.total : String(totalSugerido)} onChange={(e) => setFac({ ...fac, total: e.target.value, neto: "", iva: "" })} />
+                </label>
+                <label className="text-xs">
+                  <span className="block font-semibold mb-1">Neto</span>
+                  <input className={input} inputMode="decimal" value={fac.neto !== "" ? fac.neto : String(facNetoCalc)} onChange={(e) => setFac({ ...fac, neto: e.target.value, iva: "" })} />
+                </label>
+                <label className="text-xs">
+                  <span className="block font-semibold mb-1">{oc.impuesto}</span>
+                  <input className={input} inputMode="decimal" value={fac.iva !== "" ? fac.iva : String(facIva)} onChange={(e) => setFac({ ...fac, iva: e.target.value })} />
+                </label>
+              </div>
+              {guiasLibres.length > 0 && (
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-semibold">Guias que cubre:</span>
+                  {guiasLibres.map((g) => (
+                    <label key={g.id} className="flex items-center gap-1">
+                      <input
+                        type="checkbox"
+                        checked={selIds.includes(g.id)}
+                        onChange={(e) => {
+                          setGuiasSel(e.target.checked ? [...selIds, g.id] : selIds.filter((x) => x !== g.id));
+                          setFac((f) => ({ ...f, total: "", neto: "", iva: "" }));
+                        }}
+                      />
+                      {g.numero ?? "sin numero"} ({fmtFecha(g.fecha)})
+                    </label>
+                  ))}
+                </div>
+              )}
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-1">
+                  <input type="checkbox" checked={fac.cierra} onChange={(e) => setFac({ ...fac, cierra: e.target.checked })} />
+                  Ultima factura: cierra la orden
+                </label>
+                <button
+                  className={boton}
+                  disabled={pendiente}
+                  onClick={() =>
+                    ejecutar(
+                      () =>
+                        facturarOC(oc.id, {
+                          numero: fac.numero,
+                          fecha: fac.fecha,
+                          total: facTotal,
+                          neto: fac.neto !== "" ? facNeto : null,
+                          iva: fac.iva !== "" ? facIva : null,
+                          cierra: fac.cierra,
+                          guias: selIds,
+                        }),
+                      () => {
+                        setFac({ numero: "", fecha: hoyLocal(), total: "", neto: "", iva: "", cierra: false });
+                        setGuiasSel(null);
+                      }
+                    )
+                  }
+                >
+                  Registrar factura
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
       {pagable && (
         <div className="bg-white border border-gray-200 rounded p-3 space-y-2">
           <div className="text-xs font-semibold">Pagos</div>
-          {pagos.map((p) => (
-            <div key={p.id_mov} className="text-xs">
-              {dinero(p.monto, m)} · {p.fecha ? `pagado el ${fmtFecha(p.fecha)}` : "solicitado, pendiente de pago"}
-              {p.documento ? ` · ${p.documento}` : ""}
-            </div>
-          ))}
-          {pagos.length > 0 && !pagoHabilitado ? (
+          {[...facturas.map((f) => ({ id: f.id as number | null, titulo: `Factura ${f.numero}` })), { id: null as number | null, titulo: "Anticipo / a cuenta" }]
+            .map((gr) => ({ ...gr, items: pagos.filter((p) => p.id_oc_factura === gr.id) }))
+            .filter((gr) => gr.items.length > 0)
+            .map((gr) => (
+              <div key={gr.id ?? "cuenta"} className="space-y-1">
+                <div className="text-[11px] font-semibold text-gray-600">{gr.titulo}</div>
+                {gr.items.map((p) => {
+                  const pagado = Boolean(p.fecha) || p.estado_pago === "Pagado";
+                  return (
+                    <div key={p.id_mov} className="text-xs flex flex-wrap items-center gap-2">
+                      <span>
+                        {dinero(p.monto, m)} · {pagado ? `pagado el ${p.fecha ? fmtFecha(p.fecha) : ""}` : "solicitado, pendiente de pago"}
+                        {p.documento ? ` · ${p.documento}` : ""}
+                      </span>
+                      {pagado && esAdministrador && (
+                        <button
+                          className="text-red-700 underline disabled:opacity-40"
+                          disabled={pendiente}
+                          onClick={() => {
+                            const motivo = prompt("Motivo para reversar el pago (vuelve a pendiente; no puede estar conciliado con el banco):");
+                            if (motivo) ejecutar(() => reversarPagoOC(oc.id, p.id_mov, motivo));
+                          }}
+                        >
+                          Reversar pago
+                        </button>
+                      )}
+                      {!pagado && puedePagar && (
+                        <button
+                          className="text-red-700 underline disabled:opacity-40"
+                          disabled={pendiente}
+                          onClick={() => {
+                            if (confirm(`Anular la solicitud de pago por ${dinero(p.monto, m)}? Se borra de Egresos.`)) ejecutar(() => anularPagoOC(oc.id, p.id_mov));
+                          }}
+                        >
+                          Anular pago
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          {facturasConSaldo.length > 0 || facturas.length === 0 ? (
+            <label className="text-xs block max-w-xs">
+              <span className="block font-semibold mb-1">Factura</span>
+              <select
+                className={input}
+                value={facSel}
+                onChange={(e) => {
+                  setPago({ ...pago, factura: Number(e.target.value), monto: "" });
+                  setPagoHabilitado(false);
+                }}
+              >
+                {facturasConSaldo.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.numero} (saldo {dinero(saldoDe(f), m)})
+                  </option>
+                ))}
+                <option value={0}>Sin factura (a cuenta)</option>
+              </select>
+            </label>
+          ) : null}
+          {pendienteDeFactura && !pagoHabilitado ? (
             <div className="flex flex-wrap items-center gap-3 bg-crema border border-gray-200 rounded px-3 py-2">
               <span className="text-xs text-gray-700">
-                Ya hay un pago solicitado para esta orden. Para pedir otro, habilite la solicitud.
+                Ya hay un pago solicitado {facPago ? `para la factura ${facPago.numero}` : "a cuenta"}. Para pedir otro, habilite la solicitud.
               </span>
               <button className={boton} disabled={pendiente} onClick={() => setPagoHabilitado(true)}>
                 Habilitar nueva solicitud de pago
@@ -675,7 +945,7 @@ export default function EditorOC({
           <div className="grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
             <label className="text-xs">
               <span className="block font-semibold mb-1">Monto</span>
-              <input className={input} inputMode="decimal" value={pago.monto} onChange={(e) => setPago({ ...pago, monto: e.target.value })} />
+              <input className={input} inputMode="decimal" value={pagoMonto} onChange={(e) => setPago({ ...pago, monto: e.target.value })} />
             </label>
             <label className="text-xs">
               <span className="block font-semibold mb-1">Cuenta</span>
@@ -709,13 +979,17 @@ export default function EditorOC({
               onClick={() =>
                 ejecutar(async () => {
                   const r = await solicitarPagoOC(oc.id, {
-                    monto: num(pago.monto),
+                    monto: num(pagoMonto),
                     id_cuenta: Number(pago.cuenta),
                     id_categoria: Number(pago.categoria),
                     documento: pago.documento,
                     habilitado: pagoHabilitado,
+                    id_oc_factura: facSel || null,
                   });
-                  if (!("error" in r && r.error)) setPagoHabilitado(false);
+                  if (!("error" in r && r.error)) {
+                    setPagoHabilitado(false);
+                    setPago((p) => ({ ...p, monto: "" }));
+                  }
                   return r;
                 })
               }

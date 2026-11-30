@@ -41,12 +41,12 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
     ? { folio: scDb.folio as string, idNm: Number(scDb.id_necesidad), folioNm: uno<{ folio: string }>(scDb.necesidades_material)?.folio ?? "" }
     : null;
 
-  const { data: adjuntosOc } = await supabase.from("oc_adjuntos").select("id, nombre, tamano, subido_en").eq("id_oc", id).order("subido_en");
-  const [{ data: lineas }, { data: recs }, { data: pagos }, { data: partidas }, { data: cuentas }, { data: cats }, { data: aprueba }, { data: quienes }] =
+  const { data: adjuntosOc } = await supabase.from("oc_adjuntos").select("id, nombre, tamano, subido_en, id_guia, id_factura").eq("id_oc", id).order("subido_en");
+  const [{ data: lineas }, { data: recs }, { data: pagos }, { data: partidas }, { data: cuentas }, { data: cats }, { data: aprueba }, { data: quienes }, { data: guiasDb }, { data: facturasDb }] =
     await Promise.all([
       supabase.from("oc_detalle").select("*").eq("id_oc", id).order("orden").order("id"),
-      supabase.from("oc_recepciones").select("id, fecha, cantidad, guia, id_detalle").eq("id_oc", id).order("id"),
-      supabase.from("movimientos").select("id_mov, monto, fecha, estado_pago, documento").eq("id_oc", id).order("id_mov"),
+      supabase.from("oc_recepciones").select("id, fecha, cantidad, guia, id_detalle, id_guia").eq("id_oc", id).order("id"),
+      supabase.from("movimientos").select("id_mov, monto, fecha, estado_pago, documento, comentario, anticipo_oc, id_oc_factura").eq("id_oc", id).order("id_mov"),
       supabase.from("proyecto_partidas").select("id, nombre").eq("id_proyecto", o.id_proyecto).order("orden").order("id"),
       supabase.from("cuentas").select("id_cuenta, alias").eq("id_pais", o.id_pais).eq("activa", true).order("alias"),
       supabase
@@ -58,6 +58,8 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
         .order("nombre"),
       supabase.rpc("oc_puede_aprobar", { p_oc: id }),
       supabase.from("vendedores").select("id, nombre").in("id", [o.id_solicitante ?? 0, o.id_aprobador ?? 0]),
+      supabase.from("oc_guias").select("id, numero, fecha, notas, id_factura").eq("id_oc", id).order("fecha").order("id"),
+      supabase.from("oc_facturas").select("id, numero, fecha, neto, iva, total, cierra_oc").eq("id_oc", id).order("fecha").order("id"),
     ]);
 
   // Lo que el proveedor de la orden no tiene asignado en su maestra.
@@ -186,9 +188,6 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
             total: Number(o.total),
             id_partida: o.id_partida != null ? Number(o.id_partida) : null,
             motivo_rechazo: o.motivo_rechazo,
-            factura_numero: o.factura_numero,
-            factura_fecha: o.factura_fecha,
-            factura_monto: o.factura_monto != null ? Number(o.factura_monto) : null,
             moneda: o.moneda,
             subtotal: Number(o.subtotal),
             descuento_tipo: (o.descuento_tipo as "pct" | "monto") ?? "pct",
@@ -209,12 +208,24 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
             sinMaestra: (l.id_materia_prima != null || l.id_producto != null) && !asignadas.has(`${l.id_materia_prima ?? ""}:${l.id_producto ?? ""}`),
           }))}
           partidas={(partidas ?? []).map((p) => ({ id: Number(p.id), nombre: p.nombre as string }))}
-          recepciones={(recs ?? []).map((r) => ({
-            id: Number(r.id),
-            fecha: r.fecha as string,
-            cantidad: Number(r.cantidad),
-            guia: r.guia as string | null,
-            descripcion: desc.get(Number(r.id_detalle)) ?? "",
+          guias={(guiasDb ?? []).map((g) => ({
+            id: Number(g.id),
+            numero: g.numero as string | null,
+            fecha: g.fecha as string,
+            notas: g.notas as string | null,
+            id_factura: g.id_factura != null ? Number(g.id_factura) : null,
+            lineas: (recs ?? [])
+              .filter((r) => Number(r.id_guia) === Number(g.id))
+              .map((r) => ({ descripcion: desc.get(Number(r.id_detalle)) ?? "", cantidad: Number(r.cantidad) })),
+          }))}
+          facturas={(facturasDb ?? []).map((f) => ({
+            id: Number(f.id),
+            numero: f.numero as string,
+            fecha: f.fecha as string,
+            neto: Number(f.neto),
+            iva: Number(f.iva),
+            total: Number(f.total),
+            cierra_oc: Boolean(f.cierra_oc),
           }))}
           pagos={(pagos ?? []).map((p) => ({
             id_mov: Number(p.id_mov),
@@ -222,16 +233,30 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
             fecha: p.fecha as string | null,
             estado_pago: p.estado_pago as string,
             documento: p.documento as string | null,
+            comentario: p.comentario as string | null,
+            anticipo_oc: Boolean(p.anticipo_oc),
+            id_oc_factura: p.id_oc_factura != null ? Number(p.id_oc_factura) : null,
           }))}
           cuentas={(cuentas ?? []).map((c) => ({ id: Number(c.id_cuenta), alias: c.alias as string }))}
           categorias={(cats ?? []).map((c) => ({ id: Number(c.id_categoria), nombre: c.nombre as string }))}
           puedeAprobar={Boolean(aprueba)}
           puedeCrear={v.puede_crear}
           esAdmin={tienePerfilAdmin(v)}
+          esAdministrador={v.rol === "Administrador"}
+          puedePagar={Boolean(v.fin_pagar_gastos)}
         />
         <AdjuntosOC
           idOc={id}
-          adjuntos={(adjuntosOc ?? []).map((a) => ({ id: Number(a.id), nombre: a.nombre as string, tamano: a.tamano as number | null, subido_en: a.subido_en as string }))}
+          guias={(guiasDb ?? []).map((g) => ({ id: Number(g.id), numero: (g.numero as string | null) ?? `#${g.id}` }))}
+          facturas={(facturasDb ?? []).map((f) => ({ id: Number(f.id), numero: f.numero as string }))}
+          adjuntos={(adjuntosOc ?? []).map((a) => ({
+            id: Number(a.id),
+            nombre: a.nombre as string,
+            tamano: a.tamano as number | null,
+            subido_en: a.subido_en as string,
+            id_guia: a.id_guia != null ? Number(a.id_guia) : null,
+            id_factura: a.id_factura != null ? Number(a.id_factura) : null,
+          }))}
           puedeEditar={v.puede_crear}
         />
       </div>
