@@ -209,7 +209,20 @@ export default function EditorOC({
   const pctFact = oc.total > 0 ? Math.round((100 * facturado) / oc.total) : 0;
   const pagadoDe = (idFactura: number | null) =>
     pagos.filter((p) => p.id_oc_factura === idFactura && (p.fecha || p.estado_pago === "Pagado")).reduce((a, p) => a + p.monto, 0);
-  const saldoDe = (f: FacturaOC) => f.total - pagos.filter((p) => p.id_oc_factura === f.id).reduce((a, p) => a + p.monto, 0);
+  // Saldo de cada factura: primero lo pagado y ligado a ella; despues los pagos sin factura (anticipos y a cuenta)
+  // se reparten entre las facturas, por fecha e id, hasta agotarse. `facturas` ya llega ordenada por fecha e id.
+  const saldos = (() => {
+    const mapa = new Map<number, number>();
+    let libre = pagos.filter((p) => p.id_oc_factura == null).reduce((a, p) => a + p.monto, 0);
+    for (const f of facturas) {
+      const resto = f.total - pagos.filter((p) => p.id_oc_factura === f.id).reduce((a, p) => a + p.monto, 0);
+      const absorbe = Math.min(Math.max(resto, 0), libre);
+      libre -= absorbe;
+      mapa.set(f.id, resto - absorbe);
+    }
+    return mapa;
+  })();
+  const saldoDe = (f: FacturaOC) => saldos.get(f.id) ?? f.total;
   // Guias que cubre la factura nueva: por defecto todas las que aun no tienen factura.
   const guiasLibres = guias.filter((g) => !g.id_factura);
   const [guiasSel, setGuiasSel] = useState<number[] | null>(null);

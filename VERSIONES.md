@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v008.069-20261130**
+Version vigente: **v008.070-20261130**
 
 ## Grandes hitos
 
@@ -31,10 +31,11 @@ Version vigente: **v008.069-20261130**
 | 005 | Seguimiento comercial y pedido ampliado | v005.001 a v005.022 |
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
-| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.069 |
+| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.070 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v008.070-20261130 | saldo_factura_anticipos | 30-11-2026 | Saldo de factura descuenta anticipos y pagos a cuenta en orden. |
 | v008.069-20261130 | oc_guias_facturas_parciales | 30-11-2026 | Ordenes de compra con varias guias, facturas parciales y pagos por factura; reversa de guias, facturas y pagos desde la orden. El egreso 767 de OC00032 se partio: quedo en 570.724 ligado a la factura "guia 1". |
 | v008.068-20261130 | oc_pagada_al_facturar | 30-11-2026 | Una orden de compra que se factura cuando ya estaba pagada pasa directo a Pagada y sale de la bandeja por pagar. Se regularizaron OC00008, OC00013, OC00015 y OC00016. |
 | v008.067-20261127 | solicitud_por_cantidades | 27-11-2026 | Una solicitud de cotizacion se puede abrir repartiendo un mismo material por cantidades: por ejemplo 100 de 178 a un pedido y 78 a otro, al mismo proveedor o a distintos. Cada parte queda como producto aparte de la necesidad, con los precios ya cotizados; el total del material se conserva. |
