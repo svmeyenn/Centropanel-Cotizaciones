@@ -206,6 +206,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
             unidades: Number(l.unidades),
             costo_unitario: Number(l.costo_unitario),
             recibido: Number(l.recibido),
+            esCargo: l.id_materia_prima == null && l.id_producto == null,
             sinMaestra: (l.id_materia_prima != null || l.id_producto != null) && !asignadas.has(`${l.id_materia_prima ?? ""}:${l.id_producto ?? ""}`),
           }))}
           partidas={(partidas ?? []).map((p) => ({ id: Number(p.id), nombre: p.nombre as string }))}

@@ -31,10 +31,11 @@ Version vigente: **v008.075-20261201**
 | 005 | Seguimiento comercial y pedido ampliado | v005.001 a v005.022 |
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
-| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.075 |
+| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.076 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v008.076-20261201 | cargo_adicional_proveedor | 01-12-2026 | Flete u otro cargo en la cotizacion del proveedor: descripcion y monto neto en la cotizacion, suma al total del cuadro comparativo y pasa como linea de cargo a la orden de compra (no se recibe). |
 | v008.075-20261201 | cierre_pedido_saldo | 01-12-2026 | Cierre de pedido con saldo impago: el administrador cierra un pedido despachado o facturado y sin facturar pendiente, con motivo; el saldo queda congelado, con distintivo Cerrado con saldo en pedido, listado y cobranza, y se puede reabrir con motivo. Historial en el pedido. |
 | v008.074-20261201 | anticipo_etapa_bandeja | 01-12-2026 | Bandeja de compras: etapa Por pagar - anticipo y distintivo Anticipo pagado - falta factura. La vista de seguimiento de anticipos queda de solo lectura. |
 | v008.073-20261201 | anticipo_manual_y_alerta | 01-12-2026 | Anticipo por monto fijo o porcentaje, anticipo manual con motivo (solo Administrador y finanzas, tope el total de la orden) y aviso en Compras de anticipos sin factura, con alerta a los 30 dias. Una orden no pasa a Pagada sin factura. |

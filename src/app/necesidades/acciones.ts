@@ -164,6 +164,8 @@ export interface CabeceraCotizacion {
   condiciones_pago?: string;
   validez?: string;
   descuento_pct?: string;
+  cargo_descripcion?: string;
+  cargo_monto?: string;
   notas?: string;
   archivo_ruta?: string | null;
   archivo_nombre?: string | null;

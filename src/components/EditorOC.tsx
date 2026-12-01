@@ -70,6 +70,8 @@ export interface Linea {
   unidades: number;
   costo_unitario: number;
   recibido: number;
+  // Linea de cargo (flete u otro): sin producto ni materia prima, no se recibe.
+  esCargo?: boolean;
   // El proveedor de la orden no tiene este item en su maestra.
   sinMaestra?: boolean;
 }
@@ -279,7 +281,7 @@ export default function EditorOC({
     });
   }
 
-  const pendienteRecibir = lineas.some((l) => l.recibido < l.unidades);
+  const pendienteRecibir = lineas.some((l) => !l.esCargo && l.recibido < l.unidades);
   const recibible = ESTADOS_RECIBIBLES.includes(oc.estado) && pendienteRecibir;
   // Se puede facturar antes de recibir, desde que la orden esta aprobada.
   const facturable = ["Aprobada", "Enviada", "Recibida parcial", "Recibida"].includes(oc.estado);
@@ -518,6 +520,7 @@ export default function EditorOC({
                   <td className="px-3 py-2 font-mono text-[11px] text-gray-600 whitespace-nowrap">{l.sku ?? ""}</td>
                   <td className="px-3 py-2">
                     {l.descripcion}
+                    {l.esCargo && <span className="block text-[11px] text-gray-500">Cargo adicional</span>}
                     {l.sinMaestra && (
                       <span className="block text-[11px] text-amber-700">
                         No esta en la maestra del proveedor.
@@ -535,7 +538,9 @@ export default function EditorOC({
                   <td className="px-3 py-2 text-right">{fmtUnid(l.recibido)}</td>
                   {recibible && (
                     <td className="px-3 py-2 text-right">
-                      {l.recibido < l.unidades ? (
+                      {l.esCargo ? (
+                        ""
+                      ) : l.recibido < l.unidades ? (
                         <input
                           className={`${input} w-20 text-right`}
                           inputMode="decimal"

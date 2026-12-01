@@ -93,6 +93,8 @@ type Prov = {
   moneda: string | null;
   plazo_dias: number | null;
   descuento_pct: number;
+  cargo_descripcion?: string | null;
+  cargo_monto?: number | null;
   condiciones_pago: string | null;
   validez: string | null;
   archivo_ruta: string | null;
@@ -184,7 +186,8 @@ export default function FichaNecesidad({
       if (p == null) return null;
       t += p * Number(itemPor.get(id)?.cantidad ?? 0);
     }
-    return s.items.length === 0 ? null : t;
+    if (s.items.length === 0) return null;
+    return t + Number(provPor.get(idPart)?.cargo_monto ?? 0);
   };
   const cotizaron = proveedores.filter((p) => p.estado === "Respondio");
 
@@ -601,7 +604,8 @@ function CuadroComparativo({
     return part == null ? [] : [{ id_item: i.id, id_part: part }];
   });
   const totalDe = (idPart: number) =>
-    cotizados.reduce((t, i) => (eleccion(i.id) === idPart ? t + (precio.get(`${idPart}:${i.id}`) ?? 0) * Number(i.cantidad) : t), 0);
+    cotizados.reduce((t, i) => (eleccion(i.id) === idPart ? t + (precio.get(`${idPart}:${i.id}`) ?? 0) * Number(i.cantidad) : t), 0) +
+    (cotizados.some((i) => eleccion(i.id) === idPart) ? Number(proveedores.find((p) => p.id === idPart)?.cargo_monto ?? 0) : 0);
   const ordenes = new Set(asignaciones.map((a) => a.id_part)).size;
 
   return (
@@ -874,6 +878,7 @@ function TarjetaSolicitud({
           <tfoot>
             {[
               { r: "Subtotal", v: (d: ReturnType<typeof totalesFactura>, p: Prov) => dinero(d.subtotal, moneda) },
+              { r: "Flete u otro cargo (incluido en el subtotal)", v: (d: ReturnType<typeof totalesFactura>, p: Prov) => (Number(p.cargo_monto ?? 0) > 0 ? dinero(Number(p.cargo_monto), moneda) : dinero(0, moneda)), rot: (p: Prov) => p.cargo_descripcion ?? "", cargo: true },
               { r: "Descuento", v: (d: ReturnType<typeof totalesFactura>, p: Prov) => (d.descuento > 0 ? `- ${dinero(d.descuento, moneda)}` : dinero(0, moneda)), rot: (p: Prov) => rotuloDescuento({ tipo: "pct", valor: Number(p.descuento_pct ?? 0) }) },
               { r: "Subtotal despues del descuento", v: (d: ReturnType<typeof totalesFactura>, p: Prov) => dinero(d.subtotalNeto, moneda) },
               { r: `${impuesto} ${porcentajeImpuesto(ivaPct)}`, v: (d: ReturnType<typeof totalesFactura>, p: Prov) => dinero(d.iva, moneda) },
@@ -883,7 +888,7 @@ function TarjetaSolicitud({
                 {proveedores.map((p, k) => (
                   <td key={p.id} className="px-3 py-1 text-right tabular-nums text-gray-700">
                     {desglose[k] ? f.v(desglose[k]!, p) : <span className="text-gray-300">—</span>}
-                    {f.rot && desglose[k] && Number(p.descuento_pct ?? 0) > 0 ? <span className="block text-[11px] text-gray-500">{f.rot(p)}</span> : null}
+                    {f.rot && desglose[k] && (f.cargo ? Number(p.cargo_monto ?? 0) > 0 && Boolean(p.cargo_descripcion) : Number(p.descuento_pct ?? 0) > 0) ? <span className="block text-[11px] text-gray-500">{f.rot(p)}</span> : null}
                   </td>
                 ))}
               </tr>
@@ -945,6 +950,8 @@ function VentanaCotizacion({
     condiciones_pago: prov.condiciones_pago ?? "",
     validez: prov.validez ?? "",
     descuento_pct: prov.descuento_pct ? String(prov.descuento_pct) : "",
+    cargo_descripcion: prov.cargo_descripcion ?? "",
+    cargo_monto: prov.cargo_monto ? String(prov.cargo_monto) : "",
     notas: prov.notas ?? "",
   });
   const [valores, setValores] = useState<Record<number, string>>(() => {
@@ -971,7 +978,8 @@ function VentanaCotizacion({
   }
   // La cotizacion con la estructura de una factura, a medida que se escriben los precios.
   const subtotalLineas = items.reduce((a, i) => a + (valorDe(i.id) != null ? subtotalLinea(Number(i.cantidad), valorDe(i.id)!, cab.moneda) : 0), 0);
-  const factura = totalesFactura(subtotalLineas, { tipo: "pct", valor: Number(cab.descuento_pct) || 0 }, ivaPct, cab.moneda);
+  const cargo = Number(cab.cargo_monto.replace(",", ".")) || 0;
+  const factura = totalesFactura(subtotalLineas + cargo, { tipo: "pct", valor: Number(cab.descuento_pct) || 0 }, ivaPct, cab.moneda);
 
   function guardar() {
     setError(null);
@@ -1097,6 +1105,16 @@ function VentanaCotizacion({
             <input id="cz-desc" inputMode="decimal" className={CAMPO} value={cab.descuento_pct} onChange={(e) => setCab({ ...cab, descuento_pct: e.target.value.replace(",", ".") })} />
           </div>
         </div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <div>
+            <label htmlFor="cz-cargo-desc" className={ROTULO}>Flete u otro cargo (descripcion)</label>
+            <input id="cz-cargo-desc" className={CAMPO} placeholder="Flete" value={cab.cargo_descripcion} onChange={(e) => setCab({ ...cab, cargo_descripcion: e.target.value })} />
+          </div>
+          <div>
+            <label htmlFor="cz-cargo-monto" className={ROTULO}>Monto (neto)</label>
+            <input id="cz-cargo-monto" inputMode="decimal" className={`${CAMPO} text-right`} value={cab.cargo_monto} onChange={(e) => setCab({ ...cab, cargo_monto: e.target.value.replace(",", ".") })} />
+          </div>
+        </div>
         <div className="max-h-[50vh] overflow-y-auto border border-gray-200 rounded">
           <table className="w-full">
             <thead className="bg-gray-50 text-gray-600 sticky top-0">
@@ -1132,6 +1150,7 @@ function VentanaCotizacion({
         </div>
         <div className="ml-auto w-72 text-xs">
           {[
+            ...(cargo > 0 ? [["Flete u otro cargo", dinero(cargo, cab.moneda)]] : []),
             ["Subtotal", dinero(factura.subtotal, cab.moneda)],
             [rotuloDescuento({ tipo: "pct", valor: Number(cab.descuento_pct) || 0 }), factura.descuento > 0 ? `- ${dinero(factura.descuento, cab.moneda)}` : dinero(0, cab.moneda)],
             ["Subtotal despues del descuento", dinero(factura.subtotalNeto, cab.moneda)],
