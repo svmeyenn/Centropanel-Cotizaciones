@@ -27,6 +27,7 @@ type Fila = {
   monto: string | null;
   desde: string | null;
   paso: string;
+  etiqueta?: string;
 };
 
 const ETAPAS: { clave: Etapa; titulo: string; ayuda: string }[] = [
@@ -96,6 +97,14 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
   const { data: clientesDb } = ocs.length ? await supabase.rpc("oc_clientes", { p_ids: ocs.map((o) => Number(o.id)) }) : { data: [] };
   const clienteDe = new Map(((clientesDb ?? []) as { id: number; cliente: string | null }[]).map((c) => [Number(c.id), c.cliente]));
 
+  // Egresos de anticipo de las ordenes listadas (pendientes de pagar o ya pagados).
+  const { data: antDb } = ocs.length
+    ? await supabase.from("movimientos").select("id_oc, estado_pago").eq("anticipo_oc", true).in("estado_pago", ["Pendiente", "Pagado"]).in("id_oc", ocs.map((o) => Number(o.id)))
+    : { data: [] as { id_oc: number; estado_pago: string }[] };
+  const antPend = new Set<number>();
+  const antPagado = new Set<number>();
+  for (const a of antDb ?? []) (a.estado_pago === "Pendiente" ? antPend : antPagado).add(Number(a.id_oc));
+
   const filas: Fila[] = [
     ...nms.map((n): Fila => {
       const adjudicar = n.estado === "Adjudicada parcial" || conCotizacion.has(Number(n.id));
@@ -117,7 +126,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
     }),
     ...ocs.map((o): Fila => ({
       clave: `oc-${o.id}`,
-      etapa: ETAPA_OC[o.estado as string],
+      etapa: ["Aprobada", "Enviada"].includes(o.estado as string) && antPend.has(Number(o.id)) ? "pagar" : ETAPA_OC[o.estado as string],
       tipo: "Orden",
       documento: o.num_oc as string,
       href: `/compras/${o.id}`,
@@ -132,7 +141,8 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
       colorEstado: COLOR_ESTADO[o.estado as string] ?? "",
       monto: dinero(Number(o.total), monedaDelPais(Number(o.id_pais))),
       desde: (o.fecha as string | null) ?? null,
-      paso: PASO_OC[o.estado as string] ?? "Abrir",
+      paso: ["Aprobada", "Enviada"].includes(o.estado as string) && antPend.has(Number(o.id)) ? "Pagar anticipo" : PASO_OC[o.estado as string] ?? "Abrir",
+      etiqueta: ["Aprobada", "Enviada"].includes(o.estado as string) && antPend.has(Number(o.id)) ? "Por pagar - anticipo" : antPagado.has(Number(o.id)) && !(Number(o.factura_monto) > 0) ? "Anticipo pagado - falta factura" : undefined,
     })),
   ];
 
@@ -211,6 +221,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
                       <td className="px-3 py-2">{f.contraparte}</td>
                       <td className="px-3 py-2">
                         <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${f.colorEstado}`}>{f.estado}</span>
+                        {f.etiqueta && <span className="ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">{f.etiqueta}</span>}
                       </td>
                       <td className="px-3 py-2 text-right tabular-nums">{f.monto ?? <span className="text-gray-500">—</span>}</td>
                       <td className={`px-3 py-2 text-right tabular-nums ${d != null && d >= 7 ? "text-amber-800 font-semibold" : ""}`} title={f.desde ? `Desde el ${fecha(f.desde)}` : undefined}>

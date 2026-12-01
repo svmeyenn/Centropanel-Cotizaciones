@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v008.073-20261201**
+Version vigente: **v008.074-20261201**
 
 ## Grandes hitos
 
@@ -31,10 +31,11 @@ Version vigente: **v008.073-20261201**
 | 005 | Seguimiento comercial y pedido ampliado | v005.001 a v005.022 |
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
-| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.073 |
+| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.074 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v008.074-20261201 | anticipo_etapa_bandeja | 01-12-2026 | Bandeja de compras: etapa Por pagar - anticipo y distintivo Anticipo pagado - falta factura. La vista de seguimiento de anticipos queda de solo lectura. |
 | v008.073-20261201 | anticipo_manual_y_alerta | 01-12-2026 | Anticipo por monto fijo o porcentaje, anticipo manual con motivo (solo Administrador y finanzas, tope el total de la orden) y aviso en Compras de anticipos sin factura, con alerta a los 30 dias. Una orden no pasa a Pagada sin factura. |
 | v008.072-20261201 | sacar_proveedor_solicitud | 01-12-2026 | Boton "Sacar de esta solicitud" con motivo; los proveedores que no cubren ningun producto de una solicitud quedan plegados aparte; al invitar, productos agrupados por familia y casilla "todos" por producto. |
 | v008.071-20261130 | proveedores_por_producto | 30-11-2026 | Proveedores sugeridos desde la maestra y elegidos por producto; quitar proveedor de la NM (con motivo y bitacora) y de una SC (funcion en base). Pendiente: ocultar en las SC a quien no cubre nada. |
