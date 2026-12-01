@@ -14,6 +14,7 @@ import Link from "next/link";
 import ProyectoDelPedido from "@/components/ProyectoDelPedido";
 import BotonFacturaTransporte from "@/components/BotonFacturaTransporte";
 import OtrosGastosPedido from "@/components/OtrosGastosPedido";
+import CierrePedido from "@/components/CierrePedido";
 import DespachoPedido from "@/components/transportes/DespachoPedido";
 import { cargarTransportes } from "@/lib/transportes";
 import { cargarCarga } from "@/lib/carga";
@@ -55,6 +56,7 @@ export default async function Pagina({
     { data: fact },
     { data: proyectosAct },
     { data: desp },
+    { data: cierres },
   ] = await Promise.all([
       supabase
         .from("pedidos")
@@ -106,6 +108,12 @@ export default async function Pagina({
         .eq("id_pedido", id)
         .order("fecha")
         .order("id"),
+      supabase
+        .from("pedido_cierre_historial")
+        .select("id, accion, motivo, saldo, en, vendedores(nombre)")
+        .eq("id_pedido", id)
+        .order("en", { ascending: false })
+        .order("id", { ascending: false }),
     ]);
 
   if (!ped) notFound();
@@ -359,6 +367,25 @@ export default async function Pagina({
           puedeEditar={v.puede_editar || tienePerfilAdmin(v)}
           puedeRegistrarCosto={tienePerfilAdmin(v)}
         />
+        {tienePerfilAdmin(v) && (
+          <CierrePedido
+            idPedido={id}
+            estado={ped.estado as string}
+            saldo={Number(cta?.saldo ?? 0)}
+            porFacturar={Number(cta?.por_facturar ?? 0)}
+            cerradoAt={(cta?.cerrado_at as string | null) ?? null}
+            saldoCierre={cta?.saldo_impago_cierre != null ? Number(cta.saldo_impago_cierre) : null}
+            moneda={(ped.moneda as string | null) ?? monedaDelPais(Number(ped.id_pais))}
+            historial={(cierres ?? []).map((h) => ({
+              id: Number(h.id),
+              accion: h.accion as string,
+              motivo: h.motivo as string,
+              saldo: h.saldo != null ? Number(h.saldo) : null,
+              quien: uno<{ nombre: string }>(h.vendedores)?.nombre ?? null,
+              en: h.en as string,
+            }))}
+          />
+        )}
       </div>
       <EditorPedido
         id={id}

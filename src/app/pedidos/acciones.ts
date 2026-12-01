@@ -742,3 +742,39 @@ export async function anularDespacho(idDespacho: number, idPedido: number) {
   revalidatePath("/pedidos");
   return { ok: true };
 }
+
+// --- Cierre con saldo impago ------------------------------------------------
+// Cerrar congela el saldo que el cliente no pago y saca el pedido de lo
+// pendiente; reabrir lo devuelve. La base valida el estado y que no falte
+// facturar, y exige el motivo. Solo el administrador.
+export async function cerrarPedido(id: number, motivo: string) {
+  const v = await requerirVendedor();
+  if (!tienePerfilAdmin(v)) {
+    return { error: "Solo el administrador puede cerrar un pedido." };
+  }
+  if (!motivo.trim()) return { error: "Indique el motivo del cierre." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("cerrar_pedido", { p_pedido: id, p_motivo: motivo.trim() });
+  if (error) return { error: error.message };
+
+  revalidatePath(`/pedidos/${id}`);
+  revalidatePath("/pedidos");
+  revalidatePath("/cobranza");
+  return { ok: true };
+}
+
+export async function reabrirPedido(id: number, motivo: string) {
+  const v = await requerirVendedor();
+  if (!tienePerfilAdmin(v)) {
+    return { error: "Solo el administrador puede reabrir un pedido." };
+  }
+  if (!motivo.trim()) return { error: "Indique el motivo de la reapertura." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("reabrir_pedido", { p_pedido: id, p_motivo: motivo.trim() });
+  if (error) return { error: error.message };
+
+  revalidatePath(`/pedidos/${id}`);
+  revalidatePath("/pedidos");
+  revalidatePath("/cobranza");
+  return { ok: true };
+}

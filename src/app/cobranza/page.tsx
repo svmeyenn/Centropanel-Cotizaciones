@@ -121,6 +121,8 @@ export default async function Pagina({
       folios: foliosDe.get(Number(p.id)) ?? [],
       facturado: Number(c?.facturado ?? 0),
       porFacturar: Number(c?.por_facturar ?? 0),
+      cerrado: c?.cerrado_at != null,
+      saldoCierre: Number(c?.saldo_impago_cierre ?? 0),
       moneda: monedaDelPais(Number(c?.id_pais)),
       idPais: Number(c?.id_pais),
     };
@@ -271,6 +273,11 @@ export default async function Pagina({
                       >
                         {r.num}
                       </Link>
+                      {r.cerrado && (
+                        <span className="ml-2 inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                          {r.saldoCierre > 0 ? `Cerrado con saldo ${importe(r.saldoCierre, r.moneda)}` : "Cerrado"}
+                        </span>
+                      )}
                     </td>
                     <td className="px-3 py-2">{r.cliente}</td>
                     <td className="px-3 py-2">{fmtFecha(r.fecha)}</td>

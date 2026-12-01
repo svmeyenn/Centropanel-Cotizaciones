@@ -89,9 +89,9 @@ export default async function Pagina({
   const { data: cuentas } = ids.length
     ? await supabase
         .from("v_pedido_cuenta")
-        .select("id, total, saldo, pie_cubierto")
+        .select("id, total, saldo, pie_cubierto, cerrado_at, saldo_impago_cierre")
         .in("id", ids)
-    : { data: [] as { id: number; total: number; saldo: number; pie_cubierto: boolean }[] };
+    : { data: [] as { id: number; total: number; saldo: number; pie_cubierto: boolean; cerrado_at: string | null; saldo_impago_cierre: number | null }[] };
 
   const cuentaPorPedido = new Map(
     (cuentas ?? []).map((c) => [
@@ -100,6 +100,8 @@ export default async function Pagina({
         total: Number(c.total),
         saldo: Number(c.saldo),
         pie_cubierto: Boolean(c.pie_cubierto),
+        cerrado: c.cerrado_at != null,
+        saldo_cierre: Number(c.saldo_impago_cierre ?? 0),
       },
     ])
   );
@@ -301,6 +303,14 @@ export default async function Pagina({
                         {(() => {
                           const c = cuentaPorPedido.get(Number(p.id));
                           if (!c) return "";
+                          if (c.cerrado)
+                            return (
+                              <span className="inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                                {c.saldo_cierre > 0
+                                  ? `Cerrado con saldo ${importe(c.saldo_cierre, monedaDelPais(p.id_pais as number))}`
+                                  : "Cerrado"}
+                              </span>
+                            );
                           return c.saldo === 0 ? (
                             <span className="text-green-700">pagado</span>
                           ) : !c.pie_cubierto ? (
