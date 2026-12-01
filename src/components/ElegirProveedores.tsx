@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { Fragment, useEffect, useMemo, useState, useTransition } from "react";
 import Ventana from "@/components/Ventana";
 import { invitarConProductos, sugerenciasProveedores, type Resultado, type Sugerencia } from "@/app/necesidades/acciones";
 
@@ -17,6 +17,7 @@ type Col = { id: number; nombre: string; invitado: boolean; preferente: boolean 
 export default function ElegirProveedores({
   idNm,
   items,
+  familias = {},
   todosProveedores,
   invitadosIds,
   onCerrar,
@@ -24,6 +25,7 @@ export default function ElegirProveedores({
 }: {
   idNm: number;
   items: { id: number; descripcion: string }[];
+  familias?: Record<number, string>;
   todosProveedores: { id: number; nombre: string }[];
   invitadosIds: number[];
   onCerrar: () => void;
@@ -58,6 +60,16 @@ export default function ElegirProveedores({
   }, [sug, extra, invitadosIds]);
   const maestra = useMemo(() => new Map((sug ?? []).map((s) => [`${s.id_item}:${s.id_proveedor}`, s])), [sug]);
 
+  // Los productos van agrupados por familia, nunca en una lista plana.
+  const grupos = useMemo(() => {
+    const m = new Map<string, { id: number; descripcion: string }[]>();
+    for (const i of items) {
+      const f = familias[i.id] || "Sin familia";
+      m.set(f, [...(m.get(f) ?? []), i]);
+    }
+    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], "es"));
+  }, [items, familias]);
+
   const clave = (i: number, p: number) => `${i}:${p}`;
   function poner(claves: string[], valor: boolean) {
     setMarcas((a) => {
@@ -90,6 +102,7 @@ export default function ElegirProveedores({
               <thead className="bg-gray-50 text-gray-700">
                 <tr>
                   <th scope="col" className="text-left px-2 py-1.5">Producto</th>
+                  <th scope="col" className="px-2 py-1.5 text-[11px] font-semibold">Todos</th>
                   {cols.map((c) => (
                     <th key={c.id} scope="col" className="text-left px-2 py-1.5 align-top min-w-[8rem]">
                       <div className="font-semibold">{c.nombre}</div>
@@ -110,9 +123,36 @@ export default function ElegirProveedores({
                 </tr>
               </thead>
               <tbody>
-                {items.map((i) => (
+                {grupos.map(([familia, lista]) => (
+                  <Fragment key={familia}>
+                    <tr>
+                      <th scope="rowgroup" colSpan={cols.length + 2} className="text-left bg-crema text-dorado-osc uppercase text-[11px] px-2 py-1">{familia}</th>
+                    </tr>
+                    {lista.map((i) => (
                   <tr key={i.id} className="border-t border-gray-100">
                     <th scope="row" className="text-left font-semibold px-2 py-1">{i.descripcion}</th>
+                    {(() => {
+                      const libres = cols.filter((c) => !c.invitado);
+                      const marcados = libres.filter((c) => marcas.has(clave(i.id, c.id))).length;
+                      const todos = libres.length > 0 && marcados === libres.length;
+                      const parcial = marcados > 0 && marcados < libres.length;
+                      return (
+                        <td className="px-2 py-1">
+                          <label className={`flex items-center justify-center gap-1 text-[11px] min-h-[44px] min-w-[44px] cursor-pointer ${FOCO}`}>
+                            <input
+                              type="checkbox"
+                              className={`h-5 w-5 ${FOCO}`}
+                              aria-label={`Pedir ${i.descripcion} a todos los proveedores`}
+                              checked={todos}
+                              ref={(el) => { if (el) el.indeterminate = parcial; }}
+                              disabled={libres.length === 0}
+                              onChange={(e) => poner(libres.map((c) => clave(i.id, c.id)), e.target.checked)}
+                            />
+                            todos
+                          </label>
+                        </td>
+                      );
+                    })()}
                     {cols.map((c) => {
                       const m = maestra.get(clave(i.id, c.id));
                       const k = clave(i.id, c.id);
@@ -130,6 +170,8 @@ export default function ElegirProveedores({
                       );
                     })}
                   </tr>
+                    ))}
+                  </Fragment>
                 ))}
               </tbody>
             </table>

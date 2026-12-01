@@ -29,6 +29,16 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
     .order("nombre_referencia");
 
 
+  // Familia de cada producto de la necesidad, para agrupar al elegir proveedores.
+  type Fam = { familia: string | null } | { familia: string | null }[] | null;
+  const { data: famRows } = await supabase.from("necesidad_items").select("id, materias_primas(familia), productos(familia)").eq("id_necesidad", id);
+  const unoFam = (f: Fam) => (Array.isArray(f) ? f[0]?.familia : f?.familia) ?? null;
+  const familias: Record<number, string> = {};
+  for (const r of (famRows ?? []) as unknown as { id: number; materias_primas: Fam; productos: Fam }[]) {
+    const f = unoFam(r.productos) ?? unoFam(r.materias_primas);
+    if (f) familias[Number(r.id)] = f;
+  }
+
   return (
     <div className="min-h-screen">
       <Cabecera proceso={{ tipo: "compras", etapa: "necesidad", enlaces: { necesidad: { ref: detalle.nm.folio }, solicitud: (detalle.solicitudes ?? []).find((s) => s.estado !== "Abierta" && s.estado !== "Anulada") ? { href: `/necesidades/${detalle.nm.id}/solicitud/${(detalle.solicitudes ?? []).find((s) => s.estado !== "Abierta" && s.estado !== "Anulada")!.id}`, ref: (detalle.solicitudes ?? []).find((s) => s.estado !== "Abierta" && s.estado !== "Anulada")!.folio } : undefined } }} titulo={[detalle.nm.folio, etiquetaProyecto(detalle.nm.proyecto, (detalle.nm as { proyecto_cliente?: string | null }).proyecto_cliente)].filter(Boolean).join(" · ")} subtitulo="Necesidad de material" />
@@ -38,6 +48,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
           detalle={detalle}
           esAdmin={tienePerfilAdmin(v)}
           moneda={monedaDelPais(Number(detalle.nm.id_pais))}
+          familias={familias}
           proveedoresDisponibles={(provs ?? []).map((p) => ({ id: Number(p.id_entidad), nombre: p.nombre_referencia as string }))}
         />
       </div>

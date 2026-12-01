@@ -63,3 +63,9 @@ export function etiquetaProyecto(nombre: string | null | undefined, cliente: str
   if (/^(paneles|pedido\s)/i.test(n)) return c;
   return n.toLowerCase() === c.toLowerCase() ? n : `${n} · ${c}`;
 }
+
+// Cuantos de los items de una solicitud tiene asignados un proveedor en su maestra (ya sin los excluidos y con los forzados).
+// Las pantallas de solicitud y de proveedor cuentan con esta misma funcion para listar solo a quien cubre algo.
+export function cubreSolicitud(itemsSolicitud: number[], asignados: { has(i: number): boolean }): number {
+  return itemsSolicitud.filter((i) => asignados.has(i)).length;
+}

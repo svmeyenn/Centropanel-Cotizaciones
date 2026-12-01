@@ -124,11 +124,13 @@ export default function FichaNecesidad({
   detalle,
   moneda,
   proveedoresDisponibles,
+  familias = {},
   esAdmin = false,
 }: {
   detalle: Detalle;
   moneda: string;
   proveedoresDisponibles: { id: number; nombre: string }[];
+  familias?: Record<number, string>;
   // El Administrador anula una solicitud con lo que salio de ella (su orden de compra, sus hijas).
   esAdmin?: boolean;
 }) {
@@ -416,6 +418,7 @@ export default function FichaNecesidad({
           <ElegirProveedores
             idNm={nm.id}
             items={items.map((i) => ({ id: i.id, descripcion: i.descripcion }))}
+            familias={familias}
             todosProveedores={proveedoresDisponibles}
             invitadosIds={proveedores.map((p) => p.id_proveedor)}
             onCerrar={() => setEligiendo(false)}

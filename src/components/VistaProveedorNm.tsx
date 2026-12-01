@@ -8,7 +8,7 @@ import { reversarEnvioSolicitud } from "@/app/necesidades/acciones";
 import { requerirVendedor } from "@/lib/sesion";
 import { createClient } from "@/lib/supabase/server";
 import { dinero, fecha as fmtFecha, monedaDelPais, unidades as fmtUnid } from "@/lib/formato";
-import { COLOR_NM, etiquetaProyecto } from "@/lib/compras";
+import { COLOR_NM, cubreSolicitud, etiquetaProyecto } from "@/lib/compras";
 import { numerosSolicitud } from "@/lib/numerosSolicitud";
 import { impuestoDelPais, porcentajeImpuesto, rotuloDescuento, subtotalLinea, totalesFactura } from "@/lib/factura";
 import { textosOrden, textosSolicitud } from "@/lib/textosCompra";
@@ -86,7 +86,11 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
   const emisor = { nombre: v.nombre, cargo: v.cargo, email: v.email, telefono: v.telefono };
   const folioSc = new Map(det.solicitudes.map((s) => [s.id, s.folio]));
   // El numero propio de cada solicitud para este proveedor; quien compra lo asigna al abrir la pantalla de envio.
-  const numeros = await numerosSolicitud(det.solicitudes.filter((s) => s.estado !== "Abierta" && s.estado !== "Anulada").map((s) => ({ idSc: s.id, idPart })), comprador && modo === "enviar");
+  // Solo se listan las solicitudes que este proveedor cubre, las suyas (adjudicadas) y aquellas en que ya se le envio algo.
+  const conEnvio = new Set((envios ?? []).map((e) => Number(e.id_sc)));
+  const visibles = solicitudes.filter((s) => s.id_participante === idPart || conEnvio.has(s.id) || cubreSolicitud(det.items.filter((i) => i.id_sc === s.id).map((i) => i.id), maestraProv) > 0);
+  const ocultas = solicitudes.length - visibles.length;
+  const numeros = await numerosSolicitud(visibles.map((s) => ({ idSc: s.id, idPart })), comprador && modo === "enviar");
   const contacto = { nombre: prov.nombre, email: prov.email, telefono: prov.telefono };
 
   return (
@@ -117,8 +121,14 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
         </section>
 
         {solicitudes.length === 0 && <p className="text-gray-500">La necesidad aun no tiene solicitudes.</p>}
+        {ocultas > 0 && (
+          <details className="text-gray-600">
+            <summary className="cursor-pointer font-semibold">{ocultas} solicitud{ocultas === 1 ? "" : "es"} que este proveedor no cubre</summary>
+            <p className="mt-1">{solicitudes.filter((s) => !visibles.includes(s)).map((s) => s.folio).join(", ")}</p>
+          </details>
+        )}
 
-        {solicitudes.map((s) => {
+        {visibles.map((s) => {
           const items = det.items.filter((i) => i.id_sc === s.id);
           const suyo = s.id_participante === idPart;
           const sub = items.reduce((a, i) => a + (precio.has(i.id) ? subtotalLinea(Number(i.cantidad), precio.get(i.id)!, moneda) : 0), 0);

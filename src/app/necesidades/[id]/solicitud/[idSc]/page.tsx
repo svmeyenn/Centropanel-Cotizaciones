@@ -8,7 +8,8 @@ import ExcluirItemsProveedor from "@/components/ExcluirItemsProveedor";
 import { requerirVendedor } from "@/lib/sesion";
 import { createClient } from "@/lib/supabase/server";
 import { fecha as fmtFecha } from "@/lib/formato";
-import { COLOR_NM, etiquetaProyecto } from "@/lib/compras";
+import { COLOR_NM, cubreSolicitud, etiquetaProyecto } from "@/lib/compras";
+import BotonSacarDeSolicitud from "@/components/BotonSacarDeSolicitud";
 import { textosSolicitud } from "@/lib/textosCompra";
 import { numerosSolicitud } from "@/lib/numerosSolicitud";
 import { reversarEnvioSolicitud } from "@/app/necesidades/acciones";
@@ -63,7 +64,13 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
   const emisor = { nombre: v.nombre, cargo: v.cargo, email: v.email, telefono: v.telefono };
   const fechaEntrega = sc.fecha_entrega ?? det.nm.fecha_requerida;
   const direccion = sc.direccion_destino ?? det.nm.direccion_destino;
-  const proveedores = det.proveedores.filter((p) => p.estado !== "Declino");
+  // Solo se listan los proveedores que cubren algun item de esta solicitud, o a quien ya se le envio algo.
+  const maestraPor = new Map<number, Set<number>>();
+  for (const x of det.maestra ?? []) maestraPor.set(x.p, (maestraPor.get(x.p) ?? new Set<number>()).add(x.i));
+  const cubreDe = (idPart: number) => cubreSolicitud([...itemsSc], maestraPor.get(idPart) ?? new Set<number>());
+  const habilitados = det.proveedores.filter((p) => p.estado !== "Declino");
+  const proveedores = habilitados.filter((p) => cubreDe(p.id) > 0 || ultimo.has(p.id));
+  const sinCobertura = habilitados.filter((p) => !proveedores.includes(p));
   // Cada solicitud que sale a un proveedor lleva su propio numero.
   // Al proveedor que se saco de la solicitud no se le asigna numero.
   const sacado = (idPart: number) => [...itemsSc].some((i) => excluidosDe.has(`${idPart}:${i}`)) && !(det.maestra ?? []).some((x) => x.p === idPart && itemsSc.has(x.i));
@@ -165,6 +172,9 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
                             }))}
                         />
                       )}
+                      {editable && !out && (
+                        <BotonSacarDeSolicitud idNm={idNm} idSc={idSc} idPart={p.id} proveedor={p.nombre} folio={sc.folio} />
+                      )}
                       {comprador && !out && (
                         <EnvioDocumento
                           etiqueta="Enviar"
@@ -188,6 +198,12 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
               })}
             </tbody>
           </table>
+          {sinCobertura.length > 0 && (
+            <details className="px-3 py-2 border-t border-gray-100 text-gray-600">
+              <summary className="cursor-pointer font-semibold">{sinCobertura.length} invitado{sinCobertura.length === 1 ? "" : "s"} no cubre{sinCobertura.length === 1 ? "" : "n"} esta solicitud</summary>
+              <p className="mt-1">{sinCobertura.map((p) => p.nombre).join(", ")}</p>
+            </details>
+          )}
         </section>
       </div>
     </div>
