@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Ventana from "@/components/Ventana";
+import VentanaQuitarProveedor from "@/components/VentanaQuitarProveedor";
+import ElegirProveedores from "@/components/ElegirProveedores";
 import VentanaNuevaMateria from "@/components/VentanaNuevaMateria";
 import { COLOR_NM } from "@/lib/compras";
 import { dinero, fecha as fmtFecha } from "@/lib/formato";
@@ -140,7 +142,8 @@ export default function FichaNecesidad({
   const [abriendo, setAbriendo] = useState<Sol | null>(null);
   const [agregando, setAgregando] = useState(false);
   const [editandoDestino, setEditandoDestino] = useState(false);
-  const [invitar, setInvitar] = useState("");
+  const [quitando, setQuitando] = useState<Prov | null>(null);
+  const [eligiendo, setEligiendo] = useState(false);
 
   // precio[participante][item]
   const precio = useMemo(() => {
@@ -376,7 +379,7 @@ export default function FichaNecesidad({
                       </button>
                     )}
                     {comprador && abierta && (
-                      <button type="button" className={BTN_ROJO} disabled={pendiente} onClick={() => ejecutar(() => quitarProveedor(nm.id, p.id))}>
+                      <button type="button" className={`${BTN_ROJO} min-h-[44px]`} disabled={pendiente} onClick={() => setQuitando(p)}>
                         Quitar
                       </button>
                     )}
@@ -387,20 +390,40 @@ export default function FichaNecesidad({
           </table>
         </div>
         {comprador && abierta && (
-          <div className="px-3 py-2 border-t border-gray-100 flex flex-wrap items-end gap-2">
-            <div className="min-w-[16rem]">
-              <label htmlFor="nm-invitar" className={ROTULO}>Invitar proveedor</label>
-              <select id="nm-invitar" className={CAMPO} value={invitar} onChange={(e) => setInvitar(e.target.value)}>
-                <option value="">-- elija --</option>
-                {proveedoresDisponibles.filter((d) => !proveedores.some((p) => p.id_proveedor === d.id)).map((d) => (
-                  <option key={d.id} value={d.id}>{d.nombre}</option>
-                ))}
-              </select>
-            </div>
-            <button type="button" className={BTN_VERDE} disabled={pendiente || !invitar} onClick={() => ejecutar(() => invitarProveedor(nm.id, Number(invitar)), undefined, () => setInvitar(""))}>
-              Invitar
+          <div className="px-3 py-2 border-t border-gray-100 flex flex-wrap items-center gap-2">
+            <button type="button" className={`${BTN_VERDE} min-h-[44px] px-3`} onClick={() => setEligiendo(true)}>
+              Invitar proveedores por producto
             </button>
           </div>
+        )}
+        {quitando && (
+          <VentanaQuitarProveedor
+            proveedor={quitando.nombre}
+            donde={nm.folio}
+            nPrecios={items.filter((i) => precio.has(`${quitando.id}:${i.id}`)).length}
+            onCerrar={() => setQuitando(null)}
+            onConfirmar={async (motivo) => {
+              const r = await quitarProveedor(nm.id, quitando.id, motivo);
+              if (r.ok) {
+                setQuitando(null);
+                router.refresh();
+              }
+              return r;
+            }}
+          />
+        )}
+        {eligiendo && (
+          <ElegirProveedores
+            idNm={nm.id}
+            items={items.map((i) => ({ id: i.id, descripcion: i.descripcion }))}
+            todosProveedores={proveedoresDisponibles}
+            invitadosIds={proveedores.map((p) => p.id_proveedor)}
+            onCerrar={() => setEligiendo(false)}
+            onListo={() => {
+              setEligiendo(false);
+              router.refresh();
+            }}
+          />
         )}
       </section>
 

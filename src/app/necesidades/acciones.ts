@@ -120,8 +120,38 @@ export async function invitarProveedor(idNm: number, idProveedor: number) {
   return llamar((s) => s.rpc("nm_invitar", { p_nm: idNm, p_proveedor: idProveedor }), idNm);
 }
 
-export async function quitarProveedor(idNm: number, idParticipante: number) {
-  return llamar((s) => s.rpc("nm_quitar_proveedor", { p_part: idParticipante }), idNm);
+// Quita al proveedor de toda la necesidad; la base exige motivo, deja bitacora y bloquea envios, OC y adjudicaciones.
+export async function quitarProveedor(idNm: number, idParticipante: number, motivo: string) {
+  return llamar((s) => s.rpc("nm_quitar_proveedor", { p_part: idParticipante, p_motivo: motivo }), idNm);
+}
+
+// Lo saca de una sola solicitud; sigue invitado a las demas.
+export async function sacarProveedorDeSolicitud(idNm: number, idSc: number, idParticipante: number, motivo: string) {
+  return llamar((s) => s.rpc("sc_quitar_proveedor", { p_sc: idSc, p_part: idParticipante, p_motivo: motivo }), idNm);
+}
+
+export interface Sugerencia {
+  id_item: number;
+  id_proveedor: number;
+  proveedor: string;
+  es_preferente: boolean;
+  costo: number | null;
+  moneda: string | null;
+  invitado: number | null;
+}
+
+export async function sugerenciasProveedores(idNm: number): Promise<{ ok: boolean; error?: string; datos?: Sugerencia[] }> {
+  await requerirVendedor();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("nm_sugerencias", { p_nm: idNm });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, datos: ((data ?? []) as Sugerencia[]).map((x) => ({ ...x, id_item: Number(x.id_item), id_proveedor: Number(x.id_proveedor) })) };
+}
+
+export async function invitarConProductos(idNm: number, idProveedor: number, items: number[]) {
+  const r = await llamar((s) => s.rpc("nm_invitar_items", { p_nm: idNm, p_proveedor: idProveedor, p_items: items }), idNm);
+  if (r.ok) revalidatePath("/bandeja-compras");
+  return r;
 }
 
 export async function declinarProveedor(idNm: number, idParticipante: number) {
