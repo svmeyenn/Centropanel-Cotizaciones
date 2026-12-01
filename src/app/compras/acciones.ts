@@ -67,6 +67,7 @@ export async function guardarCabeceraOC(
     condiciones_pago: string;
     // Porcentaje de la orden que se paga por adelantado al aprobarla.
     anticipo_pct: number;
+    anticipo_monto: number;
     notas: string;
     descuento_tipo: "pct" | "monto";
     descuento_valor: number;
@@ -85,7 +86,8 @@ export async function guardarCabeceraOC(
       email_entrega: d.email_entrega.trim() || null,
       modalidad_entrega: d.modalidad_entrega,
       condiciones_pago: d.condiciones_pago.trim() || null,
-      anticipo_pct: Math.min(100, Math.max(0, Number(d.anticipo_pct) || 0)),
+      anticipo_pct: Number(d.anticipo_monto) > 0 ? 0 : Math.min(100, Math.max(0, Number(d.anticipo_pct) || 0)),
+      anticipo_monto: Number(d.anticipo_monto) > 0 ? Number(d.anticipo_monto) : null,
       descuento_tipo: d.descuento_tipo,
       descuento_valor: Math.max(0, Number(d.descuento_valor) || 0),
       notas: d.notas.trim() || null,
@@ -302,6 +304,18 @@ export async function borrarOC(id: number) {
 // El pago se solicita como cualquier egreso: queda Pendiente y sale por la
 // pantalla de Egresos, donde lo paga quien tiene ese permiso. La base solo
 // deja ligarlo a una orden ya autorizada.
+// Anticipo fuera del flujo de aprobacion: la base exige motivo, perfil Administrador o finanzas y no pasar del total.
+export async function solicitarAnticipoOC(idOc: number, monto: number, motivo: string) {
+  await requerirVendedor();
+  if (!(monto > 0)) return { error: "Indique el monto del anticipo." };
+  if (motivo.trim().length < 5) return { error: "Escriba el motivo del anticipo." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("oc_solicitar_anticipo", { p_oc: idOc, p_monto: monto, p_motivo: motivo.trim() });
+  if (error) return { error: error.message };
+  refrescar(idOc);
+  return { ok: true };
+}
+
 export async function solicitarPagoOC(
   idOc: number,
   d: { monto: number; id_cuenta: number; id_categoria: number; documento: string; habilitado?: boolean; id_oc_factura?: number | null }

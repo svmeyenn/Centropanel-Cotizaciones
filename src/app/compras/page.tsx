@@ -32,32 +32,23 @@ export default async function Pagina({
 
   const porAprobar = (data ?? []).filter((o) => o.estado === "Pendiente aprobacion").length;
 
-  // Anticipos ya pagados a proveedores cuya factura aun no llega: el riesgo de pagar por adelantado.
+  // Anticipos (pendientes y pagados) cuya factura aun no llega; alerta a los 30 dias.
   const { data: anticiposDb } = await conPais(
-    supabase
-      .from("movimientos")
-      .select("id_mov, id_pais, monto, fecha_pago, id_oc, ordenes_compra(num_oc, factura_fecha, estado), entidades:id_interlocutor(razon_social)")
-      .eq("anticipo_oc", true)
-      .eq("estado_pago", "Pagado"),
+    supabase.from("v_oc_anticipos_sin_factura").select("id_mov, id_oc, id_pais, num_oc, proveedor, monto, estado_pago, desde, dias, alerta"),
     idPaisActivo
-  ).order("fecha_pago");
-  const hoy = Date.now();
-  const anticipos = (anticiposDb ?? [])
-    .map((m) => {
-      const oc = uno<{ num_oc: string; factura_fecha: string | null; estado: string }>(m.ordenes_compra);
-      return {
-        id: Number(m.id_mov),
-        idOc: Number(m.id_oc),
-        numOc: oc?.num_oc ?? "",
-        facturada: oc?.factura_fecha != null,
-        proveedor: uno<{ razon_social: string }>(m.entidades)?.razon_social ?? "",
-        monto: Number(m.monto),
-        pais: Number(m.id_pais),
-        fechaPago: m.fecha_pago as string | null,
-        dias: m.fecha_pago ? Math.floor((hoy - new Date(`${m.fecha_pago}T00:00:00`).getTime()) / 86400000) : 0,
-      };
-    })
-    .filter((a) => !a.facturada);
+  ).order("desde");
+  const anticipos = (anticiposDb ?? []).map((m) => ({
+    id: Number(m.id_mov),
+    idOc: Number(m.id_oc),
+    numOc: (m.num_oc as string) ?? "",
+    proveedor: (m.proveedor as string) ?? "",
+    monto: Number(m.monto),
+    pais: Number(m.id_pais),
+    pagado: m.estado_pago === "Pagado",
+    desde: m.desde as string | null,
+    dias: Number(m.dias ?? 0),
+    alerta: Boolean(m.alerta),
+  }));
 
   return (
     <div className="min-h-screen">
@@ -96,13 +87,14 @@ export default async function Pagina({
         {!estado && anticipos.length > 0 && (
           <div className="bg-amber-50 border border-amber-200 rounded p-3 text-xs space-y-1">
             <div className="font-semibold text-amber-900">
-              {anticipos.length} anticipo{anticipos.length > 1 ? "s" : ""} pagado{anticipos.length > 1 ? "s" : ""} a proveedores sin factura
+              Por pagar - anticipo: {anticipos.length} anticipo{anticipos.length > 1 ? "s" : ""} a proveedores sin factura
             </div>
             <ul className="space-y-0.5">
               {anticipos.map((a) => (
                 <li key={a.id}>
-                  <Link href={`/compras/${a.idOc}`} className="text-verde font-semibold hover:underline">{a.numOc}</Link>{" "}
-                  {a.proveedor}: {dinero(a.monto, monedaDelPais(a.pais))}, pagado el {fecha(a.fechaPago)} ({a.dias} dias)
+                  <Link href={`/compras/${a.idOc}`} className="inline-block py-2 text-verde font-semibold hover:underline">{a.numOc}</Link>{" "}
+                  {a.proveedor}: {dinero(a.monto, monedaDelPais(a.pais))}, {a.pagado ? "pagado" : "pendiente de pago"} desde el {fecha(a.desde)} ({a.dias} dias)
+                  {a.alerta && <strong className="text-red-700"> - ALERTA: mas de 30 dias sin factura</strong>}
                 </li>
               ))}
             </ul>

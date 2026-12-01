@@ -184,6 +184,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
             email_entrega: o.email_entrega,
             condiciones_pago: o.condiciones_pago,
             anticipo_pct: Number(o.anticipo_pct ?? 0),
+            anticipo_monto: Number(o.anticipo_monto ?? 0),
             notas: o.notas,
             total: Number(o.total),
             id_partida: o.id_partida != null ? Number(o.id_partida) : null,

@@ -30,6 +30,7 @@ import {
   anularPagoOC,
   reversarRecepcionesOC,
   solicitarPagoOC,
+  solicitarAnticipoOC,
 } from "@/app/compras/acciones";
 import { dinero, fecha as fmtFecha, unidades as fmtUnid } from "@/lib/formato";
 import { porcentajeImpuesto, rotuloDescuento } from "@/lib/factura";
@@ -47,6 +48,7 @@ export interface OcDatos {
   email_entrega: string | null;
   condiciones_pago: string | null;
   anticipo_pct: number;
+  anticipo_monto: number;
   notas: string | null;
   total: number;
   id_partida: number | null;
@@ -159,8 +161,10 @@ export default function EditorOC({
     descuento_valor: oc.descuento_valor ? String(oc.descuento_valor) : "",
     condiciones_pago: oc.condiciones_pago ?? "",
     anticipo_pct: oc.anticipo_pct ? String(oc.anticipo_pct) : "",
+    anticipo_monto: oc.anticipo_monto ? String(oc.anticipo_monto) : "",
     notas: oc.notas ?? "",
   });
+  const [ant, setAnt] = useState({ monto: "", motivo: "" });
   const [nl, setNl] = useState({ id: 0, descripcion: "", unidades: "1", costo: "" });
   // Item de la maestra elegido para la linea nueva; sin item, la linea es de texto libre.
   const [sel, setSel] = useState<ItemBuscado | null>(null);
@@ -456,6 +460,10 @@ export default function EditorOC({
           <span className="block font-semibold mb-1">Pago anticipado (%)</span>
           <input className={input} inputMode="decimal" disabled={!(editando && borrador)} value={cab.anticipo_pct} onChange={(e) => setCab({ ...cab, anticipo_pct: e.target.value })} placeholder="0" title="Al aprobar la orden, este porcentaje sale a pagar sin esperar la factura ni la recepcion" />
         </label>
+        <label className="text-xs">
+          <span className="block font-semibold mb-1">Anticipo en monto</span>
+          <input className={input} inputMode="decimal" disabled={!(editando && borrador)} value={cab.anticipo_monto} onChange={(e) => setCab({ ...cab, anticipo_monto: e.target.value, anticipo_pct: e.target.value ? "" : cab.anticipo_pct })} placeholder="0" title="Monto fijo que sale a pagar al aprobar la orden. Reemplaza al porcentaje" />
+        </label>
         <label className="text-xs md:col-span-4">
           <span className="block font-semibold mb-1">Notas para el proveedor</span>
           <textarea className={input} rows={2} disabled={!(editando && editaCab)} value={cab.notas} onChange={(e) => setCab({ ...cab, notas: e.target.value })} />
@@ -477,7 +485,7 @@ export default function EditorOC({
               disabled={pendiente}
               onClick={() =>
                 ejecutar(() =>
-                  guardarCabeceraOC(oc.id, { ...cab, id_partida: cab.id_partida ? Number(cab.id_partida) : null, descuento_valor: num(cab.descuento_valor), anticipo_pct: num(cab.anticipo_pct) }),
+                  guardarCabeceraOC(oc.id, { ...cab, id_partida: cab.id_partida ? Number(cab.id_partida) : null, descuento_valor: num(cab.descuento_valor), anticipo_pct: num(cab.anticipo_pct), anticipo_monto: num(cab.anticipo_monto) }),
                   () => setEditando(false)
                 )
               }
@@ -1012,6 +1020,35 @@ export default function EditorOC({
           </div>
             </>
           )}
+          <div className="border-t border-gray-200 pt-2 space-y-2">
+            <div className="text-xs font-semibold">Anticipo manual (solo Administrador y finanzas)</div>
+            <div className="text-xs text-gray-600">
+              Anticipado {dinero(pagos.filter((p) => p.anticipo_oc).reduce((a, p) => a + Number(p.monto), 0), m)} de {dinero(oc.total, m)}
+            </div>
+            <div className="flex flex-wrap items-end gap-2">
+              <label className="text-xs">
+                <span className="block font-semibold mb-1">Monto del anticipo</span>
+                <input className={input} inputMode="decimal" value={ant.monto} onChange={(e) => setAnt({ ...ant, monto: e.target.value })} />
+              </label>
+              <label className="text-xs grow">
+                <span className="block font-semibold mb-1">Motivo (obligatorio)</span>
+                <input className={input} value={ant.motivo} onChange={(e) => setAnt({ ...ant, motivo: e.target.value })} />
+              </label>
+              <button
+                className={`${boton} min-h-[44px]`}
+                disabled={pendiente}
+                onClick={() =>
+                  ejecutar(async () => {
+                    const r = await solicitarAnticipoOC(oc.id, num(ant.monto), ant.motivo);
+                    if (!("error" in r && r.error)) setAnt({ monto: "", motivo: "" });
+                    return r;
+                  })
+                }
+              >
+                Solicitar anticipo
+              </button>
+            </div>
+          </div>
           <div className="text-[11px] text-gray-500">
             La solicitud queda pendiente en Egresos; sale cuando quien tiene permiso de pago la paga.
           </div>
