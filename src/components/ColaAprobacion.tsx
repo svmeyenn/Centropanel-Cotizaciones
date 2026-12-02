@@ -4,13 +4,15 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { aprobarEgreso, aprobarOrden, rechazarEgreso, rechazarOrden } from "@/app/aprobaciones/acciones";
-import { dinero, fecha } from "@/lib/formato";
+import { dinero, fecha, resumenMontos } from "@/lib/formato";
 
 export interface ItemCola {
   clave: string;
   tipo: "egreso" | "orden";
   id: number;
   titulo: string;
+  // Proveedor de la orden o destinatario del egreso, para el buscador.
+  destinatario: string;
   detalle: string;
   proyecto: string;
   solicita: string;
@@ -23,10 +25,16 @@ export interface ItemCola {
   adjunto?: string | null;
 }
 
+// Minusculas y sin tildes, para comparar nombres.
+const plano = (t: string) => t.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
 export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pendiente, empezar] = useTransition();
+  const [busqueda, setBusqueda] = useState("");
+  const buscado = plano(busqueda.trim());
+  const visibles = buscado ? items.filter((i) => plano(i.destinatario).includes(buscado)) : items;
 
   function resolver(i: ItemCola, aprobar: boolean) {
     let motivo = "";
@@ -59,6 +67,31 @@ export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
   return (
     <div className="space-y-3">
       {error && <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3">{error}</div>}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <label className="block w-full sm:w-80 text-xs font-semibold text-gray-700">
+          Buscar destinatario
+          <input
+            type="search"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            className="mt-1 block w-full min-h-[44px] border border-gray-300 rounded px-3 text-sm font-normal bg-white"
+          />
+        </label>
+        <p aria-live="polite" className="text-xs text-gray-600">
+          {visibles.length} de {items.length} documentos
+          {visibles.length > 0 && (
+            <>
+              {" · Total "}
+              <span className="font-semibold">{resumenMontos(visibles.map((i) => [i.moneda, i.monto]))}</span>
+            </>
+          )}
+        </p>
+      </div>
+      {visibles.length === 0 ? (
+        <div className="bg-white border border-gray-200 rounded p-8 text-center text-gray-500 text-sm">
+          Ningun destinatario coincide con la busqueda.
+        </div>
+      ) : (
       <div className="bg-white border border-gray-200 rounded overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
@@ -73,7 +106,7 @@ export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
               </tr>
             </thead>
             <tbody>
-              {items.map((i) => (
+              {visibles.map((i) => (
                 <tr key={i.clave} className="border-t border-gray-100">
                   <td className="px-3 py-2">
                     <Link href={i.enlace} className="font-semibold text-verde hover:underline">
@@ -123,6 +156,7 @@ export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
           </table>
         </div>
       </div>
+      )}
     </div>
   );
 }
