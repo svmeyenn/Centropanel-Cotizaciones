@@ -81,7 +81,7 @@ export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
             type="search"
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
-            className="mt-1 block w-full min-h-[44px] border border-gray-300 rounded px-3 text-sm font-normal bg-white"
+            className="mt-1 block w-full h-[33px] border border-gray-300 rounded px-3 text-sm font-normal bg-white"
           />
         </label>
         <p aria-live="polite" className="text-xs text-gray-600">
