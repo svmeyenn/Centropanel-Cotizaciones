@@ -392,6 +392,8 @@ export default function EditorCotizacion(p: Props) {
 
     const payload: DatosCotizacion = {
       ...d,
+      // Si cambiaron de cliente, ya no es la cotizacion de ese lead.
+      id_lead: d.id_cliente === p.inicial.id_cliente ? d.id_lead : null,
       descuento_monto: descuento,
       descuento_pct: pctMostrado,
       descuento2_monto: descuento2,
@@ -432,7 +434,7 @@ export default function EditorCotizacion(p: Props) {
       router.push("/cotizaciones/nueva");
       return;
     }
-    setD({ ...p.inicial, fecha: hoyISO(), items: [] });
+    setD({ ...p.inicial, id_lead: null, fecha: hoyISO(), items: [] });
     setProdSel("");
     setCantidad("1");
     setValorUnit("");

@@ -46,6 +46,8 @@ export interface DatosCotizacion {
   descuento3_pct: number;
   descuento3_monto: number;
   items: ItemBorrador[];
+  // Lead desde el que se creo; solo al nacer la cotizacion.
+  id_lead?: number | null;
 }
 
 // Mismas exigencias que Validar() en modBorrador.bas: sin cliente, sin vendedor,
@@ -162,6 +164,14 @@ export async function crearCotizacion(d: DatosCotizacion) {
     return { error: e2.message };
   }
 
+  // La cotizacion queda ligada a ese lead, no a todos los del cliente. Si el
+  // vinculo falla la cotizacion ya existe: se liga a mano desde la ficha del lead.
+  if (d.id_lead) {
+    const { error } = await supabase.rpc("cotizacion_vincular_lead", { p_cot: cot.id, p_lead: d.id_lead });
+    if (error) console.error("No se pudo vincular la cotizacion al lead:", error.message);
+    else revalidatePath(`/leads/${d.id_lead}`);
+  }
+
   revalidatePath("/cotizaciones");
   redirect(`/cotizaciones/${cot.id}`);
 }
@@ -274,6 +284,20 @@ export async function duplicarCotizacion(id: number) {
     p_cotizacion: id,
   });
   if (error) return { error: error.message };
+
+  // La copia hereda el lead de la original.
+  const { data: vinculo } = await supabase
+    .from("v_cotizacion_lead")
+    .select("id_clientify")
+    .eq("id_cotizacion", id)
+    .maybeSingle();
+  if (vinculo) {
+    const { error: e } = await supabase.rpc("cotizacion_vincular_lead", {
+      p_cot: Number(data),
+      p_lead: vinculo.id_clientify,
+    });
+    if (e) console.error("No se pudo vincular la copia al lead:", e.message);
+  }
 
   revalidatePath("/cotizaciones");
   return { ok: true, id: Number(data) };

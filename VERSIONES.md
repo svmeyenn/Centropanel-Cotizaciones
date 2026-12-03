@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v008.079-20261202**
+Version vigente: **v008.080-20261202**
 
 ## Grandes hitos
 
@@ -31,10 +31,11 @@ Version vigente: **v008.079-20261202**
 | 005 | Seguimiento comercial y pedido ampliado | v005.001 a v005.022 |
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
-| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.079 |
+| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.080 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v008.080-20261202 | cotizacion_ligada_a_lead | 02-12-2026 | La cotizacion se liga a un lead y no al cliente: un lead nuevo no hereda cotizaciones anteriores; al crear desde un lead o duplicar queda el vinculo. |
 | v008.079-20261202 | buscador_por_aprobar_alto | 02-12-2026 | Por aprobar: campo de busqueda 25% mas bajo. Solo codigo. |
 | v008.078-20261202 | buscador_por_aprobar_amplio | 02-12-2026 | Por aprobar: el buscador filtra por documento, destinatario, proyecto, solicitante, fecha o monto. Solo codigo. |
 | v008.077-20261202 | buscador_por_aprobar | 02-12-2026 | Buscador de destinatario en Por aprobar: filtra por proveedor o destinatario sin distinguir mayusculas ni tildes, con cantidad de coincidencias y total por moneda. Solo codigo. |

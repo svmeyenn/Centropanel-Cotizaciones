@@ -19,7 +19,7 @@ export default function BotonCotizarLead({ idLead }: { idLead: number }) {
         setError(r.error ?? "No se pudo preparar el cliente.");
         return;
       }
-      router.push(`/cotizaciones/nueva?cliente=${r.id_entidad}`);
+      router.push(`/cotizaciones/nueva?cliente=${r.id_entidad}&lead=${idLead}`);
     });
   }
 

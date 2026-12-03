@@ -12,9 +12,9 @@ import { hoyISO } from "@/lib/formato";
 export default async function Pagina({
   searchParams,
 }: {
-  searchParams: Promise<{ cliente?: string }>;
+  searchParams: Promise<{ cliente?: string; lead?: string }>;
 }) {
-  const { cliente } = await searchParams;
+  const { cliente, lead } = await searchParams;
   const v = await requerirVendedor();
   const supabase = await createClient();
   const { paises, esAdminGeneral, idPaisActivo, idPaisTrabajo } =
@@ -142,6 +142,7 @@ export default async function Pagina({
         costoPorProducto={costoPorProducto}
         inicial={{
           id_cliente: clienteInicial ? Number(clienteInicial.id) : null,
+          id_lead: clienteInicial && Number(lead) ? Number(lead) : null,
           id_vendedor: v.id,
           id_forma_pago: formaDelCliente ?? formaPorDefecto,
           id_medio_pago: null,
