@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 type Det = {
   nm: { id: number; folio: string; proyecto: string | null; proyecto_cliente?: string | null; id_pais: number; fecha_requerida: string | null; direccion_destino: string | null; modalidad_entrega?: "Despacho" | "Retiro"; contacto_destino: string | null; telefono_destino: string | null; email_destino: string | null; puede_comprar: boolean };
-  items: { id: number; id_sc: number | null; sku: string | null; descripcion: string; unidad: string | null; cantidad: number; orden: number }[];
+  items: { id: number; id_sc: number | null; sku: string | null; descripcion: string; unidad: string | null; cantidad: number; orden: number ; id_materia_prima?: number | null; id_producto?: number | null }[];
   precios: { p: number; i: number }[];
   excluidos?: { p: number; i: number }[];
   forzados?: { p: number; i: number }[];
@@ -169,6 +169,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
                               excluido: excluidosDe.has(`${p.id}:${i.id}`),
                               forzado: forzadosDe.has(`${p.id}:${i.id}`),
                               cotizado: cotizados.has(`${p.id}:${i.id}`),
+                              libre: !i.id_materia_prima && !i.id_producto,
                             }))}
                         />
                       )}

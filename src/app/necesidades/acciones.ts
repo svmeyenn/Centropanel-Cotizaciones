@@ -116,6 +116,16 @@ export async function asignarMaestraProveedor(idNm: number, idParticipante: numb
   return r;
 }
 
+// Agrega a la solicitud un item que el proveedor no tenia: queda en su maestra.
+export async function agregarAMaestra(idNm: number, idParticipante: number, idItem: number) {
+  const r = await llamar((s) => s.rpc("nm_agregar_a_maestra", { p_part: idParticipante, p_item: idItem }), idNm);
+  if (r.ok) {
+    revalidatePath("/proveedores");
+    revalidatePath(`/necesidades/${idNm}`, "layout");
+  }
+  return r;
+}
+
 export async function invitarProveedor(idNm: number, idProveedor: number) {
   return llamar((s) => s.rpc("nm_invitar", { p_nm: idNm, p_proveedor: idProveedor }), idNm);
 }

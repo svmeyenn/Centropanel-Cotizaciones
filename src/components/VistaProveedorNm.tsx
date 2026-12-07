@@ -4,6 +4,7 @@ import Cabecera from "@/components/Cabecera";
 import BarraNavegacion from "@/components/BarraNavegacion";
 import EnvioDocumento from "@/components/EnvioDocumento";
 import BotonReversar from "@/components/BotonReversar";
+import AgregarProductoSolicitud from "@/components/AgregarProductoSolicitud";
 import { reversarEnvioSolicitud } from "@/app/necesidades/acciones";
 import { requerirVendedor } from "@/lib/sesion";
 import { createClient } from "@/lib/supabase/server";
@@ -18,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 type Det = {
   nm: { id: number; folio: string; id_pais: number; proyecto: string | null; proyecto_cliente?: string | null; estado: string; fecha_requerida: string | null; direccion_destino: string | null; contacto_destino: string | null; telefono_destino: string | null; email_destino: string | null; puede_comprar: boolean; iva_pct: number; modalidad_entrega?: "Despacho" | "Retiro" };
-  items: { id: number; orden: number; sku: string | null; descripcion: string; unidad: string | null; cantidad: number; id_sc: number | null }[];
+  items: { id: number; orden: number; sku: string | null; descripcion: string; unidad: string | null; cantidad: number; id_sc: number | null; id_materia_prima?: number | null; id_producto?: number | null }[];
   proveedores: {
     id: number;
     nombre: string;
@@ -92,6 +93,20 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
   const ocultas = solicitudes.length - visibles.length;
   const numeros = await numerosSolicitud(visibles.map((s) => ({ idSc: s.id, idPart })), comprador && modo === "enviar");
   const contacto = { nombre: prov.nombre, email: prov.email, telefono: prov.telefono };
+  // Lo de la solicitud que no esta en su maestra ni tiene precio: no se lista, se puede agregar.
+  const enSolicitud = (i: Det["items"][number]) => maestraProv.has(i.id) || precio.has(i.id);
+  const bloqueAgregar = (s: Det["solicitudes"][number]) => {
+    if (!comprador || prov.estado === "Declino" || (s.estado !== "Borrador" && s.estado !== "En cotizacion")) return null;
+    const faltan = det.items.filter((i) => i.id_sc === s.id && !enSolicitud(i));
+    if (faltan.length === 0) return null;
+    return (
+      <AgregarProductoSolicitud
+        idNm={idNm}
+        idPart={idPart}
+        items={faltan.map((i) => ({ id: i.id, sku: i.sku, descripcion: i.descripcion, detalle: `${fmtUnid(i.cantidad)} ${i.unidad ?? ""}${excluidos.has(i.id) ? " (excluido)" : ""}`, libre: !i.id_materia_prima && !i.id_producto }))}
+      />
+    );
+  };
 
   return (
     <div className="min-h-screen">
@@ -124,12 +139,17 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
         {ocultas > 0 && (
           <details className="text-gray-600">
             <summary className="cursor-pointer font-semibold">{ocultas} solicitud{ocultas === 1 ? "" : "es"} que este proveedor no cubre</summary>
-            <p className="mt-1">{solicitudes.filter((s) => !visibles.includes(s)).map((s) => s.folio).join(", ")}</p>
+            {solicitudes.filter((s) => !visibles.includes(s)).map((s) => (
+              <div key={s.id} className="mt-2 bg-white border border-gray-200 rounded">
+                <p className="px-3 py-2 font-semibold">{s.folio} · {s.estado}</p>
+                {bloqueAgregar(s)}
+              </div>
+            ))}
           </details>
         )}
 
         {visibles.map((s) => {
-          const items = det.items.filter((i) => i.id_sc === s.id);
+          const items = det.items.filter((i) => i.id_sc === s.id && enSolicitud(i));
           const suyo = s.id_participante === idPart;
           const sub = items.reduce((a, i) => a + (precio.has(i.id) ? subtotalLinea(Number(i.cantidad), precio.get(i.id)!, moneda) : 0), 0);
           const fac = totalesFactura(sub, { tipo: "pct", valor: Number(prov.descuento_pct ?? 0) }, Number(det.nm.iva_pct ?? 0), moneda);
@@ -139,7 +159,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
           const num = numeros.get(`${s.id}:${idPart}`) ?? s.folio;
           const t = textosSolicitud({ folio: num, contacto: prov.contacto, proveedor: prov.nombre, fechaEntrega: s.fecha_entrega ?? det.nm.fecha_requerida, direccion: s.direccion_destino ?? det.nm.direccion_destino, modalidad: det.nm.modalidad_entrega, direccionProveedor: prov.direccion, recibe: { nombre: det.nm.contacto_destino, telefono: det.nm.telefono_destino, email: det.nm.email_destino }, emisor });
           const cubre = items.filter((i) => maestraProv.has(i.id)).length;
-          const bloqueoSc = s.estado === "Adjudicada" ? "La solicitud ya esta adjudicada." : prov.estado === "Declino" ? "El proveedor declino." : cubre === 0 && items.some((i) => excluidos.has(i.id)) ? "Se saco a este proveedor de la solicitud." : cubre === 0 ? "No tiene asignado ningun item de esta solicitud en su maestra." : null;
+          const bloqueoSc = s.estado === "Adjudicada" ? "La solicitud ya esta adjudicada." : prov.estado === "Declino" ? "El proveedor declino." : cubre === 0 && det.items.some((i) => i.id_sc === s.id && excluidos.has(i.id)) ? "Se saco a este proveedor de la solicitud." : cubre === 0 ? "No tiene asignado ningun item de esta solicitud en su maestra." : null;
           const to = oc
             ? textosOrden({ numero: oc.num_oc, contacto: prov.contacto, proveedor: prov.nombre, fechaEntrega: oc.fecha_entrega ?? det.nm.fecha_requerida, direccion: det.nm.direccion_destino, modalidad: det.nm.modalidad_entrega, direccionProveedor: prov.direccion, recibe: { nombre: det.nm.contacto_destino, telefono: det.nm.telefono_destino, email: det.nm.email_destino }, emisor })
             : null;
@@ -199,7 +219,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                           <td className="px-3 py-1.5">{i.unidad}</td>
                           <td className="px-3 py-1.5 text-right">{fmtUnid(i.cantidad)}</td>
                           <td className="px-3 py-1.5 text-right">
-                            {pr != null ? dinero(pr, moneda) : maestraProv.has(i.id) ? <span className="text-gray-500">sin precio</span> : <span className="text-gray-300 italic">{excluidos.has(i.id) ? "excluido de su solicitud" : "no lo tiene en su maestra"}</span>}
+                            {pr != null ? dinero(pr, moneda) : <span className="text-gray-500">sin precio</span>}
                             {maestraProv.has(i.id) && (maestraProv.get(i.id) ?? 0) > 0 && <span className="block text-[11px] text-gray-500">maestra: {dinero(maestraProv.get(i.id) ?? 0, moneda)}</span>}
                           </td>
                           <td className="px-3 py-1.5 text-right tabular-nums">{pr != null ? dinero(subtotalLinea(Number(i.cantidad), pr, moneda), moneda) : ""}</td>
@@ -228,6 +248,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                   </tfoot>
                 </table>
               </div>
+              {bloqueAgregar(s)}
               {oc && to && (
                 <div className="flex flex-wrap items-center gap-2 px-3 py-2 border-t border-gray-200">
                   <span className="font-semibold">Orden de compra</span>
