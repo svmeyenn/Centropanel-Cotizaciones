@@ -39,6 +39,21 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
     if (f) familias[Number(r.id)] = f;
   }
 
+  // El ultimo envio vigente de la solicitud a cada proveedor.
+  const { data: enviosDb } = await supabase
+    .from("nm_envios")
+    .select("id_participante, canal, creado")
+    .eq("id_necesidad", id)
+    .eq("tipo", "SC")
+    .is("reversado_en", null)
+    .is("anulado_en", null)
+    .order("creado", { ascending: true });
+  const envios: Record<number, string> = {};
+  for (const e of enviosDb ?? []) {
+    const cuando = new Date(e.creado as string).toLocaleString("es-CL", { timeZone: "America/Santiago", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    envios[Number(e.id_participante)] = `${e.canal === "email" ? "Correo" : "WhatsApp"} ${cuando}`;
+  }
+
   return (
     <div className="min-h-screen">
       <Cabecera proceso={{ tipo: "compras", etapa: "necesidad", enlaces: { necesidad: { ref: detalle.nm.folio }, solicitud: (detalle.solicitudes ?? []).find((s) => s.estado !== "Abierta" && s.estado !== "Anulada") ? { href: `/necesidades/${detalle.nm.id}/solicitud/${(detalle.solicitudes ?? []).find((s) => s.estado !== "Abierta" && s.estado !== "Anulada")!.id}`, ref: (detalle.solicitudes ?? []).find((s) => s.estado !== "Abierta" && s.estado !== "Anulada")!.folio } : undefined } }} titulo={[detalle.nm.folio, etiquetaProyecto(detalle.nm.proyecto, (detalle.nm as { proyecto_cliente?: string | null }).proyecto_cliente)].filter(Boolean).join(" · ")} subtitulo="Necesidad de material" />
@@ -49,6 +64,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
           esAdmin={tienePerfilAdmin(v)}
           moneda={monedaDelPais(Number(detalle.nm.id_pais))}
           familias={familias}
+          envios={envios}
           proveedoresDisponibles={(provs ?? []).map((p) => ({ id: Number(p.id_entidad), nombre: p.nombre_referencia as string }))}
         />
       </div>

@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v008.084-20261207**
+Version vigente: **v008.085-20261207**
 
 ## Grandes hitos
 
@@ -31,10 +31,11 @@ Version vigente: **v008.084-20261207**
 | 005 | Seguimiento comercial y pedido ampliado | v005.001 a v005.022 |
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
-| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.084 |
+| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.085 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v008.085-20261207 | enviado_y_cotizacion_maestra | 07-12-2026 | La lista de proveedores invitados muestra Enviado con canal y fecha. Al registrar una cotizacion solo salen los productos de la maestra del proveedor, con opcion de agregar otros. |
 | v008.084-20261207 | solicitud_valorizada_maestra | 07-12-2026 | El detalle de la solicitud por proveedor calcula subtotal, impuesto y total con los precios de su maestra mientras no cotice. |
 | v008.083-20261207 | id_lead_y_distintivo | 07-12-2026 | El ID del lead se ve en la lista de leads, en su ficha y en las cotizaciones. Las cotizaciones del lead muestran su Distintivo. |
 | v008.082-20261207 | duplicada_hereda_lead | 07-12-2026 | La cotizacion duplicada queda en el mismo lead que la original: lo hace duplicar_cotizacion en la base. |

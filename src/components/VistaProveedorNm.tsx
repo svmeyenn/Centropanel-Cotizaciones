@@ -81,7 +81,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
       : Promise.resolve({ data: [] as { id: number; num_oc: string; estado: string; total: number; moneda: string; fecha_entrega: string | null }[] }),
     supabase
       .from("nm_envios")
-      .select("id, tipo, id_sc, id_oc, canal, destino, asunto, id_vendedor, creado, reversado_en")
+      .select("id, tipo, id_sc, id_oc, canal, destino, asunto, id_vendedor, creado, reversado_en, anulado_en")
       .eq("id_necesidad", idNm)
       .eq("id_participante", idPart)
       .order("creado", { ascending: false })
@@ -139,7 +139,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
           <Dato rotulo="Entrega en destino" valor={det.nm.fecha_requerida ? fmtFecha(det.nm.fecha_requerida) : "Por coordinar"} extra={[det.nm.direccion_destino, det.nm.contacto_destino ? `Recibe: ${det.nm.contacto_destino}` : "", [det.nm.telefono_destino, det.nm.email_destino].filter(Boolean).join(" | ")].filter(Boolean).join(" · ")} />
           <Dato
             rotulo="Su cotizacion"
-            valor={prov.estado === "Respondio" ? "Respondio" : prov.estado === "Declino" ? "Declino" : "Pendiente"}
+            valor={prov.estado === "Respondio" ? "Respondio" : prov.estado === "Declino" ? "Declino" : (envios ?? []).some((e) => e.tipo === "SC" && !e.reversado_en && !e.anulado_en) ? "Enviada, sin respuesta" : "Pendiente"}
             extra={[prov.plazo_dias != null ? `${prov.plazo_dias} dias de plazo` : "", prov.condiciones_pago ?? "", prov.validez ? `valida hasta ${fmtFecha(prov.validez)}` : ""].filter(Boolean).join(" | ")}
           />
         </section>

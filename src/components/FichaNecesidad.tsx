@@ -84,6 +84,8 @@ type Item = {
   nota: string | null;
   id_sc: number | null;
   folio_sc: string | null;
+  id_materia_prima?: number | null;
+  id_producto?: number | null;
 };
 type Prov = {
   id: number;
@@ -127,12 +129,15 @@ export default function FichaNecesidad({
   moneda,
   proveedoresDisponibles,
   familias = {},
+  envios = {},
   esAdmin = false,
 }: {
   detalle: Detalle;
   moneda: string;
   proveedoresDisponibles: { id: number; nombre: string }[];
   familias?: Record<number, string>;
+  // Por proveedor invitado, canal y fecha del ultimo envio de la solicitud.
+  envios?: Record<number, string>;
   // El Administrador anula una solicitud con lo que salio de ella (su orden de compra, sus hijas).
   esAdmin?: boolean;
 }) {
@@ -340,9 +345,10 @@ export default function FichaNecesidad({
                 <tr key={p.id} className="border-t border-gray-100">
                   <td className="px-3 py-1.5 font-semibold">{p.nombre}</td>
                   <td className="px-3 py-1.5">
-                    <span className={`px-1.5 rounded text-[11px] font-semibold ${p.estado === "Respondio" ? "bg-emerald-100 text-emerald-800" : p.estado === "Declino" ? "bg-gray-200 text-gray-600" : "bg-amber-100 text-amber-800"}`}>
-                      {p.estado === "Respondio" ? "Respondio" : p.estado === "Declino" ? "Declino" : "Pendiente"}
+                    <span className={`px-1.5 rounded text-[11px] font-semibold ${p.estado === "Respondio" ? "bg-emerald-100 text-emerald-800" : p.estado === "Declino" ? "bg-gray-200 text-gray-600" : envios[p.id] ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800"}`}>
+                      {p.estado === "Respondio" ? "Respondio" : p.estado === "Declino" ? "Declino" : envios[p.id] ? "Enviado" : "Pendiente"}
                     </span>
+                    {envios[p.id] && <span className="block text-[11px] text-gray-500 mt-0.5">{envios[p.id]}</span>}
                   </td>
                   <td className="px-3 py-1.5">{p.plazo_dias != null ? `${p.plazo_dias} dias` : ""}</td>
                   <td className="px-3 py-1.5">{p.condiciones_pago ?? ""}</td>
@@ -969,6 +975,10 @@ function VentanaCotizacion({
   const [diferencias, setDiferencias] = useState<DiferenciaCosto[] | null>(null);
   const [elegidas, setElegidas] = useState<Set<number>>(new Set());
   const asignado = (idItem: number) => maestra.has(`${prov.id}:${idItem}`);
+  // Como en la solicitud: solo lo de su maestra (o ya cotizado); lo demas se agrega a mano y entra a la maestra al guardar.
+  const [agregados, setAgregados] = useState<number[]>([]);
+  const visibles = items.filter((i) => asignado(i.id) || precio.has(`${prov.id}:${i.id}`) || agregados.includes(i.id));
+  const otros = items.filter((i) => !visibles.includes(i) && !(i.id_materia_prima === null && i.id_producto === null));
 
   // El precio escrito en un item, o nada si esta en blanco.
   function valorDe(id: number): number | null {
@@ -1126,7 +1136,7 @@ function VentanaCotizacion({
               </tr>
             </thead>
             <tbody>
-              {items.map((i) => (
+              {visibles.map((i) => (
                 <tr key={i.id} className="border-t border-gray-100">
                   <td className="px-3 py-1">{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
                   <td className="px-3 py-1 text-right tabular-nums">{Number(i.cantidad).toLocaleString("es-CL")}</td>
@@ -1148,6 +1158,19 @@ function VentanaCotizacion({
             </tbody>
           </table>
         </div>
+        {otros.length > 0 && (
+          <details>
+            <summary className="cursor-pointer font-semibold text-verde">Agregar producto a esta cotizacion ({otros.length})</summary>
+            <ul className="mt-1 border border-gray-200 rounded divide-y divide-gray-100">
+              {otros.map((i) => (
+                <li key={i.id} className="flex items-center gap-2 px-3 py-1">
+                  <span>{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</span>
+                  <button type="button" className={`${BTN} ml-auto`} onClick={() => setAgregados([...agregados, i.id])}>Agregar</button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         <div className="ml-auto w-72 text-xs">
           {[
             ...(cargo > 0 ? [["Flete u otro cargo", dinero(cargo, cab.moneda)]] : []),
