@@ -57,10 +57,19 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
   const prov = det.proveedores.find((p) => p.id === idPart);
   if (!prov) notFound();
 
-  const moneda = prov.moneda || monedaDelPais(Number(det.nm.id_pais));
   const precio = new Map(det.precios.filter((x) => x.p === idPart).map((x) => [x.i, Number(x.v)]));
   // Lo que este proveedor tiene asignado en su maestra, con su costo.
   const maestraProv = new Map((det.maestra ?? []).filter((x) => x.p === idPart).map((x) => [x.i, Number(x.c)]));
+  // La moneda es la de su cotizacion; mientras no cotice, la de su maestra (igual que el PDF de la solicitud).
+  const base = monedaDelPais(Number(det.nm.id_pais));
+  const monedaMaestra = new Map((det.maestra ?? []).filter((x) => x.p === idPart).map((x) => [x.i, x.m || base]));
+  const moneda = prov.moneda || (precio.size > 0 ? base : ((det.maestra ?? []).find((x) => x.p === idPart && x.m)?.m ?? base));
+  // Con que se calcula cada linea: el precio cotizado y, si falta, el costo de la maestra en la misma moneda.
+  const deMaestra = (id: number) => {
+    const c = maestraProv.get(id) ?? 0;
+    return c > 0 && monedaMaestra.get(id) === moneda ? c : null;
+  };
+  const valorDe = (id: number) => precio.get(id) ?? deMaestra(id);
   const excluidos = new Set((det.excluidos ?? []).filter((x) => x.p === idPart).map((x) => x.i));
   const solicitudes = det.solicitudes.filter((s) => s.estado !== "Abierta" && s.estado !== "Anulada");
   const idsOc = solicitudes.filter((s) => s.id_participante === idPart && s.id_oc).map((s) => s.id_oc as number);
@@ -151,11 +160,12 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
         {visibles.map((s) => {
           const items = det.items.filter((i) => i.id_sc === s.id && enSolicitud(i));
           const suyo = s.id_participante === idPart;
-          const sub = items.reduce((a, i) => a + (precio.has(i.id) ? subtotalLinea(Number(i.cantidad), precio.get(i.id)!, moneda) : 0), 0);
+          const sub = items.reduce((a, i) => a + (valorDe(i.id) != null ? subtotalLinea(Number(i.cantidad), valorDe(i.id)!, moneda) : 0), 0);
           const fac = totalesFactura(sub, { tipo: "pct", valor: Number(prov.descuento_pct ?? 0) }, Number(det.nm.iva_pct ?? 0), moneda);
-          const sinPrecio = items.filter((i) => !precio.has(i.id)).length;
+          const sinPrecio = items.filter((i) => valorDe(i.id) == null).length;
+          const estimadas = items.filter((i) => !precio.has(i.id) && valorDe(i.id) != null).length;
           const oc = suyo && s.id_oc ? ocPor.get(s.id_oc) : undefined;
-          const base = `/necesidades/${idNm}/solicitud/${s.id}/${idPart}/pdf`;
+          const pdf = `/necesidades/${idNm}/solicitud/${s.id}/${idPart}/pdf`;
           const num = numeros.get(`${s.id}:${idPart}`) ?? s.folio;
           const t = textosSolicitud({ folio: num, contacto: prov.contacto, proveedor: prov.nombre, fechaEntrega: s.fecha_entrega ?? det.nm.fecha_requerida, direccion: s.direccion_destino ?? det.nm.direccion_destino, modalidad: det.nm.modalidad_entrega, direccionProveedor: prov.direccion, recibe: { nombre: det.nm.contacto_destino, telefono: det.nm.telefono_destino, email: det.nm.email_destino }, emisor });
           const cubre = items.filter((i) => maestraProv.has(i.id)).length;
@@ -171,7 +181,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                 <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${COLOR_NM[s.estado] ?? "bg-gray-100 text-gray-700"}`}>{s.estado}</span>
                 {s.estado === "Adjudicada" && <span>{suyo ? "Adjudicada a este proveedor" : "Adjudicada a otro proveedor"}</span>}
                 <span className="ml-auto flex flex-wrap items-center gap-1.5">
-                  <a href={base} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
+                  <a href={pdf} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
                     PDF de la solicitud
                   </a>
                   {comprador && modo === "enviar" && s.estado === "En cotizacion" && (
@@ -186,7 +196,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                       titulo={`Enviar ${num}`}
                       proveedor={contacto}
                       prefijoTelefono={prefijo}
-                      pdfUrl={base}
+                      pdfUrl={pdf}
                       nombreArchivo={`${num}.pdf`}
                       asunto={t.asunto}
                       cuerpo={t.cuerpo}
@@ -213,16 +223,18 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                   <tbody>
                     {items.map((i) => {
                       const pr = precio.get(i.id);
+                      const valor = valorDe(i.id);
                       return (
                         <tr key={i.id} className="border-t border-gray-100">
                           <td className="px-3 py-1.5">{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
                           <td className="px-3 py-1.5">{i.unidad}</td>
                           <td className="px-3 py-1.5 text-right">{fmtUnid(i.cantidad)}</td>
                           <td className="px-3 py-1.5 text-right">
-                            {pr != null ? dinero(pr, moneda) : <span className="text-gray-500">sin precio</span>}
-                            {maestraProv.has(i.id) && (maestraProv.get(i.id) ?? 0) > 0 && <span className="block text-[11px] text-gray-500">maestra: {dinero(maestraProv.get(i.id) ?? 0, moneda)}</span>}
+                            {valor != null ? dinero(valor, moneda) : <span className="text-gray-500">sin precio</span>}
+                            {pr == null && valor != null && <span className="block text-[11px] text-gray-500">segun maestra</span>}
+                            {(pr != null || valor == null) && (maestraProv.get(i.id) ?? 0) > 0 && <span className="block text-[11px] text-gray-500">maestra: {dinero(maestraProv.get(i.id) ?? 0, monedaMaestra.get(i.id) ?? moneda)}</span>}
                           </td>
-                          <td className="px-3 py-1.5 text-right tabular-nums">{pr != null ? dinero(subtotalLinea(Number(i.cantidad), pr, moneda), moneda) : ""}</td>
+                          <td className="px-3 py-1.5 text-right tabular-nums">{valor != null ? dinero(subtotalLinea(Number(i.cantidad), valor, moneda), moneda) : ""}</td>
                         </tr>
                       );
                     })}
@@ -241,7 +253,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                     ))}
                     <tr className="border-t-2 border-gray-300 font-semibold">
                       <td colSpan={4} className="px-3 py-1.5 text-right">
-                        TOTAL A PAGAR {sinPrecio > 0 ? `(faltan ${sinPrecio} precios)` : ""}
+                        {estimadas > 0 ? "TOTAL ESTIMADO (con precios de maestra)" : "TOTAL A PAGAR"} {sinPrecio > 0 ? `(faltan ${sinPrecio} precios)` : ""}
                       </td>
                       <td className="px-3 py-1.5 text-right tabular-nums">{dinero(fac.total, moneda)}</td>
                     </tr>
