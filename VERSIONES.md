@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v008.081-20261207**
+Version vigente: **v008.083-20261207**
 
 ## Grandes hitos
 
@@ -31,10 +31,12 @@ Version vigente: **v008.081-20261207**
 | 005 | Seguimiento comercial y pedido ampliado | v005.001 a v005.022 |
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
-| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.081 |
+| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.083 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v008.083-20261207 | id_lead_y_distintivo | 07-12-2026 | El ID del lead se ve en la lista de leads, en su ficha y en las cotizaciones. Las cotizaciones del lead muestran su Distintivo. |
+| v008.082-20261207 | duplicada_hereda_lead | 07-12-2026 | La cotizacion duplicada queda en el mismo lead que la original: lo hace duplicar_cotizacion en la base. |
 | v008.081-20261207 | solicitud_solo_maestra | 07-12-2026 | La solicitud de cada proveedor muestra solo lo que tiene en su maestra o ya cotizo; el resto se agrega desde la misma solicitud y queda en su maestra, tambien al invitarlo. |
 | v008.080-20261202 | cotizacion_ligada_a_lead | 02-12-2026 | La cotizacion se liga a un lead y no al cliente: un lead nuevo no hereda cotizaciones anteriores; al crear desde un lead o duplicar queda el vinculo. |
 | v008.079-20261202 | buscador_por_aprobar_alto | 02-12-2026 | Por aprobar: campo de busqueda 25% mas bajo. Solo codigo. |

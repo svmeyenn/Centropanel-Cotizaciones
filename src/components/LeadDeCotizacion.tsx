@@ -91,6 +91,7 @@ function Grupo({
             <Link href={`/leads/${l.id_clientify}`} className="font-semibold text-verde underline break-words">
               {l.nombre}
             </Link>
+            <span className="text-[11px] text-gray-600 tabular-nums">ID {l.id_clientify}</span>
             <span className="text-[11px] border border-gray-300 rounded px-1 text-gray-700">{etiquetaDe(estados, l.estado)}</span>
             {l.propietario && <span className="text-[11px] text-gray-600">· {l.propietario}</span>}
             {l.oportunidad && (

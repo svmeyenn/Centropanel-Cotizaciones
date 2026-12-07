@@ -422,10 +422,11 @@ export default async function Pagina({
           <table className="w-full table-fixed text-[11px]">
             <colgroup>
               {puedeAsignar && <col className="w-[3%]" />}
+              <col className="w-[7%]" />
               <col className="w-[6%]" />
-              <col className="w-[17%]" />
-              <col className="w-[9%]" />
               <col className="w-[14%]" />
+              <col className="w-[9%]" />
+              <col className="w-[10%]" />
               <col className="w-[11%]" />
               <col className="w-[8%]" />
               <col className="w-[8%]" />
@@ -441,6 +442,7 @@ export default async function Pagina({
                     <input type="checkbox" data-sel-todos aria-label="Marcar todos los de esta pagina" />
                   </th>
                 )}
+                <th className="text-left px-2 py-1.5">ID</th>
                 <th className="text-left px-2 py-1.5">Creado</th>
                 <th className="text-left px-2 py-1.5">Nombre</th>
                 <th className="text-left px-2 py-1.5">Telefono</th>
@@ -467,7 +469,7 @@ export default async function Pagina({
             <tbody>
               {contactos.length === 0 ? (
                 <tr>
-                  <td colSpan={12} className="px-3 py-8 text-center text-gray-500">
+                  <td colSpan={13} className="px-3 py-8 text-center text-gray-500">
                     {totalMercado === 0
                       ? "Todavia no hay leads. Importe el archivo de leads."
                       : "Ningun contacto coincide con la busqueda."}
@@ -481,6 +483,7 @@ export default async function Pagina({
                         <input type="checkbox" data-sel-lead value={c.id_clientify} aria-label={`Marcar ${c.nombre_completo ?? "lead"}`} />
                       </td>
                     )}
+                    <td className="px-2 py-1 break-all tabular-nums text-gray-600">{c.id_clientify}</td>
                     <td className="px-2 py-1 whitespace-nowrap">{dia(c.creado_clientify)}</td>
                     <td className="px-2 py-1 font-semibold">
                       <div className="flex items-start gap-1 min-w-0">

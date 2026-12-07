@@ -273,11 +273,13 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
   const puedeEscribir = puedeEscribirLeads(v);
   // Quien genero cada cotizacion del lead, para rotular sus anotaciones.
   const idsCot = cotizaciones.map((q) => q.id_cotizacion);
-  const { data: autoresDb } = idsCot.length > 0 ? await supabase.from("cotizaciones").select("id, vendedores(nombre)").in("id", idsCot) : { data: [] };
+  const { data: autoresDb } = idsCot.length > 0 ? await supabase.from("cotizaciones").select("id, distintivo, vendedores(nombre)").in("id", idsCot) : { data: [] };
   const autoresCotizacion: Record<number, string> = {};
-  for (const a of (autoresDb ?? []) as unknown as { id: number; vendedores: { nombre: string } | { nombre: string }[] | null }[]) {
+  const distintivos: Record<number, string> = {};
+  for (const a of (autoresDb ?? []) as unknown as { id: number; distintivo: string | null; vendedores: { nombre: string } | { nombre: string }[] | null }[]) {
     const nombre = Array.isArray(a.vendedores) ? a.vendedores[0]?.nombre : a.vendedores?.nombre;
     if (nombre) autoresCotizacion[a.id] = nombre;
+    if (a.distintivo) distintivos[a.id] = a.distintivo;
   }
   const espera = await leerEspera(supabase, c.id_clientify, null);
   // Un lead vivo --no esta cerrado, ganado ni es basura-- siempre debe tener una tarea de seguimiento. Los estados que
@@ -295,7 +297,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
     <div className="min-h-screen">
       <Cabecera proceso={{ tipo: "venta", etapa: "lead" }}
         titulo={c.nombre_completo || "(sin nombre)"}
-        subtitulo={[c.empresa, c.cargo].filter(Boolean).join(" · ") || "Lead"}
+        subtitulo={[`Lead ID ${c.id_clientify}`, c.empresa, c.cargo].filter(Boolean).join(" · ")}
       />
       <div className="max-w-screen-2xl mx-auto p-4 space-y-3 text-[11px]">
         <BarraNavegacion volverA="/leads">
@@ -414,6 +416,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
                     <tr>
                       <th className="text-left px-3 py-0.5 w-24">Fecha</th>
                       <th className="text-left px-3 py-0.5 w-24">Folio</th>
+                      <th className="text-left px-3 py-0.5">Distintivo</th>
                       <th className="text-left px-3 py-0.5 w-24">Estado</th>
                       <th className="text-right px-3 py-0.5 w-32">Total</th>
                       <th className="text-left px-3 py-0.5">Vinculada por</th>
@@ -434,6 +437,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
                             {q.folio}
                           </Link>
                         </td>
+                        <td className="px-3 py-0.5 break-words">{distintivos[q.id_cotizacion] ?? ""}</td>
                         <td className="px-3 py-0.5">{q.estado}</td>
                         <td className="px-3 py-0.5 text-right tabular-nums whitespace-nowrap">
                           {dinero(q.total ?? 0, q.moneda ?? monedaBase)}

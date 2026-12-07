@@ -250,7 +250,7 @@ export default async function Pagina({
                       <td className="px-2 py-1.5 whitespace-nowrap">
                         {leadDe.has(Number(c.id)) && (
                           <Link href={`/leads/${leadDe.get(Number(c.id))}`} className="text-verde font-semibold underline">
-                            Ver lead
+                            Lead {leadDe.get(Number(c.id))}
                           </Link>
                         )}
                       </td>

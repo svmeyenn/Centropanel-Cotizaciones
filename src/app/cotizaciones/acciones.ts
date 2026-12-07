@@ -285,20 +285,6 @@ export async function duplicarCotizacion(id: number) {
   });
   if (error) return { error: error.message };
 
-  // La copia hereda el lead de la original.
-  const { data: vinculo } = await supabase
-    .from("v_cotizacion_lead")
-    .select("id_clientify")
-    .eq("id_cotizacion", id)
-    .maybeSingle();
-  if (vinculo) {
-    const { error: e } = await supabase.rpc("cotizacion_vincular_lead", {
-      p_cot: Number(data),
-      p_lead: vinculo.id_clientify,
-    });
-    if (e) console.error("No se pudo vincular la copia al lead:", e.message);
-  }
-
   revalidatePath("/cotizaciones");
   return { ok: true, id: Number(data) };
 }
