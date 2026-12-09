@@ -19,6 +19,8 @@ export interface FiltroLeads {
   // Leads en espera del cliente: no cuentan en los pendientes del inicio, y por
   // eso tampoco en estos atajos.
   enEspera?: number[];
+  // Solo los marcados con estrella (alto interes): aqui van sus ids, que da la base.
+  soloAltoInteres?: number[];
 }
 
 export const SIN_PROPIETARIO = "__sin__";
@@ -80,6 +82,8 @@ export function aplicarFiltrosLeads<T>(consulta: T, f: FiltroLeads, estados: Est
   if (f.gestion && f.enEspera && f.enEspera.length > 0)
     c = c.not("id_clientify", "in", `(${f.enEspera.join(",")})`);
   if (f.linea === "paneles" || f.linea === "casas") c = c.eq("linea", f.linea);
+  // Sin ninguno marcado, el filtro no debe dejar pasar a todos: se pide un id que no existe.
+  if (f.soloAltoInteres) c = c.in("id_clientify", f.soloAltoInteres.length > 0 ? f.soloAltoInteres.map(String) : ["-1"]);
 
   // Antiguedad. "Creado" mira cuando entro el lead; "toque", cuando se le hizo
   // caso por ultima vez --y un lead que nunca se toco cuenta desde que entro--.

@@ -414,6 +414,22 @@ export async function urlArchivoLead(
   return { url: data.signedUrl };
 }
 
+// Poner o sacar la estrella de "alto interes": el lead se sigue de cerca y se filtra en la lista.
+// Cualquiera que pueda editar leads; la base lo vuelve a exigir.
+export async function marcarAltoInteres(idLead: number, activo: boolean): Promise<Resultado> {
+  const v = await requerirVendedor();
+  if (!puedeEscribirLeads(v)) return { ok: false, mensaje: "Su perfil no permite editar leads." };
+  if (!Number.isInteger(idLead)) return { ok: false, mensaje: "Falta el lead." };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("lead_alto_interes_marcar", { p_lead: idLead, p_activo: activo });
+  if (error) return { ok: false, mensaje: error.message };
+
+  revalidatePath(`/leads/${idLead}`);
+  revalidatePath("/leads");
+  return { ok: true, mensaje: (data as string) ?? "Listo." };
+}
+
 // Poner o sacar la marca de "trabajo previo": el lead necesita desarrollo, investigacion o calculos
 // mas sofisticados antes de responder. Cualquiera que pueda editar leads; la base lo vuelve a exigir.
 export async function marcarTrabajoPrevio(idLead: number, activo: boolean, nota: string): Promise<Resultado> {

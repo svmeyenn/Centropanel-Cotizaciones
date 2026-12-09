@@ -7,6 +7,7 @@ import BotonCotizarLead from "@/components/BotonCotizarLead";
 import FichaLead, { type DatosFicha } from "@/components/FichaLead";
 import ControlEspera from "@/components/ControlEspera";
 import MarcaTrabajoPrevio from "@/components/MarcaTrabajoPrevio";
+import EstrellaInteres from "@/components/EstrellaInteres";
 import MensajeLead from "@/components/MensajeLead";
 import MensajesProgramados, { type Programado } from "@/components/MensajesProgramados";
 import FusionLead from "@/components/FusionLead";
@@ -239,6 +240,8 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
   // El genero fijado a mano; sin eso, se infiere del primer nombre. Decide "Estimado/a", "interesado/a".
   const { data: generoDb } = await supabase.rpc("lead_genero", { p_lead: idContacto });
   const { data: marcaDb } = await supabase.rpc("lead_trabajo_previo_de", { p_lead: idContacto });
+  const { data: idsInteres } = await supabase.rpc("leads_alto_interes");
+  const altoInteres = ((idsInteres ?? []) as number[]).map(Number).includes(c.id_clientify);
   const generoManual = generoDb === "F" || generoDb === "M" ? (generoDb as Genero) : null;
   const generoAuto = inferirGenero(c.nombre) ?? inferirGenero(c.nombre_completo);
   // Lo que esta dejado para despues en este lead: correos en la bandeja de salida y WhatsApp por enviar.
@@ -325,6 +328,10 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
         {espera !== undefined && (
           <ControlEspera idLead={c.id_clientify} idCot={null} vigente={espera} puedeEditar={puedeEscribir} zona={zona} />
         )}
+
+        <section aria-label="Alto interes" className="bg-white border border-gray-200 rounded px-3 py-2 text-[11px]">
+          <EstrellaInteres idLead={c.id_clientify} activa={altoInteres} puedeEditar={puedeEscribir} conTexto />
+        </section>
 
         <MarcaTrabajoPrevio
           idLead={c.id_clientify}

@@ -6,6 +6,7 @@ import { BanderaDe } from "@/components/Bandera";
 import AsignarPropietarioMasivo from "@/components/AsignarPropietarioMasivo";
 import PildoraLinea from "@/components/PildoraLinea";
 import IconoTrabajoPrevio from "@/components/IconoTrabajoPrevio";
+import EstrellaInteres from "@/components/EstrellaInteres";
 import { GESTIONES, SIN_PROPIETARIO, aplicarFiltrosLeads } from "@/lib/filtrosLeads";
 import CargarContactosClientify from "@/components/CargarContactosClientify";
 import BotonEnlazarClientes from "@/components/BotonEnlazarClientes";
@@ -67,6 +68,7 @@ export default async function Pagina({
     dueno?: string;
     linea?: string;
     gestion?: string;
+    interes?: string;
     campo?: string;
     dias?: string;
     pagina?: string;
@@ -78,6 +80,7 @@ export default async function Pagina({
     dueno = "",
     linea = "",
     gestion = "",
+    interes = "",
     campo = "",
     dias = "",
     pagina = "1",
@@ -115,7 +118,10 @@ export default async function Pagina({
   const busqueda = q.replace(/[,()%*]/g, " ").trim();
   // Los que esperan respuesta del cliente no cuentan en los atajos del inicio.
   const enEspera = gestion ? (((await supabase.rpc("espera_leads")).data ?? []) as number[]) : [];
-  const filtroActual = { q, estado, dueno, linea, gestion, campo: campoEdad, dias: diasEdad, enEspera };
+  // Los leads con estrella (alto interes): se muestran en la lista y, si se pide, es lo unico que se lista.
+  const idsInteres = (((await supabase.rpc("leads_alto_interes")).data ?? []) as number[]).map(Number);
+  const soloInteres = interes === "1";
+  const filtroActual = { q, estado, dueno, linea, gestion, campo: campoEdad, dias: diasEdad, enEspera, ...(soloInteres ? { soloAltoInteres: idsInteres } : {}) };
   consulta = aplicarFiltrosLeads(consulta, filtroActual, estadosParaFiltros(cat));
 
   const [{ data: filas, count }, { data: filtrosData }, { data: posibles }, { data: ultima }] = await Promise.all([
@@ -169,6 +175,7 @@ export default async function Pagina({
     if (dueno) s.set("dueno", dueno);
     if (linea) s.set("linea", linea);
     if (gestion) s.set("gestion", gestion);
+    if (soloInteres) s.set("interes", "1");
     if (diasEdad > 0) {
       s.set("campo", campoEdad);
       s.set("dias", String(diasEdad));
@@ -311,6 +318,20 @@ export default async function Pagina({
             </select>
           </div>
           <div>
+            <label htmlFor="interes" className="block font-semibold text-dorado-osc mb-0.5">
+              Interes
+            </label>
+            <select
+              id="interes"
+              name="interes"
+              defaultValue={soloInteres ? "1" : ""}
+              className="border border-gray-300 rounded px-2 py-1"
+            >
+              <option value="">Todos</option>
+              <option value="1">★ Alto interes</option>
+            </select>
+          </div>
+          <div>
             <label htmlFor="dias" className="block font-semibold text-dorado-osc mb-0.5">
               Antiguedad
             </label>
@@ -351,7 +372,7 @@ export default async function Pagina({
             </span>
           )}
           <button className="bg-verde text-white font-semibold px-3 py-1 rounded">Filtrar</button>
-          {(busqueda || estado || dueno || linea || gestion || diasEdad > 0) && (
+          {(busqueda || estado || dueno || linea || gestion || soloInteres || diasEdad > 0) && (
             <Link href="/leads" className="text-verde underline py-1">
               Quitar filtros
             </Link>
@@ -495,6 +516,7 @@ export default async function Pagina({
                         >
                           {c.nombre_completo || "(sin nombre)"}
                         </Link>
+                        <EstrellaInteres idLead={c.id_clientify} activa={idsInteres.includes(c.id_clientify)} puedeEditar={puedeAsignar} />
                         {trabajoPrevio.has(c.id_clientify) && (
                           <span className="shrink-0 text-dorado-osc" title={`Trabajo previo${trabajoPrevio.get(c.id_clientify) ? `: ${trabajoPrevio.get(c.id_clientify)}` : ""}`}>
                             <IconoTrabajoPrevio className="h-3.5 w-3.5" />
