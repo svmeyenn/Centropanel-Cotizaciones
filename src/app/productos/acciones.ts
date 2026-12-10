@@ -128,7 +128,7 @@ export async function volverAPrecioAutomatico(id: number) {
   });
   const costo = Number(costoRaw ?? 0);
 
-  const { data: precioRaw } = await supabase.rpc("precio_desde_costo", {
+  const { data: precioRaw } = await supabase.rpc("precio_panel", {
     p_costo: costo,
     p_margen: null,
     p_pais: p.id_pais,

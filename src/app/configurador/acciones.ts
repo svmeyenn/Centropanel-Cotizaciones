@@ -132,7 +132,7 @@ export async function calcularPanel(
     .select("id_pais")
     .eq("id", c.id_eps)
     .single();
-  const rPrecio = await supabase.rpc("precio_desde_costo", {
+  const rPrecio = await supabase.rpc("precio_panel", {
     p_costo: costo,
     p_margen: margen,
     p_pais: eps?.id_pais ?? null,
