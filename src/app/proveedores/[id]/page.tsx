@@ -156,6 +156,12 @@ export default async function Pagina({
             Actualizar costos
           </Link>
           <Link
+            href={`/proveedores/${id}/solicitud-costos`}
+            className="bg-white border border-gray-300 text-gray-800 text-xs font-semibold px-2.5 py-1 rounded"
+          >
+            Solicitar actualizacion de costos
+          </Link>
+          <Link
             href={`/proveedores/${id}/calculo`}
             className="bg-white border border-gray-300 text-gray-800 text-xs font-semibold px-2.5 py-1 rounded"
           >

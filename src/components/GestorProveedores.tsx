@@ -212,6 +212,11 @@ export default function GestorProveedores({
                 Abrir la ficha completa (items que provee)
               </Link>
             )}
+            {editando !== "nuevo" && (
+              <Link href={`/proveedores/${editando}/solicitud-costos`} className="text-xs text-verde underline">
+                Solicitar actualizacion de costos
+              </Link>
+            )}
           </div>
           <div className="grid md:grid-cols-3 gap-3">
             <Campo

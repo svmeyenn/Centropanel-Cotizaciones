@@ -56,6 +56,9 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
           <Link href={`/proveedores/${id}`} className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded">
             Maestra del proveedor
           </Link>
+          <Link href={`/proveedores/${id}/solicitud-costos`} className="bg-white border border-gray-300 text-gray-800 text-xs font-semibold px-2.5 py-1 rounded">
+            Solicitar actualizacion de costos
+          </Link>
         </BarraNavegacion>
         <p className="text-xs text-gray-600 max-w-3xl">
           Escriba el costo nuevo de cada producto, reajuste los marcados por un porcentaje o cargue la lista de precios del proveedor.

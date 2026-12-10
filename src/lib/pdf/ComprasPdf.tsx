@@ -148,12 +148,12 @@ function Cabecera({ p, titulo, numero, fecha, sub }: { p: Parametros; titulo: st
   );
 }
 
-function BloqueProveedor({ pr }: { pr: ProveedorDoc }) {
+function BloqueProveedor({ pr, etiquetaId = "RUT" }: { pr: ProveedorDoc; etiquetaId?: string }) {
   return (
     <View style={s.bloque}>
       <Text style={s.rotuloBloque}>PROVEEDOR</Text>
       <Text style={s.destacado}>{pr.nombre}</Text>
-      <Campo rotulo="RUT" valor={pr.rut} />
+      <Campo rotulo={etiquetaId} valor={pr.rut} />
       <Campo rotulo="Contacto" valor={pr.contacto} />
       <Campo rotulo="Correo" valor={pr.email} />
       <Campo rotulo="Telefono" valor={pr.telefono} />
@@ -333,4 +333,73 @@ export function archivoSolicitudPdf(d: SolicitudDoc, p: Parametros): Promise<Buf
 
 export function archivoOrdenCompraPdf(d: OrdenDoc, p: Parametros): Promise<Buffer> {
   return renderToBuffer(<OrdenCompraPdf d={d} p={p} /> as unknown as ReactElement<DocumentProps>);
+}
+
+// Se le pide al proveedor el costo vigente de una lista de productos; la columna del costo nuevo va en blanco.
+export interface SolicitudCostosDoc {
+  folio: string;
+  fecha: string;
+  etiquetaId: string;
+  proveedor: ProveedorDoc;
+  emisor: EmisorDoc;
+  conCosto: boolean;
+  plazo: string | null;
+  notas: string | null;
+  items: { sku: string | null; codigo: string | null; descripcion: string; categoria: string; unidad: string; costo: number | null; moneda: string }[];
+}
+
+export function SolicitudCostosPdf({ d, p }: { d: SolicitudCostosDoc; p: Parametros }) {
+  const monedas = [...new Set(d.items.map((i) => i.moneda))].join(" / ");
+  return (
+    <Document title={`${d.folio} - ${d.proveedor.nombre}`} author={pTxt(p, "EmpresaNombre")}>
+      <Page size="A4" style={[s.pagina, { paddingBottom: 50 }]}>
+        <Cabecera p={p} titulo="ACTUALIZACION DE COSTOS" numero={d.folio} fecha={d.fecha} />
+        <View style={s.bloques}>
+          <BloqueProveedor pr={d.proveedor} etiquetaId={d.etiquetaId} />
+          <BloqueEmisor e={d.emisor} p={p} />
+        </View>
+        <Text style={[s.nota, { marginTop: 0, marginBottom: 10 }]}>
+          Estimados: les pedimos informarnos el precio vigente de los productos indicados, neto (sin impuestos) y por la unidad
+          senalada, en {monedas}, junto con la fecha desde la que rige.{d.plazo ? ` Agradeceremos su respuesta antes del ${fmtFecha(d.plazo)}.` : ""}
+        </Text>
+
+        <View style={s.tablaCab} fixed>
+          <Text style={[s.celda, s.cNum]}>#</Text>
+          <Text style={[s.celda, s.cSku]}>SKU</Text>
+          <Text style={[s.celda, s.cSku]}>Su codigo</Text>
+          <Text style={[s.celda, s.cDesc]}>Descripcion</Text>
+          <Text style={[s.celda, s.cUnid]}>Unidad</Text>
+          {d.conCosto ? <Text style={[s.celda, s.cPrecio]}>Precio actual</Text> : null}
+          <Text style={[s.celda, s.cPrecio]}>Precio nuevo</Text>
+        </View>
+        {d.items.map((it, i) => (
+          <View key={i} wrap={false}>
+            {it.categoria !== d.items[i - 1]?.categoria ? (
+              <Text style={[s.celda, s.rotuloBloque, { marginBottom: 0 }]}>{it.categoria.toUpperCase()}</Text>
+            ) : null}
+            <View style={s.fila_}>
+              <Text style={[s.celda, s.cNum]}>{i + 1}</Text>
+              <Text style={[s.celda, s.cSku]}>{it.sku ?? ""}</Text>
+              <Text style={[s.celda, s.cSku]}>{it.codigo ?? ""}</Text>
+              <Text style={[s.celda, s.cDesc]}>{it.descripcion}</Text>
+              <Text style={[s.celda, s.cUnid]}>{it.unidad}</Text>
+              {d.conCosto ? <Text style={[s.celda, s.cPrecio]}>{it.costo !== null ? dinero(it.costo, it.moneda) : "-"}</Text> : null}
+              <Text style={[s.celda, s.cPrecio, { borderLeftWidth: 0.5, borderLeftColor: "#D1D5DB" }]}> </Text>
+            </View>
+          </View>
+        ))}
+
+        <View style={{ marginTop: 14 }} wrap={false}>
+          <Text style={s.campo}>Precios vigentes desde: ______________    Validez: ______________</Text>
+          <Text style={[s.campo, { marginTop: 8 }]}>Plazo de entrega: ______________    Condiciones de pago: ______________</Text>
+        </View>
+        {d.notas ? <Text style={s.nota}>Notas: {d.notas}</Text> : null}
+        <Text style={s.nota}>Puede completar este documento o enviarnos su lista de precios vigente respondiendo al contacto indicado.</Text>
+      </Page>
+    </Document>
+  );
+}
+
+export function archivoSolicitudCostosPdf(d: SolicitudCostosDoc, p: Parametros): Promise<Buffer> {
+  return renderToBuffer(<SolicitudCostosPdf d={d} p={p} /> as unknown as ReactElement<DocumentProps>);
 }

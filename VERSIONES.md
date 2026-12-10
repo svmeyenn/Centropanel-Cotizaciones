@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v008.087-20261210**
+Version vigente: **v008.088-20261210**
 
 ## Grandes hitos
 
@@ -31,10 +31,11 @@ Version vigente: **v008.087-20261210**
 | 005 | Seguimiento comercial y pedido ampliado | v005.001 a v005.022 |
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
-| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.087 |
+| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.088 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v008.088-20261210 | solicitud_actualizacion_costos | 10-12-2026 | Desde cada proveedor se genera un PDF para pedirle que actualice sus costos, eligiendo productos por categoria, familia, espesor o uno a uno. |
 | v008.087-20261210 | precio_panel_50_90 | 10-12-2026 | El precio a publico de los paneles SIP (Chile) es costo con 30% de margen mas IVA, subido al siguiente valor terminado en 50 o 90, al crear, editar y recostear. |
 | v008.086-20261209 | estrella_alto_interes | 09-12-2026 | Un lead se marca con una estrella de alto interes, en la lista o en su ficha, y la lista se filtra por Interes. La marca queda en el historial del lead. |
 | v008.085-20261207 | enviado_y_cotizacion_maestra | 07-12-2026 | La lista de proveedores invitados muestra Enviado con canal y fecha. Al registrar una cotizacion solo salen los productos de la maestra del proveedor, con opcion de agregar otros. |
