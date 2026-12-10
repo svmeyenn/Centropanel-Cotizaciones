@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import AccesoCostosProveedor from "@/components/AccesoCostosProveedor";
 import Cabecera from "@/components/Cabecera";
 import BarraNavegacion from "@/components/BarraNavegacion";
 import GestorMateriasPrimas from "@/components/GestorMateriasPrimas";
@@ -124,7 +125,11 @@ export default async function Pagina() {
         subtitulo="Insumos y sus costos netos; de aqui sale el costo de cada panel"
       />
       <div className="max-w-[120rem] mx-auto p-6 space-y-4">
-        <BarraNavegacion />
+        <BarraNavegacion>
+          <AccesoCostosProveedor
+            proveedores={idPaisActivo ? proveedoresLista.filter((p) => p.id_pais === idPaisActivo) : proveedoresLista}
+          />
+        </BarraNavegacion>
         <GestorMateriasPrimas
           materias={materias ?? []}
           etiquetas={de("Etiqueta").length ? de("Etiqueta") : etiquetas}
