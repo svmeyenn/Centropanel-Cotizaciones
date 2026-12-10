@@ -44,11 +44,16 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     },
     await leerParametros(datos.idPais)
   );
-  const nombre = (prov.razon_social as string).normalize("NFD").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const nombre = (prov.razon_social as string)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Za-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "");
+  const archivo = `Actualiz_Costo_${nombre}_${hoy.split("-").reverse().join("-")}.pdf`;
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `inline; filename="${folio}_${nombre}.pdf"`,
+      "Content-Disposition": `attachment; filename="${archivo}"`,
       "Cache-Control": "private, no-store",
     },
   });

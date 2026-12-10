@@ -140,7 +140,6 @@ export default function SolicitudCostos({ idProveedor, items }: { idProveedor: n
       <form
         method="post"
         action={`/proveedores/${idProveedor}/solicitud-costos/pdf`}
-        target="_blank"
         className="bg-white border border-gray-300 rounded shadow p-3 grid gap-3 md:grid-cols-4 items-end"
       >
         {enDocumento.map((i) => (
@@ -159,7 +158,7 @@ export default function SolicitudCostos({ idProveedor, items }: { idProveedor: n
             <input type="checkbox" name="conCosto" defaultChecked /> Mostrar el costo actual
           </label>
           <button className="bg-verde text-white font-semibold px-3 py-1.5 rounded disabled:opacity-50" disabled={!enDocumento.length}>
-            Generar PDF ({enDocumento.length})
+            Descargar PDF ({enDocumento.length})
           </button>
         </div>
       </form>
