@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v008.090-20261210**
+Version vigente: **v008.091-20261211**
 
 ## Grandes hitos
 
@@ -31,10 +31,11 @@ Version vigente: **v008.090-20261210**
 | 005 | Seguimiento comercial y pedido ampliado | v005.001 a v005.022 |
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
-| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.090 |
+| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.091 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v008.091-20261211 | anchos_lista_leads | 11-12-2026 | En la lista de leads cada dato queda en una sola linea; los anchos salen del largo real de los datos y la tabla se desplaza hacia el lado en pantallas angostas. |
 | v008.090-20261210 | descarga_solicitud_costos | 10-12-2026 | El PDF de actualizacion de costos se descarga directo como Actualiz_Costo_Proveedor_Fecha. |
 | v008.089-20261210 | costos_desde_materias_primas | 10-12-2026 | En Materias primas se elige un proveedor para actualizar sus costos o pedirle que los actualice. |
 | v008.088-20261210 | solicitud_actualizacion_costos | 10-12-2026 | Desde cada proveedor se genera un PDF para pedirle que actualice sus costos, eligiendo productos por categoria, familia, espesor o uno a uno. |

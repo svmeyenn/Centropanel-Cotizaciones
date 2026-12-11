@@ -434,27 +434,27 @@ export default async function Pagina({
           />
         )}
 
-        {/* Diez columnas que caben en el ancho de la pantalla: sin barra lateral.
-            El nombre y los datos de control (fecha, telefono, propietario,
-            estado) se ven completos; si falta espacio ceden la campana y el
-            origen, que se cortan con "..." y se leen completos al dejar el
-            cursor encima. */}
-        <div className="bg-white border border-gray-200 rounded">
-          <table className="w-full table-fixed text-[11px]">
+        {/* Cada dato va en una sola linea: los anchos salen del largo real de los datos
+            (el 99% de los nombres tiene hasta 33 letras, los correos hasta 35). Si la
+            pantalla es mas angosta que la suma de columnas, la tabla se desplaza hacia
+            el lado en vez de partir el texto; un dato fuera de lo normal se corta con
+            "..." y se lee completo al dejar el cursor encima. */}
+        <div className="bg-white border border-gray-200 rounded overflow-x-auto">
+          <table className="w-full min-w-[1680px] table-fixed text-[11px] whitespace-nowrap">
             <colgroup>
-              {puedeAsignar && <col className="w-[3%]" />}
-              <col className="w-[7%]" />
-              <col className="w-[6%]" />
-              <col className="w-[14%]" />
-              <col className="w-[9%]" />
-              <col className="w-[10%]" />
-              <col className="w-[11%]" />
-              <col className="w-[8%]" />
-              <col className="w-[8%]" />
-              <col className="w-[8%]" />
-              <col className="w-[6%]" />
-              <col className="w-[5%]" />
-              <col className="w-[5%]" />
+              {puedeAsignar && <col className="w-[32px]" />}
+              <col className="w-[72px]" />
+              <col className="w-[84px]" />
+              <col className="w-[280px]" />
+              <col className="w-[130px]" />
+              <col className="w-[236px]" />
+              <col className="w-[150px]" />
+              <col className="w-[150px]" />
+              <col className="w-[150px]" />
+              <col className="w-[120px]" />
+              <col className="w-[100px]" />
+              <col className="w-[108px]" />
+              <col className="w-[68px]" />
             </colgroup>
             <thead className="bg-verde text-white">
               <tr>
@@ -463,16 +463,16 @@ export default async function Pagina({
                     <input type="checkbox" data-sel-todos aria-label="Marcar todos los de esta pagina" />
                   </th>
                 )}
-                <th className="text-left px-2 py-1.5">ID</th>
-                <th className="text-left px-2 py-1.5">Creado</th>
-                <th className="text-left px-2 py-1.5">Nombre</th>
-                <th className="text-left px-2 py-1.5">Telefono</th>
-                <th className="text-left px-2 py-1.5">Email</th>
-                <th className="text-left px-2 py-1.5">Propietario</th>
-                <th className="text-left px-2 py-1.5">{esPeru ? "Distrito" : "Comuna"}</th>
-                <th className="text-left px-2 py-1.5">{esPeru ? "Departamento" : "Region"}</th>
-                <th className="text-left px-2 py-1.5">Estado</th>
-                <th className="text-center px-2 py-1.5">Cotizaciones</th>
+                <th className="text-left px-2 py-1.5 truncate">ID</th>
+                <th className="text-left px-2 py-1.5 truncate">Creado</th>
+                <th className="text-left px-2 py-1.5 truncate">Nombre</th>
+                <th className="text-left px-2 py-1.5 truncate">Telefono</th>
+                <th className="text-left px-2 py-1.5 truncate">Email</th>
+                <th className="text-left px-2 py-1.5 truncate">Propietario</th>
+                <th className="text-left px-2 py-1.5 truncate">{esPeru ? "Distrito" : "Comuna"}</th>
+                <th className="text-left px-2 py-1.5 truncate">{esPeru ? "Departamento" : "Region"}</th>
+                <th className="text-left px-2 py-1.5 truncate">Estado</th>
+                <th className="text-center px-2 py-1.5 truncate">Cotizaciones</th>
                 <th
                   className="text-center px-2 py-1.5"
                   title="Otros leads de este mismo contacto (mismo correo o telefono) creados antes que este"
@@ -504,15 +504,16 @@ export default async function Pagina({
                         <input type="checkbox" data-sel-lead value={c.id_clientify} aria-label={`Marcar ${c.nombre_completo ?? "lead"}`} />
                       </td>
                     )}
-                    <td className="px-2 py-1 break-all tabular-nums text-gray-600">{c.id_clientify}</td>
-                    <td className="px-2 py-1 whitespace-nowrap">{dia(c.creado_clientify)}</td>
+                    <td className="px-2 py-1 tabular-nums text-gray-600">{c.id_clientify}</td>
+                    <td className="px-2 py-1">{dia(c.creado_clientify)}</td>
                     <td className="px-2 py-1 font-semibold">
-                      <div className="flex items-start gap-1 min-w-0">
+                      <div className="flex items-center gap-1 min-w-0">
                         <BanderaDe idPais={c.id_pais} />
                         <PildoraLinea linea={c.linea} />
                         <Link
                           href={`/leads/${c.id_clientify}`}
-                          className="min-w-0 break-words text-verde underline"
+                          className="min-w-0 truncate text-verde underline"
+                          title={c.nombre_completo ?? ""}
                         >
                           {c.nombre_completo || "(sin nombre)"}
                         </Link>
@@ -524,13 +525,13 @@ export default async function Pagina({
                         )}
                       </div>
                     </td>
-                    <td className="px-2 py-1 whitespace-nowrap">{c.telefono}</td>
+                    <td className="px-2 py-1 truncate" title={c.telefono ?? ""}>{c.telefono}</td>
                     <td className="px-2 py-1">
                       <span className="block truncate" title={c.email ?? ""}>
                         {c.email}
                       </span>
                     </td>
-                    <td className="px-2 py-1 break-words">
+                    <td className="px-2 py-1 truncate" title={c.propietario ?? ""}>
                       {c.propietario ?? <span className="text-gray-500">Sin propietario</span>}
                     </td>
                     <td className="px-2 py-1">
@@ -543,7 +544,7 @@ export default async function Pagina({
                         {c.region}
                       </span>
                     </td>
-                    <td className="px-2 py-1 break-words">{nombreEstado(c.estado_efectivo)}</td>
+                    <td className="px-2 py-1 truncate">{nombreEstado(c.estado_efectivo)}</td>
                     <td className="px-2 py-1 text-center tabular-nums">{nCot.get(c.id_clientify) || ""}</td>
                     <td className="px-2 py-1 text-center tabular-nums">{antecedentes.get(c.id_clientify)?.leads_previos || ""}</td>
                     <td className="px-2 py-1 text-center tabular-nums font-semibold text-verde">
