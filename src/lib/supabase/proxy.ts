@@ -57,7 +57,8 @@ export async function updateSession(request: NextRequest) {
   // /c/<token> es la cotizacion que se le manda al cliente: se abre sin cuenta.
   // La proteccion no es la sesion sino el token (uuid v4) y la funcion
   // cotizacion_publica, que solo devuelve lo que va impreso.
-  const esPublica = request.nextUrl.pathname.startsWith("/c/");
+  // /api/meta/ la llaman Meta y la tarea diaria: se protege con firma y clave.
+  const esPublica = ruta.startsWith("/c/") || ruta.startsWith("/api/meta/");
   const esEstatico =
     request.nextUrl.pathname.startsWith("/_next") ||
     request.nextUrl.pathname.includes(".");
