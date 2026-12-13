@@ -446,12 +446,12 @@ export default async function Pagina({
               <col className="w-[72px]" />
               <col className="w-[84px]" />
               <col className="w-[280px]" />
+              <col className="w-[120px]" />
               <col className="w-[130px]" />
               <col className="w-[236px]" />
               <col className="w-[150px]" />
               <col className="w-[150px]" />
               <col className="w-[150px]" />
-              <col className="w-[120px]" />
               <col className="w-[100px]" />
               <col className="w-[108px]" />
               <col className="w-[68px]" />
@@ -466,12 +466,12 @@ export default async function Pagina({
                 <th className="text-left px-2 py-1.5 truncate">ID</th>
                 <th className="text-left px-2 py-1.5 truncate">Creado</th>
                 <th className="text-left px-2 py-1.5 truncate">Nombre</th>
+                <th className="text-left px-2 py-1.5 truncate">Estado</th>
                 <th className="text-left px-2 py-1.5 truncate">Telefono</th>
                 <th className="text-left px-2 py-1.5 truncate">Email</th>
                 <th className="text-left px-2 py-1.5 truncate">Propietario</th>
                 <th className="text-left px-2 py-1.5 truncate">{esPeru ? "Distrito" : "Comuna"}</th>
                 <th className="text-left px-2 py-1.5 truncate">{esPeru ? "Departamento" : "Region"}</th>
-                <th className="text-left px-2 py-1.5 truncate">Estado</th>
                 <th className="text-center px-2 py-1.5 truncate">Cotizaciones</th>
                 <th
                   className="text-center px-2 py-1.5"
@@ -525,6 +525,7 @@ export default async function Pagina({
                         )}
                       </div>
                     </td>
+                    <td className="px-2 py-1 truncate" title={nombreEstado(c.estado_efectivo)}>{nombreEstado(c.estado_efectivo)}</td>
                     <td className="px-2 py-1 truncate" title={c.telefono ?? ""}>{c.telefono}</td>
                     <td className="px-2 py-1">
                       <span className="block truncate" title={c.email ?? ""}>
@@ -544,7 +545,6 @@ export default async function Pagina({
                         {c.region}
                       </span>
                     </td>
-                    <td className="px-2 py-1 truncate">{nombreEstado(c.estado_efectivo)}</td>
                     <td className="px-2 py-1 text-center tabular-nums">{nCot.get(c.id_clientify) || ""}</td>
                     <td className="px-2 py-1 text-center tabular-nums">{antecedentes.get(c.id_clientify)?.leads_previos || ""}</td>
                     <td className="px-2 py-1 text-center tabular-nums font-semibold text-verde">
