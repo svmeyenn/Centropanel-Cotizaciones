@@ -7,6 +7,7 @@ import AsignarPropietarioMasivo from "@/components/AsignarPropietarioMasivo";
 import PildoraLinea from "@/components/PildoraLinea";
 import IconoTrabajoPrevio from "@/components/IconoTrabajoPrevio";
 import EstrellaInteres from "@/components/EstrellaInteres";
+import BarraScrollTabla from "@/components/BarraScrollTabla";
 import { GESTIONES, SIN_PROPIETARIO, aplicarFiltrosLeads } from "@/lib/filtrosLeads";
 import CargarContactosClientify from "@/components/CargarContactosClientify";
 import BotonEnlazarClientes from "@/components/BotonEnlazarClientes";
@@ -446,10 +447,10 @@ export default async function Pagina({
               <col className="w-[72px]" />
               <col className="w-[84px]" />
               <col className="w-[280px]" />
-              <col className="w-[120px]" />
               <col className="w-[130px]" />
               <col className="w-[236px]" />
               <col className="w-[150px]" />
+              <col className="w-[120px]" />
               <col className="w-[150px]" />
               <col className="w-[150px]" />
               <col className="w-[100px]" />
@@ -466,10 +467,10 @@ export default async function Pagina({
                 <th className="text-left px-2 py-1.5 truncate">ID</th>
                 <th className="text-left px-2 py-1.5 truncate">Creado</th>
                 <th className="text-left px-2 py-1.5 truncate">Nombre</th>
-                <th className="text-left px-2 py-1.5 truncate">Estado</th>
                 <th className="text-left px-2 py-1.5 truncate">Telefono</th>
                 <th className="text-left px-2 py-1.5 truncate">Email</th>
                 <th className="text-left px-2 py-1.5 truncate">Propietario</th>
+                <th className="text-left px-2 py-1.5 truncate">Estado</th>
                 <th className="text-left px-2 py-1.5 truncate">{esPeru ? "Distrito" : "Comuna"}</th>
                 <th className="text-left px-2 py-1.5 truncate">{esPeru ? "Departamento" : "Region"}</th>
                 <th className="text-center px-2 py-1.5 truncate">Cotizaciones</th>
@@ -486,6 +487,7 @@ export default async function Pagina({
                   Pedidos
                 </th>
               </tr>
+              <BarraScrollTabla columnas={puedeAsignar ? 13 : 12} />
             </thead>
             <tbody>
               {contactos.length === 0 ? (
@@ -525,7 +527,6 @@ export default async function Pagina({
                         )}
                       </div>
                     </td>
-                    <td className="px-2 py-1 truncate" title={nombreEstado(c.estado_efectivo)}>{nombreEstado(c.estado_efectivo)}</td>
                     <td className="px-2 py-1 truncate" title={c.telefono ?? ""}>{c.telefono}</td>
                     <td className="px-2 py-1">
                       <span className="block truncate" title={c.email ?? ""}>
@@ -535,6 +536,7 @@ export default async function Pagina({
                     <td className="px-2 py-1 truncate" title={c.propietario ?? ""}>
                       {c.propietario ?? <span className="text-gray-500">Sin propietario</span>}
                     </td>
+                    <td className="px-2 py-1 truncate" title={nombreEstado(c.estado_efectivo)}>{nombreEstado(c.estado_efectivo)}</td>
                     <td className="px-2 py-1">
                       <span className="block truncate" title={c.comuna ?? ""}>
                         {c.comuna}
