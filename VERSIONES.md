@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v008.094-20261213**
+Version vigente: **v008.095-20261213**
 
 ## Grandes hitos
 
@@ -31,10 +31,11 @@ Version vigente: **v008.094-20261213**
 | 005 | Seguimiento comercial y pedido ampliado | v005.001 a v005.022 |
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
-| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.094 |
+| 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.095 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v008.095-20261213 | agenda_cuatro_filas | 13-12-2026 | El calendario de la agenda del inicio muestra cuatro semanas a la vista (dos anteriores, esta y la proxima) en vez de dos. |
 | v008.094-20261213 | boton_whatsapp_scheduler | 13-12-2026 | En la lista de leads, "Enviar a WhatsApp Scheduler" copia los leads marcados (o los del filtro, hasta 500) y abre la aplicacion de escritorio con un envio nuevo. Solo lee. |
 | v008.093-20261212 | estado_y_barra_leads | 12-12-2026 | En la lista de leads el Estado va despues del Propietario, y hay una barra para desplazar de lado justo debajo de los titulos. |
 | v008.092-20261212 | estado_visible_y_next | 12-12-2026 | En la lista de leads el Estado va junto al nombre. Next 16.5.1 corrige fallas de seguridad criticas de la 16.3.2. |

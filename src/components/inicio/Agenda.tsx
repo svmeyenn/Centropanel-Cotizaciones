@@ -169,12 +169,12 @@ export default function Agenda({
         </div>
       </div>
 
-      {/* El calendario: dos filas, una por semana. Cada dia dice cuantas cosas
-          tiene; al pulsarlo la lista muestra solo ese dia. */}
+      {/* El calendario: una fila por semana, cuatro a la vista. Cada dia dice
+          cuantas cosas tiene; al pulsarlo la lista muestra solo ese dia. */}
       <div className="p-2 border-b border-gray-100">
         <div
           ref={calendario}
-          className="relative max-h-[6.1rem] overflow-y-auto overscroll-contain pr-1"
+          className="relative max-h-[11.1rem] overflow-y-auto overscroll-contain pr-1"
           aria-label="Calendario: desplace hacia arriba para ver semanas anteriores"
           tabIndex={0}
         >
