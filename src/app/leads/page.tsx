@@ -8,6 +8,7 @@ import PildoraLinea from "@/components/PildoraLinea";
 import IconoTrabajoPrevio from "@/components/IconoTrabajoPrevio";
 import EstrellaInteres from "@/components/EstrellaInteres";
 import BarraScrollTabla from "@/components/BarraScrollTabla";
+import BotonScheduler from "@/components/BotonScheduler";
 import { GESTIONES, SIN_PROPIETARIO, aplicarFiltrosLeads } from "@/lib/filtrosLeads";
 import CargarContactosClientify from "@/components/CargarContactosClientify";
 import BotonEnlazarClientes from "@/components/BotonEnlazarClientes";
@@ -380,6 +381,7 @@ export default async function Pagina({
           )}
           <span className="ml-auto flex items-center gap-3 py-1">
             <span className="text-gray-500">{total.toLocaleString("es-CL")} resultados</span>
+            <BotonScheduler filtro={filtroActual} />
             <BotonExportarFilas
               nombre="leads"
               titulos={[
