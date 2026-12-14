@@ -66,6 +66,7 @@ export async function leerCotizacionDoc(id: number): Promise<{
     total_a_pagar: conComision(Number(tot?.total ?? 0), Number(mp?.comision_pct ?? 0), cot.moneda as string | null),
     items: (items ?? []).map((it) => ({
       sku: (it.sku as string | null) ?? null,
+      titulo: (it.titulo as string | null) ?? null,
       descripcion: it.descripcion,
       unidades: Number(it.unidades),
       valor_unitario: Number(it.valor_unitario),

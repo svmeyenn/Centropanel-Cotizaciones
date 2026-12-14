@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { Fragment, useMemo, useState, useTransition } from "react";
 import { EtiquetaEstado } from "@/components/ProveedorEstados";
 import { useRouter } from "next/navigation";
 import BuscadorProducto from "@/components/BuscadorProducto";
@@ -332,6 +332,10 @@ export default function EditorCotizacion(p: Props) {
     setUnidEditando(null);
     setD((x) => ({ ...x, items: moverEn(x.items, desde, hasta) }));
   }, d.items.length);
+
+  function cambiarTitulo(i: number, titulo: string) {
+    setD((x) => ({ ...x, items: x.items.map((it, j) => (j === i ? { ...it, titulo } : it)) }));
+  }
 
   function quitarItem(i: number) {
     setUnidEditando(null);
@@ -828,9 +832,27 @@ export default function EditorCotizacion(p: Props) {
               {d.items.map((it, i) => {
                 const f = arrastre.fila(i);
                 return (
+                <Fragment key={i}>
+                {(!soloLectura || it.titulo) && (
+                  <tr className="border-t border-gray-100">
+                    <td colSpan={12} className="px-2 pt-1">
+                      {soloLectura ? (
+                        <span className="block font-bold text-verde bg-crema rounded px-2 py-0.5">{it.titulo}</span>
+                      ) : (
+                        <input
+                          className={`w-full rounded px-2 py-0.5 text-xs border focus:border-verde ${it.titulo ? "font-bold text-verde bg-crema border-dorado" : "bg-transparent border-dashed border-gray-200"}`}
+                          value={it.titulo ?? ""}
+                          maxLength={120}
+                          placeholder="+ Titulo o separador de seccion (opcional)"
+                          aria-label={`Titulo sobre la linea ${i + 1}`}
+                          onChange={(e) => cambiarTitulo(i, e.target.value)}
+                        />
+                      )}
+                    </td>
+                  </tr>
+                )}
                 <tr
-                  key={i}
-                  className={`border-t border-gray-100 ${soloLectura ? "" : f.className}`}
+                  className={`${soloLectura ? "border-t border-gray-100" : f.className}`}
                   onDragOver={soloLectura ? undefined : f.onDragOver}
                   onDrop={soloLectura ? undefined : f.onDrop}
                 >
@@ -920,6 +942,7 @@ export default function EditorCotizacion(p: Props) {
                     </td>
                   )}
                 </tr>
+                </Fragment>
                 );
               })}
             </tbody>

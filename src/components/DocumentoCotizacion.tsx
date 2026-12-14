@@ -32,6 +32,8 @@ export interface PersonaDoc {
 }
 
 export interface ItemDoc {
+  // Titulo o separador de seccion que se imprime sobre la linea.
+  titulo?: string | null;
   // Codigo del producto tal como estaba al emitir, no el actual: el documento
   // es una foto.
   sku?: string | null;
@@ -210,7 +212,9 @@ export default function DocumentoCotizacion({
 
   // Con descuento en alguna linea: P. LISTA, DESC. % y V. UNITARIO final;
   // sin descuentos queda solo el V. UNITARIO.
-  const filas = d.items.map((it, i) => (
+  // Cada fila es un solo <tr> (asi las mide HojasImprimibles); el titulo de una linea es una fila propia.
+  const filas = d.items.flatMap((it, i) => {
+    const linea = (
     <tr key={i} className={i % 2 ? "bg-gray-50" : ""}>
       <td className="px-2 py-1 text-gray-500 whitespace-nowrap">
         {it.sku ?? ""}
@@ -245,7 +249,17 @@ export default function DocumentoCotizacion({
         {importe(Number(it.unidades) * Number(it.valor_unitario), d.moneda)}
       </td>
     </tr>
-  ));
+    );
+    if (!it.titulo) return [linea];
+    return [
+      <tr key={`t${i}`} data-titulo="">
+        <td colSpan={hayDesc ? 7 : 5} className="px-2 pt-2 pb-1 font-bold text-verde bg-crema border-b border-dorado">
+          {it.titulo}
+        </td>
+      </tr>,
+      linea,
+    ];
+  });
 
   const totales = (
     <>

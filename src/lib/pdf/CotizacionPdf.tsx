@@ -184,10 +184,14 @@ export function CotizacionPdf({ d, p }: { d: CotizacionDoc; p: Parametros }) {
           <Text style={[s.celda, s.cSub]}>SUBTOTAL NETO</Text>
         </View>
         {d.items.map((it, i) => (
+          <View key={i} wrap={false}>
+          {it.titulo ? (
+            <Text style={[s.celda, { fontSize: 8.5, fontFamily: "Helvetica-Bold", color: VERDE, backgroundColor: CREMA, borderBottomWidth: 0.5, borderBottomColor: DORADO }]}>
+              {it.titulo}
+            </Text>
+          ) : null}
           <View
-            key={i}
             style={[s.fila, { fontSize: 8 }, i % 2 ? { backgroundColor: "#F9FAFB" } : {}]}
-            wrap={false}
           >
             <Text style={[s.celda, s.cSku, { color: GRIS }]}>{it.sku ?? ""}</Text>
             <View style={[s.celda, s.cDesc]}>
@@ -207,6 +211,7 @@ export function CotizacionPdf({ d, p }: { d: CotizacionDoc; p: Parametros }) {
             <Text style={[s.celda, s.cSub]}>
               {importe(Number(it.unidades) * Number(it.valor_unitario), d.moneda)}
             </Text>
+          </View>
           </View>
         ))}
         </View>

@@ -22,6 +22,8 @@ export interface ItemBorrador {
   // Descuento de la linea: el precio antes del descuento y el %. Sin descuento, precio_lista va vacio.
   precio_lista?: number | null;
   descuento_pct?: number;
+  // Titulo o separador de seccion que va sobre la linea; opcional.
+  titulo?: string | null;
 }
 
 export interface DatosCotizacion {
@@ -154,6 +156,7 @@ export async function crearCotizacion(d: DatosCotizacion) {
     costo_unitario: it.costo_unitario,
     precio_lista: it.descuento_pct ? (it.precio_lista ?? it.valor_unitario) : null,
     descuento_pct: it.descuento_pct ?? 0,
+    titulo: (it.titulo ?? "").trim().slice(0, 120) || null,
   }));
 
   const { error: e2 } = await supabase.from("cotizacion_detalle").insert(detalle);
@@ -234,6 +237,7 @@ export async function actualizarCotizacion(id: number, d: DatosCotizacion) {
     costo_unitario: it.costo_unitario,
     precio_lista: it.descuento_pct ? (it.precio_lista ?? it.valor_unitario) : null,
     descuento_pct: it.descuento_pct ?? 0,
+    titulo: (it.titulo ?? "").trim().slice(0, 120) || null,
   }));
   const { error: e2 } = await supabase.from("cotizacion_detalle").insert(detalle);
   if (e2) return { error: e2.message };

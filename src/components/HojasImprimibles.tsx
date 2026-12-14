@@ -54,7 +54,8 @@ export default function HojasImprimibles({
       const alto = (sel: string) => (m.querySelector(sel) as HTMLElement | null)?.offsetHeight ?? 0;
       const hCab = alto("[data-parte=cabecera]");
       const hDatos = alto("[data-parte=datos]");
-      const hFilas = Array.from(m.querySelectorAll("[data-parte=tabla] tbody > tr")).map((f) => (f as HTMLElement).offsetHeight);
+      const trs = Array.from(m.querySelectorAll("[data-parte=tabla] tbody > tr")) as HTMLElement[];
+      const hFilas = trs.map((f) => f.offsetHeight);
       // Titulos de la tabla y su margen: lo que mide la tabla sin sus filas.
       const hTabla = alto("[data-parte=tabla]") - hFilas.reduce((a, b) => a + b, 0);
       const hCola = Array.from(m.querySelectorAll("[data-parte=cola]")).map((c) => (c as HTMLElement).offsetHeight);
@@ -64,9 +65,11 @@ export default function HojasImprimibles({
       let usado = hCab + hDatos + hTabla;
       hFilas.forEach((h, i) => {
         if (usado + h > ALTO_UTIL && act.filas.length > 0) {
+          // Un titulo de seccion no se queda solo al pie: pasa a la hoja siguiente con su linea.
+          const suelto = act.filas.length > 1 && trs[i - 1]?.hasAttribute("data-titulo") ? act.filas.pop() : undefined;
           out.push(act);
-          act = { filas: [], cola: [] };
-          usado = hCab + hTabla;
+          act = { filas: suelto === undefined ? [] : [suelto], cola: [] };
+          usado = hCab + hTabla + (suelto === undefined ? 0 : hFilas[suelto]);
         }
         act.filas.push(i);
         usado += h;
