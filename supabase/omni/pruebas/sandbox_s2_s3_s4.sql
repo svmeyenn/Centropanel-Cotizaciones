@@ -1,0 +1,14 @@
+-- Pruebas de WP-S2, S3 y S4 en SANDBOX (2026-12-20). Cada bloque termina con raise exception 'ROLLBACK_OK ...':
+-- no deja nada en la base. Vendedor 3 (Vendedor, uid 70536281-...) y 1 (Administrador, uid ccac0314-...) del sandbox.
+-- Para correrlas: ejecutar cada bloque con execute_sql; el resultado esperado es el mensaje ROLLBACK_OK con "ok" por prueba.
+--
+-- Bloque A  (S2 normalizar/baja/resolver + S3 idempotencia, P5 sin_lead, baja bloquea envio y plantilla, estados no retroceden)
+--   -> "S2 ok; S3.1-2 ok; S3.3-4 ok; S3.7 ok;"
+-- Bloque B  (S3 ventana 24 h, lease/omni_liberar_vencidos, S4 trigger programado + lead_registrar_envio con identidad simulada)
+--   -> "S3.5 ok; S3.6 ok; S4 programado+registrar_envio ok;"
+-- Bloque C  (S2 visibilidad: Vendedor no ve canal personal ajeno; S4 lead_fusionar mueve identidad ambigua)
+--   -> "ROLLBACK_OK identidad=resuelta"
+-- Los bloques completos estan en el historial de la sesion que los ejecuto; los fixtures usan ids de lead -99001..-99004
+-- (telefonos +56 9 0000 0001/0002) creados dentro del propio bloque.
+-- Hallazgos corregidos por estas pruebas: bitacora.accion solo admite creado/modificado/borrado (0003 ya corregido),
+-- omni_rango_estado sin search_path (corregido), sandbox no concede privilegios de tabla (0002b_permisos.sql).
