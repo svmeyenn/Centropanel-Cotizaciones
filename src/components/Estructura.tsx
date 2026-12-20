@@ -5,6 +5,7 @@ import { ProveedorEstados } from "@/components/ProveedorEstados";
 import { catalogoEstados } from "@/lib/leerCatalogoEstados";
 import RecordatorioDatos from "@/components/RecordatorioDatos";
 import { menuDe } from "@/lib/menu";
+import { bandejaActiva } from "@/lib/omni/flags";
 import { clientesIncompletos } from "@/lib/recordatorio";
 import { requerirVendedor } from "@/lib/sesion";
 import { VERSION } from "@/lib/version";
@@ -29,7 +30,11 @@ export default async function Estructura({
 }) {
   const v = await requerirVendedor();
   const catalogo = await catalogoEstados();
-  const grupos = menuDe(v);
+  // La Bandeja solo aparece con su interruptor encendido.
+  const conBandeja = await bandejaActiva();
+  const grupos = menuDe(v)
+    .map((g) => ({ ...g, opciones: g.opciones.filter((o) => conBandeja || o.href !== "/bandeja") }))
+    .filter((g) => g.opciones.length > 0);
   const config = grupos.find((g) => g.pestanas);
 
   return (

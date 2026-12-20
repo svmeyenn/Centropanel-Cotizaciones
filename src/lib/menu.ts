@@ -62,6 +62,9 @@ export const GRUPOS: Grupo[] = [
       // Los datos de Clientify se cargan por archivo; lo que se corrige aqui no se
       // pierde en la carga siguiente.
       { texto: "Leads", href: "/leads" },
+      // Conversaciones de todos los canales. Solo se muestra con el interruptor
+      // flag.bandeja_web encendido (ver Estructura).
+      { texto: "Bandeja", href: "/bandeja" },
       { texto: "Nueva cotizacion", href: "/cotizaciones/nueva", nivel: "operar" },
       { texto: "Cotizaciones", href: "/cotizaciones" },
       { texto: "Pedidos", href: "/pedidos" },
