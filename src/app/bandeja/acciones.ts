@@ -327,3 +327,14 @@ export async function darDeBaja(d: {
     d.idLead
   );
 }
+
+// Ficha 360 (WP-C5): abre o crea la conversacion de un lead en un canal y devuelve su id.
+export async function iniciarConversacion(idLead: number, idCanal: string): Promise<(Res & { idConversacion?: string })> {
+  const v = await requerirVendedor();
+  if (!v.puede_editar) return { ok: false, mensaje: "Su perfil no permite escribir a los leads." };
+  const sb = await db();
+  const { data, error } = await sb.rpc("omni_iniciar", { p_lead: idLead, p_canal: idCanal });
+  if (error) return { ok: false, mensaje: error.message };
+  refrescar(idLead);
+  return { ok: true, idConversacion: data as string };
+}

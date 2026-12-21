@@ -16,6 +16,7 @@ import type { Plantilla } from "@/lib/mensajes";
 import { leerEspera } from "@/lib/espera";
 import HistorialLead, { type EntradaHistorial } from "@/components/HistorialLead";
 import RegistrosEstado from "@/components/RegistrosEstado";
+import Lead360, { POR_PAGINA_LINEA, type FiltroLinea } from "@/components/omni/Lead360";
 import { BannerSinTarea } from "@/components/AvisoSinTarea";
 import ProyectoCasa, { type DatosCasaGuardados, type Valorizacion } from "@/components/ProyectoCasa";
 import ArchivosLead, { type ArchivoLead } from "@/components/ArchivosLead";
@@ -134,8 +135,17 @@ const ZONAS = { CL: "America/Santiago", PE: "America/Lima" } as const;
 // Letra chica para toda la ficha: es una pantalla de consulta con mucho dato.
 const TITULO = "bg-verde text-white text-[11px] font-semibold px-3 py-0.5 flex justify-between";
 
-export default async function Pagina({ params }: { params: Promise<{ id: string }> }) {
+export default async function Pagina({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ tl?: string; n?: string }>;
+}) {
   const { id } = await params;
+  const { tl, n } = await searchParams;
+  const filtro360: FiltroLinea = tl === "mensajes" || tl === "compromisos" || tl === "cotizaciones" ? tl : "todo";
+  const cantidad360 = Math.min(Math.max(Number(n) || POR_PAGINA_LINEA, POR_PAGINA_LINEA), 500);
   const idContacto = Number(id);
   if (!Number.isInteger(idContacto)) notFound();
 
@@ -530,6 +540,15 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
             </div>
           </section>
         )}
+
+        {/* Ficha 360: solo con el interruptor de la bandeja encendido */}
+        <Lead360
+          idLead={c.id_clientify}
+          puedeEscribir={puedeEscribir}
+          filtro={filtro360}
+          cantidad={cantidad360}
+          base={`/leads/${c.id_clientify}`}
+        />
 
         {/* Conversaciones y compromisos */}
         <section id="conversaciones" className="bg-white border border-gray-200 rounded overflow-hidden scroll-mt-4">

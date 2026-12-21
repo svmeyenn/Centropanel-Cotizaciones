@@ -26,6 +26,7 @@ export default function Bandeja({
   vendedores,
   filasIniciales,
   hayMasInicial,
+  abrirId,
 }: {
   yo: { id: number; nombre: string; cargo: string | null; email: string; telefono: string | null };
   puedeVerTodas: boolean;
@@ -33,6 +34,8 @@ export default function Bandeja({
   vendedores: { id: number; nombre: string }[];
   filasIniciales: FilaBandeja[];
   hayMasInicial: boolean;
+  // Conversacion que se abre al entrar (viene de la ficha del lead: /bandeja?c=<id>).
+  abrirId?: string;
 }) {
   const [vista, setVista] = useState<Vista>("mias");
   const [estado, setEstado] = useState<EstadoConversacion | "">("abierta");
@@ -92,6 +95,11 @@ export default function Bandeja({
     setSel(id); selRef.current = id; setAviso(null); setError(null); setConv(null); setMensajes([]);
     void abrir(id);
   }
+
+  useEffect(() => {
+    if (abrirId) elegir(abrirId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function anteriores() {
     if (!sel || mensajes.length === 0) return;
