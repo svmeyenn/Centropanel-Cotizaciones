@@ -58,7 +58,8 @@ export async function updateSession(request: NextRequest) {
   // La proteccion no es la sesion sino el token (uuid v4) y la funcion
   // cotizacion_publica, que solo devuelve lo que va impreso.
   // /api/meta/ la llaman Meta y la tarea diaria: se protege con firma y clave.
-  const esPublica = ruta.startsWith("/c/") || ruta.startsWith("/api/meta/");
+  // /api/omni/tick la llama el cron de Supabase: se protege con CRON_SECRET (Bearer).
+  const esPublica = ruta.startsWith("/c/") || ruta.startsWith("/api/meta/") || ruta === "/api/omni/tick";
   const esEstatico =
     request.nextUrl.pathname.startsWith("/_next") ||
     request.nextUrl.pathname.includes(".");
