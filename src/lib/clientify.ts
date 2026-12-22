@@ -6,6 +6,8 @@
 // porque esto solo corre en el servidor. La direccion de la API es la de la
 // cuenta de Centro Panel y se puede cambiar con CLIENTIFY_API_URL.
 
+import { normalizarRegion } from "@/lib/regiones";
+
 const BASE = (process.env.CLIENTIFY_API_URL ?? "https://api-plus.clientify.com/api/v1").replace(/\/$/, "");
 
 export const hayClaveClientify = () => Boolean(process.env.CLIENTIFY_API_KEY);
@@ -99,7 +101,7 @@ export function mapearContacto(c: Crudo): ContactoClientify {
     modificado_clientify: texto(c.modified),
     // Clientify guarda una sola "ciudad" por direccion; en Chile es la comuna.
     comuna: dato(direccion?.city),
-    region: dato(direccion?.state) ?? dato(campoLugar?.value),
+    region: normalizarRegion(dato(direccion?.state) ?? dato(campoLugar?.value)),
     direccion: texto(direccion?.street),
     ciudad: dato(direccion?.city),
     pais: dato(direccion?.country),

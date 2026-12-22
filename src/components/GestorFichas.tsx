@@ -26,6 +26,8 @@ import {
   type ResultadoFicha,
 } from "@/app/clientes/acciones-ficha";
 import { nuevasFaltas } from "@/lib/validacion";
+import SelectorRegion from "@/components/SelectorRegion";
+import { etiquetaRegion, regionCorta } from "@/lib/regiones";
 import type { Pais } from "@/types/database";
 
 // Una sola lista para todo tercero.
@@ -59,6 +61,7 @@ const vacia = (pais: number | null, tipo: TipoFicha): DatosFicha => ({
   telefono: "",
   direccion: "",
   comuna: "",
+  region: "",
   ciudad: "",
   con_transferencia: false,
   tipos: [tipo],
@@ -144,6 +147,7 @@ export default function GestorFichas({
       direccion: f.direccion ?? "",
       comuna: f.comuna ?? "",
       ciudad: f.ciudad ?? "",
+      region: f.region ?? "",
       con_transferencia: f.con_transferencia,
       tipos: [...f.tipos],
       id_pais: f.id_pais,
@@ -273,6 +277,7 @@ export default function GestorFichas({
             { titulo: "Direccion", valor: (f) => f.direccion },
             { titulo: "Comuna", valor: (f) => f.comuna },
             { titulo: "Ciudad", valor: (f) => f.ciudad },
+            { titulo: "Región / depto.", valor: (f) => regionCorta(f.region) },
           ]}
           filas={filtradas}
         />
@@ -601,6 +606,16 @@ export default function GestorFichas({
                   disabled={bloqueado}
                   value={form.ciudad}
                   onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
+                />
+              </label>
+              <label className="text-sm">
+                <span className={ROTULO}>{etiquetaRegion(paisDelForm?.id)}</span>
+                <SelectorRegion
+                  className={CAMPO}
+                  disabled={bloqueado}
+                  value={form.region}
+                  idPais={paisDelForm?.id}
+                  onChange={(v) => setForm({ ...form, region: v })}
                 />
               </label>
               {paises.length > 1 && (

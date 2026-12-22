@@ -8,6 +8,7 @@ import { LINEAS, type Linea } from "@/lib/leads";
 import { codigoDeRol, etiquetaDe, ordenados } from "@/lib/catalogoEstados";
 import { useCatalogoEstados } from "@/components/ProveedorEstados";
 import type { Genero } from "@/lib/genero";
+import SelectorRegion from "@/components/SelectorRegion";
 import { fijarEstadoLead, fijarLineaLead, guardarDatosLead } from "@/app/leads/edicion-lead";
 
 export interface DatosFicha {
@@ -44,7 +45,7 @@ export interface DatosFicha {
 // Lo que cambia de nombre segun el mercado del lead: en Chile se habla de
 // comuna y region; en Peru, de distrito, provincia y departamento.
 const ROTULOS_GEO = {
-  CL: { comuna: "Comuna", ciudad: "Ciudad", region: "Region" },
+  CL: { comuna: "Comuna", ciudad: "Ciudad", region: "Región" },
   PE: { comuna: "Distrito", ciudad: "Provincia", region: "Departamento" },
 } as const;
 
@@ -124,7 +125,11 @@ export default function FichaLead({
     id_pais: lead.id_pais,
   });
   const poner = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setForm((f) => ({ ...f, [k]: k === "id_pais" ? Number(e.target.value) : e.target.value }));
+    setForm((f) => ({
+      ...f,
+      [k]: k === "id_pais" ? Number(e.target.value) : e.target.value,
+      ...(k === "id_pais" ? { region: "" } : {}),
+    }));
 
   function abrir() {
     setError("");
@@ -361,7 +366,7 @@ export default function FichaLead({
             </label>
             <label>
               <span className={ROTULO}>{geo.region}</span>
-              <input className={CAMPO} value={form.region} onChange={poner("region")} maxLength={200} />
+              <SelectorRegion className={CAMPO} value={form.region} idPais={form.id_pais} onChange={(v) => setForm((f) => ({ ...f, region: v }))} />
             </label>
             <label>
               <span className={ROTULO}>Pais</span>

@@ -2,6 +2,8 @@
 // leads. Puro y sin acceso a la base: la pantalla lo usa para leer el archivo y la
 // accion del servidor para decidir que se escribe.
 
+import { DEPARTAMENTOS_PE, normalizarRegion, reconocerRegion } from "@/lib/regiones";
+
 export interface LeadImportado {
   id: number;
   nombre: string | null;
@@ -124,12 +126,6 @@ export function normalizaTelefono(bruto: string, esPeru: boolean): string | null
   return t;
 }
 
-const REGIONES_PERU = new Set([
-  "amazonas", "ancash", "apurimac", "arequipa", "ayacucho", "cajamarca", "callao", "cusco", "cuzco",
-  "huancavelica", "huanuco", "ica", "junin", "la libertad", "lambayeque", "lima", "loreto",
-  "madre de dios", "moquegua", "pasco", "piura", "puno", "san martin", "tacna", "tumbes", "ucayali",
-]);
-
 export function leadsDeHoja(filas: unknown[][]): { leads: LeadImportado[]; error?: string } {
   if (!filas || filas.length < 2) return { leads: [], error: "El archivo no trae filas." };
   const cab = filas[0].map(clave);
@@ -179,14 +175,14 @@ export function leadsDeHoja(filas: unknown[][]): { leads: LeadImportado[]; error
       .map((c) => ({ field: c.nombre, value: dato(f[c.i]) }))
       .filter((c): c is { field: string; value: string } => c.value != null);
     const lugar = campos.find((c) => c.field === "Lugar de Construcción")?.value ?? null;
-    const region = dato(celda(f, iProvincia)) ?? lugar;
+    const region = normalizarRegion(dato(celda(f, iProvincia)) ?? lugar);
     const paisTexto = dato(celda(f, iPais));
 
     // Señas de que el lead es de Peru, para completar bien un telefono sin codigo.
     const esPeru =
       /^(pe|peru|perú)$/i.test(paisTexto ?? "") ||
       etiquetas.some((e) => /(^|[^a-z])per[uú]([^a-z]|$)|centropanel\.pe/i.test(e)) ||
-      REGIONES_PERU.has(clave(region ?? ""));
+      (DEPARTAMENTOS_PE as readonly string[]).includes(reconocerRegion(region) ?? "");
 
     const correos = [
       ...iCorreos.map((i) => texto(celda(f, i))),

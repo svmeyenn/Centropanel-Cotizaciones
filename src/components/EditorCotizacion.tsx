@@ -32,6 +32,7 @@ import {
   ROTULO_DESCUENTO_3,
 } from "@/lib/descuentos";
 import SelectorEstado from "@/components/SelectorEstado";
+import DistanciaDespacho from "@/components/DistanciaDespacho";
 import { IconoAsa, moverEn, useArrastrarFilas } from "@/components/ArrastrarFilas";
 
 // Producto tal como lo ve el vendedor: sin costo_unitario, porque el catalogo
@@ -95,6 +96,8 @@ export default function EditorCotizacion(p: Props) {
   // Visualizar de Access dejaba el formulario en solo lectura.
   const [editable, setEditable] = useState(p.modo !== "ver");
   const soloLectura = !editable || !p.puedeEditar;
+  // En documentos ya guardados la distancia se consulta solo si se cambia la direccion.
+  const [dirTocada, setDirTocada] = useState(false);
 
   // --- alta de items ---
   const [prodSel, setProdSel] = useState<string>("");
@@ -375,6 +378,19 @@ export default function EditorCotizacion(p: Props) {
           : { ...it, precio_lista: null, descuento_pct: 0, valor_unitario: lista };
       }),
     }));
+  }
+
+  // Lleva los km de la ruta a la linea de flete, como unidades (solo ida). La
+  // persona lo confirma al pulsar y puede corregirlo despues.
+  function usarKmEnFlete(km: number) {
+    const i = d.items.findIndex((it) => grupoDe(p.grupoPorProducto, it.id_producto) === GRUPO_FLETE);
+    if (i < 0) {
+      setAviso("Agregue primero la linea de Transporte (flete) y vuelva a pulsar.");
+      return;
+    }
+    setUnidEditando(null);
+    setD((x) => ({ ...x, items: x.items.map((it, j) => (j === i ? { ...it, unidades: km } : it)) }));
+    setAviso(`Transporte: ${km} km (solo ida).`);
   }
 
   function guardar() {
@@ -681,17 +697,28 @@ export default function EditorCotizacion(p: Props) {
           className="lg:col-span-4"
           columnas="sm:grid-cols-3"
         >
-          <label className="text-xs sm:col-span-2">
-            <span className="block text-dorado-osc font-semibold mb-0.5">
-              Despachar a
-            </span>
-            <input
-              className={inputCls}
-              disabled={soloLectura}
-              value={d.direccion_despacho}
-              onChange={(e) => set("direccion_despacho", e.target.value)}
+          <div className="text-xs sm:col-span-2">
+            <label className="block">
+              <span className="block text-dorado-osc font-semibold mb-0.5">
+                Despachar a
+              </span>
+              <input
+                className={inputCls}
+                disabled={soloLectura}
+                value={d.direccion_despacho}
+                onChange={(e) => {
+                  setDirTocada(true);
+                  set("direccion_despacho", e.target.value);
+                }}
+              />
+            </label>
+            <DistanciaDespacho
+              direccion={d.direccion_despacho}
+              idPais={idPaisDoc}
+              automatico={p.modo === "crear" || dirTocada}
+              onUsarKm={soloLectura ? undefined : usarKmEnFlete}
             />
-          </label>
+          </div>
           <label className="text-xs">
             <span className="block text-dorado-osc font-semibold mb-0.5">
               Plazo de entrega

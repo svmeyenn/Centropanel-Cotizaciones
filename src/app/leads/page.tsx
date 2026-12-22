@@ -18,6 +18,7 @@ import { createClient } from "@/lib/supabase/server";
 import { LINEAS, puedeCargarLeads, puedeEscribirLeads } from "@/lib/leads";
 import { etiquetaDe, estadosParaFiltros } from "@/lib/catalogoEstados";
 import { catalogoEstados } from "@/lib/leerCatalogoEstados";
+import { regionCorta } from "@/lib/regiones";
 
 export const dynamic = "force-dynamic";
 // La sincronizacion corre dentro de esta pantalla y lee unas 65 paginas de la
@@ -546,7 +547,7 @@ export default async function Pagina({
                     </td>
                     <td className="px-2 py-1">
                       <span className="block truncate" title={c.region ?? ""}>
-                        {c.region}
+                        {regionCorta(c.region)}
                       </span>
                     </td>
                     <td className="px-2 py-1 text-center tabular-nums">{nCot.get(c.id_clientify) || ""}</td>

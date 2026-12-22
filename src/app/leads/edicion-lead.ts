@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requerirVendedor } from "@/lib/sesion";
 import { telefonoValido } from "@/lib/formato";
+import { normalizarRegion, reconocerRegion } from "@/lib/regiones";
 import {
   BUCKET_LEADS,
   EXTENSIONES_PROHIBIDAS,
@@ -105,9 +106,21 @@ export async function guardarDatosLead(idLead: number, d: DatosLead): Promise<Re
   const cambios: Record<string, unknown> = {};
 
   for (const k of CAMPOS_TEXTO) {
-    const nuevo = (d[k] ?? "").trim();
+    let nuevo = (d[k] ?? "").trim();
     if (nuevo.length > (k === "nombre" || k === "apellido" ? 120 : 200))
       return { ok: false, mensaje: `${ROTULOS[k]} es demasiado largo.` };
+    if (k === "region") {
+      // Se compara ya normalizado: guardar otro dato no debe volver manual una
+      // region que solo estaba escrita distinto (y dejaria de seguir a Clientify).
+      const previa = normalizarRegion(actual.region) ?? "";
+      nuevo = normalizarRegion(nuevo) ?? "";
+      if (nuevo === previa) continue;
+      // Un valor fuera de la lista solo se acepta si es el que ya estaba.
+      if (nuevo && !reconocerRegion(nuevo) && nuevo !== (actual.region ?? "").trim())
+        return { ok: false, mensaje: "Elija la region o el departamento de la lista." };
+      cambios[k] = nuevo;
+      continue;
+    }
     if (nuevo !== (actual[k] ?? "")) cambios[k] = nuevo;
   }
 

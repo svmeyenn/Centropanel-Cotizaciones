@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requerirVendedor } from "@/lib/sesion";
 import { telefonoValido } from "@/lib/formato";
 import { puedeEscribirLeads } from "@/lib/leads";
+import { normalizarRegion, reconocerRegion, regionesDePais } from "@/lib/regiones";
 
 // Crear un lead a mano. Queda con la fuente "manual": la sincronizacion con
 // Clientify no lo quita, y cada dato se puede corregir despues desde su ficha.
@@ -53,6 +54,11 @@ export async function crearLead(d: DatosNuevoLead, forzar = false): Promise<Resu
       mensaje: `El telefono "${malo}" necesita el codigo de pais, por ejemplo +56 9 1234 5678 (Chile) o +51 987 654 321 (Peru).`,
     };
 
+  // La region sale de la lista del pais; un valor suelto no se acepta al crear.
+  const region = normalizarRegion(d.region) ?? "";
+  if (region && !(regionesDePais(d.id_pais) as readonly string[]).includes(reconocerRegion(region) ?? ""))
+    return { ok: false, mensaje: "Elija la region o el departamento de la lista." };
+
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("lead_crear", {
     p_datos: {
@@ -65,7 +71,7 @@ export async function crearLead(d: DatosNuevoLead, forzar = false): Promise<Resu
       direccion: d.direccion,
       comuna: d.comuna,
       ciudad: d.ciudad,
-      region: d.region,
+      region,
       origen: d.origen,
       campana: d.campana,
       linea: d.linea,

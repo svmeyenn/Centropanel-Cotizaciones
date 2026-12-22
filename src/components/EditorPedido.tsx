@@ -29,6 +29,7 @@ import CuentaCorrientePedido, {
 import DespachosPedido, { type DespachoVista } from "@/components/DespachosPedido";
 import BuscadorProducto from "@/components/BuscadorProducto";
 import type { ProductoVenta } from "@/components/EditorCotizacion";
+import DistanciaDespacho from "@/components/DistanciaDespacho";
 import FacturaPedido, {
   type FacturaVista,
 } from "@/components/FacturaPedido";
@@ -119,6 +120,7 @@ export default function EditorPedido({
   clienteContacto,
   clienteTelefono,
   clienteCiudad,
+  idPais = null,
   vendedor,
   inicial,
   ejecutivos = [],
@@ -167,6 +169,8 @@ export default function EditorPedido({
   clienteContacto: string | null;
   clienteTelefono: string | null;
   clienteCiudad: string | null;
+  // Mercado del pedido: de ahi salen la bodega de origen y la region del mapa.
+  idPais?: number | null;
   vendedor: string;
   inicial: DatosPedido;
   // Ejecutivos a quienes se puede asignar el pedido.
@@ -230,6 +234,7 @@ export default function EditorPedido({
   const [motivoSinPie, setMotivoSinPie] = useState("");
 
   const soloLectura = !editable || !puedeEditar;
+  const [dirTocada, setDirTocada] = useState(false);
   // Productos, cantidades, precios y descuentos se modifican solo hasta que el pedido genera su necesidad
   // de material (o, en el flujo antiguo, sus solicitudes): desde ahi se compra con esas cantidades.
   const conNecesidad = necesidadesPedido.some((n) => n.estado !== "Anulada") || solicitudes.length > 0;
@@ -586,19 +591,27 @@ export default function EditorPedido({
         </GrupoCabecera>
 
         <GrupoCabecera titulo="ENTREGA" className="lg:col-span-4" columnas="sm:grid-cols-4">
-          <label className="text-xs sm:col-span-2">
-            <span className="block text-dorado-osc font-semibold mb-0.5">
-              Despachar a
-            </span>
-            <input
-              className={input}
-              disabled={soloLectura}
-              value={d.direccion_despacho}
-              onChange={(e) =>
-                setD({ ...d, direccion_despacho: e.target.value })
-              }
+          <div className="text-xs sm:col-span-2">
+            <label className="block">
+              <span className="block text-dorado-osc font-semibold mb-0.5">
+                Despachar a
+              </span>
+              <input
+                className={input}
+                disabled={soloLectura}
+                value={d.direccion_despacho}
+                onChange={(e) => {
+                  setDirTocada(true);
+                  setD({ ...d, direccion_despacho: e.target.value });
+                }}
+              />
+            </label>
+            <DistanciaDespacho
+              direccion={d.direccion_despacho}
+              idPais={idPais}
+              automatico={dirTocada}
             />
-          </label>
+          </div>
           <label className="text-xs">
             <span className="block text-dorado-osc font-semibold mb-0.5">
               Plazo comprometido
