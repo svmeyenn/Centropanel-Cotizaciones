@@ -1,4 +1,4 @@
 // Version vigente en produccion, formato vHHH.SSS-AAAAMMDD: gran hito, subhito
 // y fecha. El subhito sube en uno con cada entrega a produccion; el historial
 // completo esta en VERSIONES.md.
-export const VERSION = "v009.002-20261214";
+export const VERSION = "v009.003-20261222";

@@ -60,6 +60,8 @@ export interface MargenReal {
   costos_neto: number;
   // El adhesivo no se compra por pedido: su costo teorico es el real.
   adhesivo_teorico?: number;
+  // Ordenes de compra del pedido aun sin factura ni egreso que las cubra: cuentan por su valor neto.
+  ordenes_sin_pago?: { neto: number; n: number; detalle?: { oc: string; proveedor: string | null; neto: number }[] };
   // Costo de transporte registrado a mano, sin factura aprobada todavia.
   transporte_sin_factura?: { bruto: number; neto: number; n: number; detalle?: { glosa: string | null; neto: number }[] };
   // Otros gastos del pedido registrados a mano, sin factura aprobada todavia.
@@ -1011,6 +1013,18 @@ export default function EditorPedido({
                 </FilaAbrible>
               ))}
               {(margenReal.adhesivo_teorico ?? 0) > 0 && <Fila label="− Adhesivo (costo teorico)" valor={importe(margenReal.adhesivo_teorico ?? 0, moneda)} />}
+              {(margenReal.ordenes_sin_pago?.n ?? 0) > 0 && (
+                <FilaAbrible
+                  label="− Ordenes de compra (valor de la orden, sin factura ni egreso aprobado)"
+                  valor={importe(margenReal.ordenes_sin_pago?.neto ?? 0, moneda)}
+                  abierto={!!abiertos.ordenes}
+                  onAlternar={() => alternar("ordenes")}
+                >
+                  {(margenReal.ordenes_sin_pago?.detalle ?? []).map((t, k) => (
+                    <FilaDetalle key={k} izq={`${t.oc}${t.proveedor ? ` · ${t.proveedor}` : ""}`} der={importe(t.neto, moneda)} />
+                  ))}
+                </FilaAbrible>
+              )}
               {(margenReal.transporte_sin_factura?.n ?? 0) > 0 && (
                 <FilaAbrible
                   label="− Transporte (valor estimado, sin factura aprobada)"

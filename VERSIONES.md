@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v009.002-20261214**
+Version vigente: **v009.003-20261222**
 
 ## Grandes hitos
 
@@ -32,10 +32,11 @@ Version vigente: **v009.002-20261214**
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
 | 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.095 |
-| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.002 |
+| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.003 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v009.003-20261222 | margen_real_y_carga_meta | 22-12-2026 | El margen real del pedido considera solo las cotizaciones de proveedor, boletas y facturas asignadas al pedido. Carga de leads de Meta: ya no se pierden las filas cuyo dato trae coma, y a los leads que ya existen se les completan los datos que faltan | (este commit) |
 | v009.002-20261214 | titulos_en_cotizacion | 14-12-2026 | Sobre cada linea de la cotizacion se puede escribir un titulo o separador de seccion, que sale en el PDF, en el enlace del cliente y al duplicar. |
 | v009.001-20261213 | leads_meta_automaticos | 13-12-2026 | Abre el hito 009. Los formularios de Meta y los mensajes de Messenger e Instagram entran solos como leads (a nombre de Stephan); una tarea diaria recupera formularios perdidos. Queda por conectar la app de Meta. |
 | v008.095-20261213 | agenda_cuatro_filas | 13-12-2026 | El calendario de la agenda del inicio muestra cuatro semanas a la vista (dos anteriores, esta y la proxima) en vez de dos. |

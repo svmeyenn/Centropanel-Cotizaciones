@@ -261,7 +261,10 @@ export function filasDeArchivoMeta(texto: string): FilaArchivoMeta[] | null {
   if (tabla.length < 2) return null;
   const columnas = tabla[0].map((h) => COLUMNAS[normaliza(h)]);
   if (!columnas.includes("nombre")) return null;
-  return tabla.slice(1).map((celdas) => {
+  return tabla.slice(1).map((leidas) => {
+    // Meta envuelve entre comillas la fila entera cuando un dato trae coma (el
+    // nombre del formulario): llega como una sola celda y hay que leerla otra vez.
+    const celdas = leidas.length === 1 && columnas.length > 1 ? (parsearCsv(leidas[0])[0] ?? leidas) : leidas;
     const f: FilaArchivoMeta = {
       fecha: "", nombre: "", email: "", origen: "", formulario: "", canal: "", etapa: "",
       propietario: "", etiquetas: "", telefono: "", telefono2: "", whatsapp: "",

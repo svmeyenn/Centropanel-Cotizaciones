@@ -40,8 +40,51 @@ export async function cargarLoteMeta(filas: FilaArchivoMeta[]): Promise<{ guarda
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("meta_cargar", { p_filas: filas });
   if (error) return { error: error.message };
+  const fallo = await completarCargados(filas);
   refrescar();
+  if (fallo) return { error: fallo };
   return { guardados: Number(data ?? 0) };
+}
+
+const nueve = (s: string | null | undefined) => (s ?? "").replace(/\D/g, "").slice(-9);
+
+// Cargar una fila es pedir que entre: si la persona ya es lead se le completa lo
+// que le falta (lo que difiere se revisa a mano) y si no, entra como nuevo,
+// aunque antes se hubiera ignorado.
+async function completarCargados(lote: FilaArchivoMeta[]): Promise<string | null> {
+  const claves = new Set<string>();
+  for (const f of lote) {
+    const mail = (f.email ?? "").trim().toLowerCase();
+    if (mail) claves.add(mail);
+    for (const t of [f.telefono, f.telefono2, f.whatsapp]) if (nueve(t).length >= 8) claves.add(nueve(t));
+  }
+  if (claves.size === 0) return null;
+  const delLote = (f: FilaMeta) =>
+    claves.has((f.email ?? "").toLowerCase()) ||
+    [f.telefono, f.telefono2, f.whatsapp].some((t) => nueve(t).length >= 8 && claves.has(nueve(t)));
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("meta_comparar", { p_id: null });
+  if (error) return error.message;
+  let fallos = 0;
+
+  for (const base of ((data ?? []) as FilaMeta[]).filter(delLote)) {
+    if (base.descartado) await supabase.rpc("meta_descartar", { p_id: base.id, p_valor: false });
+    // Se vuelve a leer: otra fila de la misma persona pudo haber escrito antes.
+    const f = await filaDe(base.id);
+    if (!f) continue;
+    if (!f.id_lead) {
+      if (!base.descartado || !f.fecha_meta) continue; // los demas nuevos ya los creo meta_cargar
+      const r = await supabase.rpc("meta_agregar_lead", { p_id: f.id });
+      if (r.error) fallos++;
+    } else if (coincidenciaSegura(f)) {
+      const acciones = comparar(f)
+        .filter((c) => c.estado === "falta" && (c.puedeAgregar || c.campo === "nombre"))
+        .map((c) => ({ campo: c.campo, modo: "agregar" as ModoMeta }));
+      if (acciones.length > 0 && !(await escribir(f, acciones)).ok) fallos++;
+    }
+  }
+  return fallos ? `Se guardaron, pero ${fallos} no se pudieron pasar al lead.` : null;
 }
 
 async function filaDe(id: number): Promise<FilaMeta | null> {
