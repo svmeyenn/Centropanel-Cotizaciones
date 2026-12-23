@@ -164,7 +164,7 @@ export default function NuevoLead({
           <div className="grid gap-3 sm:grid-cols-4">
             {paises.length > 1 ? (
               <div>
-                <label htmlFor="nl-pais" className={ROTULO}>Pais</label>
+                <label htmlFor="nl-pais" className={ROTULO}>Mercado que lo administra</label>
                 <select id="nl-pais" className={CAMPO} value={form.id_pais ?? ""} onChange={poner("id_pais")} required>
                   <option value="">Elegir...</option>
                   {paises.map((p) => (

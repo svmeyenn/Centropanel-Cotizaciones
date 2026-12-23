@@ -107,7 +107,7 @@ const CAMPOS_CAMBIO: Record<string, string> = {
   reingreso: "Reingreso",
   estado: "Estado",
   linea: "Linea",
-  pais: "Pais",
+  pais: "Mercado",
 };
 
 // Un dato corregido a mano se guarda tal como se anoto; las listas (emails,

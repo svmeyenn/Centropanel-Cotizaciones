@@ -2,7 +2,7 @@ import Link from "next/link";
 import Cabecera from "@/components/Cabecera";
 import BarraNavegacion from "@/components/BarraNavegacion";
 import BotonExportarFilas from "@/components/BotonExportarFilas";
-import { BanderaDe } from "@/components/Bandera";
+import { BanderaDe, PaisContacto } from "@/components/Bandera";
 import AsignarPropietarioMasivo from "@/components/AsignarPropietarioMasivo";
 import PildoraLinea from "@/components/PildoraLinea";
 import IconoTrabajoPrevio from "@/components/IconoTrabajoPrevio";
@@ -19,6 +19,7 @@ import { LINEAS, puedeCargarLeads, puedeEscribirLeads } from "@/lib/leads";
 import { etiquetaDe, estadosParaFiltros } from "@/lib/catalogoEstados";
 import { catalogoEstados } from "@/lib/leerCatalogoEstados";
 import { regionCorta } from "@/lib/regiones";
+import { paisDeTelefono } from "@/lib/paisTelefono";
 
 export const dynamic = "force-dynamic";
 // La sincronizacion corre dentro de esta pantalla y lee unas 65 paginas de la
@@ -73,6 +74,7 @@ export default async function Pagina({
     gestion?: string;
     interes?: string;
     campo?: string;
+    pais?: string;
     dias?: string;
     pagina?: string;
   }>;
@@ -84,6 +86,7 @@ export default async function Pagina({
     linea = "",
     gestion = "",
     interes = "",
+    pais = "",
     campo = "",
     dias = "",
     pagina = "1",
@@ -124,7 +127,8 @@ export default async function Pagina({
   // Los leads con estrella (alto interes): se muestran en la lista y, si se pide, es lo unico que se lista.
   const idsInteres = (((await supabase.rpc("leads_alto_interes")).data ?? []) as number[]).map(Number);
   const soloInteres = interes === "1";
-  const filtroActual = { q, estado, dueno, linea, gestion, campo: campoEdad, dias: diasEdad, enEspera, ...(soloInteres ? { soloAltoInteres: idsInteres } : {}) };
+  const extranjeros = pais === "extranjeros";
+  const filtroActual = { q, estado, dueno, linea, extranjeros, gestion, campo: campoEdad, dias: diasEdad, enEspera, ...(soloInteres ? { soloAltoInteres: idsInteres } : {}) };
   consulta = aplicarFiltrosLeads(consulta, filtroActual, estadosParaFiltros(cat));
 
   const [{ data: filas, count }, { data: filtrosData }, { data: posibles }, { data: ultima }] = await Promise.all([
@@ -177,6 +181,7 @@ export default async function Pagina({
     if (estado) s.set("estado", estado);
     if (dueno) s.set("dueno", dueno);
     if (linea) s.set("linea", linea);
+    if (extranjeros) s.set("pais", "extranjeros");
     if (gestion) s.set("gestion", gestion);
     if (soloInteres) s.set("interes", "1");
     if (diasEdad > 0) {
@@ -321,6 +326,15 @@ export default async function Pagina({
             </select>
           </div>
           <div>
+            <label htmlFor="pais" className="block font-semibold text-dorado-osc mb-0.5">
+              Pais
+            </label>
+            <select id="pais" name="pais" defaultValue={extranjeros ? "extranjeros" : ""} className="border border-gray-300 rounded px-2 py-1">
+              <option value="">Todos</option>
+              <option value="extranjeros">Extranjeros</option>
+            </select>
+          </div>
+          <div>
             <label htmlFor="interes" className="block font-semibold text-dorado-osc mb-0.5">
               Interes
             </label>
@@ -366,7 +380,7 @@ export default async function Pagina({
               <input type="hidden" name="gestion" value={gestion} />
               {GESTIONES[gestion]}
               <Link
-                href={`/leads?${new URLSearchParams({ ...(busqueda ? { q: busqueda } : {}), ...(estado ? { estado } : {}), ...(dueno ? { dueno } : {}), ...(linea ? { linea } : {}) })}`}
+                href={`/leads?${new URLSearchParams({ ...(busqueda ? { q: busqueda } : {}), ...(estado ? { estado } : {}), ...(dueno ? { dueno } : {}), ...(linea ? { linea } : {}), ...(extranjeros ? { pais } : {}) })}`}
                 className="text-gray-500 hover:text-red-700 font-bold"
                 aria-label="Quitar este filtro"
               >
@@ -375,7 +389,7 @@ export default async function Pagina({
             </span>
           )}
           <button className="bg-verde text-white font-semibold px-3 py-1 rounded">Filtrar</button>
-          {(busqueda || estado || dueno || linea || gestion || soloInteres || diasEdad > 0) && (
+          {(busqueda || estado || dueno || linea || extranjeros || gestion || soloInteres || diasEdad > 0) && (
             <Link href="/leads" className="text-verde underline py-1">
               Quitar filtros
             </Link>
@@ -389,6 +403,7 @@ export default async function Pagina({
                 "Id",
                 "Nombre",
                 "Telefono",
+                "Pais",
                 "Email",
                 "Campana",
                 "Cotizaciones",
@@ -407,6 +422,7 @@ export default async function Pagina({
                 c.id_clientify,
                 c.nombre_completo,
                 c.telefono,
+                paisDeTelefono(c.telefono, c.id_pais)?.nombre ?? "",
                 c.email,
                 c.campana,
                 nCot.get(c.id_clientify) ?? "",
@@ -444,13 +460,14 @@ export default async function Pagina({
             el lado en vez de partir el texto; un dato fuera de lo normal se corta con
             "..." y se lee completo al dejar el cursor encima. */}
         <div className="bg-white border border-gray-200 rounded overflow-x-auto">
-          <table className="w-full min-w-[1680px] table-fixed text-[11px] whitespace-nowrap">
+          <table className="w-full min-w-[1790px] table-fixed text-[11px] whitespace-nowrap">
             <colgroup>
               {puedeAsignar && <col className="w-[32px]" />}
               <col className="w-[72px]" />
               <col className="w-[84px]" />
               <col className="w-[280px]" />
               <col className="w-[130px]" />
+              <col className="w-[110px]" />
               <col className="w-[236px]" />
               <col className="w-[150px]" />
               <col className="w-[120px]" />
@@ -471,6 +488,7 @@ export default async function Pagina({
                 <th className="text-left px-2 py-1.5 truncate">Creado</th>
                 <th className="text-left px-2 py-1.5 truncate">Nombre</th>
                 <th className="text-left px-2 py-1.5 truncate">Telefono</th>
+                <th className="text-left px-2 py-1.5 truncate">Pais</th>
                 <th className="text-left px-2 py-1.5 truncate">Email</th>
                 <th className="text-left px-2 py-1.5 truncate">Propietario</th>
                 <th className="text-left px-2 py-1.5 truncate">Estado</th>
@@ -490,12 +508,12 @@ export default async function Pagina({
                   Pedidos
                 </th>
               </tr>
-              <BarraScrollTabla columnas={puedeAsignar ? 13 : 12} />
+              <BarraScrollTabla columnas={puedeAsignar ? 14 : 13} />
             </thead>
             <tbody>
               {contactos.length === 0 ? (
                 <tr>
-                  <td colSpan={13} className="px-3 py-8 text-center text-gray-500">
+                  <td colSpan={14} className="px-3 py-8 text-center text-gray-500">
                     {totalMercado === 0
                       ? "Todavia no hay leads. Importe el archivo de leads."
                       : "Ningun contacto coincide con la busqueda."}
@@ -531,6 +549,7 @@ export default async function Pagina({
                       </div>
                     </td>
                     <td className="px-2 py-1 truncate" title={c.telefono ?? ""}>{c.telefono}</td>
+                    <td className="px-2 py-1 truncate"><PaisContacto telefono={c.telefono} idPais={c.id_pais} /></td>
                     <td className="px-2 py-1">
                       <span className="block truncate" title={c.email ?? ""}>
                         {c.email}
