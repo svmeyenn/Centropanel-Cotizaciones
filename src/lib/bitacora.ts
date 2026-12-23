@@ -75,6 +75,7 @@ const ETIQUETAS: Record<string, string> = {
   direccion: "Direccion",
   comuna: "Comuna",
   ciudad: "Ciudad",
+  region: "Region / departamento",
   con_transferencia: "Datos de transferencia",
   activo: "Vigente",
   activa: "Vigente",

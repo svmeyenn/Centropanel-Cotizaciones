@@ -45,7 +45,7 @@ export default async function Pagina({
     supabase
       .from("entidades")
       .select(
-        "id_entidad, id_pais, razon_social, nombre_referencia, rut, contacto, email, telefono, direccion, comuna, ciudad, con_transferencia, activo"
+        "id_entidad, id_pais, razon_social, nombre_referencia, rut, contacto, email, telefono, direccion, comuna, ciudad, region, con_transferencia, activo"
       ),
     idPaisActivo
   ).order("razon_social");

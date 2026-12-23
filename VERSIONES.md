@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v009.004-20261223**
+Version vigente: **v009.005-20261223**
 
 ## Grandes hitos
 
@@ -32,11 +32,12 @@ Version vigente: **v009.004-20261223**
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
 | 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.095 |
-| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.004 |
+| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.005 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
-| v009.004-20261223 | editar_solicitud_y_varias_oc | 23-12-2026 | Las cantidades de una solicitud de cotizacion se pueden editar; una solicitud adjudicada se puede repartir en varias ordenes de compra; la necesidad, la solicitud y el pedido muestran requerido, en solicitud, en orden de compra y lo que falta | (este commit) |
+| v009.005-20261223 | editar_solicitud_y_varias_oc | 23-12-2026 | Las cantidades de una solicitud de cotizacion se pueden editar; una solicitud adjudicada se puede repartir en varias ordenes de compra; la necesidad, la solicitud y el pedido muestran requerido, en solicitud, en orden de compra y lo que falta | (este commit) |
+| v009.004-20261222 | regiones_y_distancia | 22-12-2026 | La region (Chile) o el departamento (Peru) se elige de un menu en leads y en las fichas de clientes y proveedores; los valores antiguos se unificaron. Bajo "Despachar a" de cotizaciones y pedidos se muestra la distancia por ruta desde la bodega (Google Maps; necesita la clave GOOGLE_MAPS_API_KEY). | |
 | v009.003-20261222 | margen_real_y_carga_meta | 22-12-2026 | El margen real del pedido considera solo las cotizaciones de proveedor, boletas y facturas asignadas al pedido. Carga de leads de Meta: ya no se pierden las filas cuyo dato trae coma, y a los leads que ya existen se les completan los datos que faltan | (este commit) |
 | v009.002-20261214 | titulos_en_cotizacion | 14-12-2026 | Sobre cada linea de la cotizacion se puede escribir un titulo o separador de seccion, que sale en el PDF, en el enlace del cliente y al duplicar. |
 | v009.001-20261213 | leads_meta_automaticos | 13-12-2026 | Abre el hito 009. Los formularios de Meta y los mensajes de Messenger e Instagram entran solos como leads (a nombre de Stephan); una tarea diaria recupera formularios perdidos. Queda por conectar la app de Meta. |

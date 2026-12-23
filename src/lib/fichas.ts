@@ -46,6 +46,7 @@ export interface Ficha {
   direccion: string | null;
   comuna: string | null;
   ciudad: string | null;
+  region: string | null;
   con_transferencia: boolean;
   activo: boolean;
   tipos: TipoFicha[];
@@ -61,6 +62,7 @@ export interface DatosFicha {
   direccion: string;
   comuna: string;
   ciudad: string;
+  region: string;
   con_transferencia: boolean;
   tipos: TipoFicha[];
   id_pais?: number | null;

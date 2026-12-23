@@ -9,6 +9,7 @@ import {
   type DatosFicha,
   type TipoFicha,
 } from "@/lib/fichas";
+import { normalizarRegion } from "@/lib/regiones";
 import { buscarParecidos, type Parecido } from "@/lib/finanzas/parecidos";
 import { nuevasFaltas } from "@/lib/validacion";
 
@@ -58,6 +59,7 @@ function limpiar(d: DatosFicha) {
     direccion: d.direccion.trim() || null,
     comuna: d.comuna.trim() || null,
     ciudad: d.ciudad.trim() || null,
+    region: normalizarRegion(d.region),
     con_transferencia: d.con_transferencia,
   };
 }
@@ -124,6 +126,7 @@ export async function guardarFicha(
           direccion: s(e.direccion),
           comuna: s(e.comuna),
           ciudad: s(e.ciudad),
+          region: "",
           con_transferencia: p.veFinanzas ? Boolean(e.con_transferencia) : false,
           tipos: p.veFinanzas ? ((t ?? []).map((x) => x.tipo) as TipoFicha[]) : ["cliente"],
         },

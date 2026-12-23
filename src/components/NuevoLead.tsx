@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LINEAS } from "@/lib/leads";
+import SelectorRegion from "@/components/SelectorRegion";
 import { crearLead, type DatosNuevoLead, type ResultadoAlta } from "@/app/leads/alta";
 
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
@@ -11,7 +12,7 @@ const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase tracki
 
 // En Chile se habla de comuna y region; en Peru, de distrito, provincia y departamento.
 const GEO = {
-  CL: { comuna: "Comuna", ciudad: "Ciudad", region: "Region" },
+  CL: { comuna: "Comuna", ciudad: "Ciudad", region: "Región" },
   PE: { comuna: "Distrito", ciudad: "Provincia", region: "Departamento" },
 } as const;
 
@@ -61,7 +62,12 @@ export default function NuevoLead({
     (k: keyof DatosNuevoLead) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       setDuplicados([]);
-      setForm((f) => ({ ...f, [k]: k === "id_pais" ? (e.target.value ? Number(e.target.value) : null) : e.target.value }));
+      setForm((f) => ({
+        ...f,
+        [k]: k === "id_pais" ? (e.target.value ? Number(e.target.value) : null) : e.target.value,
+        // Cambiar de pais cambia la lista: la region elegida ya no corresponde.
+        ...(k === "id_pais" ? { region: "" } : {}),
+      }));
     };
 
   const codigoPais = (paises.find((p) => p.id === form.id_pais)?.codigo === "PE" ? "PE" : "CL") as "CL" | "PE";
@@ -177,7 +183,7 @@ export default function NuevoLead({
             </div>
             <div>
               <label htmlFor="nl-region" className={ROTULO}>{geo.region}</label>
-              <input id="nl-region" className={CAMPO} value={form.region} onChange={poner("region")} maxLength={200} />
+              <SelectorRegion id="nl-region" className={CAMPO} value={form.region} idPais={form.id_pais} onChange={(v) => setForm((f) => ({ ...f, region: v }))} />
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="nl-dir" className={ROTULO}>Direccion</label>

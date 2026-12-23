@@ -403,6 +403,7 @@ export default async function Pagina({
         clienteContacto={cli?.contacto ?? null}
         clienteTelefono={cli?.telefono ?? null}
         clienteCiudad={cli?.ciudad ?? null}
+        idPais={ped.id_pais == null ? null : Number(ped.id_pais)}
         vendedor={ven?.nombre ?? ""}
         idMedioPago={ped.id_medio_pago == null ? null : Number(ped.id_medio_pago)}
         mediosPago={(mediosLista ?? []).map((x) => ({ id: Number(x.id), nombre: x.nombre as string }))}
