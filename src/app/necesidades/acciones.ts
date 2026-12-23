@@ -230,6 +230,22 @@ export async function abrirSolicitud(idNm: number, idSc: number, grupos: (number
   return llamar((s) => s.rpc("sc_abrir", { p_sc: idSc, p_grupos: grupos }), idNm);
 }
 
+export async function editarCantidadesSolicitud(idNm: number, idSc: number, items: { id_item: number; cantidad: number }[]) {
+  const r = await llamar((s) => s.rpc("sc_editar_cantidades", { p_sc: idSc, p_items: items }), idNm);
+  if (r.ok) revalidatePath(`/necesidades/${idNm}`, "layout");
+  return r;
+}
+
+// Deja cantidades pendientes en una solicitud hermana, con la misma cotizacion, para generar otra orden de compra.
+export async function dividirSolicitud(idNm: number, idSc: number, pendientes: { id_item: number; cantidad: number }[]) {
+  const r = await llamar((s) => s.rpc("sc_dividir", { p_sc: idSc, p_items: pendientes }), idNm);
+  if (r.ok) {
+    revalidatePath(`/necesidades/${idNm}`, "layout");
+    revalidatePath("/compras", "layout");
+  }
+  return r;
+}
+
 export async function adjudicarSolicitud(idNm: number, idSc: number, idParticipante: number) {
   return llamar((s) => s.rpc("sc_adjudicar", { p_sc: idSc, p_part: idParticipante }), idNm);
 }

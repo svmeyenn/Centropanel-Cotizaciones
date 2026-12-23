@@ -8,6 +8,7 @@ import EditorPedido, {
   type SolicitudVista,
 } from "@/components/EditorPedido";
 import type { FacturaVista } from "@/components/FacturaPedido";
+import CoberturaPedido from "@/components/CoberturaPedido";
 import BarraNavegacion from "@/components/BarraNavegacion";
 import type { FichaCliente } from "@/components/VentanaCliente";
 import Link from "next/link";
@@ -117,6 +118,8 @@ export default async function Pagina({
     ]);
 
   if (!ped) notFound();
+
+  const { data: nmPedido } = await supabase.from("necesidades_material").select("id").eq("id_pedido", id).neq("estado", "Anulada").limit(1).maybeSingle();
 
   // El proyecto del pedido se muestra aunque este inactivo: desactivar un proyecto no desvincula sus pedidos,
   // y la lista de arriba solo trae los activos (los que se pueden elegir).
@@ -386,6 +389,7 @@ export default async function Pagina({
             }))}
           />
         )}
+        {nmPedido && <CoberturaPedido idNm={Number(nmPedido.id)} />}
       </div>
       <EditorPedido
         id={id}

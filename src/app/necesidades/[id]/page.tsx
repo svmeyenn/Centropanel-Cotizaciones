@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Cabecera from "@/components/Cabecera";
 import BarraNavegacion from "@/components/BarraNavegacion";
+import CoberturaPedido from "@/components/CoberturaPedido";
 import FichaNecesidad, { type Detalle } from "@/components/FichaNecesidad";
 import { requerirVendedor, tienePerfilAdmin } from "@/lib/sesion";
 import { createClient } from "@/lib/supabase/server";
@@ -59,6 +60,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
       <Cabecera proceso={{ tipo: "compras", etapa: "necesidad", enlaces: { necesidad: { ref: detalle.nm.folio }, solicitud: (detalle.solicitudes ?? []).find((s) => s.estado !== "Abierta" && s.estado !== "Anulada") ? { href: `/necesidades/${detalle.nm.id}/solicitud/${(detalle.solicitudes ?? []).find((s) => s.estado !== "Abierta" && s.estado !== "Anulada")!.id}`, ref: (detalle.solicitudes ?? []).find((s) => s.estado !== "Abierta" && s.estado !== "Anulada")!.folio } : undefined } }} titulo={[detalle.nm.folio, etiquetaProyecto(detalle.nm.proyecto, (detalle.nm as { proyecto_cliente?: string | null }).proyecto_cliente)].filter(Boolean).join(" · ")} subtitulo="Necesidad de material" />
       <div className="max-w-[120rem] mx-auto p-6 space-y-4">
         <BarraNavegacion volverA="/necesidades" />
+        <CoberturaPedido idNm={id} />
         <FichaNecesidad
           detalle={detalle}
           esAdmin={tienePerfilAdmin(v)}
