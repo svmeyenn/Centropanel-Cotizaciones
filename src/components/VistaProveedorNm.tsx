@@ -4,6 +4,7 @@ import Cabecera from "@/components/Cabecera";
 import BarraNavegacion from "@/components/BarraNavegacion";
 import EnvioDocumento from "@/components/EnvioDocumento";
 import BotonReversar from "@/components/BotonReversar";
+import EditarSolicitud from "@/components/EditarSolicitud";
 import AgregarProductoSolicitud from "@/components/AgregarProductoSolicitud";
 import { reversarEnvioSolicitud } from "@/app/necesidades/acciones";
 import { requerirVendedor } from "@/lib/sesion";
@@ -41,7 +42,8 @@ type Det = {
   precios: { p: number; i: number; v: number }[];
   maestra: { p: number; i: number; c: number; m: string | null }[];
   excluidos?: { p: number; i: number }[];
-  solicitudes: { id: number; folio: string; estado: string; fecha_entrega: string | null; direccion_destino: string | null; id_padre: number | null; id_participante: number | null; id_oc: number | null; num_oc: string | null }[];
+  cantidades?: { p: number; i: number; q: number }[];
+  solicitudes: { id: number; folio: string; estado: string; fecha_entrega: string | null; direccion_destino: string | null; id_padre: number | null; id_participante: number | null; id_oc: number | null; num_oc: string | null; notas?: string | null }[];
 };
 
 const ESTADOS_OC_ENVIABLES = ["Aprobada", "Enviada", "Recibida parcial", "Recibida", "Facturada", "Pagada"];
@@ -71,6 +73,8 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
   };
   const valorDe = (id: number) => precio.get(id) ?? deMaestra(id);
   const excluidos = new Set((det.excluidos ?? []).filter((x) => x.p === idPart).map((x) => x.i));
+  const propias = new Map((det.cantidades ?? []).filter((x) => x.p === idPart).map((x) => [x.i, Number(x.q)]));
+  const cant = (i: Det["items"][number]) => propias.get(i.id) ?? Number(i.cantidad);
   const solicitudes = det.solicitudes.filter((s) => s.estado !== "Abierta" && s.estado !== "Anulada");
   const idsOc = solicitudes.filter((s) => s.id_participante === idPart && s.id_oc).map((s) => s.id_oc as number);
 
@@ -160,7 +164,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
         {visibles.map((s) => {
           const items = det.items.filter((i) => i.id_sc === s.id && enSolicitud(i));
           const suyo = s.id_participante === idPart;
-          const sub = items.reduce((a, i) => a + (valorDe(i.id) != null ? subtotalLinea(Number(i.cantidad), valorDe(i.id)!, moneda) : 0), 0);
+          const sub = items.reduce((a, i) => a + (valorDe(i.id) != null ? subtotalLinea(cant(i), valorDe(i.id)!, moneda) : 0), 0);
           const fac = totalesFactura(sub, { tipo: "pct", valor: Number(prov.descuento_pct ?? 0) }, Number(det.nm.iva_pct ?? 0), moneda);
           const sinPrecio = items.filter((i) => valorDe(i.id) == null).length;
           const estimadas = items.filter((i) => !precio.has(i.id) && valorDe(i.id) != null).length;
@@ -181,6 +185,17 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                 <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${COLOR_NM[s.estado] ?? "bg-gray-100 text-gray-700"}`}>{s.estado}</span>
                 {s.estado === "Adjudicada" && <span>{suyo ? "Adjudicada a este proveedor" : "Adjudicada a otro proveedor"}</span>}
                 <span className="ml-auto flex flex-wrap items-center gap-1.5">
+                  {comprador && !s.id_oc && prov.estado !== "Declino" && det.nm.estado !== "Cerrada" && det.nm.estado !== "Anulada" && !(envios ?? []).some((e) => e.tipo === "SC" && Number(e.id_sc) === s.id && !e.reversado_en && !e.anulado_en) && (
+                    <EditarSolicitud
+                      idNm={idNm}
+                      idPais={det.nm.id_pais}
+                      sc={s}
+                      items={items.map((i) => ({ id: i.id, descripcion: i.descripcion, unidad: i.unidad, cantidad: cant(i) }))}
+                      invitados={[]}
+                      proveedor={{ id: idPart, nombre: prov.nombre }}
+                      className="bg-dorado text-negro text-[11px] font-semibold px-2 py-0.5 rounded"
+                    />
+                  )}
                   <a href={pdf} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
                     PDF de la solicitud
                   </a>
@@ -228,13 +243,13 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                         <tr key={i.id} className="border-t border-gray-100">
                           <td className="px-3 py-1.5">{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
                           <td className="px-3 py-1.5">{i.unidad}</td>
-                          <td className="px-3 py-1.5 text-right">{fmtUnid(i.cantidad)}</td>
+                          <td className="px-3 py-1.5 text-right">{fmtUnid(cant(i))}</td>
                           <td className="px-3 py-1.5 text-right">
                             {valor != null ? dinero(valor, moneda) : <span className="text-gray-500">sin precio</span>}
                             {pr == null && valor != null && <span className="block text-[11px] text-gray-500">segun maestra</span>}
                             {(pr != null || valor == null) && (maestraProv.get(i.id) ?? 0) > 0 && <span className="block text-[11px] text-gray-500">maestra: {dinero(maestraProv.get(i.id) ?? 0, monedaMaestra.get(i.id) ?? moneda)}</span>}
                           </td>
-                          <td className="px-3 py-1.5 text-right tabular-nums">{valor != null ? dinero(subtotalLinea(Number(i.cantidad), valor, moneda), moneda) : ""}</td>
+                          <td className="px-3 py-1.5 text-right tabular-nums">{valor != null ? dinero(subtotalLinea(cant(i), valor, moneda), moneda) : ""}</td>
                         </tr>
                       );
                     })}

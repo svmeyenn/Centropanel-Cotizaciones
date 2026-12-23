@@ -51,6 +51,7 @@ export async function leerSolicitudDoc(idNm: number, idSc: number, idPart: numbe
     proveedores: ProveedorNm[];
     solicitudes: { id: number; folio: string; estado: string; fecha_entrega: string | null; direccion_destino: string | null; notas: string | null }[];
     maestra: { p: number; i: number; c: number; m: string | null }[];
+    cantidades?: { p: number; i: number; q: number }[];
   };
   const sc = det.solicitudes.find((x) => x.id === idSc);
   // idPart = 0: el PDF sin destinatario, para quien quiere verlo o mandarlo por su cuenta.
@@ -63,6 +64,8 @@ export async function leerSolicitudDoc(idNm: number, idSc: number, idPart: numbe
   // Sin destinatario no hay maestra que consultar: sale la lista sin valorizar.
   const costos = new Map((det.maestra ?? []).filter((x) => x.p === idPart).map((x) => [x.i, { c: Number(x.c), m: x.m }]));
   const items = det.items.filter((i) => i.id_sc === idSc && (idPart === 0 || costos.has(i.id)));
+  // Las cantidades propias de este proveedor, si se le cambiaron.
+  const propias = new Map((det.cantidades ?? []).filter((x) => x.p === idPart).map((x) => [x.i, Number(x.q)]));
   const moneda = [...costos.values()].find((x) => x.m)?.m ?? monedaDelPais(Number(det.nm.id_pais));
   // El numero propio de esta solicitud para este proveedor; sin destinatario, el de la solicitud.
   const numero = (await numerosSolicitud([{ idSc, idPart }], true)).get(`${idSc}:${idPart}`) ?? sc.folio;
@@ -82,7 +85,7 @@ export async function leerSolicitudDoc(idNm: number, idSc: number, idPart: numbe
       impuesto: { nombre: impuestoDelPais(Number(det.nm.id_pais)), pct: Number(det.nm.iva_pct ?? 0) },
       moneda,
       valorizada: idPart > 0,
-      items: items.map((i) => ({ sku: i.sku, descripcion: i.descripcion, unidad: i.unidad, cantidad: Number(i.cantidad), nota: i.nota, precio: idPart > 0 && (costos.get(i.id)?.c ?? 0) > 0 ? costos.get(i.id)!.c : null })),
+      items: items.map((i) => ({ sku: i.sku, descripcion: i.descripcion, unidad: i.unidad, cantidad: propias.get(i.id) ?? Number(i.cantidad), nota: i.nota, precio: idPart > 0 && (costos.get(i.id)?.c ?? 0) > 0 ? costos.get(i.id)!.c : null })),
       emisor: await emisor(),
     },
     p,

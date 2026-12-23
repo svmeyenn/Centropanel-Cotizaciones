@@ -73,6 +73,8 @@ export type Detalle = {
   maestra: { p: number; i: number; c: number; m: string | null }[];
   // Items que se sacaron a mano de la solicitud de un proveedor.
   excluidos?: { p: number; i: number }[];
+  // Cantidades propias de un proveedor, distintas de las de la necesidad.
+  cantidades?: { p: number; i: number; q: number }[];
   solicitudes: Sol[];
 };
 type Item = {
@@ -189,12 +191,14 @@ export default function FichaNecesidad({
     });
   }
 
+  const propias = useMemo(() => new Map((detalle.cantidades ?? []).map((x) => [`${x.p}:${x.i}`, Number(x.q)])), [detalle.cantidades]);
+
   const total = (s: Sol, idPart: number): number | null => {
     let t = 0;
     for (const id of s.items) {
       const p = precio.get(`${idPart}:${id}`);
       if (p == null) return null;
-      t += p * Number(itemPor.get(id)?.cantidad ?? 0);
+      t += p * (propias.get(`${idPart}:${id}`) ?? Number(itemPor.get(id)?.cantidad ?? 0));
     }
     if (s.items.length === 0) return null;
     return t + Number(provPor.get(idPart)?.cargo_monto ?? 0);
@@ -451,6 +455,7 @@ export default function FichaNecesidad({
           items={items.filter((i) => solicitudes.find((s) => s.id === i.id_sc)?.estado !== "Adjudicada")}
           proveedores={cotizaron}
           precio={precio}
+          propias={propias}
           moneda={moneda}
           pendiente={pendiente}
           ejecutar={ejecutar}
@@ -471,6 +476,7 @@ export default function FichaNecesidad({
           precio={precio}
           maestra={maestra}
           excluidos={excluidos}
+          propias={propias}
           total={total}
           moneda={moneda}
           ivaPct={Number(nm.iva_pct ?? 0)}
@@ -545,7 +551,7 @@ export default function FichaNecesidad({
       {cotizando && (
         <VentanaCotizacion
           prov={cotizando}
-          items={items}
+          items={items.map((i) => ({ ...i, cantidad: propias.get(`${cotizando.id}:${i.id}`) ?? i.cantidad }))}
           precio={precio}
           maestra={maestra}
           idNm={nm.id}
@@ -585,6 +591,7 @@ function CuadroComparativo({
   items,
   proveedores,
   precio,
+  propias,
   moneda,
   pendiente,
   ejecutar,
@@ -593,6 +600,7 @@ function CuadroComparativo({
   items: Item[];
   proveedores: Prov[];
   precio: Map<string, number>;
+  propias: Map<string, number>;
   moneda: string;
   pendiente: boolean;
   ejecutar: (f: () => Promise<Resultado>, mensajeOk?: string, alTerminar?: () => void) => void;
@@ -617,7 +625,7 @@ function CuadroComparativo({
     return part == null ? [] : [{ id_item: i.id, id_part: part }];
   });
   const totalDe = (idPart: number) =>
-    cotizados.reduce((t, i) => (eleccion(i.id) === idPart ? t + (precio.get(`${idPart}:${i.id}`) ?? 0) * Number(i.cantidad) : t), 0) +
+    cotizados.reduce((t, i) => (eleccion(i.id) === idPart ? t + (precio.get(`${idPart}:${i.id}`) ?? 0) * (propias.get(`${idPart}:${i.id}`) ?? Number(i.cantidad)) : t), 0) +
     (cotizados.some((i) => eleccion(i.id) === idPart) ? Number(proveedores.find((p) => p.id === idPart)?.cargo_monto ?? 0) : 0);
   const ordenes = new Set(asignaciones.map((a) => a.id_part)).size;
 
@@ -698,7 +706,7 @@ function CuadroComparativo({
 }
 
 function TarjetaSolicitud({
-  editableEntera, s, destinoNm, items, proveedores: todosLosProveedores, precio, maestra, excluidos, total, moneda, ivaPct, impuesto, comprador, esAdmin, idPais, pendiente, ejecutar, idNm, adjudicada, alAbrir, hayCotizaciones,
+  editableEntera, s, destinoNm, items, proveedores: todosLosProveedores, precio, maestra, excluidos, propias, total, moneda, ivaPct, impuesto, comprador, esAdmin, idPais, pendiente, ejecutar, idNm, adjudicada, alAbrir, hayCotizaciones,
 }: {
   editableEntera: boolean;
   s: Sol;
@@ -708,6 +716,7 @@ function TarjetaSolicitud({
   precio: Map<string, number>;
   maestra: Map<string, number>;
   excluidos: Set<string>;
+  propias: Map<string, number>;
   total: (s: Sol, idPart: number) => number | null;
   moneda: string;
   ivaPct: number;
@@ -891,6 +900,7 @@ function TarjetaSolicitud({
                     return (
                       <td key={p.id} className={`px-3 py-1.5 text-right tabular-nums ${esMejor ? "bg-emerald-50 text-emerald-800 font-semibold" : ""}`}>
                         {v != null ? dinero(v, moneda) : maestra.has(`${p.id}:${i.id}`) ? <span className="text-gray-500">sin precio</span> : excluidos.has(`${p.id}:${i.id}`) ? <span className="text-gray-500 italic" title="Se saco de su solicitud">excluido</span> : <span className="text-gray-300 italic" title="No lo tiene asignado en su maestra">no lo vende</span>}
+                        {propias.has(`${p.id}:${i.id}`) && <span className="block text-[11px] font-normal text-amber-700">cotiza {propias.get(`${p.id}:${i.id}`)!.toLocaleString("es-CL")}</span>}
                       </td>
                     );
                   })}
