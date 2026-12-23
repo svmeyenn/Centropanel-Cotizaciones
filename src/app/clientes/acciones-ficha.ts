@@ -129,6 +129,7 @@ export async function guardarFicha(
           region: "",
           con_transferencia: p.veFinanzas ? Boolean(e.con_transferencia) : false,
           tipos: p.veFinanzas ? ((t ?? []).map((x) => x.tipo) as TipoFicha[]) : ["cliente"],
+          rubros: [],
         },
         (c ?? []) as CuentaBancaria[]
       );
@@ -214,6 +215,32 @@ export async function guardarFicha(
       .from("entidad_tipos")
       .insert(nuevas.map((tipo) => ({ id_entidad: idFicha!, tipo })));
     if (error) return { error: error.message };
+  }
+
+  // El tipo de cliente solo se toca si la ficha es de un cliente.
+  if (tipos.includes("cliente")) {
+    const { data: rubroActual, error: errLeer } = await supabase
+      .from("entidad_tipos_cliente")
+      .select("id_tipo_cliente")
+      .eq("id_entidad", idFicha!);
+    if (errLeer) return { error: errLeer.message };
+    const tenia = (rubroActual ?? []).map((r) => Number(r.id_tipo_cliente));
+    const quitar = tenia.filter((r) => !datos.rubros.includes(r));
+    if (quitar.length > 0) {
+      const { error } = await supabase
+        .from("entidad_tipos_cliente")
+        .delete()
+        .eq("id_entidad", idFicha!)
+        .in("id_tipo_cliente", quitar);
+      if (error) return { error: error.message };
+    }
+    const agregar = datos.rubros.filter((r) => !tenia.includes(r));
+    if (agregar.length > 0) {
+      const { error } = await supabase
+        .from("entidad_tipos_cliente")
+        .insert(agregar.map((r) => ({ id_entidad: idFicha!, id_tipo_cliente: r })));
+      if (error) return { error: error.message };
+    }
   }
 
   if (p.veFinanzas) {

@@ -11,12 +11,10 @@ import { QuitarVinculo, VincularLeadACotizacion } from "@/components/VincularLea
 // pregunte donde esta el enlace.
 export default async function LeadDeCotizacion({
   leads,
-  omitidos,
   idCotizacion,
   puedeVincular = false,
 }: {
   leads: Lead[];
-  omitidos: number;
   idCotizacion?: number;
   puedeVincular?: boolean;
 }) {
@@ -26,7 +24,7 @@ export default async function LeadDeCotizacion({
     return (
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <p className="text-[11px] text-gray-500">
-          Sin lead asociado: ninguna oportunidad del CRM menciona este folio y ningun lead es de este cliente.
+          Sin lead asociado: nadie la ha vinculado y ninguna oportunidad del CRM menciona este folio.
         </p>
         {puedeVincular && idCotizacion != null && <VincularLeadACotizacion idCot={idCotizacion} estadosLead={estados} />}
       </div>
@@ -35,7 +33,6 @@ export default async function LeadDeCotizacion({
 
   const aMano = leads.filter((l) => l.via === "manual");
   const deOportunidad = leads.filter((l) => l.via === "oportunidad");
-  const deFicha = leads.filter((l) => l.via === "ficha");
 
   return (
     <section aria-label="Lead de la cotizacion" className="bg-white border border-gray-200 rounded px-3 py-2 space-y-1.5">
@@ -48,14 +45,6 @@ export default async function LeadDeCotizacion({
         />
       )}
       {deOportunidad.length > 0 && <Grupo titulo="Lead de origen" leads={deOportunidad} estados={estados} />}
-      {deFicha.length > 0 && (
-        <Grupo
-          titulo={deOportunidad.length > 0 ? "Otros leads de este cliente" : "Leads de este cliente"}
-          leads={deFicha}
-          estados={estados}
-          omitidos={omitidos}
-        />
-      )}
       {puedeVincular && idCotizacion != null && (
         <div className="pt-1">
           <VincularLeadACotizacion idCot={idCotizacion} estadosLead={estados} />
@@ -69,13 +58,11 @@ function Grupo({
   titulo,
   leads,
   estados,
-  omitidos = 0,
   quitar,
 }: {
   titulo: string;
   leads: Lead[];
   estados: Estado[];
-  omitidos?: number;
   quitar?: React.ReactNode;
 }) {
   return (
@@ -105,11 +92,6 @@ function Grupo({
           </li>
         ))}
       </ul>
-      {omitidos > 0 && (
-        <p className="text-[11px] text-gray-500">
-          y {omitidos} lead{omitidos === 1 ? "" : "s"} mas de este cliente, en la lista de leads.
-        </p>
-      )}
     </div>
   );
 }

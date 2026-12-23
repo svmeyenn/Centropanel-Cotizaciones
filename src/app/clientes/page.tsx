@@ -59,9 +59,19 @@ export default async function Pagina({
     porFicha.set(m.id_entidad, lista);
   }
 
+  const [{ data: tiposCliente }, { data: rubros }] = await Promise.all([
+    supabase.from("tipos_cliente").select("id, nombre, activo").order("nombre"),
+    supabase.from("entidad_tipos_cliente").select("id_entidad, id_tipo_cliente"),
+  ]);
+  const rubrosDe = new Map<number, number[]>();
+  for (const r of rubros ?? []) {
+    rubrosDe.set(r.id_entidad, [...(rubrosDe.get(r.id_entidad) ?? []), Number(r.id_tipo_cliente)]);
+  }
+
   const fichas: Ficha[] = (filas ?? []).map((f) => ({
     ...f,
     tipos: porFicha.get(f.id_entidad) ?? [],
+    rubros: rubrosDe.get(f.id_entidad) ?? [],
   }));
 
   // Los datos de pago solo viajan a la pantalla de quien los puede ver: lo que
@@ -101,6 +111,7 @@ export default async function Pagina({
         <BarraNavegacion />
         <GestorFichas
           fichas={fichas}
+          tiposCliente={(tiposCliente ?? []).map((t) => ({ ...t, id: Number(t.id) }))}
           cuentas={cuentas}
           paises={paises}
           esAdminGeneral={esAdminGeneral}

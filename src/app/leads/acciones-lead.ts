@@ -45,9 +45,10 @@ export async function prepararCotizacionDesdeLead(idLead: number): Promise<Resul
 
   // Una ficha que ya sea esta persona --del mismo pais: un numero de Peru no
   // es el de un cliente de Chile aunque terminen igual--.
+  // Solo clientes: un proveedor con el mismo correo o telefono no sirve para cotizarle.
   const { data: fichas } = await supabase
-    .from("entidades")
-    .select("id_entidad, email, telefono")
+    .from("clientes")
+    .select("id, email, telefono")
     .eq("activo", true)
     .eq("id_pais", lead.id_pais);
   const correo = (lead.email ?? "").trim().toLowerCase();
@@ -58,10 +59,11 @@ export async function prepararCotizacionDesdeLead(idLead: number): Promise<Resul
       (tel.length >= 8 && cola(f.telefono) === tel)
   );
   if (igual) {
-    await supabase.rpc("vincular_lead_ficha", { p_lead: idLead, p_entidad: igual.id_entidad });
+    const { error } = await supabase.rpc("vincular_lead_ficha", { p_lead: idLead, p_entidad: igual.id });
+    if (error) return { error: error.message };
     return {
       ok: true,
-      id_entidad: igual.id_entidad,
+      id_entidad: Number(igual.id),
       mensaje: "Se uso la ficha de cliente que ya existia.",
     };
   }

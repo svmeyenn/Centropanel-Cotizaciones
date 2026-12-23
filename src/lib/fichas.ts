@@ -50,6 +50,14 @@ export interface Ficha {
   con_transferencia: boolean;
   activo: boolean;
   tipos: TipoFicha[];
+  rubros: number[];
+}
+
+// Tipo de cliente (Ferreteria, Constructora...): lista que mantiene el administrador.
+export interface TipoCliente {
+  id: number;
+  nombre: string;
+  activo: boolean;
 }
 
 export interface DatosFicha {
@@ -65,6 +73,7 @@ export interface DatosFicha {
   region: string;
   con_transferencia: boolean;
   tipos: TipoFicha[];
+  rubros: number[];
   id_pais?: number | null;
 }
 
