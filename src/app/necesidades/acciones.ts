@@ -246,6 +246,22 @@ export async function dividirSolicitud(idNm: number, idSc: number, pendientes: {
   return r;
 }
 
+export async function editarSolicitud(
+  idNm: number,
+  idSc: number,
+  d: { fecha: string; direccion: string; notas: string; cantidades: { id_item: number; cantidad: number }[]; quitar: number[]; agregar: ItemNuevo[]; maestra: number[] }
+) {
+  const r = await llamar(
+    (s) => s.rpc("sc_editar", { p_sc: idSc, p_fecha: d.fecha || null, p_direccion: d.direccion, p_notas: d.notas, p_cantidades: d.cantidades, p_quitar: d.quitar.length ? d.quitar : null, p_agregar: d.agregar, p_maestra: d.maestra.length ? d.maestra : null }),
+    idNm
+  );
+  if (r.ok) {
+    revalidatePath(`/necesidades/${idNm}`, "layout");
+    if (d.maestra.length) revalidatePath("/proveedores");
+  }
+  return r;
+}
+
 export async function adjudicarSolicitud(idNm: number, idSc: number, idParticipante: number) {
   return llamar((s) => s.rpc("sc_adjudicar", { p_sc: idSc, p_part: idParticipante }), idNm);
 }

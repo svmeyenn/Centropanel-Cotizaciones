@@ -43,7 +43,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
   // El ultimo envio vigente de la solicitud a cada proveedor.
   const { data: enviosDb } = await supabase
     .from("nm_envios")
-    .select("id_participante, canal, creado")
+    .select("id_participante, id_sc, canal, creado")
     .eq("id_necesidad", id)
     .eq("tipo", "SC")
     .is("reversado_en", null)
@@ -67,6 +67,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
           moneda={monedaDelPais(Number(detalle.nm.id_pais))}
           familias={familias}
           envios={envios}
+          enviadas={(enviosDb ?? []).map((e) => Number(e.id_sc))}
           proveedoresDisponibles={(provs ?? []).map((p) => ({ id: Number(p.id_entidad), nombre: p.nombre_referencia as string }))}
         />
       </div>

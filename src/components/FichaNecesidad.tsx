@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Ventana from "@/components/Ventana";
+import EditarSolicitud from "@/components/EditarSolicitud";
 import CantidadesSolicitud from "@/components/CantidadesSolicitud";
 import VentanaQuitarProveedor from "@/components/VentanaQuitarProveedor";
 import ElegirProveedores from "@/components/ElegirProveedores";
@@ -131,6 +132,7 @@ export default function FichaNecesidad({
   proveedoresDisponibles,
   familias = {},
   envios = {},
+  enviadas = [],
   esAdmin = false,
 }: {
   detalle: Detalle;
@@ -139,6 +141,8 @@ export default function FichaNecesidad({
   familias?: Record<number, string>;
   // Por proveedor invitado, canal y fecha del ultimo envio de la solicitud.
   envios?: Record<number, string>;
+  // Solicitudes que ya salieron a algun proveedor: las demas se pueden editar enteras.
+  enviadas?: number[];
   // El Administrador anula una solicitud con lo que salio de ella (su orden de compra, sus hijas).
   esAdmin?: boolean;
 }) {
@@ -460,6 +464,7 @@ export default function FichaNecesidad({
           <TarjetaSolicitud
           key={s.id}
           s={s}
+          editableEntera={comprador && abierta && !s.id_oc && !enviadas.includes(s.id)}
           destinoNm={{ fecha: nm.fecha_requerida, direccion: nm.direccion_destino }}
           items={s.items.map((id) => itemPor.get(id)).filter((x): x is Item => !!x)}
           proveedores={proveedores.filter((p) => p.estado !== "Declino")}
@@ -486,6 +491,7 @@ export default function FichaNecesidad({
             <summary className="cursor-pointer px-3 py-2 text-xs text-gray-700">
               <span className="font-semibold">{s.folio}</span> adjudicada
               {s.id_participante ? ` a ${provPor.get(s.id_participante)?.nombre ?? "proveedor"}` : ""} · ver detalle de la solicitud
+              {comprador && abierta && !s.id_oc && !enviadas.includes(s.id) && <span className="ml-2 text-verde font-semibold">(se puede editar)</span>}
             </summary>
             {tarjeta}
           </details>
@@ -692,8 +698,9 @@ function CuadroComparativo({
 }
 
 function TarjetaSolicitud({
-  s, destinoNm, items, proveedores: todosLosProveedores, precio, maestra, excluidos, total, moneda, ivaPct, impuesto, comprador, esAdmin, idPais, pendiente, ejecutar, idNm, adjudicada, alAbrir, hayCotizaciones,
+  editableEntera, s, destinoNm, items, proveedores: todosLosProveedores, precio, maestra, excluidos, total, moneda, ivaPct, impuesto, comprador, esAdmin, idPais, pendiente, ejecutar, idNm, adjudicada, alAbrir, hayCotizaciones,
 }: {
+  editableEntera: boolean;
   s: Sol;
   destinoNm: { fecha: string | null; direccion: string | null };
   items: Item[];
@@ -787,7 +794,10 @@ function TarjetaSolicitud({
               </button>
             </>
           )}
-          {comprador && (s.estado === "Borrador" || enCotizacion) && (
+          {editableEntera && (
+            <EditarSolicitud idNm={idNm} idPais={idPais} sc={s} items={items} invitados={todosLosProveedores.map((p) => ({ id: p.id, nombre: p.nombre }))} className="bg-dorado text-negro text-[11px] font-semibold px-2 py-0.5 rounded" />
+          )}
+          {!editableEntera && comprador && (s.estado === "Borrador" || enCotizacion) && (
             <CantidadesSolicitud modo="editar" idNm={idNm} idSc={s.id} folio={s.folio} items={items} enviada={enCotizacion} className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" />
           )}
           {comprador && adj && (
@@ -806,12 +816,12 @@ function TarjetaSolicitud({
               Ver {s.num_oc}
             </Link>
           )}
-          {comprador && (s.estado === "Borrador" || enCotizacion) && (
+          {!editableEntera && comprador && (s.estado === "Borrador" || enCotizacion) && (
             <button type="button" className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" onClick={() => setAgregandoProd(true)}>
               Agregar productos
             </button>
           )}
-          {comprador && (s.estado === "Borrador" || enCotizacion) && (
+          {!editableEntera && comprador && (s.estado === "Borrador" || enCotizacion) && (
             <button type="button" className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" onClick={() => setEditando(true)}>
               Editar cabecera
             </button>
