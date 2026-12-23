@@ -9,6 +9,7 @@ import { requerirVendedor } from "@/lib/sesion";
 import { createClient } from "@/lib/supabase/server";
 import { fecha as fmtFecha } from "@/lib/formato";
 import { COLOR_NM, cubreSolicitud, etiquetaProyecto } from "@/lib/compras";
+import EditarSolicitud from "@/components/EditarSolicitud";
 import CantidadesSolicitud from "@/components/CantidadesSolicitud";
 import CoberturaPedido from "@/components/CoberturaPedido";
 import BotonSacarDeSolicitud from "@/components/BotonSacarDeSolicitud";
@@ -27,7 +28,7 @@ type Det = {
   forzados?: { p: number; i: number }[];
   maestra: { p: number; i: number; c: number; m: string | null }[];
   proveedores: { id: number; nombre: string; direccion?: string | null; email: string | null; telefono: string | null; contacto: string | null; estado: string }[];
-  solicitudes: { id: number; folio: string; estado: string; fecha_entrega: string | null; direccion_destino: string | null; id_participante: number | null; id_oc: number | null; num_oc: string | null }[];
+  solicitudes: { id: number; folio: string; estado: string; fecha_entrega: string | null; direccion_destino: string | null; id_participante: number | null; id_oc: number | null; num_oc: string | null; notas?: string | null }[];
 };
 
 const TH = "px-3 py-1.5 text-left font-semibold";
@@ -77,6 +78,8 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
   // Al proveedor que se saco de la solicitud no se le asigna numero.
   const sacado = (idPart: number) => [...itemsSc].some((i) => excluidosDe.has(`${idPart}:${i}`)) && !(det.maestra ?? []).some((x) => x.p === idPart && itemsSc.has(x.i));
   const numeros = await numerosSolicitud(proveedores.filter((p) => !sacado(p.id)).map((p) => ({ idSc, idPart: p.id })), comprador);
+  const sinEnviar = comprador && !sc.id_oc && ["Borrador", "En cotizacion", "Adjudicada"].includes(sc.estado) && !(envios ?? []).some((e) => !e.reversado_en);
+  const itemsEditar = det.items.filter((i) => i.id_sc === idSc).sort((a, b) => a.orden - b.orden).map((i) => ({ id: i.id, descripcion: i.descripcion, unidad: i.unidad, cantidad: Number(i.cantidad) }));
   const bloqueo = sc.estado === "Adjudicada" ? "La solicitud ya esta adjudicada." : sc.estado === "Anulada" ? "La solicitud esta anulada." : null;
 
   return (
@@ -90,7 +93,10 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
           <span>Entrega: {fechaEntrega ? fmtFecha(fechaEntrega) : "por coordinar"}</span>
           <span>Destino: {direccion ?? "por informar"}</span>
           <span className="ml-auto flex items-center gap-1.5">
-            {editable && (
+            {sinEnviar && (
+              <EditarSolicitud idNm={idNm} idPais={det.nm.id_pais} sc={sc} items={itemsEditar} invitados={habilitados.map((p) => ({ id: p.id, nombre: p.nombre }))} className="bg-dorado text-negro text-[11px] font-semibold px-2 py-0.5 rounded" />
+            )}
+            {editable && !sinEnviar && (
               <CantidadesSolicitud modo="editar" idNm={idNm} idSc={idSc} folio={sc.folio} items={det.items.filter((i) => i.id_sc === idSc).sort((a, b) => a.orden - b.orden).map((i) => ({ id: i.id, descripcion: i.descripcion, unidad: i.unidad, cantidad: Number(i.cantidad) }))} enviada={sc.estado === "En cotizacion"} className="bg-verde text-white text-[11px] font-semibold px-2 py-0.5 rounded" />
             )}
             <a href={`/necesidades/${idNm}/solicitud/${idSc}/0/pdf`} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
