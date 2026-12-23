@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Ventana from "@/components/Ventana";
+import CantidadesSolicitud from "@/components/CantidadesSolicitud";
 import VentanaQuitarProveedor from "@/components/VentanaQuitarProveedor";
 import ElegirProveedores from "@/components/ElegirProveedores";
 import VentanaNuevaMateria from "@/components/VentanaNuevaMateria";
@@ -785,6 +786,12 @@ function TarjetaSolicitud({
                 Revocar adjudicacion
               </button>
             </>
+          )}
+          {comprador && (s.estado === "Borrador" || enCotizacion) && (
+            <CantidadesSolicitud modo="editar" idNm={idNm} idSc={s.id} folio={s.folio} items={items} enviada={enCotizacion} className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" />
+          )}
+          {comprador && adj && (
+            <CantidadesSolicitud modo="repartir" idNm={idNm} idSc={s.id} folio={s.folio} items={items} className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" />
           )}
           <a href={`/necesidades/${idNm}/solicitud/${s.id}/0/pdf`} target="_blank" rel="noopener noreferrer" className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded">
             PDF

@@ -9,6 +9,8 @@ import { requerirVendedor } from "@/lib/sesion";
 import { createClient } from "@/lib/supabase/server";
 import { fecha as fmtFecha } from "@/lib/formato";
 import { COLOR_NM, cubreSolicitud, etiquetaProyecto } from "@/lib/compras";
+import CantidadesSolicitud from "@/components/CantidadesSolicitud";
+import CoberturaPedido from "@/components/CoberturaPedido";
 import BotonSacarDeSolicitud from "@/components/BotonSacarDeSolicitud";
 import { textosSolicitud } from "@/lib/textosCompra";
 import { numerosSolicitud } from "@/lib/numerosSolicitud";
@@ -88,6 +90,9 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
           <span>Entrega: {fechaEntrega ? fmtFecha(fechaEntrega) : "por coordinar"}</span>
           <span>Destino: {direccion ?? "por informar"}</span>
           <span className="ml-auto flex items-center gap-1.5">
+            {editable && (
+              <CantidadesSolicitud modo="editar" idNm={idNm} idSc={idSc} folio={sc.folio} items={det.items.filter((i) => i.id_sc === idSc).sort((a, b) => a.orden - b.orden).map((i) => ({ id: i.id, descripcion: i.descripcion, unidad: i.unidad, cantidad: Number(i.cantidad) }))} enviada={sc.estado === "En cotizacion"} className="bg-verde text-white text-[11px] font-semibold px-2 py-0.5 rounded" />
+            )}
             <a href={`/necesidades/${idNm}/solicitud/${idSc}/0/pdf`} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
               PDF sin destinatario
             </a>
@@ -99,6 +104,8 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
             )}
           </span>
         </section>
+
+        <CoberturaPedido idNm={idNm} />
 
         <section className="bg-white border border-gray-200 rounded overflow-x-auto">
           <h2 className="px-3 py-2 font-semibold text-verde border-b border-gray-200">Proveedores invitados</h2>
