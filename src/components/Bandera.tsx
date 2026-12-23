@@ -1,3 +1,5 @@
+import { paisDeTelefono } from "@/lib/paisTelefono";
+
 // Bandera del mercado. Va dibujada y no como emoji: Windows no muestra las
 // banderas emoji, en su lugar escribe las letras del codigo ("CL", "PE").
 export default function Bandera({
@@ -39,6 +41,18 @@ export function BanderaDe({ idPais, className = "h-3 w-auto" }: { idPais: number
   return (
     <span className="inline-flex shrink-0 align-middle mr-1.5" title={codigo === "PE" ? "Peru" : "Chile"}>
       <Bandera codigo={codigo} className={className} />
+    </span>
+  );
+}
+
+// El pais del contacto segun su telefono: bandera para Chile y Peru, nombre para el resto.
+export function PaisContacto({ telefono, idPais }: { telefono: string | null | undefined; idPais: number | null | undefined }) {
+  const p = paisDeTelefono(telefono, idPais);
+  if (!p) return <span className="text-gray-500">Sin identificar</span>;
+  return (
+    <span className="inline-flex items-center gap-1 max-w-full" title={p.supuesto ? `${p.nombre} (supuesto: el telefono no trae prefijo)` : p.nombre}>
+      {(p.iso === "CL" || p.iso === "PE") && <Bandera codigo={p.iso} className="h-3 w-auto shrink-0" />}
+      <span className="truncate">{p.nombre}{p.supuesto ? " ?" : ""}</span>
     </span>
   );
 }

@@ -11,6 +11,8 @@ export interface FiltroLeads {
   // con mas de uno), o SIN_PROPIETARIO.
   dueno: string;
   linea: string;
+  // Solo los de telefono con prefijo de otro pais (ni Chile ni Peru).
+  extranjeros?: boolean;
   // Atajos que vienen del inicio: "sin_contactar" o "sin_seguimiento".
   gestion?: string;
   // Antiguedad: contra que fecha se mide y cuantos dias. Lo usa la depuracion.
@@ -47,6 +49,7 @@ export const GESTIONES: Record<string, string> = {
 interface Consulta {
   or(filtro: string): Consulta;
   eq(columna: string, valor: string | boolean): Consulta;
+  like(columna: string, patron: string): Consulta;
   in(columna: string, valores: string[]): Consulta;
   is(columna: string, valor: null): Consulta;
   lt(columna: string, valor: string): Consulta;
@@ -67,6 +70,7 @@ export function aplicarFiltrosLeads<T>(consulta: T, f: FiltroLeads, estados: Est
   // Un lead con una cotizacion enviada ya es una oportunidad, diga lo que diga
   // el CRM: se filtra y se muestra por el estado efectivo.
   if (f.estado) c = c.eq("estado_efectivo", f.estado);
+  if (f.extranjeros) c = c.like("telefono", "+%").not("telefono", "like", "+56%").not("telefono", "like", "+51%");
   if (f.dueno === SIN_PROPIETARIO) c = c.is("propietario_email", null);
   else if (f.dueno.includes(",")) c = c.in("propietario_email", f.dueno.split(",").filter(Boolean));
   else if (f.dueno) c = c.eq("propietario_email", f.dueno);

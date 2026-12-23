@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import CambioConfirmado from "@/components/CambioConfirmado";
 import { fecha } from "@/lib/formato";
 import { LINEAS, type Linea } from "@/lib/leads";
+import { paisDeTelefono } from "@/lib/paisTelefono";
 import { codigoDeRol, etiquetaDe, ordenados } from "@/lib/catalogoEstados";
 import { useCatalogoEstados } from "@/components/ProveedorEstados";
 import type { Genero } from "@/lib/genero";
@@ -247,7 +248,8 @@ export default function FichaLead({
               <Dato etiqueta={geo.comuna}>{lead.comuna}</Dato>
               <Dato etiqueta={geo.ciudad}>{lead.ciudad}</Dato>
               <Dato etiqueta={geo.region}>{lead.region}</Dato>
-              <Dato etiqueta="Pais">{lead.pais}</Dato>
+              <Dato etiqueta="Pais (segun telefono)">{paisDeTelefono(lead.telefonos?.[0]?.phone, lead.id_pais)?.nombre ?? "Sin identificar"}</Dato>
+              <Dato etiqueta="Mercado que lo administra">{lead.pais}</Dato>
             </dl>
           </div>
 
@@ -369,7 +371,7 @@ export default function FichaLead({
               <SelectorRegion className={CAMPO} value={form.region} idPais={form.id_pais} onChange={(v) => setForm((f) => ({ ...f, region: v }))} />
             </label>
             <label>
-              <span className={ROTULO}>Pais</span>
+              <span className={ROTULO}>Mercado que lo administra</span>
               {puedeCambiarPais && paises.length > 1 ? (
                 <select className={CAMPO} value={form.id_pais} onChange={poner("id_pais")}>
                   {paises.map((p) => (
