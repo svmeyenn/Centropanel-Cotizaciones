@@ -235,6 +235,12 @@ export const GRUPOS: Grupo[] = [
         href: "/motivos",
         ve: (v) => tienePerfilAdmin(v) && v.mercado === "Ambos",
       },
+      // La lista de tipos de cliente, igual en los dos mercados.
+      {
+        texto: "Tipos de cliente",
+        href: "/tipos-cliente",
+        ve: (v) => tienePerfilAdmin(v) && v.mercado === "Ambos",
+      },
       // Los correos y WhatsApp que se ofrecen al escribirle a un lead.
       { texto: "Mensajes a leads", href: "/mensajes", soloAdmin: true },
       // Las personas a las que se les asigna un lead, cada una con su unico correo.

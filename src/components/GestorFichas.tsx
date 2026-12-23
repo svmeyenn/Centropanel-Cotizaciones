@@ -16,6 +16,7 @@ import {
   type CuentaBancaria,
   type DatosFicha,
   type Ficha,
+  type TipoCliente,
   type TipoFicha,
 } from "@/lib/fichas";
 import {
@@ -65,6 +66,7 @@ const vacia = (pais: number | null, tipo: TipoFicha): DatosFicha => ({
   ciudad: "",
   con_transferencia: false,
   tipos: [tipo],
+  rubros: [],
   id_pais: pais,
 });
 
@@ -72,6 +74,7 @@ type Filtro = TipoFicha | "todos";
 
 export default function GestorFichas({
   fichas,
+  tiposCliente,
   cuentas,
   paises,
   esAdminGeneral,
@@ -81,6 +84,7 @@ export default function GestorFichas({
   filtroInicial,
 }: {
   fichas: Ficha[];
+  tiposCliente: TipoCliente[];
   // Las cuentas bancarias de cada ficha. Llega vacio para quien no ve finanzas.
   cuentas: Record<number, CuentaBancaria[]>;
   paises: Pais[];
@@ -94,6 +98,7 @@ export default function GestorFichas({
 
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<Filtro>(filtroInicial);
+  const [rubro, setRubro] = useState<number | "" | "sin">("");
   const [vigencia, setVigencia] = useState<"vigentes" | "inactivas" | "todas">(
     "vigentes"
   );
@@ -115,6 +120,8 @@ export default function GestorFichas({
     const q = busca.trim().toLowerCase();
     return fichas.filter((f) => {
       if (filtro !== "todos" && !f.tipos.includes(filtro)) return false;
+      if (rubro === "sin" && (!f.tipos.includes("cliente") || f.rubros.length > 0)) return false;
+      if (typeof rubro === "number" && !f.rubros.includes(rubro)) return false;
       if (vigencia === "vigentes" && !f.activo) return false;
       if (vigencia === "inactivas" && f.activo) return false;
       if (!q) return true;
@@ -122,7 +129,7 @@ export default function GestorFichas({
         .filter(Boolean)
         .some((x) => String(x).toLowerCase().includes(q));
     });
-  }, [fichas, filtro, vigencia, busca]);
+  }, [fichas, filtro, rubro, vigencia, busca]);
 
   // Cuantas hay de cada marca, para que el filtro diga cuanto hay detras.
   const cuantas = useMemo(() => {
@@ -150,6 +157,7 @@ export default function GestorFichas({
       region: f.region ?? "",
       con_transferencia: f.con_transferencia,
       tipos: [...f.tipos],
+      rubros: [...f.rubros],
       id_pais: f.id_pais,
     };
   }
@@ -198,6 +206,9 @@ export default function GestorFichas({
       tipos: puesta ? [...new Set([...f.tipos, tipo])] : f.tipos.filter((t) => t !== tipo),
     }));
   }
+
+  const nombresRubro = (ids: number[]) =>
+    tiposCliente.filter((t) => ids.includes(t.id)).map((t) => t.nombre);
 
   const paisDelForm = paises.find((x) => x.id === form.id_pais) ?? paises[0];
   const prefijo = paisDelForm?.prefijo_telefono ?? "+56";
@@ -256,6 +267,23 @@ export default function GestorFichas({
           onChange={(e) => setBusca(e.target.value)}
         />
         <select
+          aria-label="Tipo de cliente"
+          className="border border-gray-300 rounded px-2 py-1.5 text-xs bg-white"
+          value={rubro}
+          onChange={(e) => {
+            const v = e.target.value;
+            setRubro(v === "" || v === "sin" ? v : Number(v));
+          }}
+        >
+          <option value="">Todo tipo de cliente</option>
+          {tiposCliente.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.nombre}
+            </option>
+          ))}
+          <option value="sin">Clientes sin tipo</option>
+        </select>
+        <select
           className="border border-gray-300 rounded px-2 py-1.5 text-xs bg-white"
           value={vigencia}
           onChange={(e) => setVigencia(e.target.value as typeof vigencia)}
@@ -270,6 +298,7 @@ export default function GestorFichas({
             { titulo: "Razon social", valor: (f) => f.razon_social },
             { titulo: "Nombre corto", valor: (f) => f.nombre_referencia },
             { titulo: "Es", valor: (f) => f.tipos.map((t) => ETIQUETA_TIPO[t]).join(" + ") },
+            { titulo: "Tipo de cliente", valor: (f) => nombresRubro(f.rubros).join(" + ") },
             { titulo: etiquetaLista, valor: (f) => f.rut },
             { titulo: "Contacto", valor: (f) => f.contacto },
             { titulo: "Correo", valor: (f) => f.email },
@@ -345,6 +374,11 @@ export default function GestorFichas({
                           className="bg-crema border border-gray-300 rounded px-1.5 py-0.5 text-[11px]"
                         >
                           {ETIQUETA_TIPO[t]}
+                        </span>
+                      ))}
+                      {nombresRubro(f.rubros).map((n) => (
+                        <span key={n} className="bg-dorado-osc text-white rounded px-1.5 py-0.5 text-[11px]">
+                          {n}
                         </span>
                       ))}
                     </span>
@@ -533,6 +567,34 @@ export default function GestorFichas({
                 </p>
               )}
             </fieldset>
+
+            {form.tipos.includes("cliente") && (
+              <fieldset className="border border-gray-200 rounded p-2">
+                <legend className="text-xs font-semibold text-dorado-osc px-1">Tipo de cliente</legend>
+                <div className="flex flex-wrap gap-x-4 gap-y-1">
+                  {/* Un tipo desactivado solo se muestra a quien ya lo tiene. */}
+                  {tiposCliente
+                    .filter((t) => t.activo || form.rubros.includes(t.id))
+                    .map((t) => (
+                      <label key={t.id} className="flex items-center gap-1.5 text-xs">
+                        <input
+                          type="checkbox"
+                          disabled={bloqueado}
+                          checked={form.rubros.includes(t.id)}
+                          onChange={(e) => {
+                            const puesta = e.target.checked;
+                            setForm((f) => ({
+                              ...f,
+                              rubros: puesta ? [...f.rubros, t.id] : f.rubros.filter((x) => x !== t.id),
+                            }));
+                          }}
+                        />
+                        {t.nombre}
+                      </label>
+                    ))}
+                </div>
+              </fieldset>
+            )}
 
             <div className="grid md:grid-cols-2 gap-3">
               <label className="text-sm">

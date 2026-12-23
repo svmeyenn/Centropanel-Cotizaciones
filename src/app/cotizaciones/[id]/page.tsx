@@ -129,7 +129,6 @@ export default async function Pagina({
   const origen = await leadsDeCotizacion(supabase, {
     id,
     num_cotizacion: (cot.num_cotizacion as string | null) ?? null,
-    id_cliente: cot.id_cliente != null ? Number(cot.id_cliente) : null,
   });
 
   // Una cotizacion que espera respuesta del cliente --Emitida o Enviada-- siempre debe tener una tarea de seguimiento:
@@ -138,7 +137,7 @@ export default async function Pagina({
   const accionesAbiertas = ((bitacora ?? []) as { estado_proxima: string | null }[]).filter(
     (a) => a.estado_proxima === "Vigente" || a.estado_proxima === "Vencida"
   ).length;
-  const idsLeadOrigen = origen.leads.map((l) => l.id_clientify);
+  const idsLeadOrigen = origen.map((l) => l.id_clientify);
   const { data: leadsConTarea } =
     idsLeadOrigen.length > 0
       ? await supabase.from("v_leads").select("id_clientify").in("id_clientify", idsLeadOrigen).eq("con_compromiso", true)
@@ -191,7 +190,7 @@ export default async function Pagina({
         <div className="mb-2 flex justify-end">
           <EnlacesInicio />
         </div>
-        <LeadDeCotizacion leads={origen.leads} omitidos={origen.omitidos} idCotizacion={id} puedeVincular={v.puede_editar || tienePerfilAdmin(v)} />
+        <LeadDeCotizacion leads={origen} idCotizacion={id} puedeVincular={v.puede_editar || tienePerfilAdmin(v)} />
         {espera !== undefined && (
           <div className="mt-2">
             <ControlEspera idLead={null} idCot={id} vigente={espera} puedeEditar={v.puede_editar} zona={zonaCot} />
