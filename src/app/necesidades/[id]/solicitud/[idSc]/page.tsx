@@ -23,6 +23,7 @@ export const dynamic = "force-dynamic";
 type Det = {
   nm: { id: number; folio: string; proyecto: string | null; proyecto_cliente?: string | null; id_pais: number; fecha_requerida: string | null; direccion_destino: string | null; modalidad_entrega?: "Despacho" | "Retiro"; contacto_destino: string | null; telefono_destino: string | null; email_destino: string | null; puede_comprar: boolean };
   items: { id: number; id_sc: number | null; sku: string | null; descripcion: string; unidad: string | null; cantidad: number; orden: number ; id_materia_prima?: number | null; id_producto?: number | null }[];
+  cantidades?: { p: number; i: number; q: number }[];
   precios: { p: number; i: number }[];
   excluidos?: { p: number; i: number }[];
   forzados?: { p: number; i: number }[];
@@ -177,7 +178,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
                               sku: i.sku,
                               descripcion: i.descripcion,
                               unidad: i.unidad,
-                              cantidad: Number(i.cantidad),
+                              cantidad: Number(det.cantidades?.find((x) => x.p === p.id && x.i === i.id)?.q ?? i.cantidad),
                               asignado: ((det.maestra ?? []).some((x) => x.p === p.id && x.i === i.id) && !forzadosDe.has(`${p.id}:${i.id}`)) || excluidosDe.has(`${p.id}:${i.id}`),
                               excluido: excluidosDe.has(`${p.id}:${i.id}`),
                               forzado: forzadosDe.has(`${p.id}:${i.id}`),

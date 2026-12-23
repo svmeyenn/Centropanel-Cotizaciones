@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v009.007-20261223**
+Version vigente: **v009.008-20261223**
 
 ## Grandes hitos
 
@@ -32,10 +32,11 @@ Version vigente: **v009.007-20261223**
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
 | 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.095 |
-| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.007 |
+| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.008 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v009.008-20261223 | solicitud_por_proveedor | 23-12-2026 | Editar para este proveedor: productos y cantidades propios en la solicitud de un proveedor sin cambiar lo que reciben los demas; al adjudicar manda su cantidad | (este commit) |
 | v009.007-20261223 | editar_solicitud_no_enviada | 23-12-2026 | Boton Editar solicitud para las que aun no se envian (tambien las adjudicadas sin orden de compra): cantidades, quitar y agregar productos, fecha, direccion y notas en una sola ventana | (este commit) |
 | v009.006-20261223 | pais_del_lead | 23-12-2026 | La lista y la ficha del lead muestran el pais segun el prefijo del telefono, hay filtro de extranjeros, y el pais anterior pasa a llamarse mercado que lo administra | (este commit) |
 | v009.005-20261223 | editar_solicitud_y_varias_oc | 23-12-2026 | Las cantidades de una solicitud de cotizacion se pueden editar; una solicitud adjudicada se puede repartir en varias ordenes de compra; la necesidad, la solicitud y el pedido muestran requerido, en solicitud, en orden de compra y lo que falta | (este commit) |

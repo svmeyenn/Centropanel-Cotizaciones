@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Ventana from "@/components/Ventana";
-import { buscarItemsCompra, editarSolicitud, type ItemBuscado } from "@/app/necesidades/acciones";
+import { buscarItemsCompra, editarSolicitud, editarSolicitudProveedor, type ItemBuscado } from "@/app/necesidades/acciones";
 
 type Item = { id: number; descripcion: string; unidad: string | null; cantidad: number };
 type Solicitud = { id: number; folio: string; estado: string; fecha_entrega: string | null; direccion_destino: string | null; notas?: string | null };
@@ -13,13 +13,15 @@ const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase mb-0.5
 const num = (t: string) => Number(t.replace(",", "."));
 
 // Solo para solicitudes que todavia no se envian a ningun proveedor: se cambia todo en una ventana.
-export default function EditarSolicitud({ idNm, idPais, sc, items, invitados, className }: {
+export default function EditarSolicitud({ idNm, idPais, sc, items, invitados, className, proveedor }: {
   idNm: number;
   idPais: number;
   sc: Solicitud;
   items: Item[];
   invitados: { id: number; nombre: string }[];
   className: string;
+  // Si viene, el cambio es solo para ese proveedor y no toca a los demas.
+  proveedor?: { id: number; nombre: string };
 }) {
   const router = useRouter();
   const [abierta, setAbierta] = useState(false);
@@ -72,7 +74,9 @@ export default function EditarSolicitud({ idNm, idPais, sc, items, invitados, cl
     if ([...cambios, ...agregar].some((x) => !(x.cantidad > 0))) return setError("Cada producto necesita una cantidad mayor que cero.");
     if (items.length - quitar.length + agregar.length === 0) return setError("La solicitud no puede quedar sin productos.");
     empezar(async () => {
-      const r = await editarSolicitud(idNm, sc.id, { fecha, direccion, notas, cantidades: cambios, quitar, agregar, maestra });
+      const r = proveedor
+        ? await editarSolicitudProveedor(idNm, sc.id, proveedor.id, { cantidades: cambios, quitar, agregar })
+        : await editarSolicitud(idNm, sc.id, { fecha, direccion, notas, cantidades: cambios, quitar, agregar, maestra });
       if (!r.ok) return setError(r.error ?? "No se pudo guardar.");
       setAbierta(false);
       router.refresh();
@@ -81,16 +85,16 @@ export default function EditarSolicitud({ idNm, idPais, sc, items, invitados, cl
 
   return (
     <>
-      <button type="button" className={className} onClick={abrir}>Editar solicitud</button>
+      <button type="button" className={className} onClick={abrir}>{proveedor ? "Editar para este proveedor" : "Editar solicitud"}</button>
       {abierta && (
-        <Ventana titulo={`Editar ${sc.folio}`} subtitulo="Aun no se envia a ningun proveedor" onCerrar={() => setAbierta(false)}>
+        <Ventana titulo={`Editar ${sc.folio}`} subtitulo={proveedor ? `Solo lo que recibe ${proveedor.nombre}; los demas no cambian` : "Aun no se envia a ningun proveedor"} onCerrar={() => setAbierta(false)}>
           <div className="space-y-3 text-xs text-gray-900">
             {sc.estado === "Adjudicada" && <p className="text-amber-700">Esta adjudicada: al guardar vuelve a cotizacion y conserva los precios.</p>}
-            <div className="grid gap-2 sm:grid-cols-2">
+            {!proveedor && <div className="grid gap-2 sm:grid-cols-2">
               <label><span className={ROTULO}>Fecha de entrega</span><input type="date" className={CAMPO} value={fecha} onChange={(e) => setFecha(e.target.value)} /></label>
               <label><span className={ROTULO}>Direccion de entrega</span><input className={CAMPO} value={direccion} onChange={(e) => setDireccion(e.target.value)} placeholder="La de la necesidad" /></label>
               <label className="sm:col-span-2"><span className={ROTULO}>Notas</span><textarea className={CAMPO} rows={2} value={notas} onChange={(e) => setNotas(e.target.value)} /></label>
-            </div>
+            </div>}
             <table className="w-full">
               <tbody>
                 {items.map((i) => {
@@ -135,7 +139,7 @@ export default function EditarSolicitud({ idNm, idPais, sc, items, invitados, cl
                 </ul>
               )}
             </div>
-            {nuevos.length > 0 && invitados.length > 0 && (
+            {!proveedor && nuevos.length > 0 && invitados.length > 0 && (
               <fieldset className="border border-gray-200 rounded p-2">
                 <legend className={ROTULO}>Agregar lo nuevo a la maestra de</legend>
                 <div className="flex flex-wrap gap-x-4 gap-y-1">
