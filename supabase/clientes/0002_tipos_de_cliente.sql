@@ -1,6 +1,6 @@
 -- Marca de tipo de cliente (Ferreteria, Constructora, Distribuidor...). La lista es la misma en
 -- Chile y Peru y la cambia quien administra los dos; la marca de cada ficha la pone quien la edita.
--- Para produccion, cambiar 'sandbox' por 'public' en la primera linea del bloque.
+-- Aplicada en sandbox y en public (26-12-2026); para public se cambio 'sandbox' por 'public' en s.
 do $mig$
 declare
   s text := 'sandbox';
