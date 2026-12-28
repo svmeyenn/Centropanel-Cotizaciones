@@ -86,14 +86,14 @@ export default function TablaResumenProyecto({
         <table className="w-full text-xs">
           <thead className="bg-verde text-white">
             <tr>
-              <th className="text-left px-3 py-2">Proyecto</th>
-              <th className="text-right px-3 py-2 hidden sm:table-cell w-20">
+              <th scope="col" className="text-left px-3 py-2">Proyecto</th>
+              <th scope="col" className="text-right px-3 py-2 hidden sm:table-cell w-20">
                 Movs.
               </th>
-              <th className="text-right px-3 py-2 w-32">Ingresos</th>
-              <th className="text-right px-3 py-2 w-32">Egresos</th>
-              <th className="text-right px-3 py-2 w-32">Resultado</th>
-              <th className="text-right px-3 py-2 hidden md:table-cell w-32">
+              <th scope="col" className="text-right px-3 py-2 w-32">Ingresos</th>
+              <th scope="col" className="text-right px-3 py-2 w-32">Egresos</th>
+              <th scope="col" className="text-right px-3 py-2 w-32">Resultado</th>
+              <th scope="col" className="text-right px-3 py-2 hidden md:table-cell w-32">
                 Pendiente
               </th>
             </tr>

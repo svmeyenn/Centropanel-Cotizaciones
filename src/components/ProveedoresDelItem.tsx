@@ -66,13 +66,13 @@ export default function ProveedoresDelItem({
           Ningun proveedor lo tiene en su maestra: el costo se escribe a mano.
         </p>
       ) : (
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead>
             <tr className="text-left text-gray-500">
-              <th className="px-3 py-1 w-24">Preferente</th>
-              <th className="px-3 py-1">Proveedor</th>
-              <th className="px-3 py-1 text-right">Costo</th>
-              <th className="px-3 py-1">Estado</th>
+              <th scope="col" className="px-3 py-1 w-24">Preferente</th>
+              <th scope="col" className="px-3 py-1">Proveedor</th>
+              <th scope="col" className="px-3 py-1 text-right">Costo</th>
+              <th scope="col" className="px-3 py-1">Estado</th>
             </tr>
           </thead>
           <tbody>
@@ -117,7 +117,7 @@ export default function ProveedoresDelItem({
               );
             })}
           </tbody>
-        </table>
+        </table></div>
       )}
       {mensaje && (
         <p className={`px-3 py-1.5 text-xs font-semibold ${mensaje.ok ? "text-green-700" : "text-red-700"}`}>

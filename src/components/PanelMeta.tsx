@@ -34,9 +34,9 @@ const GRUPOS: { clave: Grupo; titulo: string; ayuda: string }[] = [
 ];
 
 const BOTON =
-  "border border-gray-300 text-gray-700 text-[11px] font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
+  "border border-gray-300 text-gray-700 text-xs font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
 const BOTON_VERDE =
-  "bg-verde text-white text-[11px] font-semibold px-2.5 py-0.5 rounded disabled:opacity-50";
+  "bg-verde text-white text-xs font-semibold px-2.5 py-0.5 rounded disabled:opacity-50";
 
 const ESTADO_TONO = {
   igual: "text-green-700",
@@ -155,7 +155,7 @@ function TarjetaMeta({ f }: { f: FilaMeta }) {
         </span>
         <span className="text-gray-500">{cuando(f.fecha_meta)}</span>
         {[f.origen_meta, f.canal, f.formulario, f.etapa].filter(Boolean).map((x, i) => (
-          <span key={i} className="text-[11px] border border-gray-300 rounded px-1 text-gray-600 bg-white">
+          <span key={i} className="text-xs border border-gray-300 rounded px-1 text-gray-600 bg-white">
             {x}
           </span>
         ))}
@@ -180,14 +180,14 @@ function TarjetaMeta({ f }: { f: FilaMeta }) {
       </header>
 
       {f.id_lead ? (
-        <table className="w-full">
-          <thead className="text-dorado-osc text-[11px] uppercase">
+        <div className="overflow-x-auto"><table className="w-full">
+          <thead className="text-dorado-osc text-xs uppercase">
             <tr>
-              <th className="text-left px-3 py-0.5 w-32">Campo</th>
-              <th className="text-left px-3 py-0.5">En el lead</th>
-              <th className="text-left px-3 py-0.5">En Meta</th>
-              <th className="text-left px-3 py-0.5 w-32">Estado</th>
-              <th className="px-3 py-0.5 w-52" />
+              <th scope="col" className="text-left px-3 py-0.5 w-32">Campo</th>
+              <th scope="col" className="text-left px-3 py-0.5">En el lead</th>
+              <th scope="col" className="text-left px-3 py-0.5">En Meta</th>
+              <th scope="col" className="text-left px-3 py-0.5 w-32">Estado</th>
+              <th scope="col" className="px-3 py-0.5 w-52" />
             </tr>
           </thead>
           <tbody>
@@ -225,7 +225,7 @@ function TarjetaMeta({ f }: { f: FilaMeta }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       ) : (
         <dl className="grid gap-x-4 gap-y-0.5 px-3 py-1.5 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -235,7 +235,7 @@ function TarjetaMeta({ f }: { f: FilaMeta }) {
             ["WhatsApp", f.whatsapp],
           ].map(([e, v]) => (
             <div key={e as string}>
-              <dt className="text-[11px] font-semibold text-dorado-osc uppercase">{e}</dt>
+              <dt className="text-xs font-semibold text-dorado-osc uppercase">{e}</dt>
               <dd>{v || <span className="text-gray-500">—</span>}</dd>
             </div>
           ))}

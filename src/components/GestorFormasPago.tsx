@@ -141,15 +141,15 @@ export default function GestorFormasPago({
       )}
 
       <div className="bg-white border border-gray-200 rounded overflow-hidden">
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead className="bg-verde text-white">
             <tr>
-              <th className="text-left px-3 py-2 w-20">Orden</th>
-              <th className="text-left px-3 py-2">Descripcion</th>
-              <th className="text-right px-3 py-2 w-20">Pie</th>
-              <th className="text-left px-3 py-2 w-20">Estado</th>
-              <th className="text-left px-3 py-2 w-28">Por defecto</th>
-              {esAdmin && <th className="w-28" />}
+              <th scope="col" className="text-left px-3 py-2 w-20">Orden</th>
+              <th scope="col" className="text-left px-3 py-2">Descripcion</th>
+              <th scope="col" className="text-right px-3 py-2 w-20">Pie</th>
+              <th scope="col" className="text-left px-3 py-2 w-20">Estado</th>
+              <th scope="col" className="text-left px-3 py-2 w-28">Por defecto</th>
+              {esAdmin && <th scope="col" className="w-28" />}
             </tr>
           </thead>
           <tbody>
@@ -209,7 +209,7 @@ export default function GestorFormasPago({
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
   );

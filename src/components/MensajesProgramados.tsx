@@ -10,6 +10,7 @@ import { urlDocumento } from "@/app/documentos/acciones";
 import { aBase64, estadoAyudante, outlookCancelar, whatsappAbrir, type AdjuntoB64, type EstadoAyudante } from "@/lib/ayudante";
 import { normalizarFono } from "@/lib/mensajes";
 import { useTurnoWhatsapp } from "@/lib/turnoWhatsapp";
+import { confirmar } from "@/components/dialogos";
 
 export type Programado = {
   id: number;
@@ -157,7 +158,7 @@ export default function MensajesProgramados({
 
   async function cancelarMensaje(p: Programado) {
     setAviso(null);
-    if (!confirm("Cancelar este mensaje programado?")) return;
+    if (!await confirmar("Cancelar este mensaje programado?")) return;
     setOcupado(p.id);
     try {
       let nota = "";
@@ -185,7 +186,7 @@ export default function MensajesProgramados({
       key={p.id}
       className={`flex flex-wrap items-start gap-x-2 gap-y-0.5 px-3 py-1.5 ${vencido ? "bg-amber-50 border-l-4 border-amber-500" : "border-l-4 border-transparent"}`}
     >
-      <span className={`shrink-0 text-[11px] font-semibold border rounded px-1 ${p.canal === "email" ? "text-verde border-verde" : "text-[#128C7E] border-[#128C7E]"}`}>
+      <span className={`shrink-0 text-xs font-semibold border rounded px-1 ${p.canal === "email" ? "text-verde border-verde" : "text-[#128C7E] border-[#128C7E]"}`}>
         {p.canal === "email" ? "Correo" : "WhatsApp"}
       </span>
       <div className="min-w-0 flex-1 basis-60">
@@ -210,7 +211,7 @@ export default function MensajesProgramados({
           </span>
         </p>
         {vencido && p.canal === "email" && (
-          <p className="text-[11px] text-amber-900">Outlook debio mandarlo a esa hora. Si no salio, estaba cerrado: revise la bandeja de salida.</p>
+          <p className="text-xs text-amber-900">Outlook debio mandarlo a esa hora. Si no salio, estaba cerrado: revise la bandeja de salida.</p>
         )}
         <p className="text-gray-500 line-clamp-2 break-words">{p.cuerpo}</p>
       </div>
@@ -249,12 +250,12 @@ export default function MensajesProgramados({
   );
 
   return (
-    <section aria-label={titulo} className="bg-white border border-gray-200 rounded overflow-hidden text-[11px]">
+    <section aria-label={titulo} className="bg-white border border-gray-200 rounded overflow-hidden text-xs">
       <div className={`${vencidos.length > 0 ? "bg-amber-600" : "bg-verde"} text-white px-3 py-1.5 flex flex-wrap items-baseline justify-between gap-2`}>
-        <h2 className="text-[11px] font-semibold uppercase">
+        <h2 className="text-xs font-semibold uppercase">
           {titulo} · {items.length}
         </h2>
-        <span className="text-[11px]">
+        <span className="text-xs">
           {vencidos.length > 0 ? `${vencidos.length} ya cumpli${vencidos.length === 1 ? "o" : "eron"} su hora` : "Ninguno ha cumplido su hora todavia"}
         </span>
       </div>
@@ -274,7 +275,7 @@ export default function MensajesProgramados({
       <div className="max-h-96 overflow-y-auto">
         {vencidos.length > 0 && (
           <>
-            <h3 className="sticky top-0 z-[1] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide bg-amber-100 text-amber-900">
+            <h3 className="sticky top-0 z-[1] px-3 py-1 text-xs font-semibold uppercase tracking-wide bg-amber-100 text-amber-900">
               Ya cumplieron su hora · {vencidos.length}
             </h3>
             <ul className="divide-y divide-amber-100">{vencidos.map((p) => fila(p, true))}</ul>
@@ -282,7 +283,7 @@ export default function MensajesProgramados({
         )}
         {porLlegar.length > 0 && (
           <>
-            <h3 className="sticky top-0 z-[1] px-3 py-1 text-[11px] font-semibold uppercase tracking-wide bg-crema text-dorado-osc">
+            <h3 className="sticky top-0 z-[1] px-3 py-1 text-xs font-semibold uppercase tracking-wide bg-crema text-dorado-osc">
               Aun no llega su hora · {porLlegar.length}
             </h3>
             <ul className="divide-y divide-gray-100">{porLlegar.map((p) => fila(p, false))}</ul>

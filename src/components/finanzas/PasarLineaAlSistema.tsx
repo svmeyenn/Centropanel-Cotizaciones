@@ -78,7 +78,7 @@ export default function PasarLineaAlSistema({
 
         <div>
           <label className={ROTULO}>Categoria</label>
-          <select name="id_categoria" className={CAMPO} defaultValue="">
+          <select aria-label="Categoria" name="id_categoria" className={CAMPO} defaultValue="">
             <option value="">Sin clasificar</option>
             {propias.map((c) => (
               <option key={c.id_categoria} value={c.id_categoria}>
@@ -90,7 +90,7 @@ export default function PasarLineaAlSistema({
 
         <div>
           <label className={ROTULO}>Proyecto</label>
-          <select name="id_proyecto" className={CAMPO} defaultValue="">
+          <select aria-label="Proyecto" name="id_proyecto" className={CAMPO} defaultValue="">
             <option value="">Sin proyecto</option>
             {activos.map((p) => (
               <option key={p.id_proyecto} value={p.id_proyecto}>
@@ -104,7 +104,7 @@ export default function PasarLineaAlSistema({
           <label className={ROTULO}>
             {esEgreso ? "A quien se le pago" : "Quien deposito"}
           </label>
-          <select name="id_interlocutor" className={CAMPO} defaultValue="">
+          <select aria-label="Interlocutor" name="id_interlocutor" className={CAMPO} defaultValue="">
             <option value="">Dejar el texto del banco</option>
             {fichas.map((i) => (
               <option key={i.id_interlocutor} value={i.id_interlocutor}>
@@ -112,13 +112,13 @@ export default function PasarLineaAlSistema({
               </option>
             ))}
           </select>
-          <p className="text-[11px] text-gray-600 mt-0.5">
+          <p className="text-xs text-gray-600 mt-0.5">
             Sin ficha, el movimiento queda con la descripcion del banco. Se puede
             completar despues desde {esEgreso ? "Egresos" : "Ingresos"}.
           </p>
         </div>
 
-        <p className="sm:col-span-2 text-[11px] text-gray-600">
+        <p className="sm:col-span-2 text-xs text-gray-600">
           Nace pagado, con la fecha del banco, y queda cuadrado con esta linea.
           Lo que se deje sin clasificar se puede corregir luego; el movimiento no
           va a faltar.

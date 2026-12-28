@@ -85,9 +85,9 @@ export default function AsignarPropietarioMasivo({
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded px-3 py-2 text-[11px] space-y-1.5">
+    <div className="bg-white border border-gray-200 rounded px-3 py-2 text-xs space-y-1.5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <label className="font-semibold text-dorado-osc uppercase tracking-wide text-[11px]">
+        <label className="font-semibold text-dorado-osc uppercase tracking-wide text-xs">
           Cambiar
           <select
             aria-label="Que se cambia"
@@ -97,7 +97,7 @@ export default function AsignarPropietarioMasivo({
               setElegido("");
               setConfirmando(false);
             }}
-            className="ml-1 border border-gray-300 rounded px-1 py-0.5 font-normal normal-case text-[11px] text-negro"
+            className="ml-1 border border-gray-300 rounded px-1 py-0.5 font-normal normal-case text-xs text-negro"
           >
             <option value="propietario">el propietario</option>
             <option value="estado">el estado</option>

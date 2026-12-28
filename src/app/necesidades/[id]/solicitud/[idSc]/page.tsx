@@ -89,18 +89,18 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
       <div className="max-w-[120rem] mx-auto p-6 space-y-4 text-xs">
         <BarraNavegacion volverA={`/necesidades/${idNm}`} />
         <section className="bg-white border border-gray-200 rounded p-3 flex flex-wrap items-center gap-x-8 gap-y-2">
-          <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${COLOR_NM[sc.estado] ?? "bg-gray-100 text-gray-700"}`}>{sc.estado}</span>
+          <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${COLOR_NM[sc.estado] ?? "bg-gray-100 text-gray-700"}`}>{sc.estado}</span>
           <span>{items} item{items === 1 ? "" : "s"}</span>
           <span>Entrega: {fechaEntrega ? fmtFecha(fechaEntrega) : "por coordinar"}</span>
           <span>Destino: {direccion ?? "por informar"}</span>
           <span className="ml-auto flex items-center gap-1.5">
             {sinEnviar && (
-              <EditarSolicitud idNm={idNm} idPais={det.nm.id_pais} sc={sc} items={itemsEditar} invitados={habilitados.map((p) => ({ id: p.id, nombre: p.nombre }))} className="bg-dorado text-negro text-[11px] font-semibold px-2 py-0.5 rounded" />
+              <EditarSolicitud idNm={idNm} idPais={det.nm.id_pais} sc={sc} items={itemsEditar} invitados={habilitados.map((p) => ({ id: p.id, nombre: p.nombre }))} className="bg-dorado text-negro text-xs font-semibold px-2 py-0.5 rounded" />
             )}
             {editable && !sinEnviar && (
-              <CantidadesSolicitud modo="editar" idNm={idNm} idSc={idSc} folio={sc.folio} items={det.items.filter((i) => i.id_sc === idSc).sort((a, b) => a.orden - b.orden).map((i) => ({ id: i.id, descripcion: i.descripcion, unidad: i.unidad, cantidad: Number(i.cantidad) }))} enviada={sc.estado === "En cotizacion"} className="bg-verde text-white text-[11px] font-semibold px-2 py-0.5 rounded" />
+              <CantidadesSolicitud modo="editar" idNm={idNm} idSc={idSc} folio={sc.folio} items={det.items.filter((i) => i.id_sc === idSc).sort((a, b) => a.orden - b.orden).map((i) => ({ id: i.id, descripcion: i.descripcion, unidad: i.unidad, cantidad: Number(i.cantidad) }))} enviada={sc.estado === "En cotizacion"} className="bg-verde text-white text-xs font-semibold px-2 py-0.5 rounded" />
             )}
-            <a href={`/necesidades/${idNm}/solicitud/${idSc}/0/pdf`} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
+            <a href={`/necesidades/${idNm}/solicitud/${idSc}/0/pdf`} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded">
               PDF sin destinatario
             </a>
             {comprador && sc.estado === "En cotizacion" && (
@@ -119,13 +119,13 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
           <table className="w-full">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                <th className={TH}>N° de solicitud</th>
-                <th className={TH}>Proveedor</th>
-                <th className={TH}>Items que cubre</th>
-                <th className={TH}>Correo</th>
-                <th className={TH}>Telefono</th>
-                <th className={TH}>Ultimo envio</th>
-                <th className="w-64" />
+                <th scope="col" className={TH}>N° de solicitud</th>
+                <th scope="col" className={TH}>Proveedor</th>
+                <th scope="col" className={TH}>Items que cubre</th>
+                <th scope="col" className={TH}>Correo</th>
+                <th scope="col" className={TH}>Telefono</th>
+                <th scope="col" className={TH}>Ultimo envio</th>
+                <th scope="col" className="w-64" />
               </tr>
             </thead>
             <tbody>
@@ -151,7 +151,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
                     <td className="px-3 py-1.5 font-semibold">{p.nombre}</td>
                     <td className={`px-3 py-1.5 ${cubre === 0 ? "text-red-700" : ""}`}>
                       {out ? "Fuera de esta solicitud" : `${cubre} de ${itemsSc.size}`}
-                      {!out && nExcl > 0 && <span className="block text-[11px] text-gray-500">{nExcl} excluido{nExcl === 1 ? "" : "s"} a mano</span>}
+                      {!out && nExcl > 0 && <span className="block text-xs text-gray-500">{nExcl} excluido{nExcl === 1 ? "" : "s"} a mano</span>}
                     </td>
                     <td className="px-3 py-1.5">{p.email ?? <span className="text-gray-500">sin correo</span>}</td>
                     <td className="px-3 py-1.5">{p.telefono ?? <span className="text-gray-500">sin telefono</span>}</td>
@@ -160,7 +160,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
                     </td>
                     <td className="px-3 py-1.5 text-right whitespace-nowrap space-x-1.5">
                       {!out && (
-                        <a href={base} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
+                        <a href={base} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded">
                           PDF
                         </a>
                       )}

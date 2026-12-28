@@ -27,7 +27,7 @@ export default function CampoTelefono({
 
   return (
     <>
-      <input
+      <input aria-label={`${prefijo} 123 456 789`}
         className={className}
         disabled={disabled}
         placeholder={`${prefijo} 123 456 789`}
@@ -40,11 +40,11 @@ export default function CampoTelefono({
         }}
       />
       {malo ? (
-        <span className="block text-[11px] text-red-600 mt-0.5">
+        <span className="block text-xs text-red-600 mt-0.5">
           Falta el codigo de area, por ejemplo {prefijo} 123 456 789.
         </span>
       ) : requerido && vacio ? (
-        <span className="block text-[11px] text-gray-500 mt-0.5">
+        <span className="block text-xs text-gray-500 mt-0.5">
           Obligatorio, con codigo de area.
         </span>
       ) : null}

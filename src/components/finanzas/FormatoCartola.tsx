@@ -108,7 +108,7 @@ export default function FormatoCartola({
       <label className={ROTULO}>
         {rotulo} {obligatorio && "*"}
       </label>
-      <select
+      <select aria-label={`Columna de ${campo}`}
         name={campo}
         className={CAMPO}
         defaultValue={actual ?? ""}
@@ -122,7 +122,7 @@ export default function FormatoCartola({
           </option>
         ))}
       </select>
-      {nota && <p className="text-[11px] text-gray-600 mt-0.5">{nota}</p>}
+      {nota && <p className="text-xs text-gray-600 mt-0.5">{nota}</p>}
     </div>
   );
 
@@ -142,24 +142,24 @@ export default function FormatoCartola({
 
         <div>
           <label className={ROTULO}>Cartola de muestra</label>
-          <input
+          <input aria-label="Cartola de muestra"
             type="file"
             className={CAMPO}
             accept=".csv,.txt,.xlsx"
             onChange={(e) => mirarArchivo(e.target.files?.[0] ?? null)}
           />
           {leyendo && (
-            <p className="text-[11px] text-gray-600 mt-0.5">Mirando el archivo...</p>
+            <p className="text-xs text-gray-600 mt-0.5">Mirando el archivo...</p>
           )}
         </div>
 
         {inspeccion && inspeccion.muestra.length > 0 && (
           <div className="border border-gray-200 rounded overflow-x-auto">
-            <table className="w-full text-[11px]">
+            <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
                   {inspeccion.titulos.map((t, i) => (
-                    <th key={i} className="text-left px-2 py-1 whitespace-nowrap">
+                    <th scope="col" key={i} className="text-left px-2 py-1 whitespace-nowrap">
                       {t || <span className="text-white/60">(sin titulo)</span>}
                     </th>
                   ))}
@@ -213,7 +213,7 @@ export default function FormatoCartola({
             />
             <span>
               La plata viene en una sola columna
-              <span className="block text-[11px] text-gray-600">
+              <span className="block text-xs text-gray-600">
                 Marque esto si el archivo trae un solo monto con signo. Si trae
                 cargos y abonos en columnas separadas, dejelo sin marcar.
               </span>
@@ -237,7 +237,7 @@ export default function FormatoCartola({
                 />
                 <span>
                   Los egresos vienen en positivo
-                  <span className="block text-[11px] text-gray-600">
+                  <span className="block text-xs text-gray-600">
                     Solo si el banco escribe los pagos sin signo menos.
                   </span>
                 </span>

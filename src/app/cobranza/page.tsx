@@ -236,18 +236,18 @@ export default async function Pagina({
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2">N pedido</th>
-                  <th className="text-left px-3 py-2">Razon social</th>
-                  <th className="text-left px-3 py-2">Fecha</th>
-                  <th className="text-left px-3 py-2">Condicion</th>
-                  <th className="text-right px-3 py-2">Total</th>
-                  <th className="text-right px-3 py-2">Pie</th>
-                  <th className="text-right px-3 py-2">Abonado</th>
-                  <th className="text-right px-3 py-2">Saldo</th>
-                  <th className="text-left px-3 py-2 w-32">Avance</th>
-                  <th className="text-left px-3 py-2">Ultimo abono</th>
-                  <th className="text-left px-3 py-2">Estado</th>
-                  <th className="text-left px-3 py-2">Factura</th>
+                  <th scope="col" className="text-left px-3 py-2">N pedido</th>
+                  <th scope="col" className="text-left px-3 py-2">Razon social</th>
+                  <th scope="col" className="text-left px-3 py-2">Fecha</th>
+                  <th scope="col" className="text-left px-3 py-2">Condicion</th>
+                  <th scope="col" className="text-right px-3 py-2">Total</th>
+                  <th scope="col" className="text-right px-3 py-2">Pie</th>
+                  <th scope="col" className="text-right px-3 py-2">Abonado</th>
+                  <th scope="col" className="text-right px-3 py-2">Saldo</th>
+                  <th scope="col" className="text-left px-3 py-2 w-32">Avance</th>
+                  <th scope="col" className="text-left px-3 py-2">Ultimo abono</th>
+                  <th scope="col" className="text-left px-3 py-2">Estado</th>
+                  <th scope="col" className="text-left px-3 py-2">Factura</th>
                 </tr>
               </thead>
               <tbody>
@@ -274,7 +274,7 @@ export default async function Pagina({
                         {r.num}
                       </Link>
                       {r.cerrado && (
-                        <span className="ml-2 inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                        <span className="ml-2 inline-block rounded px-1.5 py-0.5 text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
                           {r.saldoCierre > 0 ? `Cerrado con saldo ${importe(r.saldoCierre, r.moneda)}` : "Cerrado"}
                         </span>
                       )}
@@ -381,7 +381,7 @@ function Tarjeta({
 }) {
   return (
     <div className={`rounded p-2.5 ${destacado ? "bg-crema" : "bg-gray-50"}`}>
-      <div className="text-[11px] leading-tight text-gray-500">{titulo}</div>
+      <div className="text-xs leading-tight text-gray-500">{titulo}</div>
       <div
         className={`font-bold text-sm whitespace-nowrap ${destacado ? "text-verde" : "text-gray-800"}`}
       >

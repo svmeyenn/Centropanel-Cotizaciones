@@ -57,7 +57,7 @@ export default function DialogoDividir({
           }))}
         />
         {esEgreso && movimiento.estado_pago === "Pendiente" && (
-          <p className="text-[11px] text-gray-600">
+          <p className="text-xs text-gray-600">
             Si el egreso ya estaba aprobado, cada parte se aprueba de nuevo.
           </p>
         )}

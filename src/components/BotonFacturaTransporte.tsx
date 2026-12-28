@@ -18,8 +18,8 @@ export interface CostoTransporte {
   estadoPago: string | null;
 }
 
-const BTN = "border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40";
-const BTN_VERDE = "bg-verde text-white text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40";
+const BTN = "border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40";
+const BTN_VERDE = "bg-verde text-white text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40";
 
 function estadoDe(c: CostoTransporte): string {
   if (c.idMov == null) return "sin factura";
@@ -89,7 +89,7 @@ export default function BotonFacturaTransporte({
       {costos.length > 0 && (
         <ul className="space-y-0.5">
           {costos.map((c) => (
-            <li key={c.id} className="flex flex-wrap items-center gap-2 text-[11px]">
+            <li key={c.id} className="flex flex-wrap items-center gap-2 text-xs">
               <span className="font-semibold tabular-nums">Transporte {importe(c.monto, moneda)}</span>
               <span className={c.idMov == null ? "text-amber-700" : "text-gray-600"}>{estadoDe(c)}</span>
               {c.comentario && <span className="text-gray-500 truncate max-w-[16rem]" title={c.comentario}>{c.comentario}</span>}
@@ -116,7 +116,7 @@ export default function BotonFacturaTransporte({
             Cargar factura de transporte
           </button>
         )}
-        {aviso && <span className="text-[11px] text-green-800">{aviso}</span>}
+        {aviso && <span className="text-xs text-green-800">{aviso}</span>}
       </div>
 
       {valor && (

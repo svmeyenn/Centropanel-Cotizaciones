@@ -150,7 +150,7 @@ function Cuadro({
 }) {
   return (
     <div className="bg-white border border-gray-200 rounded overflow-hidden">
-      <table className="w-full text-xs tabular-nums">
+      <div className="overflow-x-auto"><table className="w-full text-xs tabular-nums">
         <thead className="bg-verde text-white">
           <tr>
             <th scope="col" className="text-left px-3 py-2">{titulo}</th>
@@ -177,7 +177,7 @@ function Cuadro({
             <td className="px-3 py-1.5 text-right">{fmt(total)}</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   );
 }

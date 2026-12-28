@@ -29,8 +29,8 @@ const manana9 = () => {
 };
 const cuandoLegible = (iso: string) => new Date(iso).toLocaleString("es-CL", { dateStyle: "full", timeStyle: "short" });
 
-const CAMPO = "border border-gray-300 rounded px-2 py-1 text-[11px] w-full bg-white";
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc mb-0.5";
+const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
+const ROTULO = "block text-xs font-semibold text-dorado-osc mb-0.5";
 
 function descargar(nombre: string, blob: Blob) {
   const url = URL.createObjectURL(blob);
@@ -468,7 +468,7 @@ export default function MensajeLead({
   const sinContacto = canal === "email" ? emails.length === 0 : telefonos.length === 0;
 
   return (
-    <section aria-label="Escribirle al contacto" className="text-[11px]">
+    <section aria-label="Escribirle al contacto" className="text-xs">
       {!abierto ? (
         <button type="button" onClick={() => setAbierto(true)} className="bg-verde text-white font-semibold px-2.5 py-1 rounded">
           Escribirle al contacto
@@ -476,13 +476,13 @@ export default function MensajeLead({
       ) : (
         <div className="bg-white border border-gray-200 rounded overflow-hidden">
           <div className="bg-verde text-white px-3 py-1 flex items-center justify-between">
-            <h2 className="text-[11px] font-semibold uppercase">Escribirle al contacto</h2>
-            <button type="button" onClick={() => setAbierto(false)} className="text-[11px] underline">
+            <h2 className="text-xs font-semibold uppercase">Escribirle al contacto</h2>
+            <button type="button" onClick={() => setAbierto(false)} className="text-xs underline">
               Cerrar
             </button>
           </div>
           <div className="p-3 space-y-2">
-            <p className="text-[11px] text-gray-600">
+            <p className="text-xs text-gray-600">
               Mensajes de la linea <strong>{lineaTexto}</strong>. El mensaje no se envia solo: queda a la vista para que lo revise y lo envie usted. Se adjunta el PDF de las
               cotizaciones que elija, no un enlace.
             </p>
@@ -666,7 +666,7 @@ export default function MensajeLead({
                   className={`${CAMPO} !w-auto`}
                 />
               )}
-              <span className="text-[11px] text-gray-600">
+              <span className="text-xs text-gray-600">
                 {canal === "email"
                   ? "Queda en la bandeja de salida de Outlook y sale a esa hora (Outlook debe estar abierto)."
                   : "Queda en Mi gestion: a esa hora se abre el chat del contacto con un clic."}
@@ -674,7 +674,7 @@ export default function MensajeLead({
             </div>
 
             {canal === "email" && !conAyudante && ayudante !== undefined && (
-              <p className="text-[11px] text-amber-700">
+              <p className="text-xs text-amber-700">
                 {ayudante === null ? "Para dejarlo en la bandeja de salida de Outlook, o abrirlo en Outlook sin bajar un archivo, instale el ayudante: " : "El ayudante esta instalado pero falta emparejarlo: "}
                 <a href="/ayudante" className="underline font-semibold" target="_blank" rel="noreferrer">
                   {ayudante === null ? "como instalarlo" : "emparejar"}
@@ -756,7 +756,7 @@ export default function MensajeLead({
                     Abrir WhatsApp
                   </button>
                   {claves.length > 0 && (
-                    <p className="basis-full text-[11px] text-gray-600">
+                    <p className="basis-full text-xs text-gray-600">
                       {puedeCompartir
                         ? "\"Compartir con los archivos\" manda el texto y los archivos juntos: en la hoja que se abre elija WhatsApp y el chat del contacto. \"Abrir WhatsApp\" abre el chat del contacto con el texto y baja los archivos para adjuntarlos a mano."
                         : "Este navegador no puede mandar archivos a WhatsApp de una vez: se bajan a la carpeta de descargas para adjuntarlos en el chat. Desde el telefono si se pueden compartir juntos."}

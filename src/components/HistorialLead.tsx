@@ -51,10 +51,10 @@ export type EntradaHistorial = {
 // Un correo o WhatsApp registrado desde "Escribirle al contacto".
 const esEnvio = (e: EntradaHistorial) => /^(WhatsApp|Correo) enviado por /.test(e.comentario);
 
-const CAMPO = "border border-gray-300 rounded px-2 py-0.5 text-[11px] w-full bg-white";
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc mb-0.5";
+const CAMPO = "border border-gray-300 rounded px-2 py-0.5 text-xs w-full bg-white";
+const ROTULO = "block text-xs font-semibold text-dorado-osc mb-0.5";
 const BOTON_CLARO =
-  "border border-gray-300 text-gray-700 text-[11px] font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
+  "border border-gray-300 text-gray-700 text-xs font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
 
 const TONO: Record<string, string> = {
   Vigente: "bg-crema text-verde border-verde",
@@ -73,7 +73,7 @@ const abierto = (e: EntradaHistorial) =>
 const clave = (e: EntradaHistorial) => `${e.origen}-${e.id}`;
 
 const BOTON_ROJO =
-  "border border-red-300 text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
+  "border border-red-300 text-red-700 text-xs font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
 
 const dia = (f: string) => f.slice(0, 10).split("-").reverse().join("-");
 
@@ -220,7 +220,7 @@ export default function HistorialLead({
 
   return (
     <div>
-      <div className="px-3 py-1.5 border-b border-gray-100 text-[11px] text-gray-600 flex items-center justify-between">
+      <div className="px-3 py-1.5 border-b border-gray-100 text-xs text-gray-600 flex items-center justify-between">
         <span>
           {entradas.length} registro{entradas.length === 1 ? "" : "s"}, incluidos los de sus
           cotizaciones
@@ -241,11 +241,11 @@ export default function HistorialLead({
         >
           <input type="hidden" name="id_clientify" value={idLead} />
 
-          <label className="text-[11px]">
+          <label className="text-xs">
             <span className={ROTULO}>Fecha en que paso *</span>
             <input type="date" name="fecha_hecho" className={CAMPO} defaultValue={hoy} max={hoy} required />
           </label>
-          <label className="sm:col-span-3 text-[11px]">
+          <label className="sm:col-span-3 text-xs">
             <span className={ROTULO}>Que paso *</span>
             <textarea
               name="comentario"
@@ -257,7 +257,7 @@ export default function HistorialLead({
             />
           </label>
 
-          <label className="sm:col-span-4 flex items-center gap-2 text-[11px]">
+          <label className="sm:col-span-4 flex items-center gap-2 text-xs">
             <input
               type="checkbox"
               checked={conCompromiso}
@@ -268,7 +268,7 @@ export default function HistorialLead({
 
           {conCompromiso && (
             <>
-              <label className="sm:col-span-2 text-[11px]">
+              <label className="sm:col-span-2 text-xs">
                 <span className={ROTULO}>Compromiso *</span>
                 <textarea
                   name="proxima_accion"
@@ -279,12 +279,12 @@ export default function HistorialLead({
                   required
                 />
               </label>
-              <label className="text-[11px]">
+              <label className="text-xs">
                 <span className={ROTULO}>Para cuando *</span>
                 <input type="date" name="proxima_fecha" className={CAMPO} min={hoy} required />
               </label>
               {puedeEditarCompromiso ? (
-                <label className="text-[11px]">
+                <label className="text-xs">
                   <span className={ROTULO}>Responsable</span>
                   <select name="id_responsable" className={CAMPO} defaultValue={yo}>
                     {equipo.map((p) => (
@@ -295,7 +295,7 @@ export default function HistorialLead({
                   </select>
                 </label>
               ) : (
-                <p className="text-[11px] text-gray-500 pb-1">Quedara a su nombre.</p>
+                <p className="text-xs text-gray-500 pb-1">Quedara a su nombre.</p>
               )}
             </>
           )}
@@ -345,7 +345,7 @@ export default function HistorialLead({
           <div className={conCompromiso ? "sm:col-span-4 flex justify-end" : "sm:col-span-4 flex justify-end"}>
             <button
               type="submit"
-              className="bg-verde text-white text-[11px] font-semibold px-3 py-1 rounded disabled:opacity-50"
+              className="bg-verde text-white text-xs font-semibold px-3 py-1 rounded disabled:opacity-50"
               disabled={pendiente}
             >
               {pendiente ? "Anotando..." : "Anotar conversacion"}
@@ -353,7 +353,7 @@ export default function HistorialLead({
           </div>
 
           {estado && !estado.ok && (
-            <p className="sm:col-span-4 bg-red-50 border border-red-200 text-red-700 text-[11px] rounded px-3 py-1.5">
+            <p className="sm:col-span-4 bg-red-50 border border-red-200 text-red-700 text-xs rounded px-3 py-1.5">
               {estado.mensaje}
             </p>
           )}
@@ -395,13 +395,13 @@ export default function HistorialLead({
       )}
 
       {aviso && (
-        <p className="px-3 py-1.5 text-[11px] text-gray-700 bg-crema border-b border-gray-200">
+        <p className="px-3 py-1.5 text-xs text-gray-700 bg-crema border-b border-gray-200">
           {aviso}
         </p>
       )}
 
       {entradas.length === 0 ? (
-        <p className="px-3 py-5 text-center text-[11px] text-gray-500">
+        <p className="px-3 py-5 text-center text-xs text-gray-500">
           Sin conversaciones todavia. Lo que se converse con este lead se anota aqui.
         </p>
       ) : (
@@ -409,7 +409,7 @@ export default function HistorialLead({
           {entradas.map((e) => {
             const propia = e.origen === "lead";
             return (
-              <li key={`${e.origen}-${e.id}`} className="px-3 py-2 text-[11px]">
+              <li key={`${e.origen}-${e.id}`} className="px-3 py-2 text-xs">
                 <div className="flex flex-wrap items-baseline gap-x-2">
                   {propia ? (
                     <span className="font-semibold text-verde">Lead</span>
@@ -436,7 +436,7 @@ export default function HistorialLead({
                 {/* Los correos y WhatsApp armados desde la ficha se pueden borrar,
                     con su seguimiento; la base comprueba que lo sea y quien puede. */}
                 {propia && puedeEscribir && esEnvio(e) && e.estado_proxima !== "Ejecutada" && (
-                  <div className="mt-1 text-[11px]">
+                  <div className="mt-1 text-xs">
                     {borrando !== clave(e) ? (
                       <button
                         type="button"
@@ -471,7 +471,7 @@ export default function HistorialLead({
                 {e.proxima_accion && editando !== clave(e) && (
                   <div className="mt-1 flex flex-wrap items-center gap-2 bg-crema border border-gray-200 rounded px-2 py-1">
                     <span
-                      className={`border rounded px-1.5 py-0.5 text-[11px] font-semibold ${
+                      className={`border rounded px-1.5 py-0.5 text-xs font-semibold ${
                         TONO[e.estado_proxima ?? "Vigente"]
                       }`}
                     >
@@ -518,7 +518,7 @@ export default function HistorialLead({
                       )}
                       {propia && e.estado_proxima === "Vencida" && puedeEditarCompromiso && (
                         <button
-                          className="border border-red-300 text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50"
+                          className="border border-red-300 text-red-700 text-xs font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50"
                           disabled={enCurso}
                           onClick={() => {
                             setMotivo("");
@@ -663,7 +663,7 @@ export default function HistorialLead({
                       Cancelar
                     </button>
                     <button
-                      className="bg-verde text-white text-[11px] font-semibold px-3 py-0.5 rounded disabled:opacity-50"
+                      className="bg-verde text-white text-xs font-semibold px-3 py-0.5 rounded disabled:opacity-50"
                       disabled={enCurso || !motivo.trim()}
                       onClick={() =>
                         correr(() =>
@@ -700,7 +700,7 @@ export default function HistorialLead({
                       Cancelar
                     </button>
                     <button
-                      className="bg-verde text-white text-[11px] font-semibold px-3 py-0.5 rounded disabled:opacity-50"
+                      className="bg-verde text-white text-xs font-semibold px-3 py-0.5 rounded disabled:opacity-50"
                       disabled={enCurso}
                       onClick={() =>
                         correr(() =>
@@ -774,7 +774,7 @@ export default function HistorialLead({
                         Cancelar
                       </button>
                       <button
-                        className="bg-verde text-white text-[11px] font-semibold px-3 py-0.5 rounded disabled:opacity-50"
+                        className="bg-verde text-white text-xs font-semibold px-3 py-0.5 rounded disabled:opacity-50"
                         disabled={enCurso}
                         onClick={() => {
                           if (esFinDeSemana(edicion.fecha)) {

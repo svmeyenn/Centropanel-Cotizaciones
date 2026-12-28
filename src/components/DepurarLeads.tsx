@@ -67,7 +67,7 @@ export default function DepurarLeads({
     <div className="space-y-2">
       {aviso && (
         <p
-          className={`text-[11px] ${aviso.ok ? "text-verde" : "text-red-600"}`}
+          className={`text-xs ${aviso.ok ? "text-verde" : "text-red-600"}`}
           role="status"
         >
           {aviso.texto}
@@ -78,14 +78,14 @@ export default function DepurarLeads({
         const d = dias[g.clave];
         return (
           <section key={g.clave} className="bg-white border border-gray-200 rounded overflow-hidden">
-            <h2 className="bg-verde text-white text-[11px] font-semibold px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 uppercase">
+            <h2 className="bg-verde text-white text-xs font-semibold px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 uppercase">
               <span>{g.titulo}</span>
               <span className="font-normal normal-case">
                 estado actual: {estadoLegible(g.estado)}
               </span>
             </h2>
 
-            <div className="p-3 space-y-2 text-[11px]">
+            <div className="p-3 space-y-2 text-xs">
               <p className="text-gray-600">{textoRegla(g.explicacion, d)}</p>
 
               <div className="flex flex-wrap items-end gap-x-4 gap-y-2">

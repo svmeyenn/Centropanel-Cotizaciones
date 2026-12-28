@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { fecha as fmtFecha, hoyISO, unidades as fmtUnid } from "@/lib/formato";
 import { anularDespacho, registrarDespacho } from "@/app/pedidos/acciones";
+import { confirmar } from "@/components/dialogos";
 
 export interface DespachoVista {
   id: number;
@@ -76,8 +77,8 @@ export default function DespachosPedido({
     });
   }
 
-  function anular(d: DespachoVista) {
-    if (!confirm(`Anular el despacho del ${fmtFecha(d.fecha)}${d.guia ? ` (guia ${d.guia})` : ""}? Sus cantidades vuelven a quedar pendientes.`)) return;
+  async function anular(d: DespachoVista) {
+    if (!await confirmar(`Anular el despacho del ${fmtFecha(d.fecha)}${d.guia ? ` (guia ${d.guia})` : ""}? Sus cantidades vuelven a quedar pendientes.`)) return;
     empezar(async () => {
       setError(null);
       const r = await anularDespacho(d.id, idPedido);
@@ -106,10 +107,10 @@ export default function DespachosPedido({
           <table className="w-full text-xs">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                <th className="text-left px-2 py-1.5">Producto</th>
-                <th className="text-right px-2 py-1.5 w-24">Pedido</th>
-                <th className="text-right px-2 py-1.5 w-24">Despachado</th>
-                <th className="text-right px-2 py-1.5 w-24">Pendiente</th>
+                <th scope="col" className="text-left px-2 py-1.5">Producto</th>
+                <th scope="col" className="text-right px-2 py-1.5 w-24">Pedido</th>
+                <th scope="col" className="text-right px-2 py-1.5 w-24">Despachado</th>
+                <th scope="col" className="text-right px-2 py-1.5 w-24">Pendiente</th>
               </tr>
             </thead>
             <tbody>
@@ -173,12 +174,12 @@ export default function DespachosPedido({
                 <input id="desp-notas" className={input} value={notas} onChange={(e) => setNotas(e.target.value)} placeholder="Camion, quien recibe..." />
               </label>
             </div>
-            <table className="w-full text-xs">
+            <div className="overflow-x-auto"><table className="w-full text-xs">
               <thead className="text-gray-600">
                 <tr>
-                  <th className="text-left py-1">Producto</th>
-                  <th className="text-right py-1 w-24">Pendiente</th>
-                  <th className="text-right py-1 w-28">Sale ahora</th>
+                  <th scope="col" className="text-left py-1">Producto</th>
+                  <th scope="col" className="text-right py-1 w-24">Pendiente</th>
+                  <th scope="col" className="text-right py-1 w-28">Sale ahora</th>
                 </tr>
               </thead>
               <tbody>
@@ -199,8 +200,8 @@ export default function DespachosPedido({
                   </tr>
                 ))}
               </tbody>
-            </table>
-            <p className="text-[11px] text-gray-500">Deje en 0 o vacio lo que no sale en esta tanda.</p>
+            </table></div>
+            <p className="text-xs text-gray-500">Deje en 0 o vacio lo que no sale en esta tanda.</p>
             <div className="flex gap-2">
               <button type="button" onClick={guardar} disabled={pendiente} className="bg-verde text-white text-xs font-semibold px-3 py-1 rounded disabled:opacity-40">
                 {pendiente ? "Guardando..." : "Guardar despacho"}

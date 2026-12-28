@@ -44,6 +44,7 @@ import {
   type ItemBuscado,
   type Resultado,
 } from "@/app/necesidades/acciones";
+import { confirmar, pedirTexto } from "@/components/dialogos";
 
 export type Detalle = {
   nm: {
@@ -123,10 +124,10 @@ type Sol = {
 };
 
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
-const BTN = "border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40";
-const BTN_VERDE = "bg-verde text-white text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40";
-const BTN_ROJO = "border border-red-300 bg-white text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40";
+const ROTULO = "block text-xs font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
+const BTN = "border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40";
+const BTN_VERDE = "bg-verde text-white text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40";
+const BTN_ROJO = "border border-red-300 bg-white text-red-700 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40";
 
 export default function FichaNecesidad({
   detalle,
@@ -211,7 +212,7 @@ export default function FichaNecesidad({
       <section className="bg-white border border-gray-200 rounded p-3 flex flex-wrap items-start gap-x-8 gap-y-2">
         <div>
           <span className={ROTULO}>Estado</span>
-          <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${COLOR_NM[nm.estado] ?? ""}`}>{nm.estado}</span>
+          <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${COLOR_NM[nm.estado] ?? ""}`}>{nm.estado}</span>
         </div>
         <div>
           <span className={ROTULO}>Para</span>
@@ -258,7 +259,7 @@ export default function FichaNecesidad({
               type="button"
               className={BTN_ROJO}
               disabled={pendiente}
-              onClick={() => confirm(`Anular la necesidad ${nm.folio}? Se anulan todas sus solicitudes.`) && ejecutar(() => anularNecesidad(nm.id), "Necesidad anulada.")}
+              onClick={async () => await confirmar(`Anular la necesidad ${nm.folio}? Se anulan todas sus solicitudes.`) && ejecutar(() => anularNecesidad(nm.id), "Necesidad anulada.")}
             >
               Anular necesidad
             </button>
@@ -275,9 +276,9 @@ export default function FichaNecesidad({
       {/* Items */}
       <section className="bg-white border border-gray-200 rounded overflow-hidden">
         <div className="bg-verde text-white px-3 py-1.5 flex items-center justify-between">
-          <h2 className="text-[11px] font-semibold uppercase">Items · {items.length}</h2>
+          <h2 className="text-xs font-semibold uppercase">Items · {items.length}</h2>
           {abierta && (
-            <button type="button" className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" onClick={() => setAgregando(true)}>
+            <button type="button" className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded" onClick={() => setAgregando(true)}>
               Agregar items
             </button>
           )}
@@ -286,25 +287,25 @@ export default function FichaNecesidad({
           <table className="w-full">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                <th className="text-left px-3 py-1.5">Item</th>
-                <th className="text-right px-3 py-1.5 w-28">Cantidad</th>
-                <th className="text-left px-3 py-1.5 w-24">Unidad</th>
-                <th className="text-left px-3 py-1.5">Partida</th>
-                <th className="text-left px-3 py-1.5 w-28">Solicitud</th>
-                <th className="w-16" />
+                <th scope="col" className="text-left px-3 py-1.5">Item</th>
+                <th scope="col" className="text-right px-3 py-1.5 w-28">Cantidad</th>
+                <th scope="col" className="text-left px-3 py-1.5 w-24">Unidad</th>
+                <th scope="col" className="text-left px-3 py-1.5">Partida</th>
+                <th scope="col" className="text-left px-3 py-1.5 w-28">Solicitud</th>
+                <th scope="col" className="w-16" />
               </tr>
             </thead>
             <tbody>
               {items.map((i) => (
                 <tr key={i.id} className="border-t border-gray-100">
-                  <td className="px-3 py-1.5">{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
+                  <td className="px-3 py-1.5">{i.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
                   <td className="px-3 py-1.5 text-right tabular-nums">{Number(i.cantidad).toLocaleString("es-CL")}</td>
                   <td className="px-3 py-1.5">{i.unidad ?? ""}</td>
                   <td className="px-3 py-1.5 text-gray-600">{i.partida ?? ""}</td>
                   <td className="px-3 py-1.5">{i.folio_sc ?? <span className="text-amber-700">sin solicitud</span>}</td>
                   <td className="px-3 py-1.5 text-right">
                     {abierta && (i.id_sc == null || solicitudes.find((s) => s.id === i.id_sc)?.estado === "Borrador") && (
-                      <button type="button" className="text-red-700 underline text-[11px]" disabled={pendiente} onClick={() => ejecutar(() => quitarItem(nm.id, i.id))}>
+                      <button type="button" className="text-red-700 underline text-xs" disabled={pendiente} onClick={() => ejecutar(() => quitarItem(nm.id, i.id))}>
                         Quitar
                       </button>
                     )}
@@ -327,19 +328,19 @@ export default function FichaNecesidad({
       {/* Proveedores */}
       <section className="bg-white border border-gray-200 rounded overflow-hidden">
         <div className="bg-verde text-white px-3 py-1.5">
-          <h2 className="text-[11px] font-semibold uppercase">Proveedores invitados · {proveedores.length}</h2>
+          <h2 className="text-xs font-semibold uppercase">Proveedores invitados · {proveedores.length}</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                <th className="text-left px-3 py-1.5">Proveedor</th>
-                <th className="text-left px-3 py-1.5">Estado</th>
-                <th className="text-left px-3 py-1.5">Plazo</th>
-                <th className="text-left px-3 py-1.5">Condiciones de pago</th>
-                <th className="text-left px-3 py-1.5">Valida hasta</th>
-                <th className="text-left px-3 py-1.5">Cotizacion</th>
-                <th className="w-56" />
+                <th scope="col" className="text-left px-3 py-1.5">Proveedor</th>
+                <th scope="col" className="text-left px-3 py-1.5">Estado</th>
+                <th scope="col" className="text-left px-3 py-1.5">Plazo</th>
+                <th scope="col" className="text-left px-3 py-1.5">Condiciones de pago</th>
+                <th scope="col" className="text-left px-3 py-1.5">Valida hasta</th>
+                <th scope="col" className="text-left px-3 py-1.5">Cotizacion</th>
+                <th scope="col" className="w-56" />
               </tr>
             </thead>
             <tbody>
@@ -354,10 +355,10 @@ export default function FichaNecesidad({
                 <tr key={p.id} className="border-t border-gray-100">
                   <td className="px-3 py-1.5 font-semibold">{p.nombre}</td>
                   <td className="px-3 py-1.5">
-                    <span className={`px-1.5 rounded text-[11px] font-semibold ${p.estado === "Respondio" ? "bg-emerald-100 text-emerald-800" : p.estado === "Declino" ? "bg-gray-200 text-gray-600" : envios[p.id] ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800"}`}>
+                    <span className={`px-1.5 rounded text-xs font-semibold ${p.estado === "Respondio" ? "bg-emerald-100 text-emerald-800" : p.estado === "Declino" ? "bg-gray-200 text-gray-600" : envios[p.id] ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800"}`}>
                       {p.estado === "Respondio" ? "Respondio" : p.estado === "Declino" ? "Declino" : envios[p.id] ? "Enviado" : "Pendiente"}
                     </span>
-                    {envios[p.id] && <span className="block text-[11px] text-gray-500 mt-0.5">{envios[p.id]}</span>}
+                    {envios[p.id] && <span className="block text-xs text-gray-500 mt-0.5">{envios[p.id]}</span>}
                   </td>
                   <td className="px-3 py-1.5">{p.plazo_dias != null ? `${p.plazo_dias} dias` : ""}</td>
                   <td className="px-3 py-1.5">{p.condiciones_pago ?? ""}</td>
@@ -508,13 +509,13 @@ export default function FichaNecesidad({
 
       {historial.length > 0 && (
         <details className="bg-white border border-gray-200 rounded p-3">
-          <summary className="cursor-pointer text-[11px] font-semibold uppercase text-gray-600">Historial de solicitudes ({historial.length})</summary>
+          <summary className="cursor-pointer text-xs font-semibold uppercase text-gray-600">Historial de solicitudes ({historial.length})</summary>
           <div className="mt-1.5" />
           <ul className="space-y-0.5">
             {historial.map((s) => (
               <li key={s.id} className="text-gray-700">
                 <span className="font-semibold">{s.folio}</span>{" "}
-                <span className={`px-1.5 rounded text-[11px] font-semibold ${COLOR_NM[s.estado] ?? "bg-gray-100"}`}>{s.estado}</span>
+                <span className={`px-1.5 rounded text-xs font-semibold ${COLOR_NM[s.estado] ?? "bg-gray-100"}`}>{s.estado}</span>
                 {s.estado === "Abierta" && (
                   <span className="text-gray-600"> · se abrio en {solicitudes.filter((h) => h.id_padre === s.id).map((h) => h.folio).join(", ")}</span>
                 )}
@@ -522,9 +523,9 @@ export default function FichaNecesidad({
                 {comprador && !solicitudes.some((h) => h.id_padre === s.id) && (
                   <button
                     type="button"
-                    className="ml-2 text-red-700 text-[11px] font-semibold underline disabled:opacity-40"
+                    className="ml-2 text-red-700 text-xs font-semibold underline disabled:opacity-40"
                     disabled={pendiente}
-                    onClick={() => confirm(`Borrar ${s.folio}? Se elimina del sistema y no se puede deshacer.`) && ejecutar(() => borrarSolicitud(nm.id, s.id), "Solicitud borrada.")}
+                    onClick={async () => await confirmar(`Borrar ${s.folio}? Se elimina del sistema y no se puede deshacer.`) && ejecutar(() => borrarSolicitud(nm.id, s.id), "Solicitud borrada.")}
                   >
                     Borrar
                   </button>
@@ -532,10 +533,10 @@ export default function FichaNecesidad({
                 {esAdmin && s.estado === "Abierta" && solicitudes.some((h) => h.id_padre === s.id && h.estado !== "Anulada") && (
                   <button
                     type="button"
-                    className="ml-2 text-red-700 text-[11px] font-semibold underline disabled:opacity-40"
+                    className="ml-2 text-red-700 text-xs font-semibold underline disabled:opacity-40"
                     disabled={pendiente}
-                    onClick={() => {
-                      const motivo = prompt(`Motivo para anular ${s.folio}. Se anulan tambien las solicitudes en que se abrio y sus ordenes de compra.`);
+                    onClick={async () => {
+                      const motivo = await pedirTexto(`Motivo para anular ${s.folio}. Se anulan tambien las solicitudes en que se abrio y sus ordenes de compra.`);
                       if (motivo) ejecutar(() => anularSolicitudCascada(nm.id, s.id, motivo), "Solicitud anulada con lo que salio de ella.");
                     }}
                   >
@@ -633,15 +634,15 @@ function CuadroComparativo({
     <section className="bg-white border border-gray-200 rounded">
       <div className="px-3 py-2 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-[11px] font-semibold uppercase text-gray-600">Cuadro comparativo</h2>
+          <h2 className="text-xs font-semibold uppercase text-gray-600">Cuadro comparativo</h2>
           <p className="text-gray-500">Elija el proveedor de cada producto. Va marcado el de menor precio.</p>
         </div>
         <button
           type="button"
           className={BTN_VERDE}
           disabled={pendiente || asignaciones.length === 0}
-          onClick={() =>
-            confirm(`Se adjudican ${asignaciones.length} producto${asignaciones.length > 1 ? "s" : ""} y se generan ordenes de compra para ${ordenes} proveedor${ordenes > 1 ? "es" : ""}. Seguir?`) &&
+          onClick={async () =>
+            await confirmar(`Se adjudican ${asignaciones.length} producto${asignaciones.length > 1 ? "s" : ""} y se generan ordenes de compra para ${ordenes} proveedor${ordenes > 1 ? "es" : ""}. Seguir?`) &&
             ejecutar(() => adjudicarYGenerar(idNm, asignaciones), "Ordenes de compra generadas.")
           }
         >
@@ -650,14 +651,14 @@ function CuadroComparativo({
       </div>
       <div className="overflow-x-auto">
         <table className="w-full">
-          <thead className="bg-gray-50 text-[11px] uppercase text-gray-600">
+          <thead className="bg-gray-50 text-xs uppercase text-gray-600">
             <tr>
-              <th className="text-left px-3 py-1.5">Producto</th>
-              <th className="text-right px-3 py-1.5">Cant.</th>
+              <th scope="col" className="text-left px-3 py-1.5">Producto</th>
+              <th scope="col" className="text-right px-3 py-1.5">Cant.</th>
               {proveedores.map((p) => (
-                <th key={p.id} className="text-right px-3 py-1.5">{p.nombre}</th>
+                <th scope="col" key={p.id} className="text-right px-3 py-1.5">{p.nombre}</th>
               ))}
-              <th className="text-center px-3 py-1.5">Despues</th>
+              <th scope="col" className="text-center px-3 py-1.5">Despues</th>
             </tr>
           </thead>
           <tbody>
@@ -666,7 +667,7 @@ function CuadroComparativo({
               const mejor = masBarato(i.id);
               return (
                 <tr key={i.id} className="border-t border-gray-100">
-                  <td className="px-3 py-1.5">{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
+                  <td className="px-3 py-1.5">{i.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
                   <td className="px-3 py-1.5 text-right tabular-nums">{Number(i.cantidad)}{i.unidad ? ` ${i.unidad}` : ""}</td>
                   {proveedores.map((p) => {
                     const v = precio.get(`${p.id}:${i.id}`);
@@ -762,26 +763,26 @@ function TarjetaSolicitud({
       )}
       {editando && <VentanaCabeceraSolicitud s={s} idNm={idNm} destinoNm={destinoNm} alCerrar={(hecho) => { setEditando(false); if (hecho) router.refresh(); }} />}
       <div className="bg-verde text-white px-3 py-1.5 flex flex-wrap items-center gap-2">
-        <h2 className="text-[11px] font-semibold uppercase">
+        <h2 className="text-xs font-semibold uppercase">
           {s.folio} · {items.length} item{items.length === 1 ? "" : "s"}
         </h2>
-        <span className={`px-1.5 rounded text-[11px] font-semibold ${COLOR_NM[s.estado] ?? "bg-gray-100"} text-gray-900`}>{s.estado}</span>
-        {s.folio_padre && <span className="text-[11px] text-white/80">viene de {s.folio_padre}</span>}
-        {adj && adjudicada && <span className="text-[11px]">Adjudicada a {adjudicada.nombre}</span>}
+        <span className={`px-1.5 rounded text-xs font-semibold ${COLOR_NM[s.estado] ?? "bg-gray-100"} text-gray-900`}>{s.estado}</span>
+        {s.folio_padre && <span className="text-xs text-white/80">viene de {s.folio_padre}</span>}
+        {adj && adjudicada && <span className="text-xs">Adjudicada a {adjudicada.nombre}</span>}
         <span className="ml-auto flex flex-wrap gap-1.5">
           {comprador && s.estado === "Borrador" && (
-            <button type="button" className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={() => ejecutar(() => enviarSolicitud(idNm, s.id), "Enviada a cotizar.")}>
+            <button type="button" className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={() => ejecutar(() => enviarSolicitud(idNm, s.id), "Enviada a cotizar.")}>
               Enviar a cotizar
             </button>
           )}
           {comprador && enCotizacion && (
             <button
               type="button"
-              className="bg-white text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40"
+              className="bg-white text-red-700 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40"
               disabled={pendiente}
               title="Vuelve la solicitud a borrador. Los correos o WhatsApp ya enviados no se pueden retirar."
-              onClick={() =>
-                confirm(`Reversar el envio de ${s.folio}? Vuelve a borrador. Lo que ya se envio a los proveedores no se puede retirar: avisele si corresponde.`) &&
+              onClick={async () =>
+                await confirmar(`Reversar el envio de ${s.folio}? Vuelve a borrador. Lo que ya se envio a los proveedores no se puede retirar: avisele si corresponde.`) &&
                 ejecutar(() => reversarEnvioSolicitud(idNm, s.id), "Envio reversado: la solicitud volvio a borrador.")
               }
             >
@@ -789,69 +790,69 @@ function TarjetaSolicitud({
             </button>
           )}
           {comprador && (s.estado === "Borrador" || enCotizacion) && items.length >= 2 && (
-            <button type="button" className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" onClick={alAbrir}>
+            <button type="button" className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded" onClick={alAbrir}>
               Abrir en varias
             </button>
           )}
           {comprador && adj && !s.id_oc && (
             <>
-              <button type="button" className="bg-dorado text-negro text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={() => ejecutar(() => generarOC(idNm, s.id), "Orden de compra generada.")}>
+              <button type="button" className="bg-dorado text-negro text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={() => ejecutar(() => generarOC(idNm, s.id), "Orden de compra generada.")}>
                 Generar orden de compra
               </button>
-              <button type="button" className="bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={() => ejecutar(() => revocarAdjudicacion(idNm, s.id), "Adjudicacion revocada.")}>
+              <button type="button" className="bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={() => ejecutar(() => revocarAdjudicacion(idNm, s.id), "Adjudicacion revocada.")}>
                 Revocar adjudicacion
               </button>
             </>
           )}
           {editableEntera && (
-            <EditarSolicitud idNm={idNm} idPais={idPais} sc={s} items={items} invitados={todosLosProveedores.map((p) => ({ id: p.id, nombre: p.nombre }))} className="bg-dorado text-negro text-[11px] font-semibold px-2 py-0.5 rounded" />
+            <EditarSolicitud idNm={idNm} idPais={idPais} sc={s} items={items} invitados={todosLosProveedores.map((p) => ({ id: p.id, nombre: p.nombre }))} className="bg-dorado text-negro text-xs font-semibold px-2 py-0.5 rounded" />
           )}
           {!editableEntera && comprador && (s.estado === "Borrador" || enCotizacion) && (
-            <CantidadesSolicitud modo="editar" idNm={idNm} idSc={s.id} folio={s.folio} items={items} enviada={enCotizacion} className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" />
+            <CantidadesSolicitud modo="editar" idNm={idNm} idSc={s.id} folio={s.folio} items={items} enviada={enCotizacion} className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded" />
           )}
           {comprador && adj && (
-            <CantidadesSolicitud modo="repartir" idNm={idNm} idSc={s.id} folio={s.folio} items={items} className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" />
+            <CantidadesSolicitud modo="repartir" idNm={idNm} idSc={s.id} folio={s.folio} items={items} className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded" />
           )}
-          <a href={`/necesidades/${idNm}/solicitud/${s.id}/0/pdf`} target="_blank" rel="noopener noreferrer" className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded">
+          <a href={`/necesidades/${idNm}/solicitud/${s.id}/0/pdf`} target="_blank" rel="noopener noreferrer" className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded">
             PDF
           </a>
           {comprador && (s.estado === "Borrador" || enCotizacion) && (
-            <Link href={`/necesidades/${idNm}/solicitud/${s.id}`} className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded">
+            <Link href={`/necesidades/${idNm}/solicitud/${s.id}`} className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded">
               Enviar a proveedores
             </Link>
           )}
           {s.id_oc && (
-            <Link href={`/compras/${s.id_oc}`} className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded">
+            <Link href={`/compras/${s.id_oc}`} className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded">
               Ver {s.num_oc}
             </Link>
           )}
           {!editableEntera && comprador && (s.estado === "Borrador" || enCotizacion) && (
-            <button type="button" className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" onClick={() => setAgregandoProd(true)}>
+            <button type="button" className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded" onClick={() => setAgregandoProd(true)}>
               Agregar productos
             </button>
           )}
           {!editableEntera && comprador && (s.estado === "Borrador" || enCotizacion) && (
-            <button type="button" className="bg-white text-verde text-[11px] font-semibold px-2 py-0.5 rounded" onClick={() => setEditando(true)}>
+            <button type="button" className="bg-white text-verde text-xs font-semibold px-2 py-0.5 rounded" onClick={() => setEditando(true)}>
               Editar cabecera
             </button>
           )}
           {comprador && !s.id_oc && (
-            <button type="button" className="bg-white text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={() => confirm(`Anular ${s.folio}? Sus items quedan sin solicitud.`) && ejecutar(() => anularSolicitud(idNm, s.id), "Solicitud anulada.")}>
+            <button type="button" className="bg-white text-red-700 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={async () => await confirmar(`Anular ${s.folio}? Sus items quedan sin solicitud.`) && ejecutar(() => anularSolicitud(idNm, s.id), "Solicitud anulada.")}>
               Anular
             </button>
           )}
           {comprador && !s.id_oc && s.estado === "Borrador" && (
-            <button type="button" className="bg-white text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={() => confirm(`Borrar ${s.folio}? Se elimina del sistema y no se puede deshacer. Sus items quedan sin solicitud.`) && ejecutar(() => borrarSolicitud(idNm, s.id), "Solicitud borrada.")}>
+            <button type="button" className="bg-white text-red-700 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40" disabled={pendiente} onClick={async () => await confirmar(`Borrar ${s.folio}? Se elimina del sistema y no se puede deshacer. Sus items quedan sin solicitud.`) && ejecutar(() => borrarSolicitud(idNm, s.id), "Solicitud borrada.")}>
               Borrar
             </button>
           )}
           {esAdmin && s.id_oc && (
             <button
               type="button"
-              className="bg-white text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40"
+              className="bg-white text-red-700 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40"
               disabled={pendiente}
-              onClick={() => {
-                const motivo = prompt(`Motivo para anular ${s.folio}. Se anula tambien ${s.num_oc} con sus egresos pendientes y recepciones; los pagos hechos hay que reversarlos antes en Egresos.`);
+              onClick={async () => {
+                const motivo = await pedirTexto(`Motivo para anular ${s.folio}. Se anula tambien ${s.num_oc} con sus egresos pendientes y recepciones; los pagos hechos hay que reversarlos antes en Egresos.`);
                 if (motivo) ejecutar(() => anularSolicitudCascada(idNm, s.id, motivo), "Solicitud y orden de compra anuladas.");
               }}
             >
@@ -864,10 +865,10 @@ function TarjetaSolicitud({
         <table className="w-full">
           <thead className="bg-gray-50 text-gray-600">
             <tr>
-              <th className="text-left px-3 py-1.5">Item</th>
-              <th className="text-right px-3 py-1.5 w-24">Cantidad</th>
+              <th scope="col" className="text-left px-3 py-1.5">Item</th>
+              <th scope="col" className="text-right px-3 py-1.5 w-24">Cantidad</th>
               {proveedores.map((p) => (
-                <th key={p.id} className={`text-right px-3 py-1.5 min-w-[8rem] ${adj && adjudicada?.id === p.id ? "bg-emerald-100 text-emerald-900" : ""}`}>
+                <th scope="col" key={p.id} className={`text-right px-3 py-1.5 min-w-[8rem] ${adj && adjudicada?.id === p.id ? "bg-emerald-100 text-emerald-900" : ""}`}>
                   {p.nombre}
                 </th>
               ))}
@@ -880,14 +881,14 @@ function TarjetaSolicitud({
               return (
                 <tr key={i.id} className="border-t border-gray-100">
                   <td className="px-3 py-1.5">
-                    {i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}
+                    {i.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}
                     {comprador && (s.estado === "Borrador" || enCotizacion) && (
                       <button
                         type="button"
-                        className="ml-2 text-red-700 underline text-[11px] disabled:opacity-40"
+                        className="ml-2 text-red-700 underline text-xs disabled:opacity-40"
                         disabled={pendiente}
                         title="Quita el item de esta solicitud para todos los proveedores"
-                        onClick={() => confirm(`Quitar "${i.descripcion}" de ${s.folio}? Queda sin solicitud.`) && ejecutar(() => quitarItemsSolicitud(idNm, s.id, [i.id]), "Item quitado de la solicitud.")}
+                        onClick={async () => await confirmar(`Quitar "${i.descripcion}" de ${s.folio}? Queda sin solicitud.`) && ejecutar(() => quitarItemsSolicitud(idNm, s.id, [i.id]), "Item quitado de la solicitud.")}
                       >
                         Quitar
                       </button>
@@ -900,7 +901,7 @@ function TarjetaSolicitud({
                     return (
                       <td key={p.id} className={`px-3 py-1.5 text-right tabular-nums ${esMejor ? "bg-emerald-50 text-emerald-800 font-semibold" : ""}`}>
                         {v != null ? dinero(v, moneda) : maestra.has(`${p.id}:${i.id}`) ? <span className="text-gray-500">sin precio</span> : excluidos.has(`${p.id}:${i.id}`) ? <span className="text-gray-500 italic" title="Se saco de su solicitud">excluido</span> : <span className="text-gray-300 italic" title="No lo tiene asignado en su maestra">no lo vende</span>}
-                        {propias.has(`${p.id}:${i.id}`) && <span className="block text-[11px] font-normal text-amber-700">cotiza {propias.get(`${p.id}:${i.id}`)!.toLocaleString("es-CL")}</span>}
+                        {propias.has(`${p.id}:${i.id}`) && <span className="block text-xs font-normal text-amber-700">cotiza {propias.get(`${p.id}:${i.id}`)!.toLocaleString("es-CL")}</span>}
                       </td>
                     );
                   })}
@@ -921,7 +922,7 @@ function TarjetaSolicitud({
                 {proveedores.map((p, k) => (
                   <td key={p.id} className="px-3 py-1 text-right tabular-nums text-gray-700">
                     {desglose[k] ? f.v(desglose[k]!, p) : <span className="text-gray-300">—</span>}
-                    {f.rot && desglose[k] && (f.cargo ? Number(p.cargo_monto ?? 0) > 0 && Boolean(p.cargo_descripcion) : Number(p.descuento_pct ?? 0) > 0) ? <span className="block text-[11px] text-gray-500">{f.rot(p)}</span> : null}
+                    {f.rot && desglose[k] && (f.cargo ? Number(p.cargo_monto ?? 0) > 0 && Boolean(p.cargo_descripcion) : Number(p.descuento_pct ?? 0) > 0) ? <span className="block text-xs text-gray-500">{f.rot(p)}</span> : null}
                   </td>
                 ))}
               </tr>
@@ -949,7 +950,7 @@ function TarjetaSolicitud({
                       className={BTN_VERDE}
                       disabled={pendiente || totales[k] == null || p.estado !== "Respondio"}
                       title={totales[k] == null ? "No cotizo todos los items de esta solicitud" : undefined}
-                      onClick={() => confirm(`Adjudicar ${s.folio} a ${p.nombre}?`) && ejecutar(() => adjudicarSolicitud(idNm, s.id, p.id), `${s.folio} adjudicada a ${p.nombre}.`)}
+                      onClick={async () => await confirmar(`Adjudicar ${s.folio} a ${p.nombre}?`) && ejecutar(() => adjudicarSolicitud(idNm, s.id, p.id), `${s.folio} adjudicada a ${p.nombre}.`)}
                     >
                       Adjudicar
                     </button>
@@ -1059,14 +1060,14 @@ function VentanaCotizacion({
       <Ventana titulo="El costo cotizado difiere de la maestra" subtitulo={`${prov.nombre}: ¿actualiza su costo en la maestra de proveedores?`} onCerrar={() => alCerrar(true)} ancho="max-w-3xl">
         <div className="space-y-3 text-xs">
           <p className="text-gray-700">La cotizacion ya quedo guardada. Elija los items cuyo costo en la maestra del proveedor pasa a ser el cotizado.</p>
-          <table className="w-full">
+          <div className="overflow-x-auto"><table className="w-full">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                <th className="w-8 px-2 py-1.5" />
-                <th className="text-left px-2 py-1.5">Item</th>
-                <th className="text-right px-2 py-1.5">Costo en maestra</th>
-                <th className="text-right px-2 py-1.5">Cotizado</th>
-                <th className="text-right px-2 py-1.5">Diferencia</th>
+                <th scope="col" className="w-8 px-2 py-1.5" />
+                <th scope="col" className="text-left px-2 py-1.5">Item</th>
+                <th scope="col" className="text-right px-2 py-1.5">Costo en maestra</th>
+                <th scope="col" className="text-right px-2 py-1.5">Cotizado</th>
+                <th scope="col" className="text-right px-2 py-1.5">Diferencia</th>
               </tr>
             </thead>
             <tbody>
@@ -1089,10 +1090,10 @@ function VentanaCotizacion({
                       />
                     </td>
                     <td className="px-2 py-1">
-                      {x.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{x.sku}</span>}
+                      {x.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{x.sku}</span>}
                       {x.descripcion}
-                      {x.es_preferente && <span className="ml-1.5 text-[11px] text-amber-700">preferente: recostea paneles y cotizaciones sin pedido</span>}
-                      {!x.misma_moneda && <span className="ml-1.5 text-[11px] text-gray-500">moneda distinta ({x.moneda}): no se actualiza aqui</span>}
+                      {x.es_preferente && <span className="ml-1.5 text-xs text-amber-700">preferente: recostea paneles y cotizaciones sin pedido</span>}
+                      {!x.misma_moneda && <span className="ml-1.5 text-xs text-gray-500">moneda distinta ({x.moneda}): no se actualiza aqui</span>}
                     </td>
                     <td className="px-2 py-1 text-right tabular-nums">{dinero(x.costo_actual, x.moneda)}</td>
                     <td className="px-2 py-1 text-right tabular-nums">{dinero(x.precio, x.moneda)}</td>
@@ -1104,7 +1105,7 @@ function VentanaCotizacion({
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
           {error && <p className="bg-red-50 border border-red-200 text-red-700 rounded px-3 py-2" role="alert">{error}</p>}
           <div className="flex justify-end gap-2">
             <button type="button" className={BTN} disabled={pendiente} onClick={() => alCerrar(true)}>No actualizar</button>
@@ -1156,16 +1157,16 @@ function VentanaCotizacion({
           <table className="w-full">
             <thead className="bg-gray-50 text-gray-600 sticky top-0">
               <tr>
-                <th className="text-left px-3 py-1.5">Item</th>
-                <th className="text-right px-3 py-1.5 w-24">Cantidad</th>
-                <th className="text-right px-3 py-1.5 w-36">Precio unitario</th>
-                <th className="text-right px-3 py-1.5 w-32">Subtotal</th>
+                <th scope="col" className="text-left px-3 py-1.5">Item</th>
+                <th scope="col" className="text-right px-3 py-1.5 w-24">Cantidad</th>
+                <th scope="col" className="text-right px-3 py-1.5 w-36">Precio unitario</th>
+                <th scope="col" className="text-right px-3 py-1.5 w-32">Subtotal</th>
               </tr>
             </thead>
             <tbody>
               {visibles.map((i) => (
                 <tr key={i.id} className="border-t border-gray-100">
-                  <td className="px-3 py-1">{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
+                  <td className="px-3 py-1">{i.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
                   <td className="px-3 py-1 text-right tabular-nums">{Number(i.cantidad).toLocaleString("es-CL")}</td>
                   <td className="px-3 py-1">
                     <input
@@ -1175,7 +1176,7 @@ function VentanaCotizacion({
                       value={valores[i.id] ?? ""}
                       onChange={(e) => setValores({ ...valores, [i.id]: e.target.value })}
                     />
-                    <span className="block text-[11px] text-right text-gray-500 mt-0.5">
+                    <span className="block text-xs text-right text-gray-500 mt-0.5">
                       {asignado(i.id) ? `Maestra: ${dinero(maestra.get(`${prov.id}:${i.id}`) ?? 0, cab.moneda)}` : "No esta en su maestra: entra con el costo que ingrese"}
                     </span>
                   </td>
@@ -1191,7 +1192,7 @@ function VentanaCotizacion({
             <ul className="mt-1 border border-gray-200 rounded divide-y divide-gray-100">
               {otros.map((i) => (
                 <li key={i.id} className="flex items-center gap-2 px-3 py-1">
-                  <span>{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</span>
+                  <span>{i.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</span>
                   <button type="button" className={`${BTN} ml-auto`} onClick={() => setAgregados([...agregados, i.id])}>Agregar</button>
                 </li>
               ))}
@@ -1224,7 +1225,7 @@ function VentanaCotizacion({
           <div>
             <label htmlFor="cz-pdf" className={ROTULO}>Cotizacion del proveedor (PDF, hasta 4 MB)</label>
             <input id="cz-pdf" ref={archivo} type="file" accept="application/pdf,image/*" className="text-xs" />
-            {prov.archivo_nombre && <span className="block text-[11px] text-gray-500 mt-0.5">Ya hay un archivo: {prov.archivo_nombre}. Subir otro lo reemplaza.</span>}
+            {prov.archivo_nombre && <span className="block text-xs text-gray-500 mt-0.5">Ya hay un archivo: {prov.archivo_nombre}. Subir otro lo reemplaza.</span>}
           </div>
         </div>
         {error && <p className="bg-red-50 border border-red-200 text-red-700 rounded px-3 py-2" role="alert">{error}</p>}
@@ -1305,12 +1306,12 @@ function VentanaApertura({
           </select>
           <span className="text-gray-500">({Array.from({ length: n }, (_, k) => `${s.folio}-${letras[k]}`).join(", ")})</span>
         </div>
-        <table className="w-full">
+        <div className="overflow-x-auto"><table className="w-full">
           <thead className="bg-gray-50 text-gray-600">
             <tr>
-              <th className="text-left px-3 py-1.5">Item</th>
-              <th className="text-right px-3 py-1.5 w-24">Cantidad</th>
-              <th className="text-left px-3 py-1.5 w-52">Va a</th>
+              <th scope="col" className="text-left px-3 py-1.5">Item</th>
+              <th scope="col" className="text-right px-3 py-1.5 w-24">Cantidad</th>
+              <th scope="col" className="text-left px-3 py-1.5 w-52">Va a</th>
             </tr>
           </thead>
           <tbody>
@@ -1319,9 +1320,9 @@ function VentanaApertura({
               return (
                 <tr key={i.id} className="border-t border-gray-100 align-top">
                   <td className="px-3 py-1">
-                    {i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}
+                    {i.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}
                     <div>
-                      <button type="button" className="text-verde font-semibold underline text-[11px] disabled:opacity-40" onClick={() => dividir(i)} disabled={ps.length >= n}>
+                      <button type="button" className="text-verde font-semibold underline text-xs disabled:opacity-40" onClick={() => dividir(i)} disabled={ps.length >= n}>
                         Dividir cantidad
                       </button>
                     </div>
@@ -1373,7 +1374,7 @@ function VentanaApertura({
               );
             })}
           </tbody>
-        </table>
+        </table></div>
         <p className="text-gray-600">Los precios que ya enviaron los proveedores se conservan: no hay que volver a pedirlos. Un producto dividido queda como un producto por cada parte.</p>
         {error && <p className="bg-red-50 border border-red-200 text-red-700 rounded px-3 py-2" role="alert">{error}</p>}
         <div className="flex justify-end gap-2">
@@ -1484,7 +1485,7 @@ function VentanaCabeceraSolicitud({ s, idNm, destinoNm, alCerrar }: { s: Sol; id
         {error && <p className="bg-red-50 border border-red-200 text-red-700 rounded px-3 py-2" role="alert">{error}</p>}
         <div className="flex justify-end gap-2">
           <button type="button" className={BTN} onClick={() => alCerrar(false)} disabled={pendiente}>Cancelar</button>
-          <button type="submit" className="bg-verde text-white text-[11px] font-semibold px-2.5 py-1 rounded disabled:opacity-50" disabled={pendiente}>{pendiente ? "Guardando..." : "Guardar"}</button>
+          <button type="submit" className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded disabled:opacity-50" disabled={pendiente}>{pendiente ? "Guardando..." : "Guardar"}</button>
         </div>
       </form>
     </Ventana>
@@ -1569,7 +1570,7 @@ function VentanaAgregarItems({
                 </label>
               ))}
             </div>
-            <p className="mt-1 text-[11px] text-gray-500">
+            <p className="mt-1 text-xs text-gray-500">
               Los que no marque no lo tienen en su maestra: se les puede pedir igual con &quot;Incluir&quot; en su columna.
             </p>
           </fieldset>

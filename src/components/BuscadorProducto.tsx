@@ -124,7 +124,7 @@ export default function BuscadorProducto({
 
   return (
     <div className="relative" ref={caja}>
-      <input
+      <input aria-label="Escriba para buscar: panel, flete, mano de obra..."
         className={base}
         placeholder="Escriba para buscar: panel, flete, mano de obra..."
         value={mostrado}
@@ -150,7 +150,7 @@ export default function BuscadorProducto({
             onElegir(null);
             setTexto("");
           }}
-          className="absolute right-1 top-1/2 -translate-y-1/2 bg-verde text-white text-[11px] font-semibold px-2 py-0.5 rounded"
+          className="absolute right-1 top-1/2 -translate-y-1/2 bg-verde text-white text-xs font-semibold px-2 py-0.5 rounded"
           title="Quitar el producto elegido"
         >
           quitar
@@ -169,7 +169,7 @@ export default function BuscadorProducto({
           ) : (
             grupos.map(([familia, items]) => (
               <div key={familia}>
-                <div className="bg-crema border-t border-dorado px-3 py-1 text-[11px] font-semibold text-verde uppercase tracking-wide sticky top-0">
+                <div className="bg-crema border-t border-dorado px-3 py-1 text-xs font-semibold text-verde uppercase tracking-wide sticky top-0">
                   {familia}
                 </div>
                 {items.map((x) => {
@@ -208,7 +208,7 @@ export default function BuscadorProducto({
                         </span>
                       )}
                       {textoMedidas(x.largo_max, x.ancho_max) && (
-                        <span className={`block text-[10px] leading-tight ${activo ? "text-white/80" : "text-gray-500"}`}>
+                        <span className={`block text-xs leading-tight ${activo ? "text-white/80" : "text-gray-500"}`}>
                           {textoMedidas(x.largo_max, x.ancho_max)}
                         </span>
                       )}

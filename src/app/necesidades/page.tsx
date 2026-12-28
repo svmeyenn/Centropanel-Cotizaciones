@@ -98,15 +98,15 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2">Cliente</th>
-                  <th className="text-left px-3 py-2">Necesidad</th>
-                  <th className="text-left px-3 py-2">Para</th>
-                  <th className="text-left px-3 py-2">Estado</th>
-                  <th className="text-right px-3 py-2">Items</th>
-                  <th className="text-right px-3 py-2">Solicitudes</th>
-                  <th className="text-right px-3 py-2">Ordenes</th>
-                  <th className="text-left px-3 py-2">Requerida</th>
-                  <th className="text-left px-3 py-2">Pidio</th>
+                  <th scope="col" className="text-left px-3 py-2">Cliente</th>
+                  <th scope="col" className="text-left px-3 py-2">Necesidad</th>
+                  <th scope="col" className="text-left px-3 py-2">Para</th>
+                  <th scope="col" className="text-left px-3 py-2">Estado</th>
+                  <th scope="col" className="text-right px-3 py-2">Items</th>
+                  <th scope="col" className="text-right px-3 py-2">Solicitudes</th>
+                  <th scope="col" className="text-right px-3 py-2">Ordenes</th>
+                  <th scope="col" className="text-left px-3 py-2">Requerida</th>
+                  <th scope="col" className="text-left px-3 py-2">Pidio</th>
                 </tr>
               </thead>
               <tbody>
@@ -127,10 +127,10 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
                     </td>
                     <td className="px-3 py-2">
                       {n.proyecto && <span className="block">{n.proyecto}</span>}
-                      {n.num_pedido && <span className="block text-[11px] text-gray-600">Pedido {n.num_pedido}</span>}
+                      {n.num_pedido && <span className="block text-xs text-gray-600">Pedido {n.num_pedido}</span>}
                     </td>
                     <td className="px-3 py-2">
-                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${COLOR_NM[n.estado] ?? ""}`}>{n.estado}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${COLOR_NM[n.estado] ?? ""}`}>{n.estado}</span>
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">{n.n_items}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{n.n_sc}</td>

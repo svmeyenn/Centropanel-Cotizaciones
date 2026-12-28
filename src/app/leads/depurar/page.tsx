@@ -57,7 +57,7 @@ export default async function Depurar() {
       <div className="max-w-screen-lg mx-auto p-4 space-y-3">
         <BarraNavegacion />
 
-        <div className="bg-white border border-gray-200 rounded px-3 py-2 text-[11px] space-y-1">
+        <div className="bg-white border border-gray-200 rounded px-3 py-2 text-xs space-y-1">
           <p>
             <b className="text-sm">{total.toLocaleString("es-CL")}</b> leads quedaron atras segun
             los plazos de {activo ? activo.nombre : "referencia"}. Un lead que nunca contesto o que
@@ -87,7 +87,7 @@ export default async function Depurar() {
           mercado={activo?.nombre ?? ""}
         />
 
-        <p className="text-[11px] text-gray-600">
+        <p className="text-xs text-gray-600">
           <Link href="/leads" className="text-verde underline">
             Volver a la lista de leads
           </Link>

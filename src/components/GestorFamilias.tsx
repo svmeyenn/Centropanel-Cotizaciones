@@ -14,6 +14,7 @@ import {
 import { asignarGrupoFamilia } from "@/app/productos/acciones";
 import { GRUPOS_DESCUENTO, GRUPO_PRODUCTOS } from "@/lib/descuentos";
 import BotonExportar from "@/components/BotonExportar";
+import { pedirTexto } from "@/components/dialogos";
 
 export interface FamiliaVista {
   nombre: string;
@@ -126,13 +127,13 @@ export default function GestorFamilias({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <input
+        <input aria-label="Buscar familia o subfamilia"
           className={`${input} w-64`}
           placeholder="Buscar familia o subfamilia"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
         />
-        <select
+        <select aria-label="Filtrar por grupo"
           className={input}
           value={grupoFiltro}
           onChange={(e) => setGrupoFiltro(e.target.value)}
@@ -164,13 +165,13 @@ export default function GestorFamilias({
       </div>
 
       <div className="bg-white border border-gray-200 rounded overflow-hidden">
-        <table className="w-full text-xs table-fixed">
+        <div className="overflow-x-auto"><table className="w-full text-xs table-fixed">
           <thead className="bg-verde text-white">
             <tr>
-              <th className="text-left px-3 py-2">Familia</th>
-              <th className="text-left px-3 py-2 w-44">Descuento</th>
-              <th className="text-right px-3 py-2 w-24">Productos</th>
-              <th className="px-3 py-2 w-72" />
+              <th scope="col" className="text-left px-3 py-2">Familia</th>
+              <th scope="col" className="text-left px-3 py-2 w-44">Descuento</th>
+              <th scope="col" className="text-right px-3 py-2 w-24">Productos</th>
+              <th scope="col" className="px-3 py-2 w-72" />
             </tr>
           </thead>
           <tbody>
@@ -191,8 +192,8 @@ export default function GestorFamilias({
                     {f.nombre}
                   </td>
                   <td className="px-3 py-2">
-                    <select
-                      className="border border-gray-300 rounded bg-white text-[11px] px-1 py-0.5 w-full"
+                    <select aria-label="Grupo de la familia"
+                      className="border border-gray-300 rounded bg-white text-xs px-1 py-0.5 w-full"
                       value={f.grupo}
                       disabled={pendiente}
                       onChange={(e) =>
@@ -219,8 +220,8 @@ export default function GestorFamilias({
                     <button
                       className={botonClaro}
                       disabled={pendiente}
-                      onClick={() => {
-                        const n = window.prompt(
+                      onClick={async () => {
+                        const n = await pedirTexto(
                           "Nuevo nombre de la familia",
                           f.nombre
                         );
@@ -281,10 +282,10 @@ export default function GestorFamilias({
                             >
                               {sf}
                               <button
-                                className="text-[11px] text-gray-600 underline"
+                                className="text-xs text-gray-600 underline"
                                 disabled={pendiente}
-                                onClick={() => {
-                                  const n = window.prompt(
+                                onClick={async () => {
+                                  const n = await pedirTexto(
                                     "Nuevo nombre de la subfamilia",
                                     sf
                                   );
@@ -298,7 +299,7 @@ export default function GestorFamilias({
                                 renombrar
                               </button>
                               <button
-                                className="text-[11px] text-gray-600 underline"
+                                className="text-xs text-gray-600 underline"
                                 disabled={pendiente}
                                 onClick={() =>
                                   correr(() =>
@@ -314,12 +315,12 @@ export default function GestorFamilias({
                       )}
 
                       {f.productos.length > 0 && (
-                        <table className="w-full text-[11px] bg-white border border-gray-200 rounded table-fixed">
+                        <div className="overflow-x-auto"><table className="w-full text-xs bg-white border border-gray-200 rounded table-fixed">
                           <thead className="text-gray-500">
                             <tr>
-                              <th className="text-left px-2 py-1">Producto</th>
-                              <th className="text-left px-2 py-1 w-52">Familia</th>
-                              <th className="text-left px-2 py-1 w-52">Subfamilia</th>
+                              <th scope="col" className="text-left px-2 py-1">Producto</th>
+                              <th scope="col" className="text-left px-2 py-1 w-52">Familia</th>
+                              <th scope="col" className="text-left px-2 py-1 w-52">Subfamilia</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -329,7 +330,7 @@ export default function GestorFamilias({
                                   {pr.descripcion}
                                 </td>
                                 <td className="px-2 py-1">
-                                  <select
+                                  <select aria-label="Familia"
                                     className="border border-gray-300 rounded px-1 py-0.5 w-full"
                                     value={f.nombre}
                                     disabled={pendiente}
@@ -347,7 +348,7 @@ export default function GestorFamilias({
                                   </select>
                                 </td>
                                 <td className="px-2 py-1">
-                                  <select
+                                  <select aria-label="Subfamilia"
                                     className="border border-gray-300 rounded px-1 py-0.5 w-full"
                                     value={pr.subfamilia ?? ""}
                                     disabled={pendiente}
@@ -372,7 +373,7 @@ export default function GestorFamilias({
                               </tr>
                             ))}
                           </tbody>
-                        </table>
+                        </table></div>
                       )}
                     </td>
                   </tr>
@@ -380,7 +381,7 @@ export default function GestorFamilias({
               </Fragment>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       <p className="text-xs text-gray-500">

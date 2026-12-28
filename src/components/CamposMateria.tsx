@@ -16,7 +16,7 @@ function Dato({ rotulo, para, children, ancho }: { rotulo: string; para: string;
     <label className={`text-sm block ${ancho ?? ""}`}>
       <span className="block text-dorado-osc font-semibold mb-1">{rotulo}</span>
       {children}
-      <span className="block text-[11px] leading-snug text-gray-500 mt-0.5">{para}</span>
+      <span className="block text-xs leading-snug text-gray-500 mt-0.5">{para}</span>
     </label>
   );
 }
@@ -170,7 +170,7 @@ export default function CamposMateria({
             <Lista id={`${prefijo}-unidad`} value={form.unidad} opciones={unidades} onChange={(v) => setForm({ ...form, unidad: v })} />
           </Dato>
         </div>
-        <p className="text-[11px] text-gray-500">Las listas de familia, etiqueta y unidad se configuran en Parametros de materias primas. El SKU se asigna solo al crear.</p>
+        <p className="text-xs text-gray-500">Las listas de familia, etiqueta y unidad se configuran en Parametros de materias primas. El SKU se asigna solo al crear.</p>
       </fieldset>
 
       <fieldset className="border-t border-gray-200 pt-3 space-y-3">
@@ -207,14 +207,14 @@ export default function CamposMateria({
                   setForm({ ...form, peso_kg: num(ev.target.value) });
                 }}
               />
-              <span id={`${prefijo}-peso-origen`} className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-verde pointer-events-none">
+              <span id={`${prefijo}-peso-origen`} className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-semibold text-verde pointer-events-none">
                 {pesoAuto && calculado != null ? "por densidad" : form.peso_kg != null ? "a mano" : ""}
               </span>
             </span>
             {!pesoAuto && calculado != null && Math.abs(Number(form.peso_kg ?? 0) - calculado) >= 0.01 && (
               <button
                 type="button"
-                className="mt-1 text-[11px] text-verde underline underline-offset-2 min-h-6"
+                className="mt-1 text-xs text-verde underline underline-offset-2 min-h-6"
                 onClick={() => setPesoAuto(true)}
               >
                 Usar densidad x volumen ({calculado.toLocaleString("es-CL", { maximumFractionDigits: 2 })} kg)
@@ -232,7 +232,7 @@ export default function CamposMateria({
         <div className="grid md:grid-cols-2 gap-3">
           {usaM3 && (
             <Dato rotulo={`Costo por m³ neto (${moneda}, sin IVA)`} para="Para insumos que se compran por volumen, como el EPS: con el volumen de la unidad calcula el costo neto de la unidad. No se guarda; la regla del proveedor se fija en su ficha.">
-              <input id={`${prefijo}-m3`} className={`${input} text-right tabular-nums`} inputMode="decimal" value={m3} placeholder={volumen == null ? "complete las medidas" : "valor del m³"} disabled={volumen == null} onChange={(ev) => aplicarM3(ev.target.value)} />
+              <input aria-label={volumen == null ? "complete las medidas" : "valor del m³"} id={`${prefijo}-m3`} className={`${input} text-right tabular-nums`} inputMode="decimal" value={m3} placeholder={volumen == null ? "complete las medidas" : "valor del m³"} disabled={volumen == null} onChange={(ev) => aplicarM3(ev.target.value)} />
               {reglas.length > 0 && (
                 <span className="flex flex-wrap gap-1 mt-1">
                   {reglas.map((r) => (
@@ -240,7 +240,7 @@ export default function CamposMateria({
                       key={`${r.id_proveedor}-${r.alcance}-${r.familia}`}
                       type="button"
                       disabled={volumen == null}
-                      className="text-[11px] border border-verde text-verde rounded px-1.5 py-0.5 disabled:opacity-40"
+                      className="text-xs border border-verde text-verde rounded px-1.5 py-0.5 disabled:opacity-40"
                       onClick={() => aplicarM3(String(r.valor_m3), r)}
                     >
                       {r.proveedor}: {importe(r.valor_m3, moneda)}/m³ {r.alcance === "Familia" ? `(${r.familia})` : "(todo el proveedor)"}
@@ -260,7 +260,7 @@ export default function CamposMateria({
       <section className="bg-crema border border-gray-200 rounded p-3" aria-label="Parametros calculados">
         <h3 className="text-xs font-semibold text-verde mb-2">Parametros calculados</h3>
         {volumen == null && superficie == null ? (
-          <p className="text-[11px] text-gray-500">Complete ancho, largo y espesor para ver volumen, superficie, costo por m³ y m², y peso.</p>
+          <p className="text-xs text-gray-500">Complete ancho, largo y espesor para ver volumen, superficie, costo por m³ y m², y peso.</p>
         ) : (
           <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2 text-xs">
             <Calc rotulo="Volumen por unidad" valor={volumen != null ? `${fmt(volumen, 4)} m³` : "falta el espesor"} para="ancho x largo x espesor" />
@@ -287,7 +287,7 @@ function Calc({ rotulo, valor, para }: { rotulo: string; valor: string; para: st
     <div>
       <dt className="text-gray-600">{rotulo}</dt>
       <dd className="font-semibold tabular-nums text-gray-900">{valor}</dd>
-      <dd className="text-[10px] text-gray-500">{para}</dd>
+      <dd className="text-xs text-gray-500">{para}</dd>
     </div>
   );
 }

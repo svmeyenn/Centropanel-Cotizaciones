@@ -111,7 +111,7 @@ export default function AdjuntosOC({
 
   return (
     <section className="bg-white border border-gray-200 rounded">
-      <h2 className="bg-verde text-white text-[11px] font-semibold px-3 py-0.5 flex justify-between rounded-t">
+      <h2 className="bg-verde text-white text-xs font-semibold px-3 py-0.5 flex justify-between rounded-t">
         <span>ARCHIVOS ADJUNTOS</span>
         <span className="font-normal">{adjuntos.length}</span>
       </h2>
@@ -136,7 +136,7 @@ export default function AdjuntosOC({
                 </select>
               </label>
             )}
-            <input
+            <input aria-label="Adjuntar archivos a la orden"
               ref={entrada}
               id="oc-adjuntos-archivo"
               type="file"

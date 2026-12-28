@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { ClienteIncompleto } from "@/lib/recordatorio";
+import useDialogo from "@/components/useDialogo";
 
 // Recordatorio de una vez al dia: los clientes de las cotizaciones propias a
 // los que les falta correo, ciudad, comuna o contacto. Aparece al entrar y se
@@ -33,6 +34,8 @@ export default function RecordatorioDatos({
     }
   }, [clientes.length, idVendedor]);
 
+  const dialogo = useDialogo<HTMLDivElement>(abierto);
+
   if (!abierto) return null;
 
   function cerrar() {
@@ -46,10 +49,10 @@ export default function RecordatorioDatos({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-      <div className="bg-white rounded shadow-lg w-full max-w-lg max-h-[85vh] overflow-y-auto">
+      <div ref={dialogo} role="dialog" aria-modal="true" aria-label="Datos pendientes de clientes" tabIndex={-1} className="bg-white rounded shadow-lg w-full max-w-lg max-h-[85vh] overflow-y-auto">
         <div className="bg-verde text-white px-4 py-3">
           <div className="text-sm font-semibold">Datos pendientes de clientes</div>
-          <div className="text-[11px] text-white/80">
+          <div className="text-xs text-white/80">
             Pidalos hoy: sin correo no se puede enviar la cotizacion, y sin
             ciudad y comuna no se cotiza el despacho.
           </div>

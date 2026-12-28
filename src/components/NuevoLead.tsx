@@ -6,9 +6,10 @@ import { useRouter } from "next/navigation";
 import { LINEAS } from "@/lib/leads";
 import SelectorRegion from "@/components/SelectorRegion";
 import { crearLead, type DatosNuevoLead, type ResultadoAlta } from "@/app/leads/alta";
+import useDialogo from "@/components/useDialogo";
 
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
+const ROTULO = "block text-xs font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
 
 // En Chile se habla de comuna y region; en Peru, de distrito, provincia y departamento.
 const GEO = {
@@ -97,6 +98,8 @@ export default function NuevoLead({
     });
   }
 
+  const dialogo = useDialogo<HTMLFormElement>(abierto, () => setAbierto(false));
+
   if (!abierto) {
     return (
       <button type="button" onClick={abrir} className="bg-verde text-white font-semibold px-3 py-1 rounded text-xs">
@@ -108,6 +111,8 @@ export default function NuevoLead({
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center overflow-y-auto p-4" role="dialog" aria-modal="true" aria-label="Nuevo lead">
       <form
+        ref={dialogo}
+        tabIndex={-1}
         className="bg-white rounded border border-gray-300 shadow-lg w-full max-w-3xl"
         onSubmit={(e) => {
           e.preventDefault();

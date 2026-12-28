@@ -186,15 +186,15 @@ export default async function Pagina({
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2 w-28">Numero</th>
-                  <th className="text-left px-3 py-2 w-28">Documento</th>
-                  <th className="text-left px-3 py-2 w-28">Fecha</th>
-                  <th className="text-left px-3 py-2">Cliente</th>
-                  <th className="text-left px-3 py-2 w-28">Pedido</th>
-                  <th className="text-right px-3 py-2 w-28">Neto</th>
-                  <th className="text-right px-3 py-2 w-28">{impuesto}</th>
-                  <th className="text-right px-3 py-2 w-32">Total</th>
-                  <th className="text-left px-3 py-2 w-24">Documento</th>
+                  <th scope="col" className="text-left px-3 py-2 w-28">Numero</th>
+                  <th scope="col" className="text-left px-3 py-2 w-28">Documento</th>
+                  <th scope="col" className="text-left px-3 py-2 w-28">Fecha</th>
+                  <th scope="col" className="text-left px-3 py-2">Cliente</th>
+                  <th scope="col" className="text-left px-3 py-2 w-28">Pedido</th>
+                  <th scope="col" className="text-right px-3 py-2 w-28">Neto</th>
+                  <th scope="col" className="text-right px-3 py-2 w-28">{impuesto}</th>
+                  <th scope="col" className="text-right px-3 py-2 w-32">Total</th>
+                  <th scope="col" className="text-left px-3 py-2 w-24">Documento</th>
                 </tr>
               </thead>
               <tbody>

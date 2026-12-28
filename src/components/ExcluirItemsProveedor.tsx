@@ -22,8 +22,8 @@ export interface ItemExcluible {
   cotizado: boolean;
 }
 
-const BTN = "border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40";
-const BTN_VERDE = "bg-verde text-white text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40";
+const BTN = "border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40";
+const BTN_VERDE = "bg-verde text-white text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40";
 
 // Quita de la solicitud de un proveedor todos sus items o solo algunos: el documento que se le envia lleva lo que queda.
 export default function ExcluirItemsProveedor({ idNm, idPart, proveedor, folio, items }: { idNm: number; idPart: number; proveedor: string; folio: string; items: ItemExcluible[] }) {
@@ -101,10 +101,10 @@ export default function ExcluirItemsProveedor({ idNm, idPart, proveedor, folio, 
               <table className="w-full">
                 <thead className="bg-gray-50 text-gray-600 sticky top-0">
                   <tr>
-                    <th className="w-8 px-2 py-1.5" />
-                    <th className="text-left px-2 py-1.5">Item</th>
-                    <th className="text-right px-2 py-1.5 w-28">Cantidad</th>
-                    <th className="text-left px-2 py-1.5 w-44">Estado</th>
+                    <th scope="col" className="w-8 px-2 py-1.5" />
+                    <th scope="col" className="text-left px-2 py-1.5">Item</th>
+                    <th scope="col" className="text-right px-2 py-1.5 w-28">Cantidad</th>
+                    <th scope="col" className="text-left px-2 py-1.5 w-44">Estado</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -126,7 +126,7 @@ export default function ExcluirItemsProveedor({ idNm, idPart, proveedor, folio, 
                             }}
                           />
                         </td>
-                        <td className="px-2 py-1">{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
+                        <td className="px-2 py-1">{i.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
                         <td className="px-2 py-1 text-right tabular-nums">{Number(i.cantidad).toLocaleString("es-CL")} {i.unidad ?? ""}</td>
                         <td className="px-2 py-1 text-gray-600">
                           {i.cotizado ? "ya cotizado" : incluidos.has(i.id) ? (i.asignado ? "va en la solicitud" : <span className="text-amber-700">{i.libre ? "va sin precio: texto libre" : "se agrega a su maestra al guardar"}</span>) : i.asignado ? <span className="text-red-700">no va en la solicitud</span> : <span className="italic text-gray-500">no lo tiene en su maestra</span>}

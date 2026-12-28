@@ -145,7 +145,7 @@ export default function GestorProveedores({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-3 items-center">
-        <input
+        <input aria-label="Buscar proveedor"
           className="border border-gray-300 rounded px-3 py-1.5 text-sm w-64"
           placeholder="Buscar proveedor"
           value={busca}
@@ -325,13 +325,13 @@ export default function GestorProveedores({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2">Razon social</th>
-                <th className="text-left px-3 py-2">{etiquetaLista}</th>
-                <th className="text-left px-3 py-2">Contacto</th>
-                <th className="text-left px-3 py-2">Correo</th>
-                <th className="text-right px-3 py-2">Items</th>
-                <th className="text-left px-3 py-2">Estado</th>
-                <th className="px-3" />
+                <th scope="col" className="text-left px-3 py-2">Razon social</th>
+                <th scope="col" className="text-left px-3 py-2">{etiquetaLista}</th>
+                <th scope="col" className="text-left px-3 py-2">Contacto</th>
+                <th scope="col" className="text-left px-3 py-2">Correo</th>
+                <th scope="col" className="text-right px-3 py-2">Items</th>
+                <th scope="col" className="text-left px-3 py-2">Estado</th>
+                <th scope="col" className="px-3" />
               </tr>
             </thead>
             <tbody>
@@ -370,7 +370,7 @@ export default function GestorProveedores({
                     )}
                     {p.sin_costo > 0 && (
                       <div
-                        className="text-[11px] font-semibold text-amber-700"
+                        className="text-xs font-semibold text-amber-700"
                         title="Items con costo cero e inactivos: falta asignarles el costo real"
                       >
                         {p.sin_costo} sin costo

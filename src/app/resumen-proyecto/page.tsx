@@ -108,7 +108,7 @@ export default async function Pagina({
             />
           </div>
 
-          <p className="text-[11px] text-gray-500 self-end pb-1.5">
+          <p className="text-xs text-gray-500 self-end pb-1.5">
             {hayFiltro
               ? "Solo los movimientos del periodo elegido."
               : "Sin fechas: se suma todo el historial."}

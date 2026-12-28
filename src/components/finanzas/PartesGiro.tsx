@@ -62,10 +62,10 @@ export default function PartesGiro({
       {partes.map((p, i) => (
         <div key={i} className="grid gap-2 sm:grid-cols-[7rem_1fr_1fr] items-start border-b border-gray-200 pb-2 last:border-0">
           <div>
-            <label className="block text-[11px] font-semibold text-dorado-osc mb-0.5">
+            <label className="block text-xs font-semibold text-dorado-osc mb-0.5">
               Parte {i + 1} - monto
             </label>
-            <input
+            <input aria-label="0"
               inputMode="decimal"
               className={CAMPO}
               value={p.monto}
@@ -75,8 +75,8 @@ export default function PartesGiro({
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-dorado-osc mb-0.5">Proyecto / Cliente</label>
-            <select
+            <label className="block text-xs font-semibold text-dorado-osc mb-0.5">Proyecto / Cliente</label>
+            <select aria-label="Proyecto / Cliente"
               className={CAMPO}
               value={p.id_proyecto}
               onChange={(e) => cambiar(i, "id_proyecto", e.target.value)}
@@ -90,10 +90,10 @@ export default function PartesGiro({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-dorado-osc mb-0.5">
+            <label className="block text-xs font-semibold text-dorado-osc mb-0.5">
               Categoria{categoriaObligatoria ? " *" : ""}
             </label>
-            <select
+            <select aria-label="Categoria"
               className={CAMPO}
               value={p.id_categoria}
               onChange={(e) => cambiar(i, "id_categoria", e.target.value)}
@@ -108,7 +108,7 @@ export default function PartesGiro({
             </select>
           </div>
           <div className="sm:col-span-3 flex gap-2 items-center">
-            <input
+            <input aria-label={comentarioObligatorio ? "Concepto de esta parte *" : "Concepto de esta parte"}
               className={CAMPO}
               value={p.comentario}
               onChange={(e) => cambiar(i, "comentario", e.target.value)}

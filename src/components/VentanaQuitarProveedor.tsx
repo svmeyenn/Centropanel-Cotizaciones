@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import Ventana from "@/components/Ventana";
 
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
+const ROTULO = "block text-xs font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white focus-visible:ring-2 focus-visible:ring-verde";
-const BTN = "border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-3 py-1 rounded min-h-[44px] disabled:opacity-40";
-const BTN_ROJO = "border border-red-300 bg-white text-red-700 text-[11px] font-semibold px-3 py-1 rounded min-h-[44px] disabled:opacity-40";
+const BTN = "border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-3 py-1 rounded min-h-[44px] disabled:opacity-40";
+const BTN_ROJO = "border border-red-300 bg-white text-red-700 text-xs font-semibold px-3 py-1 rounded min-h-[44px] disabled:opacity-40";
 
 // Confirmacion de quitar un proveedor de una necesidad o de una sola solicitud: pide el motivo,
 // avisa que no se puede deshacer y deja el error de la base visible sin cerrar la ventana.
@@ -60,7 +60,7 @@ export default function VentanaQuitarProveedor({
             aria-describedby={error ? "quitar-error" : undefined}
             autoFocus
           />
-          <p className="text-[11px] text-gray-600 mt-0.5">Al menos 5 caracteres.</p>
+          <p className="text-xs text-gray-600 mt-0.5">Al menos 5 caracteres.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <button type="button" className={BTN} onClick={onCerrar}>Cancelar</button>

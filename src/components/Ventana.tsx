@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import useDialogo from "@/components/useDialogo";
 
 // Ventana emergente para ver o modificar una ficha --cliente, proveedor,
 // materia prima o producto-- sin perder de vista el listado que hay detras.
@@ -28,12 +29,19 @@ export default function Ventana({
     return () => document.removeEventListener("keydown", alTeclear);
   }, [onCerrar]);
 
+  const dialogo = useDialogo<HTMLDivElement>();
+
   return (
     <div
       className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center p-4 overflow-y-auto"
       onClick={onCerrar}
     >
       <div
+        ref={dialogo}
+        role="dialog"
+        aria-modal="true"
+        aria-label={titulo}
+        tabIndex={-1}
         className={`bg-white rounded shadow-lg w-full ${ancho} my-6`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -41,12 +49,12 @@ export default function Ventana({
           <div>
             <div className="text-sm font-semibold">{titulo}</div>
             {subtitulo && (
-              <div className="text-[11px] text-white/80">{subtitulo}</div>
+              <div className="text-xs text-white/80">{subtitulo}</div>
             )}
           </div>
           <button
             onClick={onCerrar}
-            className="text-white/80 hover:text-white text-lg leading-none"
+            className="text-white/80 hover:text-white text-2xl leading-none"
             aria-label="Cerrar"
           >
             ×

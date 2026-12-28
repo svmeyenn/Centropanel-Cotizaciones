@@ -181,7 +181,7 @@ export default function DistanciaDespacho({
   if (!mensaje) return null;
   const conKm = r && (r.estado === "ok" || r.estado === "aproximada") && r.km != null;
   return (
-    <div className={`text-[11px] mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 ${tono}`}>
+    <div className={`text-xs mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 ${tono}`}>
       <span>{mensaje}</span>
       {conKm && onUsarKm && (
         <button

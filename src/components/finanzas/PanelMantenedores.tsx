@@ -93,7 +93,7 @@ export default function PanelMantenedores({
     variosMercados ? (
       <div>
         <label className={ROTULO}>Mercado</label>
-        <select
+        <select aria-label="Mercado"
           name="id_pais"
           className={CAMPO}
           defaultValue={valor ?? mercadoActivo ?? mercados[0]?.id}
@@ -241,7 +241,7 @@ export default function PanelMantenedores({
           ))}
         </div>
 
-        <input
+        <input aria-label="Buscar"
           className={`${CAMPO} max-w-xs`}
           placeholder="Buscar"
           value={busca}
@@ -295,50 +295,50 @@ export default function PanelMantenedores({
                 {pestana === "Cuentas" && (
                   <>
                     {variosMercados && (
-                      <th className="text-left px-3 py-2 w-20">Mercado</th>
+                      <th scope="col" className="text-left px-3 py-2 w-20">Mercado</th>
                     )}
-                    <th className="text-left px-3 py-2">Banco</th>
-                    <th className="text-left px-3 py-2">Alias</th>
-                    <th className="text-left px-3 py-2">Numero</th>
-                    <th className="text-left px-3 py-2">Titular</th>
-                    <th className="text-left px-3 py-2 w-24">Moneda</th>
-                    <th className="text-right px-3 py-2 w-36">Saldo inicial</th>
-                    <th className="text-left px-3 py-2 w-24">Estado</th>
+                    <th scope="col" className="text-left px-3 py-2">Banco</th>
+                    <th scope="col" className="text-left px-3 py-2">Alias</th>
+                    <th scope="col" className="text-left px-3 py-2">Numero</th>
+                    <th scope="col" className="text-left px-3 py-2">Titular</th>
+                    <th scope="col" className="text-left px-3 py-2 w-24">Moneda</th>
+                    <th scope="col" className="text-right px-3 py-2 w-36">Saldo inicial</th>
+                    <th scope="col" className="text-left px-3 py-2 w-24">Estado</th>
                   </>
                 )}
                 {pestana === "Proyectos" && (
                   <>
                     {variosMercados && (
-                      <th className="text-left px-3 py-2 w-20">Mercado</th>
+                      <th scope="col" className="text-left px-3 py-2 w-20">Mercado</th>
                     )}
-                    <th className="text-left px-3 py-2">Proyecto</th>
-                    <th className="text-left px-3 py-2 w-28">Pedido</th>
-                    <th className="text-left px-3 py-2">Cliente</th>
-                    <th className="text-left px-3 py-2">Centro de costo</th>
-                    <th className="text-left px-3 py-2 w-24">Estado</th>
+                    <th scope="col" className="text-left px-3 py-2">Proyecto</th>
+                    <th scope="col" className="text-left px-3 py-2 w-28">Pedido</th>
+                    <th scope="col" className="text-left px-3 py-2">Cliente</th>
+                    <th scope="col" className="text-left px-3 py-2">Centro de costo</th>
+                    <th scope="col" className="text-left px-3 py-2 w-24">Estado</th>
                   </>
                 )}
                 {pestana === "Categorias" && (
                   <>
                     {variosMercados && (
-                      <th className="text-left px-3 py-2 w-20">Mercado</th>
+                      <th scope="col" className="text-left px-3 py-2 w-20">Mercado</th>
                     )}
-                    <th className="text-left px-3 py-2">Categoria</th>
-                    <th className="text-left px-3 py-2 w-32">Tipo</th>
+                    <th scope="col" className="text-left px-3 py-2">Categoria</th>
+                    <th scope="col" className="text-left px-3 py-2 w-32">Tipo</th>
                   </>
                 )}
                 {pestana === "Interlocutores" && (
                   <>
                     {variosMercados && (
-                      <th className="text-left px-3 py-2 w-20">Mercado</th>
+                      <th scope="col" className="text-left px-3 py-2 w-20">Mercado</th>
                     )}
-                    <th className="text-left px-3 py-2">Razon social</th>
-                    <th className="text-left px-3 py-2">Nombre de referencia</th>
-                    <th className="text-left px-3 py-2 w-32">RUT</th>
-                    <th className="text-left px-3 py-2 w-28">Cuentas</th>
+                    <th scope="col" className="text-left px-3 py-2">Razon social</th>
+                    <th scope="col" className="text-left px-3 py-2">Nombre de referencia</th>
+                    <th scope="col" className="text-left px-3 py-2 w-32">RUT</th>
+                    <th scope="col" className="text-left px-3 py-2 w-28">Cuentas</th>
                   </>
                 )}
-                <th className="px-3 py-2 w-32" />
+                <th scope="col" className="px-3 py-2 w-32" />
               </tr>
             </thead>
             <tbody>
@@ -511,15 +511,15 @@ export default function PanelMantenedores({
           )}
           <div>
             <label className={ROTULO}>Banco *</label>
-            <input name="banco" className={CAMPO} defaultValue={editandoCuenta?.banco ?? ""} required />
+            <input aria-label="Banco " name="banco" className={CAMPO} defaultValue={editandoCuenta?.banco ?? ""} required />
           </div>
           <div>
             <label className={ROTULO}>Alias</label>
-            <input name="alias" className={CAMPO} defaultValue={editandoCuenta?.alias ?? ""} />
+            <input aria-label="Alias" name="alias" className={CAMPO} defaultValue={editandoCuenta?.alias ?? ""} />
           </div>
           <div>
             <label className={ROTULO}>Numero de cuenta</label>
-            <input
+            <input aria-label="Numero de cuenta"
               name="numero_cuenta"
               className={CAMPO}
               defaultValue={editandoCuenta?.numero_cuenta ?? ""}
@@ -527,11 +527,11 @@ export default function PanelMantenedores({
           </div>
           <div>
             <label className={ROTULO}>Titular</label>
-            <input name="titular" className={CAMPO} defaultValue={editandoCuenta?.titular ?? ""} />
+            <input aria-label="Titular" name="titular" className={CAMPO} defaultValue={editandoCuenta?.titular ?? ""} />
           </div>
           <div>
             <label className={ROTULO}>Moneda</label>
-            <input
+            <input aria-label="Moneda"
               name="moneda"
               className={CAMPO}
               defaultValue={editandoCuenta?.moneda ?? moneda}
@@ -540,13 +540,13 @@ export default function PanelMantenedores({
           {campoMercado(editandoCuenta?.id_pais)}
           <div>
             <label className={ROTULO}>Saldo inicial</label>
-            <input
+            <input aria-label="Saldo inicial"
               name="saldo_inicial"
               inputMode="decimal"
               className={CAMPO}
               defaultValue={String(editandoCuenta?.saldo_inicial ?? 0)}
             />
-            <p className="text-[11px] text-gray-600 mt-0.5">
+            <p className="text-xs text-gray-600 mt-0.5">
               Lo que habia en la cuenta antes del primer movimiento cargado. Sin
               esto, la cartola arrastra un saldo que no es el del banco.
             </p>
@@ -582,7 +582,7 @@ export default function PanelMantenedores({
           )}
           <div>
             <label className={ROTULO}>Nombre *</label>
-            <input
+            <input aria-label="Nombre "
               name="nombre"
               className={CAMPO}
               defaultValue={editandoProyecto?.nombre ?? ""}
@@ -591,7 +591,7 @@ export default function PanelMantenedores({
           </div>
           <div>
             <label className={ROTULO}>Cliente</label>
-            <input
+            <input aria-label="Cliente"
               name="cliente"
               className={CAMPO}
               defaultValue={editandoProyecto?.cliente ?? ""}
@@ -599,14 +599,14 @@ export default function PanelMantenedores({
           </div>
           <div>
             <label className={ROTULO}>Pedido</label>
-            <input
+            <input aria-label="Pedido"
               name="num_pedido"
               className={CAMPO}
               defaultValue={editandoProyecto?.num_pedido ?? ""}
               placeholder="PED00012"
               maxLength={20}
             />
-            <p className="text-[11px] text-gray-600 mt-0.5">
+            <p className="text-xs text-gray-600 mt-0.5">
               Lo pone solo el sistema al generar el pedido. Se escribe a mano
               solo en obras anteriores a eso.
             </p>
@@ -614,7 +614,7 @@ export default function PanelMantenedores({
           {campoMercado(editandoProyecto?.id_pais)}
           <div className="sm:col-span-2">
             <label className={ROTULO}>Centro de costo</label>
-            <select
+            <select aria-label="Centro de costo"
               name="id_centro_costo"
               className={CAMPO}
               defaultValue={editandoProyecto?.id_centro_costo ?? ""}
@@ -637,7 +637,7 @@ export default function PanelMantenedores({
                   </optgroup>
                 ))}
             </select>
-            <p className="text-[11px] text-gray-600 mt-0.5">
+            <p className="text-xs text-gray-600 mt-0.5">
               De aqui salen la unidad de negocio y el mercado de todo lo que se
               imputa al proyecto. Debe ser del mismo mercado que el proyecto.
             </p>
@@ -673,7 +673,7 @@ export default function PanelMantenedores({
           )}
           <div>
             <label className={ROTULO}>Nombre *</label>
-            <input
+            <input aria-label="Nombre "
               name="nombre"
               className={CAMPO}
               defaultValue={editandoCategoria?.nombre ?? ""}
@@ -682,7 +682,7 @@ export default function PanelMantenedores({
           </div>
           <div>
             <label className={ROTULO}>Tipo</label>
-            <select
+            <select aria-label="Tipo"
               name="tipo"
               className={CAMPO}
               defaultValue={editandoCategoria?.tipo ?? "Egreso"}

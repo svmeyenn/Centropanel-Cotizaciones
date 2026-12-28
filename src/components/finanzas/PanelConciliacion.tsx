@@ -31,6 +31,7 @@ import {
 import type { FormatoCartola as Formato } from "@/lib/finanzas/cartola-banco";
 import FormatoCartola from "./FormatoCartola";
 import PasarLineaAlSistema from "./PasarLineaAlSistema";
+import { confirmar } from "@/components/dialogos";
 
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
 const ROTULO = "block text-xs font-semibold text-dorado-osc mb-0.5";
@@ -255,19 +256,19 @@ export default function PanelConciliacion({
           <input type="hidden" name="id_cuenta" value={idCuenta} />
           <div className="sm:col-span-2">
             <label className={ROTULO}>Cartola del banco</label>
-            <input
+            <input aria-label="Cartola del banco"
               type="file"
               name="archivo"
               className={CAMPO}
               accept=".csv,.txt,.xlsx"
               required
             />
-            <p className="text-[11px] text-gray-600 mt-0.5">
+            <p className="text-xs text-gray-600 mt-0.5">
               El archivo tal como lo entrega el banco: .xlsx o .csv, con las
               columnas donde vengan. Cargar dos veces la misma cartola no
               duplica nada.
             </p>
-            <p className="text-[11px] mt-1">
+            <p className="text-xs mt-1">
               {formato ? (
                 <>
                   <span className="text-verde font-semibold">
@@ -333,7 +334,7 @@ export default function PanelConciliacion({
               se acuerda.
             </p>
             <label className={ROTULO}>Motivo *</label>
-            <input
+            <input aria-label="Motivo "
               className={CAMPO}
               value={motivo}
               onChange={(e) => setMotivo(e.target.value)}
@@ -377,7 +378,7 @@ export default function PanelConciliacion({
               cartola y en el resumen por proyecto. El motivo se anota en todos.
             </p>
             <label className={ROTULO}>Motivo *</label>
-            <input
+            <input aria-label="Motivo "
               className={CAMPO}
               value={motivo}
               onChange={(e) => setMotivo(e.target.value)}
@@ -463,8 +464,8 @@ export default function PanelConciliacion({
               className={`${BOTON_CLARO} text-red-700`}
               disabled={enCurso}
               title="Las lineas se cargaron por error"
-              onClick={() => {
-                if (!window.confirm(`Eliminar ${marcadasBanco.length} lineas de la cartola? Se cargaron por error y no tienen movimiento.`)) return;
+              onClick={async () => {
+                if (!await confirmar(`Eliminar ${marcadasBanco.length} lineas de la cartola? Se cargaron por error y no tienen movimiento.`)) return;
                 correrLote(() => borrarLineas(marcadasBanco), () => setSelBanco([]));
               }}
             >
@@ -479,7 +480,7 @@ export default function PanelConciliacion({
               <thead className="bg-verde text-white">
                 <tr>
                   {puedeConciliar && (
-                    <th className="px-3 py-2 w-[4%]">
+                    <th scope="col" className="px-3 py-2 w-[4%]">
                       <input
                         type="checkbox"
                         aria-label="Marcar todas las lineas"
@@ -488,11 +489,11 @@ export default function PanelConciliacion({
                       />
                     </th>
                   )}
-                  <th className="text-left px-3 py-2 w-[10%]">Fecha</th>
-                  <th className="text-left px-3 py-2 w-[28%]">Descripcion</th>
-                  <th className="text-right px-3 py-2 w-[12%]">Cargo</th>
-                  <th className="text-right px-3 py-2 w-[12%]">Abono</th>
-                  <th className="text-left px-3 py-2 w-[38%]">
+                  <th scope="col" className="text-left px-3 py-2 w-[10%]">Fecha</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[28%]">Descripcion</th>
+                  <th scope="col" className="text-right px-3 py-2 w-[12%]">Cargo</th>
+                  <th scope="col" className="text-right px-3 py-2 w-[12%]">Abono</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[38%]">
                     Movimiento que lo explica
                   </th>
                 </tr>
@@ -529,12 +530,12 @@ export default function PanelConciliacion({
                       <td className="px-3 py-2 break-words">
                         {l.descripcion}
                         {l.comentario && (
-                          <span className="block text-[11px] text-gray-700 italic">
+                          <span className="block text-xs text-gray-700 italic">
                             {l.comentario}
                           </span>
                         )}
                         {l.documento && (
-                          <span className="block text-[11px] text-gray-500">
+                          <span className="block text-xs text-gray-500">
                             {l.documento}
                           </span>
                         )}
@@ -548,7 +549,7 @@ export default function PanelConciliacion({
                       <td className="px-3 py-2">
                         {puedeConciliar ? (
                           <div className="flex gap-1.5">
-                            <select
+                            <select aria-label="Movimiento a cuadrar"
                               className={CAMPO}
                               value={elegido[l.id_linea] ?? ""}
                               onChange={(e) =>
@@ -644,8 +645,8 @@ export default function PanelConciliacion({
               className={`${BOTON_CLARO} text-red-700`}
               disabled={enCurso}
               title="El pago no ocurrio: vuelven a quedar pendientes"
-              onClick={() => {
-                if (!window.confirm(`Devolver ${marcadosSistema.length} movimientos a pendiente? El pago no ocurrio.`)) return;
+              onClick={async () => {
+                if (!await confirmar(`Devolver ${marcadosSistema.length} movimientos a pendiente? El pago no ocurrio.`)) return;
                 correrLote(() => volverAPendienteLote(marcadosSistema), () => setSelSistema([]));
               }}
             >
@@ -660,7 +661,7 @@ export default function PanelConciliacion({
               <thead className="bg-verde text-white">
                 <tr>
                   {puedeConciliar && (
-                    <th className="px-3 py-2 w-[4%]">
+                    <th scope="col" className="px-3 py-2 w-[4%]">
                       <input
                         type="checkbox"
                         aria-label="Marcar todos los movimientos"
@@ -669,12 +670,12 @@ export default function PanelConciliacion({
                       />
                     </th>
                   )}
-                  <th className="text-left px-3 py-2 w-[12%]">Fecha</th>
-                  <th className="text-left px-3 py-2 w-[38%]">Origen / Destino</th>
-                  <th className="text-left px-3 py-2 w-[14%]">Tipo</th>
-                  <th className="text-right px-3 py-2 w-[18%]">Monto</th>
-                  <th className="text-left px-3 py-2 w-[18%]">Documento</th>
-                  {puedeConciliar && <th className="px-3 py-2 w-[22%]" />}
+                  <th scope="col" className="text-left px-3 py-2 w-[12%]">Fecha</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[38%]">Origen / Destino</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[14%]">Tipo</th>
+                  <th scope="col" className="text-right px-3 py-2 w-[18%]">Monto</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[18%]">Documento</th>
+                  {puedeConciliar && <th scope="col" className="px-3 py-2 w-[22%]" />}
                 </tr>
               </thead>
               <tbody>
@@ -707,7 +708,7 @@ export default function PanelConciliacion({
                     <td className="px-3 py-2 whitespace-nowrap">
                       {m.fecha ? fechaCorta(m.fecha) : ""}
                     </td>
-                    <td className="px-3 py-2 truncate">{m.origen_destino}{m.partes && m.partes > 1 ? <span className="ml-1 text-[10px] text-dorado-osc">({m.partes} partes)</span> : null}</td>
+                    <td className="px-3 py-2 truncate">{m.origen_destino}{m.partes && m.partes > 1 ? <span className="ml-1 text-xs text-dorado-osc">({m.partes} partes)</span> : null}</td>
                     <td className="px-3 py-2 text-gray-600">{m.tipo}</td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {pesos(m.monto)}
@@ -755,14 +756,14 @@ export default function PanelConciliacion({
           </h2>
 
           <div className="bg-white border border-gray-200 rounded overflow-hidden">
-            <table className="w-full table-fixed text-xs">
+            <div className="overflow-x-auto"><table className="w-full table-fixed text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2 w-[12%]">Fecha</th>
-                  <th className="text-left px-3 py-2 w-[28%]">Origen / Destino</th>
-                  <th className="text-right px-3 py-2 w-[14%]">Monto</th>
-                  <th className="text-left px-3 py-2 w-[32%]">Por que</th>
-                  {puedeConciliar && <th className="px-3 py-2 w-[14%]" />}
+                  <th scope="col" className="text-left px-3 py-2 w-[12%]">Fecha</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[28%]">Origen / Destino</th>
+                  <th scope="col" className="text-right px-3 py-2 w-[14%]">Monto</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[32%]">Por que</th>
+                  {puedeConciliar && <th scope="col" className="px-3 py-2 w-[14%]" />}
                 </tr>
               </thead>
               <tbody>
@@ -771,7 +772,7 @@ export default function PanelConciliacion({
                     <td className="px-3 py-2 whitespace-nowrap">
                       {m.fecha ? fechaCorta(m.fecha) : ""}
                     </td>
-                    <td className="px-3 py-2 truncate">{m.origen_destino}{m.partes && m.partes > 1 ? <span className="ml-1 text-[10px] text-dorado-osc">({m.partes} partes)</span> : null}</td>
+                    <td className="px-3 py-2 truncate">{m.origen_destino}{m.partes && m.partes > 1 ? <span className="ml-1 text-xs text-dorado-osc">({m.partes} partes)</span> : null}</td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {pesos(m.monto)}
                     </td>
@@ -795,10 +796,10 @@ export default function PanelConciliacion({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
 
-          <p className="text-[11px] text-gray-500">
+          <p className="text-xs text-gray-500">
             Se pagaron por fuera de esta cuenta, asi que no se esperan en la
             cartola. Siguen sumando en la cartola del sistema y en el resumen por
             proyecto.
@@ -818,8 +819,8 @@ export default function PanelConciliacion({
               <button
                 className={BOTON_CLARO}
                 disabled={enCurso}
-                onClick={() => {
-                  if (!window.confirm(`Deshacer ${marcadasCuadradas.length} cuadres? Las lineas y los movimientos vuelven a quedar sueltos.`)) return;
+                onClick={async () => {
+                  if (!await confirmar(`Deshacer ${marcadasCuadradas.length} cuadres? Las lineas y los movimientos vuelven a quedar sueltos.`)) return;
                   correrLote(() => desenlazarLineas(marcadasCuadradas), () => setSelCuadradas([]));
                 }}
               >
@@ -834,7 +835,7 @@ export default function PanelConciliacion({
                 <thead className="bg-verde text-white">
                   <tr>
                     {puedeConciliar && (
-                      <th className="px-3 py-2 w-[4%]">
+                      <th scope="col" className="px-3 py-2 w-[4%]">
                         <input
                           type="checkbox"
                           aria-label="Marcar todos los cuadres"
@@ -843,13 +844,13 @@ export default function PanelConciliacion({
                         />
                       </th>
                     )}
-                    <th className="text-left px-3 py-2 w-[12%]">Fecha</th>
-                    <th className="text-left px-3 py-2 w-[30%]">
+                    <th scope="col" className="text-left px-3 py-2 w-[12%]">Fecha</th>
+                    <th scope="col" className="text-left px-3 py-2 w-[30%]">
                       Linea del banco
                     </th>
-                    <th className="text-right px-3 py-2 w-[14%]">Monto</th>
-                    <th className="text-left px-3 py-2 w-[32%]">Movimiento</th>
-                    <th className="px-3 py-2 w-[12%]" />
+                    <th scope="col" className="text-right px-3 py-2 w-[14%]">Monto</th>
+                    <th scope="col" className="text-left px-3 py-2 w-[32%]">Movimiento</th>
+                    <th scope="col" className="px-3 py-2 w-[12%]" />
                   </tr>
                 </thead>
                 <tbody>
@@ -881,7 +882,7 @@ export default function PanelConciliacion({
                           {m ? (
                             <>
                               {m.origen_destino}
-                              <span className="block text-[11px] text-gray-500">
+                              <span className="block text-xs text-gray-500">
                                 {m.fecha ? fechaCorta(m.fecha) : ""} -{" "}
                                 {pesos(m.monto)}
                               </span>
@@ -939,7 +940,7 @@ function Cifra({
         destacado ? "border-verde" : "border-gray-200"
       }`}
     >
-      <div className="text-[11px] uppercase tracking-wide text-dorado-osc font-semibold">
+      <div className="text-xs uppercase tracking-wide text-dorado-osc font-semibold">
         {rotulo}
       </div>
       <div
@@ -949,7 +950,7 @@ function Cifra({
       >
         {valor}
       </div>
-      <div className="text-[11px] text-gray-500">{nota}</div>
+      <div className="text-xs text-gray-500">{nota}</div>
     </div>
   );
 }

@@ -14,7 +14,7 @@ const TONOS: Record<EstadoRendicion, string> = {
 export default function ChipEstado({ estado }: { estado: EstadoRendicion }) {
   return (
     <span
-      className={`inline-block border rounded px-1.5 py-0.5 text-[11px] font-semibold ${TONOS[estado]}`}
+      className={`inline-block border rounded px-1.5 py-0.5 text-xs font-semibold ${TONOS[estado]}`}
     >
       {estado}
     </span>

@@ -184,20 +184,20 @@ export default async function Pagina({
 
         <div className="bg-white border border-gray-200 rounded overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-[11px]">
+            <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-2 py-1.5 whitespace-nowrap">N cotizacion</th>
-                  {verPais && <th className="text-left px-2 py-1.5 whitespace-nowrap">Pais</th>}
-                  <th className="text-left px-2 py-1.5 whitespace-nowrap">Razon social</th>
-                  <th className="text-left px-2 py-1.5 whitespace-nowrap">Contacto</th>
-                  <th className="text-left px-2 py-1.5 whitespace-nowrap">Comuna</th>
-                  <th className="text-left px-2 py-1.5 whitespace-nowrap">Fecha</th>
-                  <th className="text-left px-2 py-1.5 whitespace-nowrap">Ejecutivo</th>
-                  <th className="text-left px-2 py-1.5 whitespace-nowrap">Estado</th>
-                  <th className="text-right px-2 py-1.5 whitespace-nowrap">Total</th>
-                  <th className="text-left px-2 py-1.5 whitespace-nowrap">Lead</th>
-                  {puedeBorrar && <th className="px-2 py-1.5" />}
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">N cotizacion</th>
+                  {verPais && <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Pais</th>}
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Razon social</th>
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Contacto</th>
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Comuna</th>
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Fecha</th>
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Ejecutivo</th>
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Estado</th>
+                  <th scope="col" className="text-right px-2 py-1.5 whitespace-nowrap">Total</th>
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Lead</th>
+                  {puedeBorrar && <th scope="col" className="px-2 py-1.5" />}
                 </tr>
               </thead>
               <tbody>

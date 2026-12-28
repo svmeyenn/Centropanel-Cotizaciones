@@ -46,7 +46,7 @@ export default function Bitacora({
         <button
           type="button"
           onClick={abrir}
-          className="text-[11px] text-gray-500 underline hover:text-verde"
+          className="text-xs text-gray-500 underline hover:text-verde"
           title="Quien lo cambio, cuando y que cambio"
         >
           {etiqueta}
@@ -78,7 +78,7 @@ export default function Bitacora({
             <div className="space-y-2 max-h-[60vh] overflow-y-auto">
               {anotaciones.map((a) => (
                 <div key={a.id} className="border border-gray-200 rounded">
-                  <div className="flex flex-wrap gap-x-2 items-baseline bg-crema px-2 py-1 text-[11px]">
+                  <div className="flex flex-wrap gap-x-2 items-baseline bg-crema px-2 py-1 text-xs">
                     <span className="font-semibold text-dorado-osc">
                       {cuandoLegible(a.hecho_en)}
                     </span>
@@ -93,7 +93,7 @@ export default function Bitacora({
                   </div>
 
                   {a.accion === "modificado" ? (
-                    <table className="w-full text-xs">
+                    <div className="overflow-x-auto"><table className="w-full text-xs">
                       <tbody>
                         {Object.entries(a.cambios).map(([campo, v]) => {
                           const par = v as { antes?: unknown; ahora?: unknown };
@@ -113,9 +113,9 @@ export default function Bitacora({
                           );
                         })}
                       </tbody>
-                    </table>
+                    </table></div>
                   ) : (
-                    <table className="w-full text-xs">
+                    <div className="overflow-x-auto"><table className="w-full text-xs">
                       <tbody>
                         {Object.entries(a.cambios)
                           .filter(([, v]) => v !== null && v !== "")
@@ -128,7 +128,7 @@ export default function Bitacora({
                             </tr>
                           ))}
                       </tbody>
-                    </table>
+                    </table></div>
                   )}
                 </div>
               ))}

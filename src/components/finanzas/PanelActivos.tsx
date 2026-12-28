@@ -163,7 +163,7 @@ export default function PanelActivos({
                 <th scope="col" className="text-right px-3 py-2">Cuota mensual</th>
                 <th scope="col" className="text-left px-3 py-2">Centro</th>
                 <th scope="col" className="text-left px-3 py-2">Estado</th>
-                <th className="w-16" />
+                <th scope="col" className="w-16" />
               </tr>
             </thead>
             <tbody>

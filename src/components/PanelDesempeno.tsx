@@ -160,7 +160,7 @@ export default async function PanelDesempeno({
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[11px] text-gray-600">
+        <p className="text-xs text-gray-600">
           Cotizado, vendido, facturado y cobrado en el mes que elija.
         </p>
         <SelectorMes mes={d.mes} meses={d.meses} />
@@ -246,7 +246,7 @@ export default async function PanelDesempeno({
                     <Barra valor={Number(s.facturado ?? 0)} tope={tope} clase="bg-[#2F5D8A]" />
                   </div>
                   <span
-                    className={`text-[11px] ${
+                    className={`text-xs ${
                       s.mes === d.mes ? "text-verde font-semibold" : "text-gray-500"
                     }`}
                   >
@@ -255,7 +255,7 @@ export default async function PanelDesempeno({
                 </div>
               ))}
             </div>
-            <div className="flex flex-wrap gap-3 mt-2 text-[11px] text-gray-600">
+            <div className="flex flex-wrap gap-3 mt-2 text-xs text-gray-600">
               <span className="flex items-center gap-1">
                 <i className="inline-block w-3 h-2 bg-dorado rounded-sm" /> Cotizado
               </span>
@@ -304,7 +304,7 @@ export default async function PanelDesempeno({
               }
               alerta={d.cobranza.sin_factura > 0}
             />
-            <div className="col-span-2 flex gap-3 text-[11px]">
+            <div className="col-span-2 flex gap-3 text-xs">
               <Link href="/cobranza" className="text-verde font-semibold underline">
                 Estado de pago
               </Link>
@@ -327,7 +327,7 @@ export default async function PanelDesempeno({
                   <div key={s.mes} className="flex-1 flex flex-col items-center gap-1 h-full">
                     <div className="relative w-full flex-1">
                       <span
-                        className="absolute inset-x-0 text-center text-[11px] leading-none tabular-nums text-gray-700"
+                        className="absolute inset-x-0 text-center text-xs leading-none tabular-nums text-gray-700"
                         style={{ bottom: `calc(${pct ?? 0}% + 2px)` }}
                       >
                         {pct == null ? "--" : `${pct} %`}
@@ -339,20 +339,20 @@ export default async function PanelDesempeno({
                       />
                     </div>
                     <span
-                      className={`text-[11px] ${
+                      className={`text-xs ${
                         s.mes === d.mes ? "text-verde font-semibold" : "text-gray-500"
                       }`}
                     >
                       {nombreMes(s.mes)}
                     </span>
-                    <span className="text-[11px] text-gray-500 leading-none">
+                    <span className="text-xs text-gray-500 leading-none">
                       {s.convertidas}/{s.cotizaciones}
                     </span>
                   </div>
                 );
               })}
             </div>
-            <p className="mt-2 text-[11px] text-gray-500">
+            <p className="mt-2 text-xs text-gray-500">
               Cotizaciones que terminaron en pedido, sobre las emitidas en ese mes. La escala va de
               0 a 100 %.
             </p>
@@ -360,7 +360,7 @@ export default async function PanelDesempeno({
         </Caja>
 
         <Caja titulo="Cotizaciones en juego, por estado">
-          <div className="p-3 space-y-2 text-[11px]">
+          <div className="p-3 space-y-2 text-xs">
             {ENJUEGO.map((estado) => {
               const e = (d.embudo ?? []).find((x) => x.estado === estado);
               const monto = Number(e?.monto ?? 0);
@@ -384,7 +384,7 @@ export default async function PanelDesempeno({
                 </Link>
               );
             })}
-            <p className="text-[11px] text-gray-500">
+            <p className="text-xs text-gray-500">
               Lo que todavia se puede ganar, al dia de hoy. Pulse un estado para ver esas
               cotizaciones.
             </p>
@@ -395,7 +395,7 @@ export default async function PanelDesempeno({
       <div className="grid lg:grid-cols-[1.3fr_1fr] gap-2.5">
         <Caja titulo="Equipo, en el mes">
           <div className="overflow-x-auto">
-            <table className="w-full text-[11px]">
+            <table className="w-full text-xs">
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
                   {EQUIPO.columnas.map((c) => (
@@ -453,7 +453,7 @@ export default async function PanelDesempeno({
           <div className="px-2.5 pt-2">
             <BarraOrden qs={qs} param={CLIENTES.param} actual={ordenClientes} opciones={CLIENTES.columnas} />
           </div>
-          <ul className="p-2.5 space-y-1.5 text-[11px]">
+          <ul className="p-2.5 space-y-1.5 text-xs">
             {clientes.length === 0 && (
               <li className="text-gray-500 text-center py-3">Sin cotizaciones en el periodo.</li>
             )}
@@ -487,7 +487,7 @@ export default async function PanelDesempeno({
 function Caja({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <div className="bg-white border border-gray-200 rounded overflow-hidden">
-      <div className="bg-verde text-white text-[11px] font-semibold px-2.5 py-1.5 uppercase">
+      <div className="bg-verde text-white text-xs font-semibold px-2.5 py-1.5 uppercase">
         {titulo}
       </div>
       {children}
@@ -502,7 +502,7 @@ function Barra({ valor, tope, clase }: { valor: number; tope: number; clase: str
   return (
     <div className="relative flex-1 h-full" title={pesos(valor)}>
       <span
-        className="absolute inset-x-0 text-center text-[11px] sm:text-[11px] leading-none tabular-nums text-gray-700 whitespace-nowrap"
+        className="absolute inset-x-0 text-center text-xs sm:text-xs leading-none tabular-nums text-gray-700 whitespace-nowrap"
         style={{ bottom: `calc(${alto}% + 2px)` }}
       >
         {pesosCorto(valor)}
@@ -536,7 +536,7 @@ function Tarjeta({
       }`}
     >
       <div
-        className={`text-[11px] font-semibold uppercase tracking-wide ${
+        className={`text-xs font-semibold uppercase tracking-wide ${
           destacado ? "text-white/80" : "text-dorado-osc"
         }`}
       >
@@ -544,12 +544,12 @@ function Tarjeta({
       </div>
       <div className="text-base font-bold leading-tight mt-0.5">{valor}</div>
       {pie && (
-        <div className={`text-[11px] leading-tight mt-0.5 ${destacado ? "text-white/80" : "text-gray-500"}`}>
+        <div className={`text-xs leading-tight mt-0.5 ${destacado ? "text-white/80" : "text-gray-500"}`}>
           {pie}
         </div>
       )}
       {nota && (
-        <div className={`text-[11px] leading-tight mt-0.5 ${destacado ? "text-white/90" : color}`}>
+        <div className={`text-xs leading-tight mt-0.5 ${destacado ? "text-white/90" : color}`}>
           {nota}
         </div>
       )}
@@ -570,11 +570,11 @@ function Dato({
 }) {
   return (
     <div>
-      <div className="text-[11px] font-semibold uppercase tracking-wide text-dorado-osc">
+      <div className="text-xs font-semibold uppercase tracking-wide text-dorado-osc">
         {titulo}
       </div>
       <div className={`text-sm font-bold ${alerta ? "text-amber-700" : ""}`}>{valor}</div>
-      {pie && <div className="text-[11px] leading-tight text-gray-500">{pie}</div>}
+      {pie && <div className="text-xs leading-tight text-gray-500">{pie}</div>}
     </div>
   );
 }

@@ -92,7 +92,7 @@ export default async function Home({
 
         {/* Version vigente: sube con cada entrega a produccion (VERSIONES.md).
             En pruebas se aclara que hay cambios que aun no estan en ella. */}
-        <p className="text-[11px] text-gray-500">
+        <p className="text-xs text-gray-500">
           Sesion: {v.nombre} ({v.rol}) · Version {VERSION}
           {ES_SANDBOX ? " · con cambios en prueba aun no publicados" : ""}
         </p>
@@ -229,7 +229,7 @@ async function VistaGestion({
       <div className="flex flex-wrap items-end justify-between gap-2">
         <PestanasInicio vista="gestion" quien={esJefe && alcance !== "equipo" ? alcance : undefined} />
         <div className="flex flex-wrap items-center gap-3 pb-1">
-          <span className="text-[11px] text-gray-600">
+          <span className="text-xs text-gray-600">
             {verEquipo
               ? "Gestion de todo el equipo"
               : g.quien === v.id
@@ -406,5 +406,5 @@ async function Bandas({ mercados }: { mercados: { codigo: string; nombre: string
 }
 
 function Subtitulo({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-[11px] font-semibold text-dorado-osc uppercase tracking-wide pt-1">{children}</h3>;
+  return <h3 className="text-xs font-semibold text-dorado-osc uppercase tracking-wide pt-1">{children}</h3>;
 }

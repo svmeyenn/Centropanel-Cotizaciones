@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { aprobarEgreso, aprobarOrden, rechazarEgreso, rechazarOrden } from "@/app/aprobaciones/acciones";
 import { dinero, fecha, resumenMontos } from "@/lib/formato";
+import { pedirTexto } from "@/components/dialogos";
 
 export interface ItemCola {
   clave: string;
@@ -43,10 +44,10 @@ export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
     return palabras.every((p) => texto.includes(p));
   });
 
-  function resolver(i: ItemCola, aprobar: boolean) {
+  async function resolver(i: ItemCola, aprobar: boolean) {
     let motivo = "";
     if (!aprobar) {
-      motivo = prompt("Motivo del rechazo:") ?? "";
+      motivo = await pedirTexto("Motivo del rechazo:") ?? "";
       if (!motivo.trim()) return;
     }
     setError(null);
@@ -104,12 +105,12 @@ export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2">Documento</th>
-                <th className="text-left px-3 py-2">Proyecto</th>
-                <th className="text-left px-3 py-2">Solicita</th>
-                <th className="text-left px-3 py-2">Fecha</th>
-                <th className="text-right px-3 py-2">Monto</th>
-                <th className="px-3" />
+                <th scope="col" className="text-left px-3 py-2">Documento</th>
+                <th scope="col" className="text-left px-3 py-2">Proyecto</th>
+                <th scope="col" className="text-left px-3 py-2">Solicita</th>
+                <th scope="col" className="text-left px-3 py-2">Fecha</th>
+                <th scope="col" className="text-right px-3 py-2">Monto</th>
+                <th scope="col" className="px-3" />
               </tr>
             </thead>
             <tbody>
@@ -119,13 +120,13 @@ export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
                     <Link href={i.enlace} className="font-semibold text-verde hover:underline">
                       {i.titulo}
                     </Link>
-                    <span className="block text-[11px] text-gray-500">{i.detalle}</span>
+                    <span className="block text-xs text-gray-500">{i.detalle}</span>
                     {i.adjunto && (
                       <a
                         href={i.adjunto}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-block mt-0.5 text-[11px] font-semibold text-verde underline underline-offset-2"
+                        className="inline-block mt-0.5 text-xs font-semibold text-verde underline underline-offset-2"
                       >
                         Ver documento adjunto
                       </a>

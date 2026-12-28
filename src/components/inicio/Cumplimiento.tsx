@@ -40,7 +40,7 @@ export default function Cumplimiento({
 
   return (
     <section className="bg-white border border-gray-200 rounded overflow-hidden">
-      <h3 className="bg-verde text-white text-[11px] font-semibold px-2.5 py-1.5 uppercase flex justify-between gap-2">
+      <h3 className="bg-verde text-white text-xs font-semibold px-2.5 py-1.5 uppercase flex justify-between gap-2">
         <span>Cumplimiento de lo comprometido para el mes</span>
         {total > 0 && <span className="font-normal normal-case">{Math.round((aTiempo / total) * 100)} % a tiempo</span>}
       </h3>
@@ -48,7 +48,7 @@ export default function Cumplimiento({
         <p className="px-3 py-5 text-center text-xs text-gray-500">Nadie comprometio acciones para este mes.</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-[11px]">
+          <table className="w-full text-xs">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
                 {CUMPLIMIENTO.columnas.map((c) => (
@@ -78,7 +78,7 @@ export default function Cumplimiento({
                     <td className="px-2.5 py-1 font-semibold">{f.vendedor}</td>
                     <td className="px-2.5 py-1 text-right tabular-nums">
                       {prom}
-                      <span className="block text-[11px] text-gray-500">
+                      <span className="block text-xs text-gray-500">
                         {f.cot?.comprometidas ?? 0} cot. · {f.lead?.comprometidas ?? 0} leads
                       </span>
                     </td>

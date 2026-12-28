@@ -3,6 +3,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { borrarTarea, guardarTarea } from "@/app/proyectos/acciones";
 import { fecha as fmtFecha } from "@/lib/formato";
+import { confirmar } from "@/components/dialogos";
 
 export interface FilaTarea {
   id: number;
@@ -113,8 +114,8 @@ export default function GanttProyecto({
       else setEditando(null);
     });
   }
-  function borrar(t: FilaTarea) {
-    if (!confirm(`Borrar la tarea "${t.nombre}"?`)) return;
+  async function borrar(t: FilaTarea) {
+    if (!await confirmar(`Borrar la tarea "${t.nombre}"?`)) return;
     empezar(async () => {
       const r = await borrarTarea(idProyecto, t.id);
       if (r?.error) setError(r.error);
@@ -284,7 +285,7 @@ export default function GanttProyecto({
         </div>
       </div>
       {tareas.length === 0 && <div className="text-sm text-gray-500">Sin tareas. Cree la primera para ver el cronograma.</div>}
-      <div className="text-[11px] text-gray-500">
+      <div className="text-xs text-gray-500">
         Barra oscura: avance. Rombo: hito. Linea roja: hoy. Una tarea que depende de otra parte cuando esa termina.
       </div>
     </div>

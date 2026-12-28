@@ -60,13 +60,13 @@ export default function CantidadesSolicitud({
         >
           <div className="text-xs text-gray-900 space-y-3">
             {!repartir && enviada && <p className="text-amber-700">La solicitud ya se envio: reenviela y confirme que los precios cotizados siguen vigentes.</p>}
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="text-gray-600">
                 <tr>
-                  <th className="text-left py-1">Producto</th>
-                  <th className="text-right py-1">Actual</th>
-                  <th className="text-right py-1">{repartir ? "Pedir ahora" : "Nueva cantidad"}</th>
-                  <th className="text-right py-1">{repartir ? "Queda pendiente" : "Diferencia"}</th>
+                  <th scope="col" className="text-left py-1">Producto</th>
+                  <th scope="col" className="text-right py-1">Actual</th>
+                  <th scope="col" className="text-right py-1">{repartir ? "Pedir ahora" : "Nueva cantidad"}</th>
+                  <th scope="col" className="text-right py-1">{repartir ? "Queda pendiente" : "Diferencia"}</th>
                 </tr>
               </thead>
               <tbody>
@@ -86,7 +86,7 @@ export default function CantidadesSolicitud({
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
             {error && <p role="alert" className="text-red-700">{error}</p>}
             <div className="flex justify-end gap-2">
               <button type="button" className="border border-gray-300 rounded px-3 py-1 font-semibold" onClick={() => setAbierta(false)}>Cancelar</button>

@@ -25,7 +25,7 @@ export default function BotonCotizarLead({ idLead }: { idLead: number }) {
 
   return (
     <div className="flex items-center gap-2">
-      {error && <span className="text-[11px] text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600">{error}</span>}
       <button
         onClick={ir}
         disabled={pendiente}

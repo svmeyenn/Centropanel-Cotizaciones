@@ -4,10 +4,10 @@ import { Fragment, useEffect, useMemo, useState, useTransition } from "react";
 import Ventana from "@/components/Ventana";
 import { invitarConProductos, sugerenciasProveedores, type Resultado, type Sugerencia } from "@/app/necesidades/acciones";
 
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
+const ROTULO = "block text-xs font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
-const BTN = "border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-3 py-1 rounded min-h-[44px] disabled:opacity-40";
-const BTN_VERDE = "bg-verde text-white text-[11px] font-semibold px-3 py-1 rounded min-h-[44px] disabled:opacity-40";
+const BTN = "border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-3 py-1 rounded min-h-[44px] disabled:opacity-40";
+const BTN_VERDE = "bg-verde text-white text-xs font-semibold px-3 py-1 rounded min-h-[44px] disabled:opacity-40";
 const FOCO = "focus-visible:ring-2 focus-visible:ring-verde";
 
 type Col = { id: number; nombre: string; invitado: boolean; preferente: boolean };
@@ -102,16 +102,16 @@ export default function ElegirProveedores({
               <thead className="bg-gray-50 text-gray-700">
                 <tr>
                   <th scope="col" className="text-left px-2 py-1.5">Producto</th>
-                  <th scope="col" className="px-2 py-1.5 text-[11px] font-semibold">Todos</th>
+                  <th scope="col" className="px-2 py-1.5 text-xs font-semibold">Todos</th>
                   {cols.map((c) => (
                     <th key={c.id} scope="col" className="text-left px-2 py-1.5 align-top min-w-[8rem]">
                       <div className="font-semibold">{c.nombre}</div>
                       {c.invitado ? (
-                        <div className="text-[11px] font-normal text-gray-600">ya invitado</div>
+                        <div className="text-xs font-normal text-gray-600">ya invitado</div>
                       ) : (
                         <>
-                          <div className="text-[11px] font-normal text-gray-600">{conteo(c.id)} de {items.length} productos{c.preferente ? " · ★ preferente" : ""}</div>
-                          <label className={`inline-flex items-center gap-1 text-[11px] font-normal min-h-[44px] ${FOCO}`}>
+                          <div className="text-xs font-normal text-gray-600">{conteo(c.id)} de {items.length} productos{c.preferente ? " · ★ preferente" : ""}</div>
+                          <label className={`inline-flex items-center gap-1 text-xs font-normal min-h-[44px] ${FOCO}`}>
                             <input type="checkbox" className="h-4 w-4" checked={conteo(c.id) === items.length}
                               onChange={(e) => poner(items.map((i) => clave(i.id, c.id)), e.target.checked)} />
                             todos
@@ -126,7 +126,7 @@ export default function ElegirProveedores({
                 {grupos.map(([familia, lista]) => (
                   <Fragment key={familia}>
                     <tr>
-                      <th scope="rowgroup" colSpan={cols.length + 2} className="text-left bg-crema text-dorado-osc uppercase text-[11px] px-2 py-1">{familia}</th>
+                      <th scope="rowgroup" colSpan={cols.length + 2} className="text-left bg-crema text-dorado-osc uppercase text-xs px-2 py-1">{familia}</th>
                     </tr>
                     {lista.map((i) => (
                   <tr key={i.id} className="border-t border-gray-100">
@@ -138,7 +138,7 @@ export default function ElegirProveedores({
                       const parcial = marcados > 0 && marcados < libres.length;
                       return (
                         <td className="px-2 py-1">
-                          <label className={`flex items-center justify-center gap-1 text-[11px] min-h-[44px] min-w-[44px] cursor-pointer ${FOCO}`}>
+                          <label className={`flex items-center justify-center gap-1 text-xs min-h-[44px] min-w-[44px] cursor-pointer ${FOCO}`}>
                             <input
                               type="checkbox"
                               className={`h-5 w-5 ${FOCO}`}
@@ -162,7 +162,7 @@ export default function ElegirProveedores({
                             <input type="checkbox" className={`h-5 w-5 ${FOCO}`} disabled={c.invitado} checked={marcas.has(k)}
                               aria-label={`Pedir ${i.descripcion} a ${c.nombre}`}
                               onChange={(e) => poner([k], e.target.checked)} />
-                            <span className="text-[11px] text-gray-600">
+                            <span className="text-xs text-gray-600">
                               {c.invitado ? "ya invitado" : m ? (m.es_preferente ? "★ preferente" : "en maestra") : "sin precio de maestra"}
                             </span>
                           </label>

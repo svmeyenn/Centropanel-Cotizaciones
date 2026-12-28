@@ -45,7 +45,7 @@ export default function DialogoConfirmarIngreso({
           <label className="block text-xs font-semibold text-dorado-osc mb-0.5">
             Fecha en que se recibio
           </label>
-          <input
+          <input aria-label="Fecha en que se recibio"
             type="date"
             name="fecha"
             className="border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white"

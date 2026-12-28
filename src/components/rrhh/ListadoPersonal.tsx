@@ -89,7 +89,7 @@ export default function ListadoPersonal({
       <div className="flex flex-wrap gap-3">
         {kpis.map((k) => (
           <div key={k.t} className="bg-white border border-gray-200 rounded px-4 py-2 min-w-[8rem]">
-            <div className="text-[11px] uppercase tracking-wide text-gray-500">{k.t}</div>
+            <div className="text-xs uppercase tracking-wide text-gray-500">{k.t}</div>
             <div className="text-xl font-semibold tabular-nums">{k.n}</div>
           </div>
         ))}

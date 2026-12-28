@@ -77,10 +77,10 @@ export default function CambioConfirmado({
 
   return (
     <div>
-      <div className="text-[11px] font-semibold text-dorado-osc uppercase tracking-wide">
+      <div className="text-xs font-semibold text-dorado-osc uppercase tracking-wide">
         {etiqueta}
       </div>
-      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs">
         <span className="inline-block bg-crema border border-verde text-verde font-semibold rounded px-1.5 py-px">
           {actual || "—"}
         </span>
@@ -91,20 +91,20 @@ export default function CambioConfirmado({
               setElegido(claveActual);
               setAbierto(true);
             }}
-            className="text-verde underline text-[11px]"
+            className="text-verde underline text-xs"
           >
             Cambiar
           </button>
         )}
       </div>
-      {nota && !abierto && <div className="text-[11px] text-gray-500 mt-0.5">{nota}</div>}
+      {nota && !abierto && <div className="text-xs text-gray-500 mt-0.5">{nota}</div>}
 
       {abierto && (
         <div className="mt-1 space-y-1.5 rounded border border-gray-200 bg-crema px-2 py-1.5">
           <label className="block">
             <span className="sr-only">{etiqueta}</span>
             <select
-              className="border border-gray-300 rounded px-1.5 py-0.5 text-[11px] w-full bg-white"
+              className="border border-gray-300 rounded px-1.5 py-0.5 text-xs w-full bg-white"
               value={elegido}
               onChange={(e) => setElegido(e.target.value)}
               disabled={pendiente}
@@ -119,11 +119,11 @@ export default function CambioConfirmado({
           </label>
 
           {cambia ? (
-            <p className="text-[11px] text-gray-800" role="status">
+            <p className="text-xs text-gray-800" role="status">
               {aviso(textoDe(claveActual), textoDe(elegido))}
             </p>
           ) : (
-            <p className="text-[11px] text-gray-500">Elija el nuevo valor.</p>
+            <p className="text-xs text-gray-500">Elija el nuevo valor.</p>
           )}
           {cambia && tipoMotivo && elegido !== "auto" && (
             <MotivoYComentario
@@ -137,7 +137,7 @@ export default function CambioConfirmado({
             />
           )}
           {error && (
-            <p className="text-[11px] text-red-600" role="alert">
+            <p className="text-xs text-red-600" role="alert">
               {error}
             </p>
           )}
@@ -146,7 +146,7 @@ export default function CambioConfirmado({
               type="button"
               onClick={cerrar}
               disabled={pendiente}
-              className="border border-gray-300 text-gray-700 text-[11px] font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50"
+              className="border border-gray-300 text-gray-700 text-xs font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50"
             >
               Cancelar
             </button>
@@ -154,7 +154,7 @@ export default function CambioConfirmado({
               type="button"
               onClick={confirmar}
               disabled={!cambia || pendiente || (faltaMotivo && elegido !== "auto")}
-              className="bg-verde text-white text-[11px] font-semibold px-2.5 py-0.5 rounded disabled:opacity-50"
+              className="bg-verde text-white text-xs font-semibold px-2.5 py-0.5 rounded disabled:opacity-50"
             >
               {pendiente ? "Guardando..." : "Confirmar cambio"}
             </button>

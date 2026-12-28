@@ -42,7 +42,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
         <BarraNavegacion />
 
         <nav aria-label="Linea" className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-[11px] font-semibold text-dorado-osc">Linea</span>
+          <span className="text-xs font-semibold text-dorado-osc">Linea</span>
           {lineas.map((l) => (
             <Link
               key={l}
@@ -75,7 +75,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
             &quot;Conversaciones y compromisos&quot; del lead, con un seguimiento a tres dias. Se adjunta el PDF de la cotizacion, nunca un
             enlace.
           </p>
-          <p className="text-[11px] text-gray-600">
+          <p className="text-xs text-gray-600">
             Marcadores:{" "}
             {MARCADORES.map((m) => (
               <span key={m.marca} title={m.ayuda} className="inline-block mr-2">

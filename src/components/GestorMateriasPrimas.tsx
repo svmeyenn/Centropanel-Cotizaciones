@@ -301,13 +301,13 @@ export default function GestorMateriasPrimas({
 
       {/* filtros */}
       <div className="flex flex-wrap gap-2 items-center">
-        <input
+        <input aria-label="Buscar por nombre, SKU o etiqueta"
           className="border border-gray-300 rounded px-3 py-1.5 text-sm w-64"
           placeholder="Buscar por nombre, SKU o etiqueta"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
         />
-        <select
+        <select aria-label="Filtrar por tipo"
           className="border border-gray-300 rounded px-2 py-1.5 text-sm"
           value={tipo}
           onChange={(e) => setTipo(e.target.value)}
@@ -319,7 +319,7 @@ export default function GestorMateriasPrimas({
             </option>
           ))}
         </select>
-        <select
+        <select aria-label="Filtrar por familia"
           className="border border-gray-300 rounded px-2 py-1.5 text-sm"
           value={familiaFiltro}
           onChange={(e) => setFamiliaFiltro(e.target.value)}
@@ -382,7 +382,7 @@ export default function GestorMateriasPrimas({
             moneda={monedaDelPais(materias.find((m) => m.id === editando)?.id_pais)}
             reglasM3={reglasM3}
             notaCosto={
-              <span className="block text-[11px] text-gray-500 mt-0.5">
+              <span className="block text-xs text-gray-500 mt-0.5">
                 {preferentes[editando] != null
                   ? `Es el costo del proveedor preferente, ${preferentes[editando].proveedor}: si lo cambia aqui, cambia el de ese proveedor para este insumo (una sola cifra; si cotiza en otra moneda, se convierte).`
                   : "Sin proveedor preferente: el costo se escribe a mano."}
@@ -428,15 +428,15 @@ export default function GestorMateriasPrimas({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2">Nombre</th>
-                <th className="text-left px-3 py-2 w-24">SKU</th>
-                <th className="text-left px-3 py-2 w-20">Tipo</th>
-                <th className="text-left px-3 py-2 w-24">Etiqueta</th>
-                <th className="text-right px-3 py-2 w-20">Esp.</th>
-                <th className="text-right px-3 py-2 w-24">Peso</th>
-                <th className="text-right px-3 py-2 w-28">Costo</th>
-                <th className="text-left px-3 py-2 w-20">Estado</th>
-                <th className="w-28" />
+                <th scope="col" className="text-left px-3 py-2">Nombre</th>
+                <th scope="col" className="text-left px-3 py-2 w-24">SKU</th>
+                <th scope="col" className="text-left px-3 py-2 w-20">Tipo</th>
+                <th scope="col" className="text-left px-3 py-2 w-24">Etiqueta</th>
+                <th scope="col" className="text-right px-3 py-2 w-20">Esp.</th>
+                <th scope="col" className="text-right px-3 py-2 w-24">Peso</th>
+                <th scope="col" className="text-right px-3 py-2 w-28">Costo</th>
+                <th scope="col" className="text-left px-3 py-2 w-20">Estado</th>
+                <th scope="col" className="w-28" />
               </tr>
             </thead>
             <tbody>
@@ -452,7 +452,7 @@ export default function GestorMateriasPrimas({
                       {m.nombre}
                     </button>
                   </td>
-                  <td className="px-3 py-2 text-gray-500 font-mono text-[11px]">
+                  <td className="px-3 py-2 text-gray-500 font-mono text-xs">
                     {m.sku}
                   </td>
                   <td className="px-3 py-2 text-gray-600">{m.tipo}</td>
@@ -474,7 +474,7 @@ export default function GestorMateriasPrimas({
                   <td className="px-3 py-2 text-right font-semibold">
                     {pesos(m.costo)}
                     <div
-                      className="text-[11px] font-normal text-gray-500 max-w-[10rem] ml-auto truncate"
+                      className="text-xs font-normal text-gray-500 max-w-[10rem] ml-auto truncate"
                       title={
                         preferentes[m.id] != null
                           ? `Proveedor preferente: ${preferentes[m.id].proveedor}`

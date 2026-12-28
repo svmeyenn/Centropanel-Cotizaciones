@@ -36,7 +36,7 @@ export default function AgregarProductoSolicitud({ idNm, idPart, items }: { idNm
         {items.map((i) => (
           <li key={i.id} className="flex items-center gap-3 border-t border-gray-100 py-1">
             <span className="flex-1">
-              {i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}
+              {i.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{i.sku}</span>}
               {i.descripcion} <span className="text-gray-500">· {i.detalle}</span>
             </span>
             {i.libre ? (

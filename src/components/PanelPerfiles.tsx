@@ -10,6 +10,7 @@ import {
 } from "@/app/perfiles/acciones";
 import { AREAS, CASILLAS_FIN, NIVELES, TEXTO_NIVEL, type Nivel } from "@/lib/permisos";
 import type { PerfilAcceso } from "@/types/database";
+import { confirmar } from "@/components/dialogos";
 
 interface Tope {
   id_perfil: number;
@@ -48,7 +49,7 @@ const ESTILO_NIVEL: Record<Nivel, string> = {
 function Nivel_({ n }: { n: string }) {
   const nivel = (NIVELES as readonly string[]).includes(n) ? (n as Nivel) : "ninguno";
   return (
-    <span className={`inline-block rounded px-2 py-0.5 text-[11px] font-semibold ${ESTILO_NIVEL[nivel]}`}>
+    <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${ESTILO_NIVEL[nivel]}`}>
       {nivel === "ninguno" ? "—" : TEXTO_NIVEL[nivel]}
     </span>
   );
@@ -264,8 +265,8 @@ export default function PanelPerfiles({
     });
   }
 
-  function eliminar(p: PerfilAcceso) {
-    if (!window.confirm(`Eliminar el perfil "${p.nombre}"? No se puede deshacer.`)) return;
+  async function eliminar(p: PerfilAcceso) {
+    if (!await confirmar(`Eliminar el perfil "${p.nombre}"? No se puede deshacer.`)) return;
     setError(null);
     setAviso(null);
     empezar(async () => {
@@ -377,7 +378,7 @@ export default function PanelPerfiles({
                   ))}
                   <th scope="col" className="text-left px-3 py-2">Alcance</th>
                   <th scope="col" className="text-center px-3 py-2">Personas</th>
-                  <th className="w-20" />
+                  <th scope="col" className="w-20" />
                 </tr>
               </thead>
               <tbody>

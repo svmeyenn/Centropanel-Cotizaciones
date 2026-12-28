@@ -10,6 +10,7 @@ import {
 } from "@/app/configurador/acciones";
 import type { MateriaVenta } from "@/components/Configurador";
 import type { ProductoVenta } from "@/components/EditorCotizacion";
+import useDialogo from "@/components/useDialogo";
 
 // Configurador reducido, en ventana emergente sobre el cotizador. Existe para
 // no tener que abandonar la cotizacion en curso cuando el panel pedido no esta
@@ -128,12 +129,19 @@ export default function ModalNuevoPanel({
 
   const sel = "border border-gray-300 rounded px-2 py-1 text-sm w-full";
 
+  const dialogo = useDialogo<HTMLDivElement>();
+
   return (
     <div
       className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center p-4 overflow-y-auto"
       onClick={onCerrar}
     >
       <div
+        ref={dialogo}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Crear panel"
+        tabIndex={-1}
         className="bg-white rounded shadow-lg w-full max-w-xl mt-10"
         onClick={(e) => e.stopPropagation()}
       >
@@ -143,6 +151,7 @@ export default function ModalNuevoPanel({
             onClick={onCerrar}
             className="text-white/80 hover:text-white text-lg leading-none"
             title="Cerrar (Esc)"
+              aria-label="Cerrar"
           >
             ×
           </button>
@@ -221,7 +230,7 @@ export default function ModalNuevoPanel({
                 {res.descripcion ?? "--"}
               </div>
               {textoMedidas(res.largo_max, res.ancho_max) && (
-                <div className="text-[11px] text-gray-500">{textoMedidas(res.largo_max, res.ancho_max)}</div>
+                <div className="text-xs text-gray-500">{textoMedidas(res.largo_max, res.ancho_max)}</div>
               )}
               <div className="text-xs text-gray-600">
                 Precio neto: <strong>{pesos(res.precio)}</strong> · PVP{" "}

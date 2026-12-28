@@ -67,7 +67,7 @@ export default function CambiarClave() {
             <label className="block text-sm font-semibold text-dorado-osc mb-1">
               Clave nueva
             </label>
-            <input
+            <input aria-label="Clave nueva"
               type="password"
               required
               autoFocus
@@ -76,7 +76,7 @@ export default function CambiarClave() {
               onChange={(e) => setClave(e.target.value)}
               className={input}
             />
-            <span className="block text-[11px] text-gray-500 mt-1">
+            <span className="block text-xs text-gray-500 mt-1">
               Al menos 8 caracteres.
             </span>
           </div>
@@ -84,7 +84,7 @@ export default function CambiarClave() {
             <label className="block text-sm font-semibold text-dorado-osc mb-1">
               Repita la clave
             </label>
-            <input
+            <input aria-label="Repita la clave"
               type="password"
               required
               autoComplete="new-password"

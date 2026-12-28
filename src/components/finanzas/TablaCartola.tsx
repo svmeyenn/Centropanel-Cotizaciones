@@ -39,7 +39,7 @@ export default function TablaCartola({
             key={s.cuenta}
             className="bg-white border border-gray-200 rounded px-3 py-2"
           >
-            <div className="text-[11px] uppercase tracking-wide text-dorado-osc font-semibold">
+            <div className="text-xs uppercase tracking-wide text-dorado-osc font-semibold">
               <BanderaDe idPais={s.id_pais} />
               {s.cuenta}
             </div>
@@ -59,20 +59,20 @@ export default function TablaCartola({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2 w-24">Fecha</th>
-                <th className="text-left px-3 py-2">Origen / Destino</th>
-                <th className="text-left px-3 py-2 hidden md:table-cell w-32">
+                <th scope="col" className="text-left px-3 py-2 w-24">Fecha</th>
+                <th scope="col" className="text-left px-3 py-2">Origen / Destino</th>
+                <th scope="col" className="text-left px-3 py-2 hidden md:table-cell w-32">
                   Cuenta
                 </th>
-                <th className="text-left px-3 py-2 hidden lg:table-cell">
+                <th scope="col" className="text-left px-3 py-2 hidden lg:table-cell">
                   Proyecto / Cliente
                 </th>
-                <th className="text-left px-3 py-2 hidden lg:table-cell w-36">
+                <th scope="col" className="text-left px-3 py-2 hidden lg:table-cell w-36">
                   Categoria
                 </th>
-                <th className="text-right px-3 py-2 w-28">Abono</th>
-                <th className="text-right px-3 py-2 w-28">Cargo</th>
-                <th className="text-right px-3 py-2 w-32">Saldo</th>
+                <th scope="col" className="text-right px-3 py-2 w-28">Abono</th>
+                <th scope="col" className="text-right px-3 py-2 w-28">Cargo</th>
+                <th scope="col" className="text-right px-3 py-2 w-32">Saldo</th>
               </tr>
             </thead>
             <tbody>
@@ -97,7 +97,7 @@ export default function TablaCartola({
                       <td colSpan={8} className="p-0 bg-crema">
                         <button
                           type="button"
-                          className="w-full flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-verde"
+                          className="w-full flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-verde"
                           onClick={() => alternar(g.mes)}
                         >
                           <span>
@@ -133,10 +133,10 @@ export default function TablaCartola({
                           <td className="px-3 py-2">
                             {f.origen_destino}
                             {f.partes && f.partes > 1 && (
-                              <span className="ml-1 text-[10px] text-dorado-osc">({f.partes} partes)</span>
+                              <span className="ml-1 text-xs text-dorado-osc">({f.partes} partes)</span>
                             )}
                             {f.comentario && (
-                              <span className="block text-[11px] text-gray-500 truncate max-w-xs">
+                              <span className="block text-xs text-gray-500 truncate max-w-xs">
                                 {f.comentario}
                               </span>
                             )}

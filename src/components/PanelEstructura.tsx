@@ -121,14 +121,14 @@ export default function PanelEstructura({
                   >
                     <div className="bg-verde text-white px-3 py-2 rounded-t flex items-center justify-between gap-2">
                       <div>
-                        <div className="text-[11px] opacity-80">{u.codigo}</div>
+                        <div className="text-xs opacity-80">{u.codigo}</div>
                         <div className="text-sm font-semibold">
                           {u.nombre}
                           {!u.activa && " (inactiva)"}
                         </div>
                       </div>
                       <button
-                        className="text-[11px] underline"
+                        className="text-xs underline"
                         onClick={() => setEdicion({ que: "unidad", fila: u, idPais: m.id })}
                       >
                         Editar
@@ -146,12 +146,12 @@ export default function PanelEstructura({
                           <span>
                             <span className="text-gray-500 tabular-nums">{c.codigo}</span> {c.nombre}
                             {!c.activo && " (inactivo)"}
-                            <span className="block text-[11px] text-gray-500">
+                            <span className="block text-xs text-gray-500">
                               {cuantosProyectos(c.id)} proyecto(s)
                             </span>
                           </span>
                           <button
-                            className="text-[11px] text-verde underline"
+                            className="text-xs text-verde underline"
                             onClick={() => setEdicion({ que: "centro", fila: c, idUnidad: u.id })}
                           >
                             Editar
@@ -188,11 +188,11 @@ export default function PanelEstructura({
             <table className="w-full table-fixed text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2 w-[10%]">Fecha</th>
-                  <th className="text-left px-3 py-2 w-[26%]">Origen / Destino</th>
-                  <th className="text-left px-3 py-2 w-[14%]">Categoria</th>
-                  <th className="text-right px-3 py-2 w-[12%]">Monto</th>
-                  <th className="text-left px-3 py-2 w-[38%]">Centro de costo</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[10%]">Fecha</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[26%]">Origen / Destino</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[14%]">Categoria</th>
+                  <th scope="col" className="text-right px-3 py-2 w-[12%]">Monto</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[38%]">Centro de costo</th>
                 </tr>
               </thead>
               <tbody>
@@ -213,7 +213,7 @@ export default function PanelEstructura({
                       <td className="px-3 py-2 whitespace-nowrap">{m.fecha ?? ""}</td>
                       <td className="px-3 py-2 truncate" title={m.origen_destino ?? ""}>
                         {m.origen_destino}
-                        <span className="block text-[11px] text-gray-500">{m.tipo}</span>
+                        <span className="block text-xs text-gray-500">{m.tipo}</span>
                       </td>
                       <td className="px-3 py-2 text-gray-600 truncate">
                         {m.id_categoria ? (nombreCategoria.get(m.id_categoria) ?? "") : ""}
@@ -221,7 +221,7 @@ export default function PanelEstructura({
                       <td className="px-3 py-2 text-right tabular-nums">{pesos(m.monto)}</td>
                       <td className="px-3 py-2">
                         <div className="flex gap-1.5">
-                          <select
+                          <select aria-label="Asignar movimiento a"
                             className={CAMPO}
                             value={elegido[m.id_mov] ?? ""}
                             onChange={(e) => setElegido((p) => ({ ...p, [m.id_mov]: e.target.value }))}
@@ -253,7 +253,7 @@ export default function PanelEstructura({
             </table>
           </div>
         </div>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-xs text-gray-500">
           Los movimientos de un proyecto toman el centro de costo del proyecto: se cambia en el proyecto, no aqui.
         </p>
       </section>
@@ -271,15 +271,15 @@ export default function PanelEstructura({
           )}
         </div>
         <div className="bg-white border border-gray-200 rounded overflow-hidden">
-          <table className="w-full table-fixed text-xs">
+          <div className="overflow-x-auto"><table className="w-full table-fixed text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2 w-[10%]">Codigo</th>
-                <th className="text-left px-3 py-2 w-[26%]">Pais</th>
-                <th className="text-left px-3 py-2 w-[10%]">Moneda</th>
-                <th className="text-left px-3 py-2 w-[24%]">Uso</th>
-                <th className="text-left px-3 py-2 w-[14%]">Estado</th>
-                <th className="px-3 py-2 w-[16%]" />
+                <th scope="col" className="text-left px-3 py-2 w-[10%]">Codigo</th>
+                <th scope="col" className="text-left px-3 py-2 w-[26%]">Pais</th>
+                <th scope="col" className="text-left px-3 py-2 w-[10%]">Moneda</th>
+                <th scope="col" className="text-left px-3 py-2 w-[24%]">Uso</th>
+                <th scope="col" className="text-left px-3 py-2 w-[14%]">Estado</th>
+                <th scope="col" className="px-3 py-2 w-[16%]" />
               </tr>
             </thead>
             <tbody>
@@ -300,9 +300,9 @@ export default function PanelEstructura({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-xs text-gray-500">
           Un pais nuevo sirve para clasificar de donde viene un lead. Habilitarlo como mercado donde se
           opera --con sus precios, impuestos, usuarios y unidades-- es un paso aparte.
         </p>
@@ -394,7 +394,7 @@ function Campo({
   return (
     <div>
       <label className={ROTULO}>{rotulo}</label>
-      <input
+      <input aria-label={placeholder}
         name={name}
         className={CAMPO}
         defaultValue={defecto ?? ""}

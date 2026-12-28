@@ -39,11 +39,11 @@ export default function ListaAdjuntos({
     cargar();
   }
 
-  if (error) return <p className="text-[11px] text-red-700">{error}</p>;
+  if (error) return <p className="text-xs text-red-700">{error}</p>;
   if (adjuntos === null)
-    return <p className="text-[11px] text-gray-500">Cargando respaldos...</p>;
+    return <p className="text-xs text-gray-500">Cargando respaldos...</p>;
   if (adjuntos.length === 0)
-    return <p className="text-[11px] text-gray-500">Sin respaldos cargados.</p>;
+    return <p className="text-xs text-gray-500">Sin respaldos cargados.</p>;
 
   return (
     <ul className="text-xs space-y-1">
@@ -63,7 +63,7 @@ export default function ListaAdjuntos({
           )}
           {puedeQuitar &&
             (confirmando?.id_adjunto === a.id_adjunto ? (
-              <span className="flex items-center gap-1 text-[11px]">
+              <span className="flex items-center gap-1 text-xs">
                 <span className="text-gray-600">quitar?</span>
                 <button
                   type="button"
@@ -83,7 +83,7 @@ export default function ListaAdjuntos({
             ) : (
               <button
                 type="button"
-                className="text-[11px] text-gray-500 hover:text-red-700 underline"
+                className="text-xs text-gray-500 hover:text-red-700 underline"
                 onClick={() => setConfirmando(a)}
               >
                 quitar

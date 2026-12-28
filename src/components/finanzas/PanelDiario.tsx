@@ -231,7 +231,7 @@ export default function PanelDiario({
                 <th scope="col" className="text-left px-3 py-2">Glosa</th>
                 <th scope="col" className="text-left px-3 py-2 w-44">Origen</th>
                 <th scope="col" className="text-right px-3 py-2 w-32">Monto</th>
-                <th className="w-16" />
+                <th scope="col" className="w-16" />
               </tr>
             </thead>
             <tbody>

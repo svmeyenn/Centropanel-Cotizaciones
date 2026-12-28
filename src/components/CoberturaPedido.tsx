@@ -21,7 +21,7 @@ export default async function CoberturaPedido({ idNm }: { idNm: number }) {
           <thead className="bg-gray-50 text-gray-600">
             <tr>
               {["Material", "Requerido", "En solicitud", "En orden de compra", "Falta en solicitud", "Sin orden de compra"].map((t, i) => (
-                <th key={t} className={`px-3 py-1 font-semibold ${i ? "text-right" : "text-left"}`}>{t}</th>
+                <th scope="col" key={t} className={`px-3 py-1 font-semibold ${i ? "text-right" : "text-left"}`}>{t}</th>
               ))}
             </tr>
           </thead>

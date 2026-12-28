@@ -13,7 +13,7 @@ export default function BotonSacarDeSolicitud({ idNm, idSc, idPart, proveedor, f
     <>
       <button
         type="button"
-        className="border border-red-300 bg-white text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded min-h-[44px]"
+        className="border border-red-300 bg-white text-red-700 text-xs font-semibold px-2 py-0.5 rounded min-h-[44px]"
         onClick={() => setAbierto(true)}
       >
         Sacar de esta solicitud

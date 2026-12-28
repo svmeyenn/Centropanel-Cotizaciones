@@ -9,7 +9,7 @@ type Item = { id: number; descripcion: string; unidad: string | null; cantidad: 
 type Solicitud = { id: number; folio: string; estado: string; fecha_entrega: string | null; direccion_destino: string | null; notas?: string | null };
 
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase mb-0.5";
+const ROTULO = "block text-xs font-semibold text-dorado-osc uppercase mb-0.5";
 const num = (t: string) => Number(t.replace(",", "."));
 
 // Solo para solicitudes que todavia no se envian a ningun proveedor: se cambia todo en una ventana.
@@ -95,7 +95,7 @@ export default function EditarSolicitud({ idNm, idPais, sc, items, invitados, cl
               <label><span className={ROTULO}>Direccion de entrega</span><input className={CAMPO} value={direccion} onChange={(e) => setDireccion(e.target.value)} placeholder="La de la necesidad" /></label>
               <label className="sm:col-span-2"><span className={ROTULO}>Notas</span><textarea className={CAMPO} rows={2} value={notas} onChange={(e) => setNotas(e.target.value)} /></label>
             </div>}
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <tbody>
                 {items.map((i) => {
                   const fuera = quitar.includes(i.id);
@@ -123,7 +123,7 @@ export default function EditarSolicitud({ idNm, idPais, sc, items, invitados, cl
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             <div>
               <label htmlFor="es-busca" className={ROTULO}>Agregar materia prima o producto</label>
               <input id="es-busca" className={CAMPO} value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nombre o SKU (minimo 2 letras)" autoComplete="off" />

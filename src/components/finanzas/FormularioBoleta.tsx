@@ -205,7 +205,7 @@ export default function FormularioBoleta({
 
         <div>
           <label className={ROTULO}>Fecha *</label>
-          <input
+          <input aria-label="Fecha "
             type="date"
             name="fecha"
             className={CAMPO}
@@ -216,7 +216,7 @@ export default function FormularioBoleta({
 
         <div>
           <label className={ROTULO}>Monto *</label>
-          <input
+          <input aria-label="Monto "
             name="monto"
             className={CAMPO}
             inputMode="decimal"
@@ -228,7 +228,7 @@ export default function FormularioBoleta({
 
         <div>
           <label className={ROTULO}>N de boleta *</label>
-          <input
+          <input aria-label="N de boleta "
             name="documento"
             className={CAMPO}
             defaultValue={boleta?.documento ?? ""}
@@ -240,7 +240,7 @@ export default function FormularioBoleta({
 
         <div className="sm:col-span-3">
           <label className={ROTULO}>Comercio *</label>
-          <input
+          <input aria-label="Comercio "
             name="comercio"
             className={CAMPO}
             defaultValue={boleta?.comercio ?? ""}
@@ -251,7 +251,7 @@ export default function FormularioBoleta({
 
         <div>
           <label className={ROTULO}>Categoria *</label>
-          <select
+          <select aria-label="Categoria "
             name="id_categoria"
             className={CAMPO}
             defaultValue={boleta?.id_categoria ?? ""}
@@ -268,7 +268,7 @@ export default function FormularioBoleta({
 
         <div className="sm:col-span-2">
           <label className={ROTULO}>Proyecto *</label>
-          <select
+          <select aria-label="Proyecto "
             name="id_proyecto"
             className={CAMPO}
             value={idProyecto}
@@ -288,7 +288,7 @@ export default function FormularioBoleta({
           <label className={ROTULO}>
             Comentario {esGenerico && "*"}
           </label>
-          <input
+          <input aria-label="Comentario"
             name="comentario"
             className={CAMPO}
             defaultValue={boleta?.comentario ?? ""}
@@ -296,7 +296,7 @@ export default function FormularioBoleta({
             required={esGenerico}
           />
           {esGenerico && (
-            <p className="text-[11px] text-gray-600 mt-0.5">
+            <p className="text-xs text-gray-600 mt-0.5">
               Con el proyecto &laquo;{PROYECTO_GENERICO}&raquo; hay que explicar
               de que se trata el gasto.
             </p>
@@ -308,7 +308,7 @@ export default function FormularioBoleta({
             Foto o archivo de la boleta {boleta ? "" : "*"}
           </label>
           <div className="flex flex-wrap gap-2 items-center">
-            <input
+            <input aria-label="Fotos de la boleta"
               type="file"
               name="fotos"
               className={`${CAMPO} flex-1`}
@@ -334,7 +334,7 @@ export default function FormularioBoleta({
               </button>
             )}
           </div>
-          <p className="text-[11px] text-gray-600 mt-0.5">
+          <p className="text-xs text-gray-600 mt-0.5">
             {boleta
               ? "Lo que suba se agrega a los respaldos que ya tiene."
               : "Puede sacarle la foto ahi mismo, en terreno."}
@@ -342,7 +342,7 @@ export default function FormularioBoleta({
               " Con la foto cargada, «Leer la foto» completa fecha, monto, comercio y numero."}
           </p>
           {avisoLectura && (
-            <p className="text-[11px] bg-crema border border-gray-200 rounded px-2 py-1 mt-1">
+            <p className="text-xs bg-crema border border-gray-200 rounded px-2 py-1 mt-1">
               {avisoLectura}
             </p>
           )}

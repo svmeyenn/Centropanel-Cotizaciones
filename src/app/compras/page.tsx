@@ -105,14 +105,14 @@ export default async function Pagina({
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2">Cliente</th>
-                  <th className="text-left px-3 py-2">OC</th>
-                  <th className="text-left px-3 py-2">Fecha</th>
-                  <th className="text-left px-3 py-2">Proyecto</th>
-                  <th className="text-left px-3 py-2">Proveedor</th>
-                  <th className="text-left px-3 py-2">Estado</th>
-                  <th className="text-right px-3 py-2">Total</th>
-                  <th className="px-3 py-2" />
+                  <th scope="col" className="text-left px-3 py-2">Cliente</th>
+                  <th scope="col" className="text-left px-3 py-2">OC</th>
+                  <th scope="col" className="text-left px-3 py-2">Fecha</th>
+                  <th scope="col" className="text-left px-3 py-2">Proyecto</th>
+                  <th scope="col" className="text-left px-3 py-2">Proveedor</th>
+                  <th scope="col" className="text-left px-3 py-2">Estado</th>
+                  <th scope="col" className="text-right px-3 py-2">Total</th>
+                  <th scope="col" className="px-3 py-2" />
                 </tr>
               </thead>
               <tbody>
@@ -132,7 +132,7 @@ export default async function Pagina({
                     </td>
                     <td className="px-3 py-2">{uno<{ razon_social: string }>(o.entidades)?.razon_social}</td>
                     <td className="px-3 py-2">
-                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${COLOR_ESTADO[o.estado] ?? ""}`}>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${COLOR_ESTADO[o.estado] ?? ""}`}>
                         {o.estado}
                       </span>
                     </td>

@@ -93,7 +93,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
       <div className="max-w-screen-xl mx-auto p-6 space-y-4">
         <BarraNavegacion volverA="/compras" />
         <div className="flex flex-wrap items-center gap-3 text-xs text-gray-600">
-          <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${COLOR_ESTADO[o.estado] ?? ""}`}>
+          <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${COLOR_ESTADO[o.estado] ?? ""}`}>
             {o.estado}
           </span>
           <span>Fecha {fecha(o.fecha)}</span>
@@ -125,7 +125,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
             <span className="font-semibold text-verde">Proveedor</span>
             <span>{prov?.razon_social}</span>
             <span className="ml-auto flex items-center gap-1.5">
-              <a href={`/compras/${id}/pdf/archivo`} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
+              <a href={`/compras/${id}/pdf/archivo`} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded">
                 PDF de la orden
               </a>
               {o.estado === "Enviada" && (

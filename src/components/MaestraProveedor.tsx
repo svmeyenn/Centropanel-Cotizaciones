@@ -272,7 +272,7 @@ export default function MaestraProveedor({
       {lote && (
         <div className="bg-white border border-verde rounded p-4 space-y-2">
           <div className="flex flex-wrap gap-2 items-center">
-            <input
+            <input aria-label="Filtrar por nombre o grupo"
               className={`${input} w-64`}
               placeholder="Filtrar por nombre o grupo"
               value={buscaLote}
@@ -319,7 +319,7 @@ export default function MaestraProveedor({
               <div key={grupo}>
                 <button
                   onClick={() => alternarGrupo(lista)}
-                  className="w-full text-left bg-crema border-t border-dorado px-3 py-1.5 text-[11px] font-semibold text-verde uppercase tracking-wide"
+                  className="w-full text-left bg-crema border-t border-dorado px-3 py-1.5 text-xs font-semibold text-verde uppercase tracking-wide"
                   title="Marcar o desmarcar todo el grupo"
                 >
                   {grupo}
@@ -388,13 +388,13 @@ export default function MaestraProveedor({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2 w-28">SKU</th>
-                <th className="text-left px-3 py-2">Producto</th>
-                <th className="text-left px-3 py-2">Codigo del proveedor</th>
-                <th className="text-right px-3 py-2">Costo</th>
-                <th className="text-left px-3 py-2">Preferente</th>
-                <th className="text-left px-3 py-2">Estado</th>
-                <th className="px-3" />
+                <th scope="col" className="text-left px-3 py-2 w-28">SKU</th>
+                <th scope="col" className="text-left px-3 py-2">Producto</th>
+                <th scope="col" className="text-left px-3 py-2">Codigo del proveedor</th>
+                <th scope="col" className="text-right px-3 py-2">Costo</th>
+                <th scope="col" className="text-left px-3 py-2">Preferente</th>
+                <th scope="col" className="text-left px-3 py-2">Estado</th>
+                <th scope="col" className="px-3" />
               </tr>
             </thead>
             <tbody>
@@ -410,7 +410,7 @@ export default function MaestraProveedor({
                   <tr className="bg-crema border-t border-dorado">
                     <td
                       colSpan={7}
-                      className="px-3 py-1.5 text-[11px] font-semibold text-verde uppercase tracking-wide"
+                      className="px-3 py-1.5 text-xs font-semibold text-verde uppercase tracking-wide"
                     >
                       {grupo}
                       <span className="ml-2 font-normal normal-case text-gray-500">
@@ -423,11 +423,11 @@ export default function MaestraProveedor({
                       key={it.id}
                       className={`border-t border-gray-100 hover:bg-crema ${!(it.costo > 0) ? "bg-amber-50" : ""}`}
                     >
-                      <td className="px-3 py-2 pl-6 font-mono text-[11px] text-gray-600 whitespace-nowrap">{it.sku ?? ""}</td>
+                      <td className="px-3 py-2 pl-6 font-mono text-xs text-gray-600 whitespace-nowrap">{it.sku ?? ""}</td>
                       <td className="px-3 py-2">
                         {it.descripcion}
                         {it.otros.length > 0 && (
-                          <div className="text-[11px] text-gray-500 mt-0.5">
+                          <div className="text-xs text-gray-500 mt-0.5">
                             Otros proveedores:{" "}
                             {it.otros
                               .map(
@@ -440,7 +440,7 @@ export default function MaestraProveedor({
                       </td>
                       <td className="px-3 py-2 text-gray-600">
                         {edit === it.id ? (
-                          <input
+                          <input aria-label="Codigo del proveedor"
                             className={`${input} w-32`}
                             value={editCodigo}
                             onChange={(e) => setEditCodigo(e.target.value)}
@@ -452,14 +452,14 @@ export default function MaestraProveedor({
                       <td className="px-3 py-2 text-right">
                         {edit === it.id ? (
                           <span className="inline-flex gap-1 justify-end">
-                            <input
+                            <input aria-label="Costo"
                               type="text"
                               inputMode="decimal"
                               className={`${input} w-28 text-right`}
                               value={editCosto}
                               onChange={(e) => setEditCosto(e.target.value)}
                             />
-                            <select className={input} value={editMoneda} onChange={(e) => setEditMoneda(e.target.value)}>
+                            <select aria-label="Moneda" className={input} value={editMoneda} onChange={(e) => setEditMoneda(e.target.value)}>
                               <option value="">{monedaMercado}</option>
                               <option value="USD">USD</option>
                             </select>

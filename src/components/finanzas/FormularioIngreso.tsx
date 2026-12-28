@@ -117,7 +117,7 @@ export default function FormularioIngreso({
 
         <div>
           <label className={ROTULO}>Fecha</label>
-          <input
+          <input aria-label="Fecha"
             type="date"
             name="fecha"
             className={CAMPO}
@@ -129,7 +129,7 @@ export default function FormularioIngreso({
         {!dividir && (
         <div>
           <label className={ROTULO}>Monto</label>
-          <input
+          <input aria-label="Monto"
             name="monto"
             inputMode="decimal"
             className={CAMPO}
@@ -150,7 +150,7 @@ export default function FormularioIngreso({
 
         <div>
           <label className={ROTULO}>Cuenta</label>
-          <select
+          <select aria-label="Cuenta"
             name="id_cuenta"
             className={CAMPO}
             defaultValue={movimiento?.id_cuenta ?? ""}
@@ -187,7 +187,7 @@ export default function FormularioIngreso({
           <>
         <div>
           <label className={ROTULO}>Proyecto / Cliente</label>
-          <select
+          <select aria-label="Proyecto / Cliente"
             name="id_proyecto"
             className={CAMPO}
             defaultValue={movimiento?.id_proyecto ?? ""}
@@ -203,7 +203,7 @@ export default function FormularioIngreso({
 
         <div>
           <label className={ROTULO}>Categoria</label>
-          <select
+          <select aria-label="Categoria"
             name="id_categoria"
             className={CAMPO}
             defaultValue={movimiento?.id_categoria ?? ""}
@@ -221,7 +221,7 @@ export default function FormularioIngreso({
 
         <div>
           <label className={ROTULO}>Estado</label>
-          <select
+          <select aria-label="Estado"
             name="estado_pago"
             className={CAMPO}
             value={estadoPago}
@@ -236,7 +236,7 @@ export default function FormularioIngreso({
 
         <div>
           <label className={ROTULO}>Fecha en que se recibio</label>
-          <input
+          <input aria-label="Fecha en que se recibio"
             type="date"
             name="fecha_pago"
             className={`${CAMPO} disabled:bg-gray-50 disabled:text-gray-500`}
@@ -247,7 +247,7 @@ export default function FormularioIngreso({
 
         <div>
           <label className={ROTULO}>N factura o boleta</label>
-          <input
+          <input aria-label="N factura o boleta"
             name="documento"
             className={CAMPO}
             defaultValue={movimiento?.documento ?? ""}
@@ -257,7 +257,7 @@ export default function FormularioIngreso({
 
         <div>
           <label className={ROTULO}>Fecha de pago de la factura o boleta</label>
-          <input
+          <input aria-label="Fecha de pago de la factura o boleta"
             type="date"
             name="fecha_pago_acordada"
             className={CAMPO}
@@ -281,7 +281,7 @@ export default function FormularioIngreso({
         {!dividir && (
         <div className="sm:col-span-2">
           <label className={ROTULO}>Comentario</label>
-          <textarea
+          <textarea aria-label="Comentario"
             name="comentario"
             className={CAMPO}
             rows={2}

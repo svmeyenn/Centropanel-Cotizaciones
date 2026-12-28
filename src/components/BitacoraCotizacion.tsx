@@ -165,7 +165,7 @@ export default function BitacoraCotizacion({
 
   return (
     <div className="bg-white border border-gray-200 rounded overflow-hidden">
-      <div className="bg-verde text-white text-[11px] font-semibold px-3 py-1 flex items-center justify-between">
+      <div className="bg-verde text-white text-xs font-semibold px-3 py-1 flex items-center justify-between">
         <span>BITACORA DE LA COTIZACION</span>
         <span className="font-normal">
           {actividad.length} registro{actividad.length === 1 ? "" : "s"}
@@ -364,7 +364,7 @@ export default function BitacoraCotizacion({
               {a.proxima_accion && (
                 <div className="mt-1 flex flex-wrap items-center gap-2 bg-crema border border-gray-200 rounded px-2 py-1">
                   <span
-                    className={`border rounded px-1.5 py-0.5 text-[11px] font-semibold ${
+                    className={`border rounded px-1.5 py-0.5 text-xs font-semibold ${
                       TONO[a.estado_proxima ?? "Vigente"]
                     }`}
                   >
@@ -382,8 +382,8 @@ export default function BitacoraCotizacion({
                       anoto, que es como se leia antes de que existiera el
                       responsable. */}
                   {puedeAsignar && a.estado_proxima !== "Ejecutada" ? (
-                    <select
-                      className="border border-gray-300 rounded px-1 py-0.5 text-[11px] bg-white"
+                    <select aria-label="Responsable de la actividad"
+                      className="border border-gray-300 rounded px-1 py-0.5 text-xs bg-white"
                       value={a.id_responsable ?? a.id_vendedor}
                       disabled={enCurso}
                       onChange={(e) =>
@@ -475,10 +475,10 @@ export default function BitacoraCotizacion({
                   nadie. */}
               {caducando === a.id && (
                 <div className="mt-1 bg-amber-50 border border-amber-300 rounded px-2 py-1.5 space-y-1.5">
-                  <label className="block text-[11px] text-amber-900 font-semibold">
+                  <label className="block text-xs text-amber-900 font-semibold">
                     Por que esta accion ya no se va a hacer
                   </label>
-                  <input
+                  <input aria-label="Por que esta accion ya no se va a hacer"
                     className={CAMPO}
                     autoFocus
                     value={motivo}
@@ -486,7 +486,7 @@ export default function BitacoraCotizacion({
                     placeholder="El cliente compro en otro lado"
                     onChange={(e) => setMotivo(e.target.value)}
                   />
-                  <p className="text-[11px] text-amber-900">
+                  <p className="text-xs text-amber-900">
                     Queda escrito que se comprometio y no se cumplio. Solo un
                     administrador puede deshacerlo.
                   </p>
@@ -513,7 +513,7 @@ export default function BitacoraCotizacion({
               )}
 
               {a.estado_proxima === "Caduca" && (
-                <p className="mt-1 text-[11px] text-gray-500">
+                <p className="mt-1 text-xs text-gray-500">
                   Caduca: {a.motivo_caduca}
                   {a.caducador_nombre ? ` (${a.caducador_nombre}` : ""}
                   {a.caducador_nombre && a.caducada_en

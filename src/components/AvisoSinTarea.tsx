@@ -18,7 +18,7 @@ export function BannerSinTarea({
   puedeAgregar: boolean;
 }) {
   return (
-    <div className="bg-amber-50 border border-amber-400 text-amber-900 rounded px-3 py-2 text-[11px] flex flex-wrap items-center gap-x-3 gap-y-1" role="alert">
+    <div className="bg-amber-50 border border-amber-400 text-amber-900 rounded px-3 py-2 text-xs flex flex-wrap items-center gap-x-3 gap-y-1" role="alert">
       <span>
         <strong>Sin tarea de seguimiento:</strong> {sujeto === "lead" ? "este lead" : "esta cotizacion"} esta en «{estado}» y no tiene ninguna tarea pendiente. Mientras siga vivo,
         siempre debe tener una.
@@ -43,7 +43,7 @@ export function PanelSinTarea({
   className?: string;
 }) {
   return (
-    <div className={`bg-amber-50 border border-amber-400 text-amber-900 rounded px-3 py-2 text-[11px] space-y-1.5 ${className}`} role="alertdialog" aria-label="Falta una tarea de seguimiento">
+    <div className={`bg-amber-50 border border-amber-400 text-amber-900 rounded px-3 py-2 text-xs space-y-1.5 ${className}`} role="alertdialog" aria-label="Falta una tarea de seguimiento">
       <p>{texto}</p>
       <div className="flex flex-wrap gap-2">
         {acciones.map((a) => (
@@ -53,8 +53,8 @@ export function PanelSinTarea({
             onClick={a.onClick}
             className={
               a.principal
-                ? "bg-verde text-white text-[11px] font-semibold px-2.5 py-0.5 rounded"
-                : "border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-0.5 rounded bg-white"
+                ? "bg-verde text-white text-xs font-semibold px-2.5 py-0.5 rounded"
+                : "border border-gray-300 text-gray-800 text-xs font-semibold px-2.5 py-0.5 rounded bg-white"
             }
           >
             {a.texto}

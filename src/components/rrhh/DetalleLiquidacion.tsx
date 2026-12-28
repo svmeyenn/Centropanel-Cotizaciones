@@ -14,6 +14,7 @@ import {
   pagarLiquidacion,
   recalcularLiquidacion,
 } from "@/app/rrhh/acciones";
+import { pedirTexto } from "@/components/dialogos";
 
 interface Liq {
   id: number;
@@ -128,8 +129,8 @@ export default function DetalleLiquidacion({
         {puedeAdministrar && liq.estado === "Aprobada" && (
           <Boton
             disabled={pendiente}
-            onClick={() => {
-              const m = prompt("Motivo para reversar la aprobacion:");
+            onClick={async () => {
+              const m = await pedirTexto("Motivo para reversar la aprobacion:");
               if (m) ejecutar(() => reversarAprobacionLiquidacion(liq.id, m));
             }}
           >
@@ -174,20 +175,20 @@ export default function DetalleLiquidacion({
           return (
             <section key={tipo}>
               <h2 className="text-xs font-semibold uppercase tracking-wide text-verde mb-1">{titulo}</h2>
-              <table className="w-full text-xs">
+              <div className="overflow-x-auto"><table className="w-full text-xs">
                 <tbody>
                   {filas.map((l) => (
                     <tr key={l.id} className="border-t border-gray-100">
                       <td className="py-1.5">
                         {l.descripcion}
-                        {tipo === "Haber" && !honorarios && <span className="ml-2 text-[10px] text-gray-400">{l.imponible ? "imponible" : "no imponible"}</span>}
+                        {tipo === "Haber" && !honorarios && <span className="ml-2 text-xs text-gray-400">{l.imponible ? "imponible" : "no imponible"}</span>}
                         {l.tasa != null && l.base != null && <span className="ml-2 text-gray-400">{porcentaje(l.tasa)}% de {m(l.base)}</span>}
                       </td>
                       <td className="py-1.5 text-right tabular-nums w-40">{m(l.monto)}</td>
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </section>
           );
         })}

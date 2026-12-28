@@ -132,7 +132,7 @@ function legible(campo: string, v: string | null, estados: Estado[]) {
 const ZONAS = { CL: "America/Santiago", PE: "America/Lima" } as const;
 
 // Letra chica para toda la ficha: es una pantalla de consulta con mucho dato.
-const TITULO = "bg-verde text-white text-[11px] font-semibold px-3 py-0.5 flex justify-between";
+const TITULO = "bg-verde text-white text-xs font-semibold px-3 py-0.5 flex justify-between";
 
 export default async function Pagina({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -302,7 +302,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
         titulo={c.nombre_completo || "(sin nombre)"}
         subtitulo={[`Lead ID ${c.id_clientify}`, c.empresa, c.cargo].filter(Boolean).join(" · ")}
       />
-      <div className="max-w-screen-2xl mx-auto p-4 space-y-3 text-[11px]">
+      <div className="max-w-screen-2xl mx-auto p-4 space-y-3 text-xs">
         <BarraNavegacion volverA="/leads">
           <EnlacesInicio />
           <Link
@@ -316,7 +316,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
             <BotonCotizarLead idLead={c.id_clientify} />
           )}
           {puedeCotizar && !esCasas && activo && activo.id !== c.id_pais && (
-            <span className="text-[11px] text-gray-600">
+            <span className="text-xs text-gray-600">
               Es un lead de {paisLead?.nombre ?? "otro pais"}: para cotizarle, cambie el mercado en
               la cabecera.
             </span>
@@ -329,7 +329,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
           <ControlEspera idLead={c.id_clientify} idCot={null} vigente={espera} puedeEditar={puedeEscribir} zona={zona} />
         )}
 
-        <section aria-label="Alto interes" className="bg-white border border-gray-200 rounded px-3 py-2 text-[11px]">
+        <section aria-label="Alto interes" className="bg-white border border-gray-200 rounded px-3 py-2 text-xs">
           <EstrellaInteres idLead={c.id_clientify} activa={altoInteres} puedeEditar={puedeEscribir} conTexto />
         </section>
 
@@ -411,22 +411,22 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
               </div>
             )}
             {cotizaciones.length === 0 ? (
-              <p className="px-3 py-4 text-center text-[11px] text-gray-500">
+              <p className="px-3 py-4 text-center text-xs text-gray-500">
                 Este lead no tiene cotizaciones vinculadas. Use &quot;Crear cotizacion&quot; para
                 hacerle una, o ponga el folio en el nombre de su oportunidad (por
                 ejemplo &quot;Maria Perez - COT00118&quot;).
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-[11px]">
+                <table className="w-full text-xs">
                   <thead className="bg-crema text-dorado-osc">
                     <tr>
-                      <th className="text-left px-3 py-0.5 w-24">Fecha</th>
-                      <th className="text-left px-3 py-0.5 w-24">Folio</th>
-                      <th className="text-left px-3 py-0.5">Distintivo</th>
-                      <th className="text-left px-3 py-0.5 w-24">Estado</th>
-                      <th className="text-right px-3 py-0.5 w-32">Total</th>
-                      <th className="text-left px-3 py-0.5">Vinculada por</th>
+                      <th scope="col" className="text-left px-3 py-0.5 w-24">Fecha</th>
+                      <th scope="col" className="text-left px-3 py-0.5 w-24">Folio</th>
+                      <th scope="col" className="text-left px-3 py-0.5">Distintivo</th>
+                      <th scope="col" className="text-left px-3 py-0.5 w-24">Estado</th>
+                      <th scope="col" className="text-right px-3 py-0.5 w-32">Total</th>
+                      <th scope="col" className="text-left px-3 py-0.5">Vinculada por</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -488,15 +488,15 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
               <span className="font-normal">{oportunidades.length}</span>
             </h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-[11px]">
+              <table className="w-full text-xs">
                 <thead className="bg-crema text-dorado-osc">
                   <tr>
-                    <th className="text-left px-3 py-0.5 w-24">Creada</th>
-                    <th className="text-left px-3 py-0.5">Oportunidad</th>
-                    <th className="text-left px-3 py-0.5 w-44">Etapa</th>
-                    <th className="text-left px-3 py-0.5 w-20">Estado</th>
-                    <th className="text-left px-3 py-0.5 w-36">Por que</th>
-                    <th className="text-right px-3 py-0.5 w-32">Monto</th>
+                    <th scope="col" className="text-left px-3 py-0.5 w-24">Creada</th>
+                    <th scope="col" className="text-left px-3 py-0.5">Oportunidad</th>
+                    <th scope="col" className="text-left px-3 py-0.5 w-44">Etapa</th>
+                    <th scope="col" className="text-left px-3 py-0.5 w-20">Estado</th>
+                    <th scope="col" className="text-left px-3 py-0.5 w-36">Por que</th>
+                    <th scope="col" className="text-right px-3 py-0.5 w-32">Monto</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -511,7 +511,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
                       <td className="px-3 py-0.5">
                         {o.etapa ?? (o.id_etapa ? (ETAPAS[o.id_etapa] ?? "") : "")}
                         {o.proceso && (
-                          <span className="block text-[11px] text-gray-500">{o.proceso}</span>
+                          <span className="block text-xs text-gray-500">{o.proceso}</span>
                         )}
                       </td>
                       <td className="px-3 py-0.5">
@@ -563,8 +563,8 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
             </h2>
             {c.observaciones && (
               <div className="px-3 py-2 border-b border-gray-100 bg-crema/40">
-                <div className="text-[11px] font-semibold text-verde">Observaciones del contacto</div>
-                <p className="mt-1 text-[11px] whitespace-pre-wrap break-words text-gray-800">
+                <div className="text-xs font-semibold text-verde">Observaciones del contacto</div>
+                <p className="mt-1 text-xs whitespace-pre-wrap break-words text-gray-800">
                   {c.observaciones}
                 </p>
               </div>
@@ -573,14 +573,14 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
               <ol className="divide-y divide-gray-100">
                 {notasClientify.map((a) => (
                   <li key={a.id} className="px-3 py-2">
-                    <div className="flex flex-wrap items-baseline gap-x-2 text-[11px]">
+                    <div className="flex flex-wrap items-baseline gap-x-2 text-xs">
                       <span className="font-semibold text-verde">{tipoLegible(a.tipo)}</span>
                       <span className="text-gray-500">{cuando(a.fecha)}</span>
                       {a.autor && <span className="text-gray-500">{a.autor}</span>}
                       {a.titulo && <span className="font-semibold">{a.titulo}</span>}
                     </div>
                     {a.texto && (
-                      <p className="mt-1 text-[11px] whitespace-pre-wrap break-words text-gray-800">
+                      <p className="mt-1 text-xs whitespace-pre-wrap break-words text-gray-800">
                         {a.texto}
                       </p>
                     )}
@@ -588,7 +588,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
                 ))}
               </ol>
             )}
-            <p className="px-3 py-1.5 text-[11px] text-gray-500 border-t border-gray-100">
+            <p className="px-3 py-1.5 text-xs text-gray-500 border-t border-gray-100">
               Lo registrado antes de pasar al sistema. Los textos largos llegan recortados y los
               mensajes de WhatsApp no se importan.
             </p>
@@ -598,13 +598,13 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
         {/* Quien cambio que en esta ficha */}
         {cambios.length > 0 && (
           <details className="bg-white border border-gray-200 rounded overflow-hidden">
-            <summary className="bg-verde text-white text-[11px] font-semibold px-3 py-0.5 cursor-pointer flex justify-between">
+            <summary className="bg-verde text-white text-xs font-semibold px-3 py-0.5 cursor-pointer flex justify-between">
               <span>CAMBIOS EN ESTA FICHA</span>
               <span className="font-normal">{cambios.length}</span>
             </summary>
             <ol className="divide-y divide-gray-100">
               {cambios.map((x) => (
-                <li key={x.id} className="px-3 py-1.5 text-[11px]">
+                <li key={x.id} className="px-3 py-1.5 text-xs">
                   <span className="text-gray-500">{cuando(x.en)}</span>
                   {x.vendedores?.nombre && <span className="text-gray-500"> · {x.vendedores.nombre}</span>}
                   <div>

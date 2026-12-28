@@ -42,7 +42,7 @@ export default function CabeceraBase({
       {/* Copia de pruebas: se avisa en cada pantalla para que nadie cotice a
           un cliente creyendo que esta en el sistema de verdad. */}
       {ES_SANDBOX && (
-        <div className="bg-dorado-osc text-white text-[11px] font-semibold text-center px-4 py-0.5 print:hidden">
+        <div className="bg-dorado-osc text-white text-xs font-semibold text-center px-4 py-0.5 print:hidden">
           AMBIENTE DE PRUEBAS &middot; los datos de esta copia no son los del
           sistema real y no llegan a produccion
         </div>

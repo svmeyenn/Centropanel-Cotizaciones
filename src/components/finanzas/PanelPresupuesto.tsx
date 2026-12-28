@@ -209,7 +209,7 @@ export default function PanelPresupuesto({
                 <th scope="col" className="text-left px-3 py-2 sticky left-0 bg-verde">Centro</th>
                 {MESES.map((m) => <th key={m} scope="col" className="text-right px-2 py-2">{m}</th>)}
                 <th scope="col" className="text-right px-3 py-2">Año</th>
-                {puedeEditar && <th className="w-20" />}
+                {puedeEditar && <th scope="col" className="w-20" />}
               </tr>
             </thead>
             <tbody>

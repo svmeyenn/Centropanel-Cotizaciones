@@ -90,7 +90,7 @@ export default async function SinSeguimiento({
       className="bg-white border border-gray-200 rounded overflow-hidden flex flex-col scroll-mt-4"
     >
       <div className="bg-verde text-white px-3 py-1.5">
-        <h2 id="titulo-seg" className="text-[11px] font-semibold uppercase">
+        <h2 id="titulo-seg" className="text-xs font-semibold uppercase">
           Sin seguimiento · {nFiltrado.toLocaleString("es-CL")}
         </h2>
       </div>
@@ -105,7 +105,7 @@ export default async function SinSeguimiento({
         unidad="seguimientos"
       />
       <div className="px-3 pt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <p className="text-[11px] text-gray-500">
+        <p className="text-xs text-gray-500">
           Leads vivos y cotizaciones en juego que nadie tiene comprometidos. Un lead y su cotizacion cuentan una sola
           vez.
         </p>
@@ -129,7 +129,7 @@ export default async function SinSeguimiento({
         </ul>
       )}
 
-      <div className="px-3 py-1.5 text-[11px] border-t border-gray-100 flex flex-wrap gap-x-4 gap-y-0.5">
+      <div className="px-3 py-1.5 text-xs border-t border-gray-100 flex flex-wrap gap-x-4 gap-y-0.5">
         {nFiltrado > s.lista.length && (
           <span className="text-gray-500">
             Se muestran {s.lista.length} de {nFiltrado.toLocaleString("es-CL")}, por el orden elegido.
@@ -163,20 +163,20 @@ function Fila({ f, verResponsable, cat }: { f: FilaSeguimiento; verResponsable: 
   const alerta = d == null ? f.tipo === "lead" : d > 14;
 
   return (
-    <li className="px-3 py-1.5 text-[11px] flex items-start gap-1.5">
+    <li className="px-3 py-1.5 text-xs flex items-start gap-1.5">
       <BanderaDe idPais={f.id_pais} />
-      <span className={`shrink-0 text-[11px] font-semibold border rounded px-1 mt-0.5 ${t.clase}`}>{t.texto}</span>
+      <span className={`shrink-0 text-xs font-semibold border rounded px-1 mt-0.5 ${t.clase}`}>{t.texto}</span>
       {f.tipo === "lead" && <PildoraLinea linea={f.linea} />}
       <div className="min-w-0 flex-1">
         <Link href={href} className="font-semibold text-verde underline break-words">
           {f.nombre}
         </Link>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-xs text-gray-500">
           {f.tipo === "lead" ? etiquetaDe(cat.lead, f.estado) : etiquetaDe(cat.cotizacion, f.estado)}
           {verResponsable && <span className="text-gray-600"> · {f.responsable}</span>}
         </p>
         {f.cot && f.tipo === "lead" && (
-          <p className="text-[11px] mt-0.5">
+          <p className="text-xs mt-0.5">
             <Link href={`/cotizaciones/${f.cot.id}`} className="text-dorado-osc underline font-semibold">
               {f.cot.folio ?? f.cot.id}
             </Link>
@@ -188,13 +188,13 @@ function Fila({ f, verResponsable, cat }: { f: FilaSeguimiento; verResponsable: 
           </p>
         )}
         {f.cot && f.tipo === "cotizacion" && (
-          <p className="text-[11px] text-gray-600 mt-0.5">
+          <p className="text-xs text-gray-600 mt-0.5">
             <span className="text-dorado-osc font-semibold">{f.cot.folio ?? f.cot.id}</span> ·{" "}
             {importe(f.cot.total, f.cot.moneda)}
           </p>
         )}
       </div>
-      <span className={`shrink-0 text-[11px] text-right ${alerta ? "text-red-700 font-semibold" : "text-gray-600"}`}>
+      <span className={`shrink-0 text-xs text-right ${alerta ? "text-red-700 font-semibold" : "text-gray-600"}`}>
         {referencia}
       </span>
     </li>

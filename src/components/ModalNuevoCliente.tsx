@@ -11,6 +11,7 @@ import type { Cliente, Pais } from "@/types/database";
 import { faltantesCliente } from "@/lib/validacion";
 import { rut as fmtRut } from "@/lib/formato";
 import CampoTelefono from "@/components/CampoTelefono";
+import useDialogo from "@/components/useDialogo";
 
 const vacio = (pais: number | null): DatosCliente => ({
   razon_social: "",
@@ -102,12 +103,19 @@ export default function ModalNuevoCliente({
   if (eligePais && form.id_pais == null) faltan.push("Pais");
   const bloqueado = choque != null || faltan.length > 0;
 
+  const dialogo = useDialogo<HTMLDivElement>();
+
   return (
     <div
       className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center p-4 overflow-y-auto"
       onClick={onCerrar}
     >
       <div
+        ref={dialogo}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Nuevo cliente"
+        tabIndex={-1}
         className="bg-white rounded shadow-lg w-full max-w-xl mt-10"
         onClick={(e) => e.stopPropagation()}
       >
@@ -117,6 +125,7 @@ export default function ModalNuevoCliente({
             onClick={onCerrar}
             className="text-white/80 hover:text-white text-lg leading-none"
             title="Cerrar (Esc)"
+              aria-label="Cerrar"
           >
             ×
           </button>
@@ -206,7 +215,7 @@ export default function ModalNuevoCliente({
                 ))}
               </select>
               {!eligePais && (
-                <span className="block text-[11px] text-gray-500 mt-0.5">
+                <span className="block text-xs text-gray-500 mt-0.5">
                   Su mercado. Solo el administrador general puede cambiarlo.
                 </span>
               )}

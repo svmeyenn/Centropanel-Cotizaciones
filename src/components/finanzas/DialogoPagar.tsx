@@ -48,7 +48,7 @@ export default function DialogoPagar({
           <label className="block text-xs font-semibold text-dorado-osc mb-0.5">
             Fecha de pago
           </label>
-          <input
+          <input aria-label="Fecha de pago"
             type="date"
             name="fecha"
             className="border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white"

@@ -222,19 +222,19 @@ export default async function Pagina({
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2">N pedido</th>
-                  {verPais && <th className="text-left px-3 py-2">Pais</th>}
-                  <th className="text-left px-3 py-2">Cotizacion</th>
-                  <th className="text-left px-3 py-2">Razon social</th>
-                  <th className="text-left px-3 py-2">Contacto</th>
-                  <th className="text-left px-3 py-2">Comuna</th>
-                  <th className="text-left px-3 py-2">Fecha</th>
-                  <th className="text-left px-3 py-2">Ejecutivo</th>
-                  <th className="text-left px-3 py-2">Estado</th>
-                  <th className="text-right px-3 py-2">Solicitudes</th>
-                  <th className="text-right px-3 py-2">Total con {impuesto}</th>
-                  <th className="text-right px-3 py-2">Saldo</th>
-                  <th className="text-left px-3 py-2">Factura</th>
+                  <th scope="col" className="text-left px-3 py-2">N pedido</th>
+                  {verPais && <th scope="col" className="text-left px-3 py-2">Pais</th>}
+                  <th scope="col" className="text-left px-3 py-2">Cotizacion</th>
+                  <th scope="col" className="text-left px-3 py-2">Razon social</th>
+                  <th scope="col" className="text-left px-3 py-2">Contacto</th>
+                  <th scope="col" className="text-left px-3 py-2">Comuna</th>
+                  <th scope="col" className="text-left px-3 py-2">Fecha</th>
+                  <th scope="col" className="text-left px-3 py-2">Ejecutivo</th>
+                  <th scope="col" className="text-left px-3 py-2">Estado</th>
+                  <th scope="col" className="text-right px-3 py-2">Solicitudes</th>
+                  <th scope="col" className="text-right px-3 py-2">Total con {impuesto}</th>
+                  <th scope="col" className="text-right px-3 py-2">Saldo</th>
+                  <th scope="col" className="text-left px-3 py-2">Factura</th>
                 </tr>
               </thead>
               <tbody>
@@ -305,7 +305,7 @@ export default async function Pagina({
                           if (!c) return "";
                           if (c.cerrado)
                             return (
-                              <span className="inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                              <span className="inline-block rounded px-1.5 py-0.5 text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
                                 {c.saldo_cierre > 0
                                   ? `Cerrado con saldo ${importe(c.saldo_cierre, monedaDelPais(p.id_pais as number))}`
                                   : "Cerrado"}

@@ -140,11 +140,11 @@ export default function TablaEgresos({
           // fecha de pago no existe todavia, la de solicitud si.
           <>
             <span className="text-dorado-osc font-semibold">Pendiente</span>
-            <span className="block text-[11px] text-gray-500">
+            <span className="block text-xs text-gray-500">
               pedido el {fechaDeRegistro(m.fecha_registro)}
             </span>
             <span
-              className={`inline-block mt-0.5 px-1.5 rounded text-[11px] font-semibold ${
+              className={`inline-block mt-0.5 px-1.5 rounded text-xs font-semibold ${
                 m.aprobacion === "Aprobado"
                   ? "bg-emerald-100 text-emerald-800"
                   : m.aprobacion === "Rechazado"
@@ -161,7 +161,7 @@ export default function TablaEgresos({
             </span>
             {reversos[m.id_mov] && (
               <span
-                className="block mt-0.5 text-[11px] font-semibold text-red-700"
+                className="block mt-0.5 text-xs font-semibold text-red-700"
                 title={`Pago reversado: ${reversos[m.id_mov]}`}
               >
                 Pago reversado
@@ -177,23 +177,23 @@ export default function TablaEgresos({
         {m.detalle && (
           <button
             type="button"
-            className="text-[11px] font-semibold text-dorado-osc underline underline-offset-2"
+            className="text-xs font-semibold text-dorado-osc underline underline-offset-2"
             onClick={() => desplegar(m.id_mov)}
           >
             {abiertos.has(m.id_mov) ? "▾" : "▸"} Giro en {m.detalle.length} partes
           </button>
         )}
-        {m.comentario && <span className="block text-[11px] text-gray-600 line-clamp-2 break-words">{m.comentario}</span>}
+        {m.comentario && <span className="block text-xs text-gray-600 line-clamp-2 break-words">{m.comentario}</span>}
       </td>
       <td className="px-3 py-2 tabular-nums" title={m.documento ?? ""}>
         <span className="block truncate">{m.documento ?? <span className="text-gray-500">—</span>}</span>
         {m.servicio_prestado ? (
-          <span className="block text-[11px] text-verde font-semibold">Servicio prestado</span>
+          <span className="block text-xs text-verde font-semibold">Servicio prestado</span>
         ) : (
-          <span className="block text-[11px] text-gray-500">Servicio por prestar</span>
+          <span className="block text-xs text-gray-500">Servicio por prestar</span>
         )}
         {m.fecha_pago_acordada && (
-          <span className="block text-[11px] text-gray-600">Pago acordado: {fechaCorta(m.fecha_pago_acordada)}</span>
+          <span className="block text-xs text-gray-600">Pago acordado: {fechaCorta(m.fecha_pago_acordada)}</span>
         )}
       </td>
       <td className="px-3 py-2 text-right tabular-nums whitespace-nowrap font-semibold text-negro">
@@ -205,11 +205,11 @@ export default function TablaEgresos({
             <span className="text-gray-500">{m.detalle ? "Varios proyectos" : "Sin proyecto"}</span>
           )}
         </span>
-        <span className="block text-[11px] text-gray-600 truncate">{nombreCategoria(m.id_categoria)}</span>
+        <span className="block text-xs text-gray-600 truncate">{nombreCategoria(m.id_categoria)}</span>
       </td>
       <td className="px-3 py-2">
         <span className="block text-gray-700 truncate" title={nombreCuenta(m.id_cuenta)}>{nombreCuenta(m.id_cuenta)}</span>
-        <span className="block text-[11px] text-gray-600 truncate" title={quienSolicito(m.id_vendedor)}>
+        <span className="block text-xs text-gray-600 truncate" title={quienSolicito(m.id_vendedor)}>
           {quienSolicito(m.id_vendedor) && `Solicito ${quienSolicito(m.id_vendedor)}`}
         </span>
       </td>
@@ -242,7 +242,7 @@ export default function TablaEgresos({
                 Pagar
               </button>
             )}
-            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
+            <div className="flex items-center justify-between gap-2 text-xs font-semibold">
               {m.estado_pago === "Pendiente" && (
                 // Los datos de la transferencia se copian desde aqui: pagar es
                 // salir a la lista, abrir la ficha y volver, y en el camino se
@@ -291,7 +291,7 @@ export default function TablaEgresos({
   );
 
   const filaParte = (p: Movimiento) => (
-    <tr key={`parte-${p.id_mov}`} className="border-t border-gray-100 bg-crema/60 text-[11px] align-top">
+    <tr key={`parte-${p.id_mov}`} className="border-t border-gray-100 bg-crema/60 text-xs align-top">
       <td />
       <td className="px-3 py-1.5 pl-6 text-gray-700 break-words">
         ↳ {p.comentario || "Sin concepto"}
@@ -336,7 +336,7 @@ export default function TablaEgresos({
       >
         <button
           type="button"
-          className={`w-full flex items-center justify-between gap-3 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide ${
+          className={`w-full flex items-center justify-between gap-3 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide ${
             tono === "verde" ? "text-verde" : "text-dorado-osc"
           }`}
           onClick={() => alternar(clave)}
@@ -405,14 +405,14 @@ export default function TablaEgresos({
             </colgroup>
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2">Fecha de pago</th>
-                <th className="text-left px-3 py-2">Destino y comentario</th>
-                <th className="text-left px-3 py-2">Documento</th>
-                <th className="text-right px-3 py-2">Monto</th>
-                <th className="text-left px-3 py-2">Proyecto / Categoria</th>
-                <th className="text-left px-3 py-2">Cuenta / Solicitante</th>
-                <th className="text-left px-3 py-2">Respaldo</th>
-                {conAcciones && <th className="px-3 py-2 sticky right-0 bg-verde" aria-label="Acciones" />}
+                <th scope="col" className="text-left px-3 py-2">Fecha de pago</th>
+                <th scope="col" className="text-left px-3 py-2">Destino y comentario</th>
+                <th scope="col" className="text-left px-3 py-2">Documento</th>
+                <th scope="col" className="text-right px-3 py-2">Monto</th>
+                <th scope="col" className="text-left px-3 py-2">Proyecto / Categoria</th>
+                <th scope="col" className="text-left px-3 py-2">Cuenta / Solicitante</th>
+                <th scope="col" className="text-left px-3 py-2">Respaldo</th>
+                {conAcciones && <th scope="col" className="px-3 py-2 sticky right-0 bg-verde" aria-label="Acciones" />}
               </tr>
             </thead>
             <tbody>
