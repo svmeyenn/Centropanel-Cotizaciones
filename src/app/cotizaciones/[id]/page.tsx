@@ -183,7 +183,7 @@ export default async function Pagina({
   return (
     <div className="min-h-screen">
       <Cabecera proceso={{ tipo: "venta", etapa: "cotizacion", enlaces: { pedido: pedDeCot ? { href: `/pedidos/${pedDeCot.id}`, ref: pedDeCot.num_pedido as string } : undefined } }}
-        titulo="Detalle de cotizacion"
+        titulo="Detalle de cotización"
         subtitulo="Datos del cliente, items y valorizacion"
       />
       <div className="max-w-screen-2xl mx-auto px-4 pt-3">

@@ -262,7 +262,7 @@ export default function EnvioCotizacion({ datos }: { datos: DatosEnvio }) {
           )}
           {!fono && (
             <p className="text-xs text-amber-700">
-              Sin telefono registrado: WhatsApp se abrira para que elija el
+              Sin teléfono registrado: WhatsApp se abrira para que elija el
               contacto a mano.
             </p>
           )}

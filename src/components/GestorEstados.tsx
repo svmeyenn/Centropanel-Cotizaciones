@@ -343,7 +343,7 @@ function Restaurar({
     <div className="bg-white border border-gray-200 rounded px-3 py-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]">
       <p className="text-gray-700">
         Se eliminaron {faltantes.length === 1 ? "este estado" : "estos estados"} de origen:{" "}
-        <b>{faltantes.join(", ")}</b>. Se pueden volver a crear con su codigo y su significado de siempre.
+        <b>{faltantes.join(", ")}</b>. Se pueden volver a crear con su código y su significado de siempre.
       </p>
       <button
         type="button"
@@ -411,7 +411,7 @@ function Nuevo({ tipo, bloqueado, ejecutar }: { tipo: TipoEstado; bloqueado: boo
       </div>
       <p className="text-xs text-gray-500">
         Lo que marque decide en que cuentas entra: sin ninguna marca el estado se puede elegir, pero no suma en los
-        tableros. Despues de agregarlo no se puede cambiar su codigo; el nombre, el orden y lo que significa si.
+        tableros. Después de agregarlo no se puede cambiar su código; el nombre, el orden y lo que significa si.
       </p>
     </form>
   );

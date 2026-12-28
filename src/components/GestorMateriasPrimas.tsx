@@ -136,7 +136,7 @@ export default function GestorMateriasPrimas({
         const texto = String(lector.result ?? "");
         const lineas = texto.split(/\r?\n/).filter((l) => l.trim());
         if (!lineas.length) {
-          setError("El archivo esta vacio.");
+          setError("El archivo esta vacío.");
           return;
         }
         const sep = lineas[0].includes(";") ? ";" : ",";

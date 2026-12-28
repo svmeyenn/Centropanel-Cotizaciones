@@ -492,7 +492,7 @@ export default function EditorPedido({
       <div className="grid gap-3 lg:grid-cols-4">
         <GrupoCabecera titulo="CLIENTE" className="lg:col-span-2">
           <div className="sm:col-span-2">
-            <Dato titulo="Razon social" valor={cliente} />
+            <Dato titulo="Razón social" valor={cliente} />
             <span className="block mt-1 text-xs leading-tight text-gray-600">
               {clienteRut ? (
                 <span>
@@ -512,7 +512,7 @@ export default function EditorPedido({
                 type="button"
                 onClick={() => setVerFicha(true)}
                 className="mt-1 text-xs text-verde underline"
-                title="Completar o corregir los datos del cliente sin salir de aqui"
+                title="Completar o corregir los datos del cliente sin salir de aquí"
               >
                 Editar datos del cliente
               </button>
@@ -621,7 +621,7 @@ export default function EditorPedido({
             <input
               className={input}
               disabled={soloLectura}
-              placeholder="15 dias habiles"
+              placeholder="15 días habiles"
               value={d.tiempo_entrega}
               onChange={(e) => setD({ ...d, tiempo_entrega: e.target.value })}
             />
@@ -686,14 +686,14 @@ export default function EditorPedido({
                 {editaLineas && <th scope="col" className="w-6" aria-label="Orden" />}
                 <th scope="col" className="text-left px-2 py-2 w-8">N</th>
                 <th scope="col" className="text-left px-2 py-2 w-20 whitespace-nowrap">SKU</th>
-                <th scope="col" className="text-left px-2 py-2">Descripcion</th>
+                <th scope="col" className="text-left px-2 py-2">Descripción</th>
                 <th scope="col" className="text-right px-2 py-2 w-20 whitespace-nowrap">Unid.</th>
                 <th scope="col" className="text-right px-2 py-2 w-28 whitespace-nowrap">P. lista</th>
                 <th scope="col" className="text-right px-2 py-2 w-16 whitespace-nowrap">Desc. %</th>
                 <th scope="col" className="text-right px-2 py-2 w-28 whitespace-nowrap">V. unit. neto</th>
                 <th scope="col" className="text-right px-2 py-2 w-28 whitespace-nowrap">Subtotal</th>
                 {verMargen && (
-                  <th scope="col" className="text-right px-2 py-2 whitespace-nowrap" title="Subtotal de la linea menos su costo, antes de los descuentos generales">
+                  <th scope="col" className="text-right px-2 py-2 whitespace-nowrap" title="Subtotal de la línea menos su costo, antes de los descuentos generales">
                     Margen
                   </th>
                 )}
@@ -975,7 +975,7 @@ export default function EditorPedido({
                   MARGEN TEORICO {porcentaje(margenPct)} %{margenReal && margenReal.con_costos && !margenReal.provisorio ? " (referencia: el real es el de arriba)" : ""}
                   {lineasSinCosto > 0 && (
                     <span className="ml-2 font-normal text-xs text-amber-700">
-                      ({lineasSinCosto} linea{lineasSinCosto > 1 ? "s" : ""} sin
+                      ({lineasSinCosto} línea{lineasSinCosto > 1 ? "s" : ""} sin
                       costo cargado)
                     </span>
                   )}
@@ -1075,8 +1075,8 @@ export default function EditorPedido({
                   {margenReal.gastos_financieros.por_definir > 0
                     ? "Provisorio: hay gastos financieros por definir."
                     : (margenReal.transporte_sin_factura?.n ?? 0) > 0
-                      ? "Provisorio: el transporte aun no tiene factura aprobada."
-                      : "Todavia no hay costos ingresados para este pedido: el margen real sube a medida que se ingresan."}
+                      ? "Provisorio: el transporte aún no tiene factura aprobada."
+                      : "Todavía no hay costos ingresados para este pedido: el margen real sube a medida que se ingresan."}
                 </p>
               )}
               {facturaTransporte}

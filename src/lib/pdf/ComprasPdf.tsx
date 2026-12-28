@@ -156,8 +156,8 @@ function BloqueProveedor({ pr, etiquetaId = "RUT" }: { pr: ProveedorDoc; etiquet
       <Campo rotulo={etiquetaId} valor={pr.rut} />
       <Campo rotulo="Contacto" valor={pr.contacto} />
       <Campo rotulo="Correo" valor={pr.email} />
-      <Campo rotulo="Telefono" valor={pr.telefono} />
-      <Campo rotulo="Direccion" valor={pr.direccion} />
+      <Campo rotulo="Teléfono" valor={pr.telefono} />
+      <Campo rotulo="Dirección" valor={pr.direccion} />
     </View>
   );
 }
@@ -170,12 +170,12 @@ function BloqueEntrega({ fechaEntrega, direccion, etiquetaFecha, contacto, modal
       <Text style={s.destacado}>{fechaEntrega ? fmtFecha(fechaEntrega) : "Por coordinar"}</Text>
       <Text style={s.chico}>{retiro ? etiquetaFecha.replace("entrega", "retiro") : etiquetaFecha}</Text>
       <Text style={[s.campo, { marginTop: 4 }]}>
-        <Text style={{ color: GRIS }}>{retiro ? "Retira Centro Panel en: " : "Direccion de destino: "}</Text>
+        <Text style={{ color: GRIS }}>{retiro ? "Retira Centro Panel en: " : "Dirección de destino: "}</Text>
         {(retiro ? proveedor.direccion : direccion) || "Por informar"}
       </Text>
       {retiro ? null : <Text style={[s.chico, { marginBottom: 2 }]}>Si no puede despachar, indiquelo para coordinar el retiro en sus instalaciones.</Text>}
       <Campo rotulo="Recibe" valor={retiro ? null : contacto?.nombre} />
-      <Campo rotulo="Telefono" valor={retiro ? null : contacto?.telefono} />
+      <Campo rotulo="Teléfono" valor={retiro ? null : contacto?.telefono} />
       <Campo rotulo="Correo" valor={retiro ? null : contacto?.email} />
     </View>
   );
@@ -188,7 +188,7 @@ function BloqueEmisor({ e, p }: { e: EmisorDoc; p: Parametros }) {
       <Text style={s.destacado}>{e.nombre}</Text>
       <Campo rotulo="Cargo" valor={e.cargo} />
       <Campo rotulo="Correo" valor={e.email} />
-      <Campo rotulo="Telefono" valor={e.telefono} />
+      <Campo rotulo="Teléfono" valor={e.telefono} />
     </View>
   );
 }
@@ -219,7 +219,7 @@ export function SolicitudPdf({ d, p }: { d: SolicitudDoc; p: Parametros }) {
   return (
     <Document title={`${d.folio} - ${d.proveedor.nombre}`} author={pTxt(p, "EmpresaNombre")}>
       <Page size="A4" style={s.pagina}>
-        <Cabecera p={p} titulo="SOLICITUD DE COTIZACION" numero={d.folio} sub={`Necesidad ${d.folioNecesidad}`} fecha={d.fecha} />
+        <Cabecera p={p} titulo="SOLICITUD DE COTIZACIÓN" numero={d.folio} sub={`Necesidad ${d.folioNecesidad}`} fecha={d.fecha} />
         <View style={s.bloques}>
           <BloqueProveedor pr={d.proveedor} />
           <BloqueEntrega fechaEntrega={d.fechaEntrega} direccion={d.direccionDestino} contacto={d.contactoDestino} modalidad={d.modalidad} proveedor={d.proveedor} etiquetaFecha="Fecha de entrega requerida" />
@@ -229,7 +229,7 @@ export function SolicitudPdf({ d, p }: { d: SolicitudDoc; p: Parametros }) {
         <View style={s.tablaCab} fixed>
           <Text style={[s.celda, s.cNum]}>#</Text>
           <Text style={[s.celda, s.cSku]}>SKU</Text>
-          <Text style={[s.celda, s.cDesc]}>Descripcion</Text>
+          <Text style={[s.celda, s.cDesc]}>Descripción</Text>
           <Text style={[s.celda, s.cUnid]}>Unidad</Text>
           <Text style={[s.celda, s.cCant]}>Cantidad</Text>
           <Text style={[s.celda, s.cPrecio]}>Precio unitario</Text>
@@ -272,7 +272,7 @@ export function SolicitudPdf({ d, p }: { d: SolicitudDoc; p: Parametros }) {
         <Text style={s.nota}>
           {d.valorizada
             ? "Los precios indicados son los que tenemos registrados para su empresa. Le pedimos confirmarlos o indicarnos el precio vigente de cada item, junto con el plazo de entrega, las condiciones de pago y la validez de la oferta. Los precios deben incluir el despacho al destino, salvo que indique lo contrario."
-            : "Le pedimos cotizar los items indicados, con entrega en la direccion y la fecha de destino senaladas. Indique en su respuesta el precio unitario de cada item, la moneda, el plazo de entrega, las condiciones de pago y la validez de la oferta. Los precios deben incluir el despacho al destino, salvo que indique lo contrario."}
+            : "Le pedimos cotizar los items indicados, con entrega en la dirección y la fecha de destino senaladas. Indique en su respuesta el precio unitario de cada item, la moneda, el plazo de entrega, las condiciones de pago y la validez de la oferta. Los precios deben incluir el despacho al destino, salvo que indique lo contrario."}
         </Text>
         {d.notas ? <Text style={s.nota}>Notas: {d.notas}</Text> : null}
       </Page>
@@ -285,7 +285,7 @@ export function OrdenCompraPdf({ d, p }: { d: OrdenDoc; p: Parametros }) {
     <Document title={`${d.numero} - ${d.proveedor.nombre}`} author={pTxt(p, "EmpresaNombre")}>
       <Page size="A4" style={s.pagina}>
         <Cabecera p={p} titulo="ORDEN DE COMPRA" numero={d.numero} fecha={d.fecha} />
-        {!d.aprobada ? <Text style={s.aviso}>DOCUMENTO NO VALIDO: la orden aun no esta aprobada ({d.estado}).</Text> : null}
+        {!d.aprobada ? <Text style={s.aviso}>DOCUMENTO NO VALIDO: la orden aún no esta aprobada ({d.estado}).</Text> : null}
         <View style={s.bloques}>
           <BloqueProveedor pr={d.proveedor} />
           <BloqueEntrega fechaEntrega={d.fechaEntrega} direccion={d.direccionDestino} contacto={d.contactoDestino} modalidad={d.modalidad} proveedor={d.proveedor} etiquetaFecha="Fecha de entrega comprometida" />
@@ -296,7 +296,7 @@ export function OrdenCompraPdf({ d, p }: { d: OrdenDoc; p: Parametros }) {
         <View style={s.tablaCab} fixed>
           <Text style={[s.celda, s.cNum]}>#</Text>
           <Text style={[s.celda, s.cSku]}>SKU</Text>
-          <Text style={[s.celda, s.cDesc]}>Descripcion</Text>
+          <Text style={[s.celda, s.cDesc]}>Descripción</Text>
           <Text style={[s.celda, s.cCant]}>Cantidad</Text>
           <Text style={[s.celda, s.cPrecio]}>Precio unitario</Text>
           <Text style={[s.celda, s.cTotal]}>Total</Text>
@@ -321,7 +321,7 @@ export function OrdenCompraPdf({ d, p }: { d: OrdenDoc; p: Parametros }) {
           ]}
         />
         {d.notas ? <Text style={s.nota}>Notas: {d.notas}</Text> : null}
-        <Text style={s.nota}>Confirme la recepcion de esta orden y la fecha de entrega respondiendo al contacto indicado. Indique el numero de la orden en su factura.</Text>
+        <Text style={s.nota}>Confirme la recepción de esta orden y la fecha de entrega respondiendo al contacto indicado. Indique el número de la orden en su factura.</Text>
       </Page>
     </Document>
   );
@@ -366,8 +366,8 @@ export function SolicitudCostosPdf({ d, p }: { d: SolicitudCostosDoc; p: Paramet
         <View style={s.tablaCab} fixed>
           <Text style={[s.celda, s.cNum]}>#</Text>
           <Text style={[s.celda, s.cSku]}>SKU</Text>
-          <Text style={[s.celda, s.cSku]}>Su codigo</Text>
-          <Text style={[s.celda, s.cDesc]}>Descripcion</Text>
+          <Text style={[s.celda, s.cSku]}>Su código</Text>
+          <Text style={[s.celda, s.cDesc]}>Descripción</Text>
           <Text style={[s.celda, s.cUnid]}>Unidad</Text>
           {d.conCosto ? <Text style={[s.celda, s.cPrecio]}>Precio actual</Text> : null}
           <Text style={[s.celda, s.cPrecio]}>Precio nuevo</Text>

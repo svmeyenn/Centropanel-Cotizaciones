@@ -5,9 +5,9 @@
 export default function ErrorPantalla({ reset }: { error: Error; reset: () => void }) {
   return (
     <div className="p-8 max-w-xl mx-auto text-center space-y-3">
-      <div className="text-lg font-bold text-verde">Algo salio mal al cargar esta pantalla</div>
+      <div className="text-lg font-bold text-verde">Algo salió mal al cargar esta pantalla</div>
       <p className="text-sm text-gray-600">
-        Sus datos estan a salvo. Reintente; si el problema sigue, avise indicando que estaba haciendo.
+        Sus datos están a salvo. Reintente; si el problema sigue, avise indicando que estaba haciendo.
       </p>
       <div className="flex justify-center gap-2">
         <button onClick={reset} className="bg-verde text-white text-xs font-semibold px-3 py-1.5 rounded">

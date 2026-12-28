@@ -145,7 +145,7 @@ export default async function Pagina({
         <BarraNavegacion volverA="/proveedores">
           <Link
             href="/proveedores"
-            className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
+            className="border border-verde bg-white text-verde text-xs font-semibold px-2.5 py-1 rounded"
           >
             Todos los proveedores
           </Link>
@@ -165,7 +165,7 @@ export default async function Pagina({
             href={`/proveedores/${id}/calculo`}
             className="bg-white border border-gray-300 text-gray-800 text-xs font-semibold px-2.5 py-1 rounded"
           >
-            Calculo del costo (m³ / SKU)
+            Cálculo del costo (m³ / SKU)
           </Link>
         </BarraNavegacion>
 
@@ -176,7 +176,7 @@ export default async function Pagina({
           />
           <Dato titulo="Contacto" valor={(prov.contacto as string) ?? "--"} />
           <Dato titulo="Correo" valor={(prov.email as string) ?? "--"} />
-          <Dato titulo="Telefono" valor={(prov.telefono as string) ?? "--"} />
+          <Dato titulo="Teléfono" valor={(prov.telefono as string) ?? "--"} />
         </div>
 
         <MaestraProveedor

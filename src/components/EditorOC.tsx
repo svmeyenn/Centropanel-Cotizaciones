@@ -301,7 +301,7 @@ export default function EditorOC({
       )}
       {oc.estado === "Pendiente aprobacion" && !puedeAprobar && (
         <div className="bg-amber-50 border border-amber-200 text-amber-800 text-sm rounded p-3">
-          Esperando la aprobacion de quien corresponde. No puede salir ni pagarse hasta entonces.
+          Esperando la aprobación de quien corresponde. No puede salir ni pagarse hasta entonces.
         </div>
       )}
 
@@ -309,7 +309,7 @@ export default function EditorOC({
       <div className="flex flex-wrap gap-2">
         {borrador && puedeCrear && (
           <button className={boton} disabled={pendiente} onClick={() => ejecutar(() => enviarAprobacion(oc.id))}>
-            Enviar a aprobacion
+            Enviar a aprobación
           </button>
         )}
         {oc.estado === "Pendiente aprobacion" && puedeAprobar && (
@@ -334,11 +334,11 @@ export default function EditorOC({
             className={botonGris}
             disabled={pendiente}
             onClick={async () => {
-              const motivo = await pedirTexto("Motivo para reversar la aprobacion:");
+              const motivo = await pedirTexto("Motivo para reversar la aprobación:");
               if (motivo) ejecutar(() => reversarAprobacionOC(oc.id, motivo));
             }}
           >
-            Reversar aprobacion
+            Reversar aprobación
           </button>
         )}
         {oc.estado === "Aprobada" && puedeCrear && (
@@ -356,11 +356,11 @@ export default function EditorOC({
             className={botonGris}
             disabled={pendiente}
             onClick={async () => {
-              const motivo = await pedirTexto("Motivo para reversar todas las guias (se borran sus recepciones y la orden vuelve a Enviada):");
+              const motivo = await pedirTexto("Motivo para reversar todas las guías (se borran sus recepciones y la orden vuelve a Enviada):");
               if (motivo) ejecutar(() => reversarRecepcionesOC(oc.id, motivo));
             }}
           >
-            Reversar todas las guias
+            Reversar todas las guías
           </button>
         )}
         {/* El Administrador anula en cualquier estado y con todo lo que salio de la orden;
@@ -371,7 +371,7 @@ export default function EditorOC({
             disabled={pendiente}
             onClick={async () => {
               const motivo = await pedirTexto(
-                "Motivo de la anulacion. Se anula la orden y se eliminan sus egresos pendientes y recepciones; si salio de una solicitud, esta queda adjudicada y sin orden. Los pagos hechos hay que reversarlos antes en Egresos."
+                "Motivo de la anulación. Se anula la orden y se eliminan sus egresos pendientes y recepciones; si salió de una solicitud, esta queda adjudicada y sin orden. Los pagos hechos hay que reversarlos antes en Egresos."
               );
               if (motivo) ejecutar(() => anularCascadaOC(oc.id, motivo));
             }}
@@ -429,7 +429,7 @@ export default function EditorOC({
           </select>
         </label>
         <label className="text-xs md:col-span-2">
-          <span className="block font-semibold mb-1">Direccion de destino</span>
+          <span className="block font-semibold mb-1">Dirección de destino</span>
           <input className={input} disabled={!(editando && editaCab) || cab.modalidad_entrega === "Retiro"} value={cab.direccion_entrega} onChange={(e) => setCab({ ...cab, direccion_entrega: e.target.value })} maxLength={300} placeholder={cab.modalidad_entrega === "Retiro" ? "Retira Centro Panel en el proveedor" : "Si queda vacia, la bodega de Centro Panel"} />
         </label>
         <label className="text-xs">
@@ -437,7 +437,7 @@ export default function EditorOC({
           <input className={input} disabled={!(editando && editaCab)} value={cab.contacto_entrega} onChange={(e) => setCab({ ...cab, contacto_entrega: e.target.value })} maxLength={120} />
         </label>
         <label className="text-xs">
-          <span className="block font-semibold mb-1">Telefono del contacto</span>
+          <span className="block font-semibold mb-1">Teléfono del contacto</span>
           <input className={input} disabled={!(editando && editaCab)} value={cab.telefono_entrega} onChange={(e) => setCab({ ...cab, telefono_entrega: e.target.value })} maxLength={40} />
         </label>
         <label className="text-xs md:col-span-2">
@@ -461,7 +461,7 @@ export default function EditorOC({
         </label>
         <label className="text-xs">
           <span className="block font-semibold mb-1">Pago anticipado (%)</span>
-          <input className={input} inputMode="decimal" disabled={!(editando && borrador)} value={cab.anticipo_pct} onChange={(e) => setCab({ ...cab, anticipo_pct: e.target.value })} placeholder="0" title="Al aprobar la orden, este porcentaje sale a pagar sin esperar la factura ni la recepcion" />
+          <input className={input} inputMode="decimal" disabled={!(editando && borrador)} value={cab.anticipo_pct} onChange={(e) => setCab({ ...cab, anticipo_pct: e.target.value })} placeholder="0" title="Al aprobar la orden, este porcentaje sale a pagar sin esperar la factura ni la recepción" />
         </label>
         <label className="text-xs">
           <span className="block font-semibold mb-1">Anticipo en monto</span>
@@ -474,7 +474,7 @@ export default function EditorOC({
         {editando && emitida && (
           <div className="md:col-span-4 flex flex-wrap items-center gap-3">
             <button className={boton} disabled={pendiente} onClick={() => ejecutar(() => actualizarCabeceraOC(oc.id, { fecha_entrega: cab.fecha_entrega, direccion_entrega: cab.direccion_entrega, notas: cab.notas, contacto_entrega: cab.contacto_entrega, telefono_entrega: cab.telefono_entrega, email_entrega: cab.email_entrega, modalidad_entrega: cab.modalidad_entrega }), () => setEditando(false))}>
-              Grabar entrega, direccion, contacto y notas
+              Grabar entrega, dirección, contacto y notas
             </button>
             <span className="text-gray-500 text-xs">
               {oc.estado === "Enviada" ? "La orden ya se envio: si cambia algo, vuelva a enviarla al proveedor." : "Las condiciones de pago y la partida solo cambian en borrador."}
@@ -506,7 +506,7 @@ export default function EditorOC({
             <thead className="bg-verde text-white">
               <tr>
                 <th scope="col" className="text-left px-3 py-2">SKU</th>
-                <th scope="col" className="text-left px-3 py-2">Descripcion</th>
+                <th scope="col" className="text-left px-3 py-2">Descripción</th>
                 <th scope="col" className="text-right px-3 py-2">Unidades</th>
                 <th scope="col" className="text-right px-3 py-2">Costo unit.</th>
                 <th scope="col" className="text-right px-3 py-2">Subtotal</th>
@@ -574,7 +574,7 @@ export default function EditorOC({
               {lineas.length === 0 && (
                 <tr>
                   <td colSpan={8} className="px-3 py-6 text-center text-gray-500">
-                    Sin lineas.
+                    Sin líneas.
                   </td>
                 </tr>
               )}
@@ -603,7 +603,7 @@ export default function EditorOC({
         {borrador && (
           <div className="border-t border-gray-200 p-3 grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
             <div className="text-xs md:col-span-2 relative">
-              <label htmlFor="oc-linea-desc" className="block font-semibold mb-1">{nl.id ? "Editar linea" : "Nueva linea"}</label>
+              <label htmlFor="oc-linea-desc" className="block font-semibold mb-1">{nl.id ? "Editar línea" : "Nueva línea"}</label>
               {nl.id ? (
                 <input id="oc-linea-desc" className={input} value={nl.descripcion} onChange={(e) => setNl({ ...nl, descripcion: e.target.value })} />
               ) : sel ? (
@@ -681,7 +681,7 @@ export default function EditorOC({
                 )
               }
             >
-              {nl.id ? "Actualizar linea" : "Agregar linea"}
+              {nl.id ? "Actualizar línea" : "Agregar línea"}
             </button>
           </div>
         )}
@@ -690,7 +690,7 @@ export default function EditorOC({
       {recibible && puedeCrear && (
         <div className="bg-white border border-gray-200 rounded p-3 flex flex-wrap items-end gap-3">
           <label className="text-xs">
-            <span className="block font-semibold mb-1">Guia de despacho</span>
+            <span className="block font-semibold mb-1">Guía de despacho</span>
             <input className={input} value={guia} onChange={(e) => setGuia(e.target.value)} />
           </label>
           <label className="text-xs">
@@ -712,21 +712,21 @@ export default function EditorOC({
               ejecutar(() => recibirOC(oc.id, l, guia, fechaGuia, notasGuia), () => { setRec({}); setGuia(""); setNotasGuia(""); setFechaGuia(hoyLocal()); });
             }}
           >
-            Registrar recepcion
+            Registrar recepción
           </button>
         </div>
       )}
 
       {guias.length > 0 && (
         <div className="bg-white border border-gray-200 rounded p-3 text-xs space-y-2">
-          <div className="font-semibold">Guias y recepciones</div>
+          <div className="font-semibold">Guías y recepciones</div>
           {guias.map((g) => {
             const enFactura = facturas.find((f) => f.id === g.id_factura);
             return (
               <div key={g.id} className="border border-gray-200 rounded p-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-semibold">
-                    Guia {g.numero ?? "sin numero"} · {fmtFecha(g.fecha)}
+                    Guía {g.numero ?? "sin numero"} · {fmtFecha(g.fecha)}
                     {enFactura ? ` · en factura ${enFactura.numero}` : ""}
                   </span>
                   {esAdmin && (
@@ -739,7 +739,7 @@ export default function EditorOC({
                         if (motivo) ejecutar(() => reversarGuiaOC(oc.id, g.id, motivo));
                       }}
                     >
-                      Reversar guia
+                      Reversar guía
                     </button>
                   )}
                 </div>
@@ -766,12 +766,12 @@ export default function EditorOC({
               <table className="w-full text-left">
                 <thead>
                   <tr className="text-gray-500">
-                    <th scope="col" className="pr-2">Numero</th>
+                    <th scope="col" className="pr-2">Número</th>
                     <th scope="col" className="pr-2">Fecha</th>
                     <th scope="col" className="pr-2 text-right">Neto</th>
                     <th scope="col" className="pr-2 text-right">{oc.impuesto}</th>
                     <th scope="col" className="pr-2 text-right">Total</th>
-                    <th scope="col" className="pr-2">Guias</th>
+                    <th scope="col" className="pr-2">Guías</th>
                     <th scope="col" className="pr-2 text-right">Pagado</th>
                     <th scope="col" className="pr-2 text-right">Pendiente</th>
                     <th scope="col" className="pr-2 text-right">Saldo</th>
@@ -820,7 +820,7 @@ export default function EditorOC({
             <div className="border-t border-gray-200 pt-2 space-y-2">
               <div className="grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
                 <label className="text-xs">
-                  <span className="block font-semibold mb-1">Numero *</span>
+                  <span className="block font-semibold mb-1">Número *</span>
                   <input className={input} value={fac.numero} onChange={(e) => setFac({ ...fac, numero: e.target.value })} />
                 </label>
                 <label className="text-xs">
@@ -842,7 +842,7 @@ export default function EditorOC({
               </div>
               {guiasLibres.length > 0 && (
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-semibold">Guias que cubre:</span>
+                  <span className="font-semibold">Guías que cubre:</span>
                   {guiasLibres.map((g) => (
                     <label key={g.id} className="flex items-center gap-1">
                       <input
@@ -861,7 +861,7 @@ export default function EditorOC({
               <div className="flex flex-wrap items-center gap-3">
                 <label className="flex items-center gap-1">
                   <input type="checkbox" checked={fac.cierra} onChange={(e) => setFac({ ...fac, cierra: e.target.checked })} />
-                  Ultima factura: cierra la orden
+                  Última factura: cierra la orden
                 </label>
                 <button
                   className={boton}
@@ -986,7 +986,7 @@ export default function EditorOC({
               </select>
             </label>
             <label className="text-xs">
-              <span className="block font-semibold mb-1">Categoria</span>
+              <span className="block font-semibold mb-1">Categoría</span>
               <select className={input} value={pago.categoria} onChange={(e) => setPago({ ...pago, categoria: e.target.value })}>
                 <option value="">--</option>
                 {categorias.map((c) => (

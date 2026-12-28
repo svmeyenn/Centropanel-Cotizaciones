@@ -62,7 +62,7 @@ export default function SelectorEstado({
           setPropuesto(e.target.value === actual ? null : e.target.value);
         }}
         className="border border-gray-300 rounded bg-white text-sm px-2 py-0.5 font-semibold text-gray-800 disabled:opacity-60"
-        title="Cambiar el estado de la cotizacion"
+        title="Cambiar el estado de la cotización"
       >
         {opciones.map((o) => (
           <option key={o.codigo} value={o.codigo}>

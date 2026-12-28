@@ -44,14 +44,14 @@ export default function CabeceraBase({
       {ES_SANDBOX && (
         <div className="bg-dorado-osc text-white text-xs font-semibold text-center px-4 py-0.5 print:hidden">
           AMBIENTE DE PRUEBAS &middot; los datos de esta copia no son los del
-          sistema real y no llegan a produccion
+          sistema real y no llegan a producción
         </div>
       )}
       <header className="flex items-stretch h-10">
         {mostrarLogo && (
           <div className="bg-white px-3 flex items-center shrink-0">
             {enlazarLogo ? (
-              <Link href="/" title="Volver al menu principal">
+              <Link href="/" title="Volver al menú principal">
                 {logo}
               </Link>
             ) : (

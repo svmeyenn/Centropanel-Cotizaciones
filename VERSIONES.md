@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v009.010-20261227**
+Version vigente: **v009.011-20261228**
 
 ## Grandes hitos
 
@@ -32,10 +32,11 @@ Version vigente: **v009.010-20261227**
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
 | 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.095 |
-| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.010 |
+| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.011 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v009.011-20261228 | tildes_botones_paginas | 28-12-2026 | Textos en pantalla con tildes, un solo boton principal por pantalla y Cotizaciones paginada (antes mostraba solo las ultimas 200). En la base: tres funciones internas dejan de ser llamables y las rendiciones solo las ve quien corresponde. | (este commit) |
 | v009.010-20261227 | mejoras_ux | 27-12-2026 | Letra minima de 12 px en pantalla, ventanas emergentes con foco y confirmaciones propias (en vez de las del navegador), nombres en los controles, tablas que se desplazan de lado y botones de 44 px en celular y tablet. | (este commit) |
 | v009.009-20261226 | tipo_de_cliente | 26-12-2026 | La ficha del cliente se marca con uno o varios tipos (Ferreteria, Constructora, Distribuidor...), con filtro y columna en Clientes; la lista se administra en Tipos de cliente. La cotizacion muestra solo su lead, y cotizar desde un lead ya no toma la ficha de un proveedor | (este commit) |
 | v009.008-20261223 | solicitud_por_proveedor | 23-12-2026 | Editar para este proveedor: productos y cantidades propios en la solicitud de un proveedor sin cambiar lo que reciben los demas; al adjudicar manda su cantidad | (este commit) |

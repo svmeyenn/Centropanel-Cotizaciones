@@ -134,7 +134,7 @@ export default function GestorParametrosRRHH({
             <strong>Faltan por cargar para liquidar en {pais.nombre}:</strong> {faltantes.join(", ")}.
           </>
         ) : (
-          <>Estan cargados los parametros que hay que mantener al dia en {pais.nombre}.</>
+          <>Están cargados los parametros que hay que mantener al día en {pais.nombre}.</>
         )}
         {sinValidar > 0 && <div className="text-xs mt-1">{sinValidar} cifras figuran &quot;por validar&quot;: confirmelas con el contador antes de aprobar liquidaciones reales.</div>}
         {manuales.length > 0 && (
@@ -148,13 +148,13 @@ export default function GestorParametrosRRHH({
 
       <Seccion
         titulo="Parametros con vigencia"
-        nota="Cada cifra rige desde su fecha hasta que se cargue una nueva. Las liquidaciones usan la vigente al ultimo dia del mes."
+        nota="Cada cifra rige desde su fecha hasta que se cargue una nueva. Las liquidaciones usan la vigente al último día del mes."
         accion={<Boton onClick={() => { setFp({ id: null, codigo: "", id_institucion: "", valor: "", vigente_desde: hoyISO(), nota: "", validado: false }); setError(null); setVentana("parametro"); }}>Agregar</Boton>}
       >
         <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead className="text-left text-gray-500">
             <tr>
-              <th scope="col" className="py-1 pr-3">Codigo</th>
+              <th scope="col" className="py-1 pr-3">Código</th>
               <th scope="col" className="py-1 pr-3">Institucion</th>
               <th scope="col" className="py-1 pr-3 text-right">Valor</th>
               <th scope="col" className="py-1 pr-3">Vigente desde</th>
@@ -185,7 +185,7 @@ export default function GestorParametrosRRHH({
       </Seccion>
 
       <Seccion
-        titulo={pais.id === 1 ? "Tramos del impuesto unico (en UTM mensuales)" : "Tramos del impuesto a la renta de 5ta categoria (en UIT anuales)"}
+        titulo={pais.id === 1 ? "Tramos del impuesto único (en UTM mensuales)" : "Tramos del impuesto a la renta de 5ta categoría (en UIT anuales)"}
         accion={<Boton onClick={() => { setFt({ id: null, vigente_desde: hoyISO(), desde: "", hasta: "", factor: "", rebaja: "0", validado: false }); setError(null); setVentana("tramo"); }}>Agregar</Boton>}
       >
         <div className="overflow-x-auto"><table className="w-full text-xs">

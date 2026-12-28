@@ -119,7 +119,7 @@ export default function DetalleLiquidacion({
         <span className={`px-2 py-0.5 rounded text-xs ${COLOR_ESTADO_LIQ[liq.estado] ?? ""}`}>{liq.estado}</span>
         {puedeOperar && borrador && (
           <>
-            <Boton onClick={() => { setError(null); setVentana("datos"); }}>{honorarios ? "Datos de la boleta" : "Dias trabajados"}</Boton>
+            <Boton onClick={() => { setError(null); setVentana("datos"); }}>{honorarios ? "Datos de la boleta" : "Días trabajados"}</Boton>
             <Boton disabled={pendiente} onClick={() => ejecutar(() => recalcularLiquidacion(liq.id))}>Recalcular</Boton>
           </>
         )}
@@ -130,11 +130,11 @@ export default function DetalleLiquidacion({
           <Boton
             disabled={pendiente}
             onClick={async () => {
-              const m = await pedirTexto("Motivo para reversar la aprobacion:");
+              const m = await pedirTexto("Motivo para reversar la aprobación:");
               if (m) ejecutar(() => reversarAprobacionLiquidacion(liq.id, m));
             }}
           >
-            Reversar aprobacion
+            Reversar aprobación
           </Boton>
         )}
         {puedeAprobar && liq.estado === "Aprobada" && <Boton onClick={() => { setError(null); setVentana("pagar"); }}>Registrar pago</Boton>}
@@ -148,14 +148,14 @@ export default function DetalleLiquidacion({
       <article className="bg-white border border-gray-300 rounded p-6 space-y-5 print:border-0 print:p-0">
         <header className="flex flex-wrap justify-between gap-4 border-b border-gray-300 pb-3">
           <div>
-            <div className="text-xs uppercase tracking-wide text-gray-500">{honorarios ? "Comprobante de pago de honorarios" : "Liquidacion de sueldo"}</div>
+            <div className="text-xs uppercase tracking-wide text-gray-500">{honorarios ? "Comprobante de pago de honorarios" : "Liquidación de sueldo"}</div>
             <h1 className="text-lg font-semibold capitalize">{nombrePeriodo(liq.periodo)}</h1>
             <div className="text-xs text-gray-500">{folioLiquidacion(liq.tipo, liq.id)}</div>
           </div>
           <div className="text-sm text-right">
             <div className="font-semibold">{persona.nombre}</div>
             <div className="text-gray-600">{persona.rut}{persona.cargo ? ` · ${persona.cargo}` : ""}</div>
-            <div className="text-xs text-gray-500">{liq.dias_trabajados} dias trabajados</div>
+            <div className="text-xs text-gray-500">{liq.dias_trabajados} días trabajados</div>
           </div>
         </header>
 
@@ -163,11 +163,11 @@ export default function DetalleLiquidacion({
           <div className="text-xs text-gray-600 grid sm:grid-cols-3 gap-2">
             <div>Boleta N°: <strong>{liq.boleta_numero || "sin registrar"}</strong></div>
             <div>Fecha de la boleta: <strong>{fecha(liq.boleta_fecha) || "—"}</strong></div>
-            <div>Bruto boleta: <strong>{liq.boleta_bruto != null ? m(liq.boleta_bruto) : "segun contrato"}</strong></div>
+            <div>Bruto boleta: <strong>{liq.boleta_bruto != null ? m(liq.boleta_bruto) : "según contrato"}</strong></div>
           </div>
         )}
 
-        {!liq.calculada && <p className="text-sm text-amber-700">Esta liquidacion aun no se calcula. Revise el mensaje al recalcular.</p>}
+        {!liq.calculada && <p className="text-sm text-amber-700">Esta liquidación aún no se calcula. Revise el mensaje al recalcular.</p>}
 
         {grupos.map(([tipo, titulo]) => {
           const filas = lineas.filter((l) => l.tipo === tipo);
@@ -226,7 +226,7 @@ export default function DetalleLiquidacion({
       </article>
 
       {ventana === "datos" && (
-        <Ventana titulo={honorarios ? "Datos de la boleta de honorarios" : "Dias trabajados"} subtitulo={persona.nombre} onCerrar={() => setVentana(null)} ancho="max-w-xl">
+        <Ventana titulo={honorarios ? "Datos de la boleta de honorarios" : "Días trabajados"} subtitulo={persona.nombre} onCerrar={() => setVentana(null)} ancho="max-w-xl">
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <Campo label="Dias trabajados" type="number" value={datos.dias_trabajados} onChange={(v) => setDatos({ ...datos, dias_trabajados: v })} />
@@ -239,7 +239,7 @@ export default function DetalleLiquidacion({
               )}
               <div className="col-span-2"><Campo label="Nota" value={datos.nota} onChange={(v) => setDatos({ ...datos, nota: v })} /></div>
             </div>
-            {honorarios && <p className="text-xs text-gray-500">La boleta la emite el trabajador en el SII o la SUNAT; aqui se registra su numero y monto, y el sistema calcula la retencion.</p>}
+            {honorarios && <p className="text-xs text-gray-500">La boleta la emite el trabajador en el SII o la SUNAT; aquí se registra su número y monto, y el sistema calcula la retencion.</p>}
             {error && <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3">{error}</div>}
             <div className="flex gap-2">
               <Boton disabled={pendiente} onClick={() => ejecutar(() => guardarDatosLiquidacion(liq.id, { dias_trabajados: Number(datos.dias_trabajados), boleta_numero: datos.boleta_numero, boleta_fecha: datos.boleta_fecha, boleta_bruto: datos.boleta_bruto.trim() ? Number(datos.boleta_bruto) : null, nota: datos.nota }))}>Grabar y recalcular</Boton>
@@ -259,7 +259,7 @@ export default function DetalleLiquidacion({
                 <Selector label="Cuenta desde la que se paga *" value={pago.cuenta} onChange={(v) => setPago({ ...pago, cuenta: v })} opciones={cuentas.map((c) => ({ v: c.id, t: c.nombre }))} vacia="Elija la cuenta" />
               </div>
             </div>
-            <p className="text-xs text-gray-500">Al registrar el pago se crea el egreso (categoria Remuneraciones) ya pagado, listo para conciliar con la cartola.{imputaciones.length > 1 ? " Como el costo se reparte en varios centros, el egreso va sin centro de costo y el reparto queda en su comentario." : ""}</p>
+            <p className="text-xs text-gray-500">Al registrar el pago se crea el egreso (categoría Remuneraciones) ya pagado, listo para conciliar con la cartola.{imputaciones.length > 1 ? " Como el costo se reparte en varios centros, el egreso va sin centro de costo y el reparto queda en su comentario." : ""}</p>
             {error && <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3">{error}</div>}
             <div className="flex gap-2">
               <Boton disabled={pendiente} onClick={() => ejecutar(() => pagarLiquidacion(liq.id, pago.fecha, pago.medio, pago.cuenta ? Number(pago.cuenta) : null))}>Registrar pago</Boton>
@@ -270,10 +270,10 @@ export default function DetalleLiquidacion({
       )}
 
       {ventana === "anular" && (
-        <Ventana titulo="Anular liquidacion" subtitulo={folioLiquidacion(liq.tipo, liq.id)} onCerrar={() => setVentana(null)} ancho="max-w-md">
+        <Ventana titulo="Anular liquidación" subtitulo={folioLiquidacion(liq.tipo, liq.id)} onCerrar={() => setVentana(null)} ancho="max-w-md">
           <div className="space-y-3">
             <Campo label="Motivo *" value={motivo} onChange={setMotivo} />
-            {liq.estado !== "Borrador" && <p className="text-xs text-gray-500">Las cuotas de anticipo descontadas vuelven a quedar pendientes.{liq.estado === "Pagada" ? " Se elimina tambien su egreso, salvo que ya este cuadrado con el banco." : ""}</p>}
+            {liq.estado !== "Borrador" && <p className="text-xs text-gray-500">Las cuotas de anticipo descontadas vuelven a quedar pendientes.{liq.estado === "Pagada" ? " Se elimina también su egreso, salvo que ya esté cuadrado con el banco." : ""}</p>}
             {error && <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3">{error}</div>}
             <div className="flex gap-2">
               <Boton disabled={pendiente} onClick={() => ejecutar(() => anularLiquidacion(liq.id, motivo))}>Anular</Boton>

@@ -340,7 +340,7 @@ export default async function Pagina({
         <BarraNavegacion volverA="/pedidos">
           <Link
             href="/pedidos"
-            className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
+            className="border border-verde bg-white text-verde text-xs font-semibold px-2.5 py-1 rounded"
           >
             Todos los pedidos
           </Link>

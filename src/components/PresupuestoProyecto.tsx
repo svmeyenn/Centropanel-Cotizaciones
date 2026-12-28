@@ -87,7 +87,7 @@ export default function PresupuestoProyecto({
       {editando !== null && (
         <div className="bg-white border border-gray-200 rounded p-3 grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
           <label className="text-xs">
-            <span className="block font-semibold mb-1">Codigo</span>
+            <span className="block font-semibold mb-1">Código</span>
             <input className={input} value={f.codigo} onChange={(e) => setF({ ...f, codigo: e.target.value })} />
           </label>
           <label className="text-xs md:col-span-2">
@@ -95,7 +95,7 @@ export default function PresupuestoProyecto({
             <input className={input} value={f.nombre} onChange={(e) => setF({ ...f, nombre: e.target.value })} />
           </label>
           <label className="text-xs">
-            <span className="block font-semibold mb-1">Categoria</span>
+            <span className="block font-semibold mb-1">Categoría</span>
             <select className={input} value={f.categoria} onChange={(e) => setF({ ...f, categoria: e.target.value })}>
               {CATEGORIAS.map((c) => (
                 <option key={c}>{c}</option>
@@ -135,9 +135,9 @@ export default function PresupuestoProyecto({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th scope="col" className="text-left px-3 py-2">Codigo</th>
+                <th scope="col" className="text-left px-3 py-2">Código</th>
                 <th scope="col" className="text-left px-3 py-2">Partida</th>
-                <th scope="col" className="text-left px-3 py-2">Categoria</th>
+                <th scope="col" className="text-left px-3 py-2">Categoría</th>
                 <th scope="col" className="text-right px-3 py-2">Presupuesto</th>
                 <th scope="col" className="text-right px-3 py-2">Comprometido</th>
                 <th scope="col" className="text-right px-3 py-2">Por aprobar</th>

@@ -280,7 +280,7 @@ export default function TablaIngresos({
                   Proyecto / Cliente
                 </th>
                 <th scope="col" className="text-left px-3 py-2 hidden lg:table-cell w-[12%]">
-                  Categoria
+                  Categoría
                 </th>
                 <th scope="col" className="text-left px-3 py-2 hidden xl:table-cell w-[14%]">
                   Comentario
@@ -298,8 +298,8 @@ export default function TablaIngresos({
                     className="text-center text-gray-500 py-8"
                   >
                     {hayFiltro
-                      ? "Ningun ingreso coincide con el filtro."
-                      : "Todavia no hay ingresos."}
+                      ? "Ningún ingreso coincide con el filtro."
+                      : "Todavía no hay ingresos."}
                   </td>
                 </tr>
               )}

@@ -125,7 +125,7 @@ export default function AdjuntosOC({
                   <option value="">Orden</option>
                   {guias.map((g) => (
                     <option key={`g${g.id}`} value={`g:${g.id}`}>
-                      Guia {g.numero}
+                      Guía {g.numero}
                     </option>
                   ))}
                   {facturas.map((f) => (

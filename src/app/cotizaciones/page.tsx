@@ -14,10 +14,12 @@ import { importe, monedaDelPais, fecha as fmtFecha, coincideTelefono } from "@/l
 // Listado de cotizaciones, equivalente a frmCotizaciones. Los filtros se
 // resuelven en el servidor (query string) y no filtrando en el navegador, para
 // no traerse toda la tabla cuando el historial crezca.
+const POR_PAGINA = 100;
+
 export default async function Pagina({
   searchParams,
 }: {
-  searchParams: Promise<ValoresFiltro>;
+  searchParams: Promise<ValoresFiltro & { pagina?: string }>;
 }) {
   const v = await requerirVendedor();
   const cat = await catalogoEstados();
@@ -66,16 +68,19 @@ export default async function Pagina({
     idsCliente = conFono.map((c) => c.id as number);
   }
 
+  const pagina = Math.max(1, Math.floor(Number(f.pagina)) || 1);
+
   let consulta = conPais(
     supabase
       .from("cotizaciones")
       .select(
-        "id, num_cotizacion, fecha, estado, id_pais, clientes:entidades(razon_social, rut, contacto, comuna), vendedores(nombre)"
+        "id, num_cotizacion, fecha, estado, id_pais, clientes:entidades(razon_social, rut, contacto, comuna), vendedores(nombre)",
+        { count: "exact" }
       ),
     idPaisActivo
   )
     .order("id", { ascending: false })
-    .limit(200);
+    .range((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA - 1);
 
   if (q) {
     // En el filtro la coma, los parentesis y las comillas son sintaxis de
@@ -89,13 +94,17 @@ export default async function Pagina({
   // de PostgREST no filtra nada, asi que se fuerza el vacio.
   if (filtraCliente) consulta = consulta.in("id_cliente", idsCliente.length ? idsCliente : [-1]);
 
-  const { data: cots, error } = await consulta;
+  const { data: cots, error, count } = await consulta;
+  const paginas = Math.max(1, Math.ceil((count ?? 0) / POR_PAGINA));
+  const enlacePagina = (n: number) =>
+    `/cotizaciones?${new URLSearchParams({ ...(Object.fromEntries(Object.entries(f).filter(([, x]) => x)) as Record<string, string>), pagina: String(n) })}`;
 
   // Los totales viven en la vista, que ya aplica descuento e IVA con la misma
   // formula del informe. Se piden aparte y se cruzan por id.
   const { data: totales } = await supabase
     .from("v_cotizacion_totales")
-    .select("id, total");
+    .select("id, total")
+    .in("id", (cots ?? []).map((c) => Number(c.id)));
   const totalPorId = new Map<number, number>(
     (totales ?? []).map((t) => [t.id as number, Number(t.total)])
   );
@@ -138,14 +147,14 @@ export default async function Pagina({
 
   return (
     <div className="min-h-screen">
-      <Cabecera proceso={{ tipo: "venta", etapa: "cotizacion" }} titulo="Cotizaciones" subtitulo="Historial completo con busqueda" />
+      <Cabecera proceso={{ tipo: "venta", etapa: "cotizacion" }} titulo="Cotizaciones" subtitulo="Historial completo con búsqueda" />
       <div className="max-w-[120rem] mx-auto p-6 space-y-4">
         <BarraNavegacion>
           <Link
             href="/cotizaciones/nueva"
             className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
           >
-            Nueva cotizacion
+            Nueva cotización
           </Link>
         </BarraNavegacion>
 
@@ -187,9 +196,9 @@ export default async function Pagina({
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">N cotizacion</th>
-                  {verPais && <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Pais</th>}
-                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Razon social</th>
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">N cotización</th>
+                  {verPais && <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">País</th>}
+                  <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Razón social</th>
                   <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Contacto</th>
                   <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Comuna</th>
                   <th scope="col" className="text-left px-2 py-1.5 whitespace-nowrap">Fecha</th>
@@ -205,8 +214,8 @@ export default async function Pagina({
                   <tr>
                     <td colSpan={columnas} className="text-center text-gray-500 py-8">
                       {hayFiltro
-                        ? "Ninguna cotizacion coincide con el filtro."
-                        : "Todavia no hay cotizaciones."}
+                        ? "Ninguna cotización coincide con el filtro."
+                        : "Todavía no hay cotizaciones."}
                     </td>
                   </tr>
                 )}
@@ -270,6 +279,23 @@ export default async function Pagina({
             </table>
           </div>
         </div>
+        {paginas > 1 && (
+          <nav aria-label="Páginas" className="flex items-center justify-center gap-4 text-xs">
+            {pagina > 1 && (
+              <Link href={enlacePagina(pagina - 1)} className="text-verde underline py-2">
+                ← Más recientes
+              </Link>
+            )}
+            <span>
+              Página {pagina} de {paginas} · {(count ?? 0).toLocaleString("es-CL")} cotizaciones
+            </span>
+            {pagina < paginas && (
+              <Link href={enlacePagina(pagina + 1)} className="text-verde underline py-2">
+                Anteriores →
+              </Link>
+            )}
+          </nav>
+        )}
       </div>
     </div>
   );

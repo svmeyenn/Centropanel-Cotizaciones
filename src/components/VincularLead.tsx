@@ -50,7 +50,7 @@ export function VincularLeadACotizacion({ idCot, estadosLead }: { idCot: number;
         <label htmlFor="vinc-lead-q" className="sr-only">
           Buscar el lead
         </label>
-        <input id="vinc-lead-q" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Nombre, correo, telefono o empresa del lead" className={CAMPO} />
+        <input id="vinc-lead-q" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Nombre, correo, teléfono o empresa del lead" className={CAMPO} />
         <button type="submit" disabled={pendiente || texto.trim().length < 2} className="bg-verde text-white font-semibold px-2.5 py-1 rounded disabled:opacity-50">
           Buscar
         </button>
@@ -63,7 +63,7 @@ export function VincularLeadACotizacion({ idCot, estadosLead }: { idCot: number;
           {error}
         </p>
       )}
-      {leads && leads.length === 0 && <p className="text-gray-500">Ningun lead de este mercado coincide.</p>}
+      {leads && leads.length === 0 && <p className="text-gray-500">Ningún lead de este mercado coincide.</p>}
       {leads && leads.length > 0 && (
         <ul className="divide-y divide-gray-100 border border-gray-200 rounded">
           {leads.map((l) => (
@@ -150,7 +150,7 @@ export function VincularCotizacionALead({ idLead, estadosCotizacion }: { idLead:
   if (!abierto)
     return (
       <button type="button" onClick={() => setAbierto(true)} className="border border-gray-300 text-gray-700 bg-white text-xs font-semibold px-2.5 py-1 rounded">
-        Vincular una cotizacion
+        Vincular una cotización
       </button>
     );
 
@@ -169,9 +169,9 @@ export function VincularCotizacionALead({ idLead, estadosCotizacion }: { idLead:
         }}
       >
         <label htmlFor="vinc-cot-q" className="sr-only">
-          Buscar la cotizacion
+          Buscar la cotización
         </label>
-        <input id="vinc-cot-q" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Folio o cliente de la cotizacion" className={CAMPO} />
+        <input id="vinc-cot-q" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Folio o cliente de la cotización" className={CAMPO} />
         <button type="submit" disabled={pendiente || texto.trim().length < 2} className="bg-verde text-white font-semibold px-2.5 py-1 rounded disabled:opacity-50">
           Buscar
         </button>
@@ -184,7 +184,7 @@ export function VincularCotizacionALead({ idLead, estadosCotizacion }: { idLead:
           {error}
         </p>
       )}
-      {cots && cots.length === 0 && <p className="text-gray-500">Ninguna cotizacion de este mercado coincide.</p>}
+      {cots && cots.length === 0 && <p className="text-gray-500">Ninguna cotización de este mercado coincide.</p>}
       {cots && cots.length > 0 && (
         <ul className="divide-y divide-gray-100 border border-gray-200 rounded">
           {cots.map((c) => (
@@ -195,7 +195,7 @@ export function VincularCotizacionALead({ idLead, estadosCotizacion }: { idLead:
                 <p className="text-xs text-gray-600 break-words">
                   {[c.cliente, c.fecha?.slice(0, 10), c.total != null ? dinero(c.total, c.moneda ?? "CLP") : null, c.vendedor].filter(Boolean).join(" · ")}
                 </p>
-                {c.vinculada_a_otro && <p className="text-xs text-amber-800">Esta vinculada a mano a otro lead: al vincularla aqui pasa a este.</p>}
+                {c.vinculada_a_otro && <p className="text-xs text-amber-800">Esta vinculada a mano a otro lead: al vincularla aquí pasa a este.</p>}
               </div>
               {c.ya_vinculada ? (
                 <span className="text-green-700">Ya vinculada</span>

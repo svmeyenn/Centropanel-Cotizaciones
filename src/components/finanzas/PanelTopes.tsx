@@ -50,7 +50,7 @@ export default function PanelTopes({
     <div className="space-y-4">
       <p className="bg-white border border-gray-200 rounded px-3 py-2 text-xs text-gray-700">
         El tope no impide gastar: marca la boleta que lo supera para que quien
-        aprueba la vea. Si ademas se marca <strong>bloquear</strong>, la boleta
+        aprueba la vea. Si además se marca <strong>bloquear</strong>, la boleta
         no se puede cargar por encima del tope.
       </p>
 
@@ -60,9 +60,9 @@ export default function PanelTopes({
           className="bg-white border border-gray-200 rounded p-3 grid gap-3 sm:grid-cols-4 items-end"
         >
           <div>
-            <label className={ROTULO}>Categoria</label>
-            <select aria-label="Categoria" name="id_categoria" className={CAMPO} defaultValue="">
-              <option value="">Todas las categorias</option>
+            <label className={ROTULO}>Categoría</label>
+            <select aria-label="Categoría" name="id_categoria" className={CAMPO} defaultValue="">
+              <option value="">Todas las categorías</option>
               {deEgreso.map((c) => (
                 <option key={c.id_categoria} value={c.id_categoria}>
                   {c.etiqueta}
@@ -127,7 +127,7 @@ export default function PanelTopes({
         <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead className="bg-verde text-white">
             <tr>
-              <th scope="col" className="text-left px-3 py-2">Categoria</th>
+              <th scope="col" className="text-left px-3 py-2">Categoría</th>
               <th scope="col" className="text-right px-3 py-2 w-32">Tope</th>
               <th scope="col" className="text-left px-3 py-2 w-32">Sobre el tope</th>
               {puedeEditar && <th scope="col" className="px-3 py-2 w-20" />}
@@ -140,7 +140,7 @@ export default function PanelTopes({
                   colSpan={puedeEditar ? 4 : 3}
                   className="text-center text-gray-500 py-8"
                 >
-                  Todavia no hay topes: cualquier gasto se rinde sin marca.
+                  Todavía no hay topes: cualquier gasto se rinde sin marca.
                 </td>
               </tr>
             )}
@@ -149,7 +149,7 @@ export default function PanelTopes({
               <tr key={p.id_politica} className="border-t border-gray-100">
                 <td className="px-3 py-2">
                   {p.id_categoria === null ? (
-                    <span className="font-semibold">Todas las categorias</span>
+                    <span className="font-semibold">Todas las categorías</span>
                   ) : (
                     nombreCategoria(p.id_categoria)
                   )}

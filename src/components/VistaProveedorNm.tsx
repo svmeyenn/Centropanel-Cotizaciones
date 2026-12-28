@@ -142,13 +142,13 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
           <Dato rotulo="Contacto" valor={prov.contacto} extra={[prov.email, prov.telefono].filter(Boolean).join(" | ")} />
           <Dato rotulo="Entrega en destino" valor={det.nm.fecha_requerida ? fmtFecha(det.nm.fecha_requerida) : "Por coordinar"} extra={[det.nm.direccion_destino, det.nm.contacto_destino ? `Recibe: ${det.nm.contacto_destino}` : "", [det.nm.telefono_destino, det.nm.email_destino].filter(Boolean).join(" | ")].filter(Boolean).join(" · ")} />
           <Dato
-            rotulo="Su cotizacion"
+            rotulo="Su cotización"
             valor={prov.estado === "Respondio" ? "Respondio" : prov.estado === "Declino" ? "Declino" : (envios ?? []).some((e) => e.tipo === "SC" && !e.reversado_en && !e.anulado_en) ? "Enviada, sin respuesta" : "Pendiente"}
             extra={[prov.plazo_dias != null ? `${prov.plazo_dias} dias de plazo` : "", prov.condiciones_pago ?? "", prov.validez ? `valida hasta ${fmtFecha(prov.validez)}` : ""].filter(Boolean).join(" | ")}
           />
         </section>
 
-        {solicitudes.length === 0 && <p className="text-gray-500">La necesidad aun no tiene solicitudes.</p>}
+        {solicitudes.length === 0 && <p className="text-gray-500">La necesidad aún no tiene solicitudes.</p>}
         {ocultas > 0 && (
           <details className="text-gray-600">
             <summary className="cursor-pointer font-semibold">{ocultas} solicitud{ocultas === 1 ? "" : "es"} que este proveedor no cubre</summary>
@@ -246,7 +246,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                           <td className="px-3 py-1.5 text-right">{fmtUnid(cant(i))}</td>
                           <td className="px-3 py-1.5 text-right">
                             {valor != null ? dinero(valor, moneda) : <span className="text-gray-500">sin precio</span>}
-                            {pr == null && valor != null && <span className="block text-xs text-gray-500">segun maestra</span>}
+                            {pr == null && valor != null && <span className="block text-xs text-gray-500">según maestra</span>}
                             {(pr != null || valor == null) && (maestraProv.get(i.id) ?? 0) > 0 && <span className="block text-xs text-gray-500">maestra: {dinero(maestraProv.get(i.id) ?? 0, monedaMaestra.get(i.id) ?? moneda)}</span>}
                           </td>
                           <td className="px-3 py-1.5 text-right tabular-nums">{valor != null ? dinero(subtotalLinea(cant(i), valor, moneda), moneda) : ""}</td>
@@ -322,7 +322,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
         <section className="bg-white border border-gray-200 rounded">
           <h2 className="px-3 py-2 font-semibold text-verde border-b border-gray-200">Lo enviado a este proveedor</h2>
           {(envios ?? []).length === 0 ? (
-            <p className="px-3 py-3 text-gray-500">Todavia no se le ha enviado nada.</p>
+            <p className="px-3 py-3 text-gray-500">Todavía no se le ha enviado nada.</p>
           ) : (
             <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-gray-50 text-gray-600">

@@ -46,7 +46,7 @@ export default function CargaViaje({
       )}
       {ajuste &&
         (ajuste.ok ? (
-          <p role="status" className="text-xs text-green-800">Entra en {vehiculo!.etiqueta} segun lo que tiene declarado.</p>
+          <p role="status" className="text-xs text-green-800">Entra en {vehiculo!.etiqueta} según lo que tiene declarado.</p>
         ) : (
           <p role="alert" className="text-xs bg-red-50 border border-red-200 text-red-700 rounded px-2 py-1">
             No entra en {vehiculo!.etiqueta}: {ajuste.avisos.join("; ")}.

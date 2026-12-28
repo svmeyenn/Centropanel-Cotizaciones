@@ -136,7 +136,7 @@ export default function FormatoCartola({
       <div className="space-y-4">
         <p className="bg-crema border border-gray-200 rounded px-3 py-2 text-xs text-gray-700">
           Suba una cartola de muestra de esta cuenta: se leen sus titulos y usted
-          dice cual es cual. No se carga ningun movimiento, solo se mira el
+          dice cual es cual. No se carga ningún movimiento, solo se mira el
           archivo.
         </p>
 
@@ -193,13 +193,13 @@ export default function FormatoCartola({
 
           <Selector
             campo="col_descripcion"
-            rotulo="Descripcion o glosa"
+            rotulo="Descripción o glosa"
             actual={inspeccion?.propuesta.descripcion ?? formato?.col_descripcion}
           />
 
           <Selector
             campo="col_documento"
-            rotulo="Numero de documento"
+            rotulo="Número de documento"
             actual={inspeccion?.propuesta.documento ?? formato?.col_documento}
             nota="Ayuda a cuadrar, pero muchos bancos no lo traen."
           />
@@ -278,7 +278,7 @@ export default function FormatoCartola({
                 onClick={olvidar}
                 disabled={enCurso || pendiente}
               >
-                Borrar configuracion
+                Borrar configuración
               </button>
             )}
             <button

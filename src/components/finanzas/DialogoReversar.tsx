@@ -30,7 +30,7 @@ export default function DialogoReversar({
 
   return (
     <Ventana
-      titulo={aprobacion ? "Reversar la aprobacion" : "Reversar el pago"}
+      titulo={aprobacion ? "Reversar la aprobación" : "Reversar el pago"}
       subtitulo="Solo un Administrador puede hacerlo"
       onCerrar={() => alCerrar()}
       ancho="max-w-sm"
@@ -87,7 +87,7 @@ export default function DialogoReversar({
             className="bg-red-700 text-white text-xs font-semibold px-2.5 py-1 rounded disabled:opacity-50"
             disabled={pendiente}
           >
-            {pendiente ? "Reversando..." : aprobacion ? "Reversar aprobacion" : "Reversar pago"}
+            {pendiente ? "Reversando..." : aprobacion ? "Reversar aprobación" : "Reversar pago"}
           </button>
         </div>
       </form>

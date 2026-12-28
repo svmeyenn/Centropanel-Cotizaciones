@@ -39,7 +39,7 @@ export default function BotonRecostearPedido({ id, moneda }: { id: number; moned
         <button
           onClick={() => setConfirmando(true)}
           className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
-          title="Lleva el costo de las lineas de este pedido al costo vigente. Solo este pedido."
+          title="Lleva el costo de las líneas de este pedido al costo vigente. Solo este pedido."
         >
           Recostear pedido
         </button>

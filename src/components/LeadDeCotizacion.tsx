@@ -35,7 +35,7 @@ export default async function LeadDeCotizacion({
   const deOportunidad = leads.filter((l) => l.via === "oportunidad");
 
   return (
-    <section aria-label="Lead de la cotizacion" className="bg-white border border-gray-200 rounded px-3 py-2 space-y-1.5">
+    <section aria-label="Lead de la cotización" className="bg-white border border-gray-200 rounded px-3 py-2 space-y-1.5">
       {aMano.length > 0 && (
         <Grupo
           titulo="Lead vinculado a mano"
@@ -82,7 +82,7 @@ function Grupo({
             <span className="text-xs border border-gray-300 rounded px-1 text-gray-700">{etiquetaDe(estados, l.estado)}</span>
             {l.propietario && <span className="text-xs text-gray-600">· {l.propietario}</span>}
             {l.oportunidad && (
-              <span className="text-xs text-gray-500 break-words" title="Oportunidad del CRM que nombra esta cotizacion">
+              <span className="text-xs text-gray-500 break-words" title="Oportunidad del CRM que nombra esta cotización">
                 · {l.oportunidad}
               </span>
             )}

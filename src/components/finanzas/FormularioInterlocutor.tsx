@@ -113,8 +113,8 @@ export default function FormularioInterlocutor({
       {crearIgual && <input type="hidden" name="crear_igual" value="on" />}
 
       <div>
-        <label className={ROTULO}>Razon social *</label>
-        <input aria-label="Razon social "
+        <label className={ROTULO}>Razón social *</label>
+        <input aria-label="Razón social "
           name="razon_social"
           className={CAMPO}
           defaultValue={interlocutor?.razon_social ?? nombreSugerido ?? ""}
@@ -214,8 +214,8 @@ export default function FormularioInterlocutor({
                 </select>
               </div>
               <div>
-                <label className={ROTULO}>Numero</label>
-                <input aria-label="Numero"
+                <label className={ROTULO}>Número</label>
+                <input aria-label="Número"
                   name="cta_numero"
                   className={CAMPO}
                   value={c.numero_cuenta}

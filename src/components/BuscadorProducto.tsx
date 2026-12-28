@@ -164,7 +164,7 @@ export default function BuscadorProducto({
         >
           {planos.length === 0 ? (
             <div className="px-3 py-2 text-xs text-gray-500">
-              Ningun producto coincide con &quot;{texto.trim()}&quot;.
+              Ningún producto coincide con &quot;{texto.trim()}&quot;.
             </div>
           ) : (
             grupos.map(([familia, items]) => (

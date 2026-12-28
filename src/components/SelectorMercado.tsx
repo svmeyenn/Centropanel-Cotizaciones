@@ -47,7 +47,7 @@ export default function SelectorMercado({
 
   if (!puedeElegir) {
     return (
-      <span className={boton} title="Pais en que trabaja su usuario">
+      <span className={boton} title="País en que trabaja su usuario">
         {actual && <Bandera codigo={actual.codigo} />}
         {actual?.nombre.toUpperCase()}
       </span>
@@ -62,7 +62,7 @@ export default function SelectorMercado({
         disabled={pendiente}
         aria-haspopup="menu"
         aria-expanded={abierto}
-        title="Cambiar de pais"
+        title="Cambiar de país"
         className={`${boton} hover:bg-white/25`}
       >
         {actual && <Bandera codigo={actual.codigo} />}

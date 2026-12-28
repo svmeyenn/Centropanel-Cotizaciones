@@ -129,8 +129,8 @@ export default function CotizacionFlete({
           <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${estado === "Adjudicada" ? "bg-verde text-white" : estado === "Cancelada" ? "bg-gray-100 text-gray-700" : "bg-dorado/25 text-dorado-osc"}`}>{estado}</span>
           {documento && <Link href={documento.href} className="text-xs text-verde underline">{documento.texto}</Link>}
           {editable && (
-            <button className={`${BTN_CLARO} ml-auto`} disabled={pendiente} onClick={async () => await confirmar("Cancelar esta cotizacion de flete?") && correr(() => cancelarCotizacionFlete(id), "Cotizacion cancelada.")}>
-              Cancelar cotizacion
+            <button className={`${BTN_CLARO} ml-auto`} disabled={pendiente} onClick={async () => await confirmar("Cancelar esta cotización de flete?") && correr(() => cancelarCotizacionFlete(id), "Cotizacion cancelada.")}>
+              Cancelar cotización
             </button>
           )}
         </div>
@@ -147,7 +147,7 @@ export default function CotizacionFlete({
       <section aria-labelledby="t-comp" className="space-y-2">
         <h2 id="t-comp" className="text-sm font-semibold text-verde">Ofertas</h2>
         <p className="text-xs text-gray-600 max-w-3xl">
-          Pida el precio por WhatsApp o correo con el mensaje de cada fila y registre aqui lo que conteste. La oferta mas baja queda destacada; la
+          Pida el precio por WhatsApp o correo con el mensaje de cada fila y registre aquí lo que conteste. La oferta más baja queda destacada; la
           tarifa vigente del transportista aparece de referencia. Al adjudicar, el pedido (o la orden) queda con ese transportista y su valor.
         </p>
         <div className="bg-white border border-gray-200 rounded overflow-hidden">
@@ -253,7 +253,7 @@ function FilaOferta({
         <div className="space-y-1">
           <input aria-label={`Valor ofrecido por ${f.nombre}`} inputMode="decimal" className={`${input} text-right`} placeholder={`Valor (${moneda})`} disabled={!editable || cerrada} value={monto} onChange={(e) => setMonto(e.target.value)} />
           <div className="flex gap-1">
-            <input aria-label={`Plazo en dias de ${f.nombre}`} inputMode="numeric" className={input} placeholder="Plazo (dias)" disabled={!editable || cerrada} value={plazo} onChange={(e) => setPlazo(e.target.value)} />
+            <input aria-label={`Plazo en dias de ${f.nombre}`} inputMode="numeric" className={input} placeholder="Plazo (días)" disabled={!editable || cerrada} value={plazo} onChange={(e) => setPlazo(e.target.value)} />
             <input aria-label={`Valida hasta, ${f.nombre}`} type="date" className={input} disabled={!editable || cerrada} value={valida} onChange={(e) => setValida(e.target.value)} />
           </div>
           <input aria-label={`Notas de ${f.nombre}`} className={input} placeholder="Notas (incluye IVA, descarga...)" disabled={!editable || cerrada} value={notas} onChange={(e) => setNotas(e.target.value)} />
@@ -272,7 +272,7 @@ function FilaOferta({
       </td>
       <td className="px-3 py-2">
         <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${ESTADO[f.estado] ?? ""}`}>{f.estado === "Rechazada" && f.monto == null ? "No cotiza" : f.estado}</span>
-        {esMenor && <div className="text-xs text-green-800 font-semibold mt-1">La mas baja</div>}
+        {esMenor && <div className="text-xs text-green-800 font-semibold mt-1">La más baja</div>}
       </td>
     </tr>
   );

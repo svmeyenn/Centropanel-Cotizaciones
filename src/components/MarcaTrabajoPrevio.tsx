@@ -51,7 +51,7 @@ export default function MarcaTrabajoPrevio({
             {marca.nota ? `: ${marca.nota}` : ""}
           </span>
         ) : (
-          <span className="text-gray-500">Desarrollo, investigacion o calculos mas sofisticados antes de responder.</span>
+          <span className="text-gray-500">Desarrollo, investigacion o calculos más sofisticados antes de responder.</span>
         )}
         {puedeEditar && !abierto && (
           <span className="ml-auto flex gap-2">

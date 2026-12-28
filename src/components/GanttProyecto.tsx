@@ -286,7 +286,7 @@ export default function GanttProyecto({
       </div>
       {tareas.length === 0 && <div className="text-sm text-gray-500">Sin tareas. Cree la primera para ver el cronograma.</div>}
       <div className="text-xs text-gray-500">
-        Barra oscura: avance. Rombo: hito. Linea roja: hoy. Una tarea que depende de otra parte cuando esa termina.
+        Barra oscura: avance. Rombo: hito. Línea roja: hoy. Una tarea que depende de otra parte cuando esa termina.
       </div>
     </div>
   );

@@ -62,7 +62,7 @@ export default async function Pagina({
   return (
     <div className="min-h-screen">
       <Cabecera
-        titulo="Conciliacion bancaria"
+        titulo="Conciliación bancaria"
         subtitulo="Que lo del banco y lo del sistema digan lo mismo"
       />
 

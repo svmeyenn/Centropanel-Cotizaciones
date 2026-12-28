@@ -64,7 +64,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
 
   return (
     <div className="min-h-screen">
-      <Cabecera titulo="Liquidaciones y honorarios" subtitulo="Emision mensual, aprobacion y pago" />
+      <Cabecera titulo="Liquidaciones y honorarios" subtitulo="Emisión mensual, aprobación y pago" />
       <div className="max-w-[120rem] mx-auto p-6 space-y-4">
         <BarraNavegacion />
         <PestanasRRHH activa="/rrhh/liquidaciones" administra={nivelRRHH(v, "administrar")} />

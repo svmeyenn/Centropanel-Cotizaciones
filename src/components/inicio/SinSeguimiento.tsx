@@ -106,7 +106,7 @@ export default async function SinSeguimiento({
       />
       <div className="px-3 pt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <p className="text-xs text-gray-500">
-          Leads vivos y cotizaciones en juego que nadie tiene comprometidos. Un lead y su cotizacion cuentan una sola
+          Leads vivos y cotizaciones en juego que nadie tiene comprometidos. Un lead y su cotización cuentan una sola
           vez.
         </p>
         <BarraOrden

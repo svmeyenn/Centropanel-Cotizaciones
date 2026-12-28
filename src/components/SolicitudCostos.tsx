@@ -110,7 +110,7 @@ export default function SolicitudCostos({ idProveedor, items }: { idProveedor: n
         {selector("Espesor", espesor, setEspesor, unicos(porFamilia.map((i) => (i.espesor === null ? "" : String(i.espesor)))), " mm")}
         <label className="text-xs">
           <span className="block font-semibold text-dorado-osc mb-0.5">Buscar</span>
-          <input className={`${input} w-full`} value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="SKU, producto o codigo" />
+          <input className={`${input} w-full`} value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="SKU, producto o código" />
         </label>
       </div>
 

@@ -223,9 +223,9 @@ export default async function Pagina({
               <thead className="bg-verde text-white">
                 <tr>
                   <th scope="col" className="text-left px-3 py-2">N pedido</th>
-                  {verPais && <th scope="col" className="text-left px-3 py-2">Pais</th>}
-                  <th scope="col" className="text-left px-3 py-2">Cotizacion</th>
-                  <th scope="col" className="text-left px-3 py-2">Razon social</th>
+                  {verPais && <th scope="col" className="text-left px-3 py-2">País</th>}
+                  <th scope="col" className="text-left px-3 py-2">Cotización</th>
+                  <th scope="col" className="text-left px-3 py-2">Razón social</th>
                   <th scope="col" className="text-left px-3 py-2">Contacto</th>
                   <th scope="col" className="text-left px-3 py-2">Comuna</th>
                   <th scope="col" className="text-left px-3 py-2">Fecha</th>
@@ -242,8 +242,8 @@ export default async function Pagina({
                   <tr>
                     <td colSpan={columnas} className="text-center text-gray-500 py-8">
                       {hayFiltro
-                        ? "Ningun pedido coincide con el filtro."
-                        : "Todavia no hay pedidos. Se generan desde una cotizacion."}
+                        ? "Ningún pedido coincide con el filtro."
+                        : "Todavía no hay pedidos. Se generan desde una cotización."}
                     </td>
                   </tr>
                 )}

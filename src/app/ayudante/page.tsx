@@ -11,16 +11,16 @@ export default async function Pagina() {
   const listo = contactosConfigurado();
   return (
     <div className="min-h-screen">
-      <Cabecera titulo="Ayudante de Outlook y WhatsApp" subtitulo="Correos programados en Outlook, chat de WhatsApp con los archivos listos y contactos en el telefono" />
+      <Cabecera titulo="Ayudante de Outlook y WhatsApp" subtitulo="Correos programados en Outlook, chat de WhatsApp con los archivos listos y contactos en el teléfono" />
       <div className="max-w-screen-xl mx-auto p-6 space-y-4">
         <BarraNavegacion />
         <PanelAyudante emailRemitente={v.email ?? ""} />
 
         <section className="bg-white border border-gray-200 rounded p-4 space-y-2 text-sm max-w-3xl">
-          <h2 className="font-semibold text-verde">Contactos en el telefono</h2>
+          <h2 className="font-semibold text-verde">Contactos en el teléfono</h2>
           {listo ? (
             <p className="text-green-700 font-semibold">
-              Activo: al mandarle un WhatsApp a un lead, su contacto se guarda en Contactos de Google de {v.email ?? "su cuenta"}, con la etiqueta &quot;Cliente&quot;. Si el telefono tiene esa cuenta de Google sincronizada, WhatsApp lo muestra con su nombre.
+              Activo: al mandarle un WhatsApp a un lead, su contacto se guarda en Contactos de Google de {v.email ?? "su cuenta"}, con la etiqueta &quot;Cliente&quot;. Si el teléfono tiene esa cuenta de Google sincronizada, WhatsApp lo muestra con su nombre.
             </p>
           ) : (
             <>

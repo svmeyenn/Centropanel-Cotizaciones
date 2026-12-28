@@ -63,7 +63,7 @@ export default function ProveedoresDelItem({
       </div>
       {proveedores.length === 0 ? (
         <p className="px-3 py-2 text-xs text-gray-500">
-          Ningun proveedor lo tiene en su maestra: el costo se escribe a mano.
+          Ningún proveedor lo tiene en su maestra: el costo se escribe a mano.
         </p>
       ) : (
         <div className="overflow-x-auto"><table className="w-full text-xs">

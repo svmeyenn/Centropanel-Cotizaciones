@@ -51,7 +51,7 @@ export default async function EnEsperaCliente({
       )}
       {e.n > e.lista.length && (
         <p className="px-3 py-1.5 text-xs text-gray-500 border-t border-gray-100">
-          Se muestran {e.lista.length} de {e.n.toLocaleString("es-CL")}, de la mas reciente a la mas antigua.
+          Se muestran {e.lista.length} de {e.n.toLocaleString("es-CL")}, de la más reciente a la más antigua.
         </p>
       )}
     </section>
@@ -79,7 +79,7 @@ function Fila({
           esLead ? "text-verde border-verde" : "text-dorado-osc border-dorado-osc"
         }`}
       >
-        {esLead ? "Lead" : "Cotizacion"}
+        {esLead ? "Lead" : "Cotización"}
       </span>
       <div className="min-w-0 flex-1">
         <Link href={href} className="font-semibold text-verde underline break-words">

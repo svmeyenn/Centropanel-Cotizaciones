@@ -58,7 +58,7 @@ export default function VentanaNuevaMateria({
 
   function guardar() {
     setError(null);
-    if (nombre.trim().length < 3) return setError("Escriba la descripcion (al menos 3 letras).");
+    if (nombre.trim().length < 3) return setError("Escriba la descripción (al menos 3 letras).");
     if (!tipo) return setError("Elija el tipo.");
     empezar(async () => {
       const r = await crearMateriaDesdeNecesidad({ id_pais: idPais, nombre, tipo, unidad, familia, etiqueta });
@@ -77,7 +77,7 @@ export default function VentanaNuevaMateria({
         }}
       >
         <div>
-          <label htmlFor="mp-nombre" className={ROTULO}>Descripcion</label>
+          <label htmlFor="mp-nombre" className={ROTULO}>Descripción</label>
           <input id="mp-nombre" className={CAMPO} value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={150} autoFocus required />
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -147,7 +147,7 @@ export default function VentanaNuevaMateria({
             </datalist>
           </div>
         </div>
-        <p className="text-gray-600">Entra con costo cero: el costo lo fija la cotizacion del proveedor o quien administra la maestra de materias primas.</p>
+        <p className="text-gray-600">Entra con costo cero: el costo lo fija la cotización del proveedor o quien administra la maestra de materias primas.</p>
         {error && <p className="bg-red-50 border border-red-200 text-red-700 rounded px-3 py-2" role="alert">{error}</p>}
         <div className="flex justify-end gap-2">
           <button type="button" onClick={alCerrar} disabled={pendiente} className="border border-gray-300 bg-white text-xs font-semibold px-2 py-1 rounded">

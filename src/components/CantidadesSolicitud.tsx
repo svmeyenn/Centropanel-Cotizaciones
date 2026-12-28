@@ -55,7 +55,7 @@ export default function CantidadesSolicitud({
       {abierta && (
         <Ventana
           titulo={repartir ? `Repartir ${folio} en otra orden de compra` : `Editar cantidades de ${folio}`}
-          subtitulo={repartir ? "Lo que no pida ahora queda en una solicitud hermana, con la misma cotizacion y su propia orden." : "Lo que baje queda sin solicitud en la necesidad."}
+          subtitulo={repartir ? "Lo que no pida ahora queda en una solicitud hermana, con la misma cotización y su propia orden." : "Lo que baje queda sin solicitud en la necesidad."}
           onCerrar={() => setAbierta(false)}
         >
           <div className="text-xs text-gray-900 space-y-3">

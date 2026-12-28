@@ -42,7 +42,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
         </div>
         {sinAprobar && (
           <div className="mt-3 border border-amber-400 text-amber-800 text-xs p-2 text-center font-semibold">
-            DOCUMENTO NO VALIDO: la orden aun no esta aprobada ({o.estado}).
+            DOCUMENTO NO VALIDO: la orden aún no esta aprobada ({o.estado}).
           </div>
         )}
         <div className="grid grid-cols-2 gap-6 mt-6 text-xs">
@@ -64,13 +64,13 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
               <div>Retira Centro Panel en: {prov?.direccion ?? "por informar"}</div>
             ) : (
               <>
-                <div>Direccion de destino: {o.direccion_entrega ?? "por informar"}</div>
+                <div>Dirección de destino: {o.direccion_entrega ?? "por informar"}</div>
                 <div className="text-gray-600">Si no puede despachar, indiquelo para coordinar el retiro en sus instalaciones.</div>
               </>
             )}
             {o.fecha_entrega && <div>Fecha de entrega: {fecha(o.fecha_entrega)}</div>}
             {o.modalidad_entrega !== "Retiro" && o.contacto_entrega && <div>Recibe: {o.contacto_entrega}</div>}
-            {o.modalidad_entrega !== "Retiro" && o.telefono_entrega && <div>Telefono: {o.telefono_entrega}</div>}
+            {o.modalidad_entrega !== "Retiro" && o.telefono_entrega && <div>Teléfono: {o.telefono_entrega}</div>}
             {o.modalidad_entrega !== "Retiro" && o.email_entrega && <div>Correo: {o.email_entrega}</div>}
             {o.condiciones_pago && <div>Pago: {o.condiciones_pago}</div>}
             {Number(o.anticipo_pct) > 0 && <div>Pago anticipado: {Number(o.anticipo_pct)}% al confirmar la orden</div>}
@@ -80,7 +80,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
           <thead>
             <tr className="border-b-2 border-gray-800 text-left">
               <th className="py-1">SKU</th>
-              <th className="py-1">Descripcion</th>
+              <th className="py-1">Descripción</th>
               <th className="py-1 text-right">Cant.</th>
               <th className="py-1 text-right">Precio unit.</th>
               <th className="py-1 text-right">Total</th>
@@ -107,7 +107,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
               <td className="text-right">{Number(o.descuento_monto) > 0 ? `- ${dinero(Number(o.descuento_monto), o.moneda)}` : dinero(0, o.moneda)}</td>
             </tr>
             <tr>
-              <td colSpan={4} className="text-right">Subtotal despues del descuento</td>
+              <td colSpan={4} className="text-right">Subtotal después del descuento</td>
               <td className="text-right">{dinero(Number(o.subtotal_neto), o.moneda)}</td>
             </tr>
             <tr>

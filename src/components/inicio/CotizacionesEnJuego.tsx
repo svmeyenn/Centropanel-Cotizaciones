@@ -61,7 +61,7 @@ export default async function CotizacionesEnJuego({ g }: { g: Gestion }) {
                 <span className="block font-bold tabular-nums break-words">{e ? montos(e.montos) : importe(0, "CLP")}</span>
               )}
               <span className="block text-xs text-gray-600">
-                {e?.n ?? 0} cotizacion{(e?.n ?? 0) === 1 ? "" : "es"}
+                {e?.n ?? 0} {(e?.n ?? 0) === 1 ? "cotización" : "cotizaciones"}
                 {e && e.n > 0 && (
                   <>
                     {" "}· espera {antiguedad(e.dias_promedio)}

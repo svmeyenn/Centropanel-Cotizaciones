@@ -178,7 +178,7 @@ export default function GestorFamilias({
             {visibles.length === 0 && (
               <tr>
                 <td colSpan={4} className="text-center text-gray-500 py-8">
-                  Todavia no hay familias en este mercado.
+                  Todavía no hay familias en este mercado.
                 </td>
               </tr>
             )}
@@ -386,7 +386,7 @@ export default function GestorFamilias({
 
       <p className="text-xs text-gray-500">
         El descuento de la familia decide sobre que base se aplica cada uno de
-        los tres descuentos de la cotizacion. Un producto suelto puede salirse
+        los tres descuentos de la cotización. Un producto suelto puede salirse
         de su familia desde su ficha en el catalogo.
       </p>
     </div>

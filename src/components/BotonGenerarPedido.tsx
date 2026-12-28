@@ -29,7 +29,7 @@ export default function BotonGenerarPedido({
     return (
       <div className="bg-white border border-verde rounded p-4 text-sm flex flex-wrap items-center gap-3">
         <span className="text-gray-700">
-          Esta cotizacion ya genero el pedido{" "}
+          Esta cotización ya genero el pedido{" "}
           <strong className="text-verde">{pedido.num}</strong>, y por eso quedo
           congelada: lo que se edita ahora es el pedido.
         </span>
@@ -51,7 +51,7 @@ export default function BotonGenerarPedido({
       {!confirmar ? (
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-xs text-gray-600">
-            Convierte {numCotizacion} en un pedido con las mismas lineas. Desde
+            Convierte {numCotizacion} en un pedido con las mismas líneas. Desde
             ahi se piden las materias primas a los proveedores.
           </p>
           <button
@@ -65,7 +65,7 @@ export default function BotonGenerarPedido({
         <div className="bg-amber-50 border border-amber-300 rounded p-3 space-y-2">
           <p className="text-xs text-amber-900">
             Al generar el pedido, <strong>{numCotizacion} pasa a Aceptada y
-            deja de poder modificarse</strong>. Lo que se edite despues se edita
+            deja de poder modificarse</strong>. Lo que se edite después se edita
             en el pedido. Esto no se deshace desde el sistema.
           </p>
           {/* La fecha comprometida se pide aqui, que es cuando se conversa con
@@ -83,7 +83,7 @@ export default function BotonGenerarPedido({
             />
             <span className="block text-amber-900 mt-1">
               {entrega
-                ? "Se puede corregir despues en la ficha del pedido."
+                ? "Se puede corregir después en la ficha del pedido."
                 : "Sin fecha, el pedido no aparece en las entregas del tablero."}
             </span>
           </label>

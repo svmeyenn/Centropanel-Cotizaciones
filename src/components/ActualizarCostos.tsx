@@ -237,7 +237,7 @@ export default function ActualizarCostos({
             {sinCoincidir.total} fila(s) de la lista no calzaron con la maestra
           </summary>
           <p className="mt-1">{sinCoincidir.lista.join(" · ")}{sinCoincidir.total > sinCoincidir.lista.length ? " ..." : ""}</p>
-          <p className="mt-1">Se emparejan por el SKU de Centropanel o por el codigo del proveedor de la maestra.</p>
+          <p className="mt-1">Se emparejan por el SKU de Centropanel o por el código del proveedor de la maestra.</p>
         </details>
       )}
 
@@ -272,7 +272,7 @@ export default function ActualizarCostos({
             aria-label="Archivo de lista de precios"
           />
           <span className="block text-xs text-gray-500 mt-0.5">
-            Columnas: &quot;SKU&quot; o &quot;Codigo&quot; (el del proveedor) y &quot;Costo&quot; o &quot;Precio&quot;. No guarda: solo rellena la columna de costo nuevo.
+            Columnas: &quot;SKU&quot; o &quot;Código&quot; (el del proveedor) y &quot;Costo&quot; o &quot;Precio&quot;. No guarda: solo rellena la columna de costo nuevo.
           </span>
         </div>
         <label className="text-xs md:col-span-3">
@@ -281,7 +281,7 @@ export default function ActualizarCostos({
         </label>
         <label className="text-xs">
           <span className="block font-semibold text-dorado-osc mb-0.5">Buscar</span>
-          <input className={`${input} w-full`} value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="SKU, producto o codigo" />
+          <input className={`${input} w-full`} value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="SKU, producto o código" />
         </label>
       </div>
 
@@ -295,7 +295,7 @@ export default function ActualizarCostos({
                 </th>
                 <th scope="col" className="text-left px-3 py-2 w-28">SKU</th>
                 <th scope="col" className="text-left px-3 py-2">Producto</th>
-                <th scope="col" className="text-left px-3 py-2">Codigo del proveedor</th>
+                <th scope="col" className="text-left px-3 py-2">Código del proveedor</th>
                 <th scope="col" className="text-right px-3 py-2">Costo actual</th>
                 <th scope="col" className="text-right px-3 py-2 w-40">Costo nuevo</th>
                 <th scope="col" className="text-right px-3 py-2 w-24">Variacion</th>
@@ -306,7 +306,7 @@ export default function ActualizarCostos({
               {visibles.length === 0 && (
                 <tr>
                   <td colSpan={8} className="text-center text-gray-500 py-8">
-                    {items.length === 0 ? "Este proveedor aun no tiene items en su maestra." : "Nada coincide con lo escrito."}
+                    {items.length === 0 ? "Este proveedor aún no tiene items en su maestra." : "Nada coincide con lo escrito."}
                   </td>
                 </tr>
               )}
@@ -425,7 +425,7 @@ function HistorialCostos({
         {error && <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-xs rounded p-3">{error}</div>}
         {!filas && !error && <p className="text-xs text-gray-500 py-6 text-center">Cargando...</p>}
         {filas && filas.length === 0 && (
-          <p className="text-xs text-gray-500 py-6 text-center">Este item aun no tiene costos registrados.</p>
+          <p className="text-xs text-gray-500 py-6 text-center">Este item aún no tiene costos registrados.</p>
         )}
         {filas && filas.length > 0 && (
           <div className="overflow-x-auto">

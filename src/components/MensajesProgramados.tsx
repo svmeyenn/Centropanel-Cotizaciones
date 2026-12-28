@@ -211,7 +211,7 @@ export default function MensajesProgramados({
           </span>
         </p>
         {vencido && p.canal === "email" && (
-          <p className="text-xs text-amber-900">Outlook debio mandarlo a esa hora. Si no salio, estaba cerrado: revise la bandeja de salida.</p>
+          <p className="text-xs text-amber-900">Outlook debio mandarlo a esa hora. Si no salió, estaba cerrado: revise la bandeja de salida.</p>
         )}
         <p className="text-gray-500 line-clamp-2 break-words">{p.cuerpo}</p>
       </div>
@@ -222,7 +222,7 @@ export default function MensajesProgramados({
             disabled={ocupado !== null}
             onClick={() => abrirChat(p)}
             className={`rounded px-2 py-0.5 font-semibold disabled:opacity-50 ${vencido ? "bg-[#25D366] text-white" : "border border-[#25D366] text-[#128C7E]"}`}
-            title={vencido ? "Ya es la hora" : "Todavia no es la hora: se puede enviar antes"}
+            title={vencido ? "Ya es la hora" : "Todavía no es la hora: se puede enviar antes"}
           >
             {ocupado === p.id ? "Abriendo…" : "Abrir chat"}
           </button>
@@ -234,7 +234,7 @@ export default function MensajesProgramados({
             onClick={() => darPorEnviado(p)}
             className="rounded px-2 py-0.5 font-semibold bg-verde text-white disabled:opacity-50"
           >
-            Ya salio
+            Ya salió
           </button>
         )}
         <button
@@ -256,7 +256,7 @@ export default function MensajesProgramados({
           {titulo} · {items.length}
         </h2>
         <span className="text-xs">
-          {vencidos.length > 0 ? `${vencidos.length} ya cumpli${vencidos.length === 1 ? "o" : "eron"} su hora` : "Ninguno ha cumplido su hora todavia"}
+          {vencidos.length > 0 ? `${vencidos.length} ya cumpli${vencidos.length === 1 ? "o" : "eron"} su hora` : "Ninguno ha cumplido su hora todavía"}
         </span>
       </div>
       {espera != null && (
@@ -284,7 +284,7 @@ export default function MensajesProgramados({
         {porLlegar.length > 0 && (
           <>
             <h3 className="sticky top-0 z-[1] px-3 py-1 text-xs font-semibold uppercase tracking-wide bg-crema text-dorado-osc">
-              Aun no llega su hora · {porLlegar.length}
+              Aún no llega su hora · {porLlegar.length}
             </h3>
             <ul className="divide-y divide-gray-100">{porLlegar.map((p) => fila(p, false))}</ul>
           </>

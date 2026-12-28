@@ -233,7 +233,7 @@ export default function MaestraProveedor({
           </label>
           <label className="text-xs">
             <span className="block text-dorado-osc font-semibold mb-1">
-              Codigo del proveedor
+              Código del proveedor
             </span>
             <input
               className={`${input} w-36`}
@@ -306,7 +306,7 @@ export default function MaestraProveedor({
           </div>
           <p className="text-xs text-gray-500">
             Entran con costo cero e inactivos --no se les pone un costo promedio porque no seria
-            real--. El costo se completa despues en la tabla de abajo, y al asignarlo pasan a
+            real--. El costo se completa después en la tabla de abajo, y al asignarlo pasan a
             activos. Mientras esten en cero, la pantalla los marca como pendientes.
           </p>
           <div className="max-h-80 overflow-y-auto border border-gray-200 rounded">
@@ -359,7 +359,7 @@ export default function MaestraProveedor({
       {(sinCosto.length > 0 || alerta) && (
         <div className="bg-amber-50 border border-amber-400 text-amber-900 text-sm rounded p-3 flex flex-wrap items-center gap-x-3 gap-y-1" role="alert">
           <span>
-            <strong>{sinCosto.length} item(s) sin costo requieren su atencion.</strong>{" "}
+            <strong>{sinCosto.length} item(s) sin costo requieren su atención.</strong>{" "}
             {alerta ??
               "Estan inactivos con costo cero: asigneles el costo real de este proveedor para que cuenten para costear y para pedir cotizacion."}
           </span>
@@ -380,7 +380,7 @@ export default function MaestraProveedor({
         del preferente es el que usa el sistema para costear los paneles y calcular el margen;
         los demas proveedores de lo mismo quedan como referencia. El costo del insumo es siempre el
         del preferente, en moneda local (si el proveedor cotiza en USD se convierte con el tipo de
-        cambio de Parametros). La descripcion del insumo es siempre la de Centropanel.
+        cambio de Parametros). La descripción del insumo es siempre la de Centropanel.
       </p>
 
       <div className="bg-white border border-gray-200 rounded overflow-hidden">
@@ -390,7 +390,7 @@ export default function MaestraProveedor({
               <tr>
                 <th scope="col" className="text-left px-3 py-2 w-28">SKU</th>
                 <th scope="col" className="text-left px-3 py-2">Producto</th>
-                <th scope="col" className="text-left px-3 py-2">Codigo del proveedor</th>
+                <th scope="col" className="text-left px-3 py-2">Código del proveedor</th>
                 <th scope="col" className="text-right px-3 py-2">Costo</th>
                 <th scope="col" className="text-left px-3 py-2">Preferente</th>
                 <th scope="col" className="text-left px-3 py-2">Estado</th>
@@ -440,7 +440,7 @@ export default function MaestraProveedor({
                       </td>
                       <td className="px-3 py-2 text-gray-600">
                         {edit === it.id ? (
-                          <input aria-label="Codigo del proveedor"
+                          <input aria-label="Código del proveedor"
                             className={`${input} w-32`}
                             value={editCodigo}
                             onChange={(e) => setEditCodigo(e.target.value)}

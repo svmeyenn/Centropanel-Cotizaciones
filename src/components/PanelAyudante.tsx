@@ -37,7 +37,7 @@ export default function PanelAyudante({ emailRemitente }: { emailRemitente: stri
         {estado === undefined && <p className="text-sm text-gray-500">Revisando…</p>}
         {estado === null && (
           <p className="text-sm text-amber-700">
-            <strong>No instalado.</strong> Siga los pasos de abajo. Si ya lo instalo, cierre sesion en Windows y vuelva a entrar, o ejecute el instalador de nuevo.
+            <strong>No instalado.</strong> Siga los pasos de abajo. Si ya lo instalo, cierre sesión en Windows y vuelva a entrar, o ejecute el instalador de nuevo.
           </p>
         )}
         {estado && !estado.pareado && (
@@ -47,7 +47,7 @@ export default function PanelAyudante({ emailRemitente }: { emailRemitente: stri
         )}
         {estado?.pareado && (
           <ul className="text-sm space-y-1">
-            <li className="text-green-700 font-semibold">Conectado y emparejado (version {estado.version}).</li>
+            <li className="text-green-700 font-semibold">Conectado y emparejado (versión {estado.version}).</li>
             <li>
               Outlook de escritorio: <strong>{estado.outlook ? "disponible" : "no encontrado"}</strong>
             </li>
@@ -71,14 +71,14 @@ export default function PanelAyudante({ emailRemitente }: { emailRemitente: stri
       <section className="bg-white border border-gray-200 rounded p-4 space-y-2">
         <h2 className="font-semibold text-verde">Emparejar</h2>
         <p className="text-sm text-gray-600">
-          La clave la genera el instalador en cada computador y evita que otra pagina web le de ordenes al ayudante. Se pega una sola vez en cada navegador.
+          La clave la genera el instalador en cada computador y evita que otra página web le de ordenes al ayudante. Se pega una sola vez en cada navegador.
         </p>
         <div className="flex flex-wrap gap-2 items-center">
           <input
             aria-label="Clave de emparejamiento"
             value={clave}
             onChange={(e) => setClave(e.target.value)}
-            placeholder="Pegue aqui la clave"
+            placeholder="Pegue aquí la clave"
             className="border border-gray-300 rounded px-2 py-1.5 text-sm w-80 font-mono"
           />
           <button type="button" onClick={emparejar} className={BOTON}>
@@ -88,17 +88,17 @@ export default function PanelAyudante({ emailRemitente }: { emailRemitente: stri
       </section>
 
       <section className="bg-white border border-gray-200 rounded p-4 space-y-2 text-sm">
-        <h2 className="font-semibold text-verde">Instalacion (una vez por computador, sin permisos de administrador)</h2>
+        <h2 className="font-semibold text-verde">Instalación (una vez por computador, sin permisos de administrador)</h2>
         <ol className="list-decimal pl-5 space-y-1 text-gray-700">
           <li>
             Descargue{" "}
             <a href="/ayudante/Instalar-Ayudante-Centropanel.cmd" download className="text-verde font-semibold underline">
               Instalar-Ayudante-Centropanel.cmd
             </a>{" "}
-            y abralo con doble clic. Si Windows avisa que es de un editor desconocido, elija &quot;Mas informacion&quot; y &quot;Ejecutar de todas formas&quot;.
+            y abralo con doble clic. Si Windows avisa que es de un editor desconocido, elija &quot;Más información&quot; y &quot;Ejecutar de todas formas&quot;.
           </li>
           <li>La ventana negra muestra la clave de emparejamiento y la deja copiada. Pulse una tecla para cerrarla.</li>
-          <li>Vuelva a esta pagina, pegue la clave y pulse Emparejar. Debe decir &quot;Conectado y emparejado&quot;.</li>
+          <li>Vuelva a esta página, pegue la clave y pulse Emparejar. Debe decir &quot;Conectado y emparejado&quot;.</li>
         </ol>
         <p className="text-gray-600">
           Se inicia solo cada vez que entra a Windows. Para quitarlo: abra{" "}

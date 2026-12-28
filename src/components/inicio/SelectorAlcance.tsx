@@ -20,7 +20,7 @@ export default function SelectorAlcance({
 
   return (
     <label className="flex items-center gap-1.5 text-xs text-gray-600">
-      <span>Ver la gestion de</span>
+      <span>Ver la gestión de</span>
       <select
         value={valor}
         disabled={pendiente}
@@ -32,7 +32,7 @@ export default function SelectorAlcance({
         className="border border-gray-300 rounded bg-white px-2 py-0.5 text-xs disabled:opacity-60"
       >
         <option value="equipo">Todo el equipo</option>
-        <option value="yo">Mi propia gestion</option>
+        <option value="yo">Mi propia gestión</option>
         {equipo
           .filter((p) => p.id !== yo)
           .map((p) => (

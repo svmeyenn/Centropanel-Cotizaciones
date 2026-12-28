@@ -385,7 +385,7 @@ export default function EditorCotizacion(p: Props) {
   function usarKmEnFlete(km: number) {
     const i = d.items.findIndex((it) => grupoDe(p.grupoPorProducto, it.id_producto) === GRUPO_FLETE);
     if (i < 0) {
-      setAviso("Agregue primero la linea de Transporte (flete) y vuelva a pulsar.");
+      setAviso("Agregue primero la línea de Transporte (flete) y vuelva a pulsar.");
       return;
     }
     setUnidEditando(null);
@@ -475,7 +475,7 @@ export default function EditorCotizacion(p: Props) {
       {/* barra de estado y acciones */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-white border border-gray-200 rounded px-3 py-2">
         <div className="text-xs">
-          <span className="text-gray-500">N de cotizacion:</span>{" "}
+          <span className="text-gray-500">N de cotización:</span>{" "}
           <span className="font-bold text-verde">
             {p.numCotizacion ?? "(sin folio hasta grabar)"}
           </span>
@@ -532,7 +532,7 @@ export default function EditorCotizacion(p: Props) {
               className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
               title="Deja la pantalla en blanco para cotizar de nuevo"
             >
-              Nueva cotizacion
+              Nueva cotización
             </button>
           )}
           {p.id && p.puedeEditar && (
@@ -576,7 +576,7 @@ export default function EditorCotizacion(p: Props) {
                   type="button"
                   onClick={() => setModalCliente(true)}
                   className="bg-verde text-white text-xs font-semibold px-2 py-0.5 rounded"
-                  title="Crear un cliente sin salir de esta cotizacion"
+                  title="Crear un cliente sin salir de esta cotización"
                 >
                   + Nuevo cliente
                 </button>
@@ -608,7 +608,7 @@ export default function EditorCotizacion(p: Props) {
                 type="button"
                 onClick={() => setFichaCliente(true)}
                 className="mt-1 text-xs text-verde underline"
-                title="Completar o corregir los datos del cliente sin salir de aqui"
+                title="Completar o corregir los datos del cliente sin salir de aquí"
               >
                 Editar datos del cliente
               </button>
@@ -631,7 +631,7 @@ export default function EditorCotizacion(p: Props) {
           </label>
           <label className="text-xs">
             <span className="block text-dorado-osc font-semibold mb-0.5">
-              Validez (dias)
+              Validez (días)
             </span>
             <input
               type="number"
@@ -726,7 +726,7 @@ export default function EditorCotizacion(p: Props) {
             <input
               className={inputCls}
               disabled={soloLectura}
-              placeholder="15 dias habiles"
+              placeholder="15 días habiles"
               value={d.tiempo_entrega}
               onChange={(e) => set("tiempo_entrega", e.target.value)}
             />
@@ -742,12 +742,12 @@ export default function EditorCotizacion(p: Props) {
               className={inputCls}
               disabled={soloLectura}
               maxLength={200}
-              placeholder="Casa Perez, opcion 2"
+              placeholder="Casa Perez, opción 2"
               value={d.distintivo ?? ""}
               onChange={(e) => set("distintivo", e.target.value)}
             />
             <span className="block text-xs text-gray-500 mt-0.5">
-              Va en el documento, en verde, sobre el detalle de la cotizacion.
+              Va en el documento, en verde, sobre el detalle de la cotización.
             </span>
           </label>
         </GrupoCabecera>
@@ -762,7 +762,7 @@ export default function EditorCotizacion(p: Props) {
               <button
                 onClick={() => setModalPanel(true)}
                 className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
-                title="Crear un panel que no esta en el catalogo sin salir de esta cotizacion"
+                title="Crear un panel que no esta en el catalogo sin salir de esta cotización"
               >
                 + Panel nuevo
               </button>
@@ -802,7 +802,7 @@ export default function EditorCotizacion(p: Props) {
             </label>
             <div className="text-xs">
               <span className="block text-dorado-osc font-semibold">
-                Total de la linea
+                Total de la línea
               </span>
               <div className="border border-gray-200 bg-white rounded px-2 py-1 w-32 text-right font-semibold tabular-nums">
                 {totalLineaNueva == null ? (
@@ -825,7 +825,7 @@ export default function EditorCotizacion(p: Props) {
       {/* items */}
       <div className="bg-white border border-gray-200 rounded overflow-hidden">
         <div className="bg-verde text-white text-xs font-semibold px-3 py-1">
-          ITEMS DE LA COTIZACION
+          ITEMS DE LA COTIZACIÓN
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
@@ -833,15 +833,15 @@ export default function EditorCotizacion(p: Props) {
               <tr>
                 {!soloLectura && <th scope="col" className="w-6" aria-label="Orden" />}
                 <th scope="col" className="text-left px-2 py-1 w-8">N</th>
-                <th scope="col" className="text-left px-2 py-1 w-20 whitespace-nowrap">Codigo</th>
-                <th scope="col" className="text-left px-2 py-1">Descripcion</th>
+                <th scope="col" className="text-left px-2 py-1 w-20 whitespace-nowrap">Código</th>
+                <th scope="col" className="text-left px-2 py-1">Descripción</th>
                 <th scope="col" className="text-right px-2 py-1 w-20 whitespace-nowrap">Unid.</th>
                 <th scope="col" className="text-right px-2 py-1 w-28 whitespace-nowrap">P. lista</th>
                 <th scope="col" className="text-right px-2 py-1 w-16 whitespace-nowrap">Desc. %</th>
                 <th scope="col" className="text-right px-2 py-1 w-28 whitespace-nowrap">V. unit. neto</th>
                 <th scope="col" className="text-right px-2 py-1 w-28 whitespace-nowrap">Subtotal</th>
                 {p.verMargen && (
-                  <th scope="col" className="text-right px-2 py-1 whitespace-nowrap" title="Subtotal de la linea menos su costo, antes de los descuentos generales">
+                  <th scope="col" className="text-right px-2 py-1 whitespace-nowrap" title="Subtotal de la línea menos su costo, antes de los descuentos generales">
                     Margen
                   </th>
                 )}
@@ -852,7 +852,7 @@ export default function EditorCotizacion(p: Props) {
               {d.items.length === 0 && (
                 <tr>
                   <td colSpan={12} className="text-center text-gray-500 py-6">
-                    Sin items todavia.
+                    Sin items todavía.
                   </td>
                 </tr>
               )}
@@ -870,7 +870,7 @@ export default function EditorCotizacion(p: Props) {
                           className={`w-full rounded px-2 py-0.5 text-xs border focus:border-verde ${it.titulo ? "font-bold text-verde bg-crema border-dorado" : "bg-transparent border-dashed border-gray-200"}`}
                           value={it.titulo ?? ""}
                           maxLength={120}
-                          placeholder="+ Titulo o separador de seccion (opcional)"
+                          placeholder="+ Titulo o separador de sección (opcional)"
                           aria-label={`Titulo sobre la linea ${i + 1}`}
                           onChange={(e) => cambiarTitulo(i, e.target.value)}
                         />
@@ -1076,7 +1076,7 @@ export default function EditorCotizacion(p: Props) {
                   MARGEN {porcentaje(margenPct)} %
                   {itemsSinCosto > 0 && (
                     <span className="ml-2 font-normal text-xs text-amber-700">
-                      ({itemsSinCosto} linea{itemsSinCosto > 1 ? "s" : ""} sin costo
+                      ({itemsSinCosto} línea{itemsSinCosto > 1 ? "s" : ""} sin costo
                       cargado)
                     </span>
                   )}
@@ -1108,13 +1108,13 @@ export default function EditorCotizacion(p: Props) {
       {recordarCrm && (
         <Ventana
           titulo="Falta la oportunidad en el CRM"
-          subtitulo="La cotizacion quedo grabada"
+          subtitulo="La cotización quedo grabada"
           onCerrar={() => setRecordarCrm(false)}
           ancho="max-w-md"
         >
           <p className="text-xs text-gray-700">
-            Cree la oportunidad en el CRM y deje su estado al dia. La
-            cotizacion vive en este sistema, pero el embudo comercial se mira
+            Cree la oportunidad en el CRM y deje su estado al día. La
+            cotización vive en este sistema, pero el embudo comercial se mira
             alla: lo que no esta cargado no se pronostica ni se hace
             seguimiento.
           </p>

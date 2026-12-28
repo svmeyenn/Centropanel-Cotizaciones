@@ -149,7 +149,7 @@ export default function CuentaCorrientePedido({
             <div className="bg-amber-50 border border-amber-300 text-amber-900 text-xs rounded p-3">
               <strong>Falta el pie: {importe(faltaPie, moneda)}.</strong> Hasta que se
               registre --o un administrador lo autorice en el recuadro de compras--, no se generan solicitudes a proveedores: comprar antes
-              seria financiar la produccion con caja propia.
+              seria financiar la producción con caja propia.
             </div>
           ))}
 
@@ -263,7 +263,7 @@ export default function CuentaCorrientePedido({
                     onChange={(e) => setGastoTexto(e.target.value)}
                   />
                   <span className="block text-xs text-gray-600 mt-0.5">
-                    Lo que cobra el procesador. Si aun no llega la liquidacion, dejelo vacio y se define despues; mientras tanto el margen real queda provisorio.
+                    Lo que cobra el procesador. Si aún no llega la liquidación, dejelo vacío y se define después; mientras tanto el margen real queda provisorio.
                     {gastoSugerido > 0 && (
                       <button type="button" className="ml-1 text-verde underline" onClick={() => setGastoTexto(String(gastoSugerido))}>
                         usar el sugerido

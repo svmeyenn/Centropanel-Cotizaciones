@@ -113,7 +113,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
                 {filas.length === 0 && (
                   <tr>
                     <td colSpan={9} className="text-center text-gray-500 py-8">
-                      {estado || q ? "Ninguna necesidad coincide con el filtro." : "Todavia no hay necesidades de material."}
+                      {estado || q ? "Ninguna necesidad coincide con el filtro." : "Todavía no hay necesidades de material."}
                     </td>
                   </tr>
                 )}
@@ -145,9 +145,9 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
         </div>
 
         {paginas > 1 && (
-          <nav aria-label="Paginas" className="flex items-center justify-between text-xs text-gray-600">
+          <nav aria-label="Páginas" className="flex items-center justify-between text-xs text-gray-600">
             <span>
-              {total.toLocaleString("es-CL")} necesidades · pagina {pag} de {paginas}
+              {total.toLocaleString("es-CL")} necesidades · página {pag} de {paginas}
             </span>
             <span className="flex gap-2">
               {pag > 1 && (

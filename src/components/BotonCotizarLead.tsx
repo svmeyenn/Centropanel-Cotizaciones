@@ -31,7 +31,7 @@ export default function BotonCotizarLead({ idLead }: { idLead: number }) {
         disabled={pendiente}
         className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded disabled:opacity-50"
       >
-        {pendiente ? "Preparando..." : "Crear cotizacion"}
+        {pendiente ? "Preparando..." : "Crear cotización"}
       </button>
     </div>
   );

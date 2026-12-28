@@ -39,7 +39,7 @@ export default function AprobadoresProyecto({
     <div className="bg-white border border-gray-200 rounded p-4 space-y-2">
       <div className="font-semibold text-dorado-osc text-sm">Aprobadores de gastos</div>
       <div className="text-xs text-gray-600">
-        Ninguna orden de compra ni egreso de este proyecto se paga sin la aprobacion de alguien de esta lista. Solo
+        Ninguna orden de compra ni egreso de este proyecto se paga sin la aprobación de alguien de esta lista. Solo
         pueden ser administradores o supervisores; los que no son socios aprueban hasta su tope.
       </div>
       {error && <div className="text-xs text-red-700 font-semibold">{error}</div>}

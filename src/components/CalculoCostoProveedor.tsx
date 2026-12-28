@@ -232,9 +232,9 @@ export default function CalculoCostoProveedor({
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
                   <th scope="col" className="px-3 py-1.5 text-left font-semibold">SKU</th>
-                  <th scope="col" className="px-3 py-1.5 text-left font-semibold">Descripcion</th>
+                  <th scope="col" className="px-3 py-1.5 text-left font-semibold">Descripción</th>
                   <th scope="col" className="px-3 py-1.5 text-right font-semibold">Volumen m³</th>
-                  <th scope="col" className="px-3 py-1.5 text-left font-semibold">Calculo</th>
+                  <th scope="col" className="px-3 py-1.5 text-left font-semibold">Cálculo</th>
                   <th scope="col" className="px-3 py-1.5 text-right font-semibold">Costo actual neto</th>
                   <th scope="col" className="px-3 py-1.5 text-right font-semibold">Costo por m³ neto</th>
                 </tr>

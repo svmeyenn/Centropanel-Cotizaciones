@@ -115,7 +115,7 @@ export default async function Pagina({
   return (
     <div className="min-h-screen">
       <Cabecera proceso={{ tipo: "venta", etapa: "cotizacion" }}
-        titulo="Nueva cotizacion"
+        titulo="Nueva cotización"
         subtitulo="Datos del cliente, items y valorizacion"
       />
       <EditorCotizacion

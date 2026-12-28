@@ -244,11 +244,11 @@ export default function FichaLead({
                   </ul>
                 )}
               </Dato>
-              <Dato etiqueta="Direccion">{lead.direccion}</Dato>
+              <Dato etiqueta="Dirección">{lead.direccion}</Dato>
               <Dato etiqueta={geo.comuna}>{lead.comuna}</Dato>
               <Dato etiqueta={geo.ciudad}>{lead.ciudad}</Dato>
               <Dato etiqueta={geo.region}>{lead.region}</Dato>
-              <Dato etiqueta="Pais (segun telefono)">{paisDeTelefono(lead.telefonos?.[0]?.phone, lead.id_pais)?.nombre ?? "Sin identificar"}</Dato>
+              <Dato etiqueta="País (según teléfono)">{paisDeTelefono(lead.telefonos?.[0]?.phone, lead.id_pais)?.nombre ?? "Sin identificar"}</Dato>
               <Dato etiqueta="Mercado que lo administra">{lead.pais}</Dato>
             </dl>
           </div>
@@ -279,9 +279,9 @@ export default function FichaLead({
                 accion={(v, extra) => fijarEstadoLead(lead.id_clientify, v === "auto" ? null : v, extra)}
               />
               <CambioConfirmado
-                etiqueta="Linea"
+                etiqueta="Línea"
                 actual={LINEAS[lead.linea]}
-                nota={lead.linea_manual ? "Fijada a mano." : "Segun la campana y el servicio."}
+                nota={lead.linea_manual ? "Fijada a mano." : "Según la campaña y el servicio."}
                 claveActual={lead.linea_manual ?? "auto"}
                 puedeEditar={puedeEditar}
                 resultadoAuto={LINEAS[lead.linea_auto]}
@@ -296,7 +296,7 @@ export default function FichaLead({
                 accion={(v) => fijarLineaLead(lead.id_clientify, v === "auto" ? null : (v as Linea))}
               />
               <Dato etiqueta="Origen">{lead.origen}</Dato>
-              <Dato etiqueta="Campana">{lead.campana}</Dato>
+              <Dato etiqueta="Campaña">{lead.campana}</Dato>
               <Dato etiqueta="Propietario">{lead.propietario}</Dato>
               <Dato etiqueta="Creado">
                 {lead.creado_clientify ? fecha(lead.creado_clientify.slice(0, 10)) : ""}
@@ -335,7 +335,7 @@ export default function FichaLead({
               </select>
             </label>
             <label className="lg:col-span-2">
-              <span className={ROTULO}>Telefonos (uno por linea, con codigo de pais)</span>
+              <span className={ROTULO}>Telefonos (uno por línea, con código de país)</span>
               <textarea
                 className={CAMPO}
                 rows={2}
@@ -345,7 +345,7 @@ export default function FichaLead({
               />
             </label>
             <label className="lg:col-span-2">
-              <span className={ROTULO}>Emails (uno por linea)</span>
+              <span className={ROTULO}>Emails (uno por línea)</span>
               <textarea
                 className={CAMPO}
                 rows={2}
@@ -355,7 +355,7 @@ export default function FichaLead({
               />
             </label>
             <label className="lg:col-span-2">
-              <span className={ROTULO}>Direccion</span>
+              <span className={ROTULO}>Dirección</span>
               <input className={CAMPO} value={form.direccion} onChange={poner("direccion")} maxLength={200} />
             </label>
             <label>
@@ -392,7 +392,7 @@ export default function FichaLead({
               <input className={CAMPO} value={form.origen} onChange={poner("origen")} maxLength={200} />
             </label>
             <label className="lg:col-span-2">
-              <span className={ROTULO}>Campana</span>
+              <span className={ROTULO}>Campaña</span>
               <input className={CAMPO} value={form.campana} onChange={poner("campana")} maxLength={200} />
             </label>
             <label>
@@ -408,8 +408,8 @@ export default function FichaLead({
             </label>
           </div>
           <p className="text-xs text-gray-500">
-            Lo que corrija aqui queda en este sistema y las importaciones no lo pisan; los
-            campos que no toque se siguen actualizando con cada importacion. El estado y la linea se cambian aparte,
+            Lo que corrija aquí queda en este sistema y las importaciones no lo pisan; los
+            campos que no toque se siguen actualizando con cada importacion. El estado y la línea se cambian aparte,
             con su confirmacion.
           </p>
           {error && (

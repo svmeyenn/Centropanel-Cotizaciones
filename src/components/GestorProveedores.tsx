@@ -251,7 +251,7 @@ export default function GestorProveedores({
             />
             <label className="text-sm">
               <span className="block text-dorado-osc font-semibold mb-1">
-                Telefono *
+                Teléfono *
               </span>
               <CampoTelefono
                 valor={form.telefono}
@@ -269,7 +269,7 @@ export default function GestorProveedores({
             />
             <label className="text-sm">
               <span className="block text-dorado-osc font-semibold mb-1">
-                Pais *
+                País *
               </span>
               <select
                 className={input}
@@ -325,7 +325,7 @@ export default function GestorProveedores({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th scope="col" className="text-left px-3 py-2">Razon social</th>
+                <th scope="col" className="text-left px-3 py-2">Razón social</th>
                 <th scope="col" className="text-left px-3 py-2">{etiquetaLista}</th>
                 <th scope="col" className="text-left px-3 py-2">Contacto</th>
                 <th scope="col" className="text-left px-3 py-2">Correo</th>

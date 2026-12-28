@@ -166,7 +166,7 @@ export default function BitacoraCotizacion({
   return (
     <div className="bg-white border border-gray-200 rounded overflow-hidden">
       <div className="bg-verde text-white text-xs font-semibold px-3 py-1 flex items-center justify-between">
-        <span>BITACORA DE LA COTIZACION</span>
+        <span>BITÁCORA DE LA COTIZACIÓN</span>
         <span className="font-normal">
           {actividad.length} registro{actividad.length === 1 ? "" : "s"}
           {vencidas.length > 0 && (
@@ -210,7 +210,7 @@ export default function BitacoraCotizacion({
           {conAccion && (
             <>
               <label className="sm:col-span-2 text-xs">
-                <span className={ROTULO}>Proxima accion *</span>
+                <span className={ROTULO}>Próxima acción *</span>
                 <textarea
                   name="proxima_accion"
                   className={CAMPO}
@@ -250,7 +250,7 @@ export default function BitacoraCotizacion({
               className="sm:col-span-4"
               texto={
                 <>
-                  <strong>Esta cotizacion quedaria sin tarea de seguimiento.</strong> Esta en «{estadoTexto}» y no tiene ninguna tarea pendiente: mientras espere respuesta del
+                  <strong>Esta cotización quedaria sin tarea de seguimiento.</strong> Esta en «{estadoTexto}» y no tiene ninguna tarea pendiente: mientras espere respuesta del
                   cliente, siempre debe tener una.
                 </>
               }
@@ -310,7 +310,7 @@ export default function BitacoraCotizacion({
           <PanelSinTarea
             texto={
               <>
-                <strong>Es la ultima tarea pendiente de esta cotizacion.</strong> Al cumplirla quedaria sin tarea de seguimiento, y en «{estadoTexto}» siempre debe tener una.
+                <strong>Es la última tarea pendiente de esta cotización.</strong> Al cumplirla quedaria sin tarea de seguimiento, y en «{estadoTexto}» siempre debe tener una.
               </>
             }
             acciones={[
@@ -347,7 +347,7 @@ export default function BitacoraCotizacion({
 
       {actividad.length === 0 ? (
         <p className="px-3 py-6 text-center text-xs text-gray-500">
-          Sin registros todavia. Lo que se converse con el cliente se anota aqui.
+          Sin registros todavía. Lo que se converse con el cliente se anota aquí.
         </p>
       ) : (
         <ul className="divide-y divide-gray-100">
@@ -476,9 +476,9 @@ export default function BitacoraCotizacion({
               {caducando === a.id && (
                 <div className="mt-1 bg-amber-50 border border-amber-300 rounded px-2 py-1.5 space-y-1.5">
                   <label className="block text-xs text-amber-900 font-semibold">
-                    Por que esta accion ya no se va a hacer
+                    Por que esta acción ya no se va a hacer
                   </label>
-                  <input aria-label="Por que esta accion ya no se va a hacer"
+                  <input aria-label="Por que esta acción ya no se va a hacer"
                     className={CAMPO}
                     autoFocus
                     value={motivo}

@@ -91,7 +91,7 @@ export default function DepurarLeads({
               <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
                 <label className="flex items-center gap-1.5">
                   <span className="text-gray-700">
-                    {g.campo === "creado" ? "Dias desde que entro" : "Dias sin actividad"}
+                    {g.campo === "creado" ? "Días desde que entró" : "Días sin actividad"}
                   </span>
                   <input
                     type="number"
@@ -120,7 +120,7 @@ export default function DepurarLeads({
                         disabled={pendiente}
                         className="border border-gray-300 rounded px-2 py-0.5 disabled:opacity-50"
                       >
-                        Guardar {d} dias para {mercado}
+                        Guardar {d} días para {mercado}
                       </button>
                     )}
                   </span>
@@ -155,7 +155,7 @@ export default function DepurarLeads({
                   )}
                   {!g.destino && (
                     <span className="text-gray-500">
-                      Sin cambio en bloque: son los de mas valor y conviene mirarlos uno a uno.
+                      Sin cambio en bloque: son los de más valor y conviene mirarlos uno a uno.
                     </span>
                   )}
                 </div>

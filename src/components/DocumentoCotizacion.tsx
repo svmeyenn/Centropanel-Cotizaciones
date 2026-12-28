@@ -158,14 +158,14 @@ export default function DocumentoCotizacion({
           <div className="bg-crema text-dorado-osc text-[11px] font-bold px-2 py-1 mb-1">
             CLIENTE
           </div>
-          <Campo rotulo="Razon social" valor={d.cliente?.razon_social} />
+          <Campo rotulo="Razón social" valor={d.cliente?.razon_social} />
           <Campo
             rotulo={pTxt(p, "EtiquetaIdTributario", "RUT")}
             valor={d.cliente?.rut}
           />
           <Campo rotulo="Contacto" valor={d.cliente?.contacto} />
           <Campo rotulo="Correo" valor={d.cliente?.email} />
-          <Campo rotulo="Telefono" valor={d.cliente?.telefono} />
+          <Campo rotulo="Teléfono" valor={d.cliente?.telefono} />
         </div>
         <div>
           <div className="bg-crema text-dorado-osc text-[11px] font-bold px-2 py-1 mb-1">
@@ -174,7 +174,7 @@ export default function DocumentoCotizacion({
           <Campo rotulo="Nombre" valor={d.vendedor?.nombre} />
           <Campo rotulo="Cargo" valor={d.vendedor?.cargo} />
           <Campo rotulo="Correo" valor={d.vendedor?.email} />
-          <Campo rotulo="Telefono" valor={d.vendedor?.telefono} />
+          <Campo rotulo="Teléfono" valor={d.vendedor?.telefono} />
         </div>
       </div>
 
@@ -189,7 +189,7 @@ export default function DocumentoCotizacion({
   const encabezado = (
     <tr className="bg-verde text-white text-[11px]">
       <th className="text-left px-2 py-1.5 w-[4.5rem]">SKU</th>
-      <th className="text-left px-2 py-1.5">DESCRIPCION</th>
+      <th className="text-left px-2 py-1.5">DESCRIPCIÓN</th>
       <th className="text-right px-2 py-1.5 w-16 whitespace-nowrap">UNID.</th>
       {hayDesc && (
         <>
@@ -353,7 +353,7 @@ export default function DocumentoCotizacion({
           </div>
           {!d.pedido && (
             <p>
-              Validez de la cotizacion: {d.validez_dias} dias corridos (vence el{" "}
+              Validez de la cotización: {d.validez_dias} días corridos (vence el{" "}
               {fmtFecha(vence)}).
             </p>
           )}

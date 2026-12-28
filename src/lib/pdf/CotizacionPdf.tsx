@@ -153,18 +153,18 @@ export function CotizacionPdf({ d, p }: { d: CotizacionDoc; p: Parametros }) {
         <View style={s.bloques}>
           <View style={[s.bloque, { marginRight: 18 }]}>
             <Text style={s.rotuloBloque}>CLIENTE</Text>
-            <Campo rotulo="Razon social" valor={cli.razon_social} />
+            <Campo rotulo="Razón social" valor={cli.razon_social} />
             <Campo rotulo={idTrib} valor={cli.rut} />
             <Campo rotulo="Contacto" valor={cli.contacto} />
             <Campo rotulo="Correo" valor={cli.email} />
-            <Campo rotulo="Telefono" valor={cli.telefono} />
+            <Campo rotulo="Teléfono" valor={cli.telefono} />
           </View>
           <View style={s.bloque}>
             <Text style={s.rotuloBloque}>EJECUTIVO</Text>
             <Campo rotulo="Nombre" valor={ven.nombre} />
             <Campo rotulo="Cargo" valor={ven.cargo} />
             <Campo rotulo="Correo" valor={ven.email} />
-            <Campo rotulo="Telefono" valor={ven.telefono} />
+            <Campo rotulo="Teléfono" valor={ven.telefono} />
           </View>
         </View>
 
@@ -176,7 +176,7 @@ export function CotizacionPdf({ d, p }: { d: CotizacionDoc; p: Parametros }) {
         <View>
         <View style={s.tablaCab} fixed>
           <Text style={[s.celda, s.cSku]}>SKU</Text>
-          <Text style={[s.celda, s.cDesc]}>DESCRIPCION</Text>
+          <Text style={[s.celda, s.cDesc]}>DESCRIPCIÓN</Text>
           <Text style={[s.celda, s.cUnid]}>UNID.</Text>
           {hayDesc && <Text style={[s.celda, s.cLista]}>P. LISTA</Text>}
           {hayDesc && <Text style={[s.celda, s.cDesc2]}>DESC. %</Text>}
@@ -251,7 +251,7 @@ export function CotizacionPdf({ d, p }: { d: CotizacionDoc; p: Parametros }) {
             <Text style={s.tituloPie}>CONDICIONES COMERCIALES</Text>
             {d.pedido ? null : (
               <Text>
-                Validez de la cotizacion: {d.validez_dias} dias corridos (vence el {fmtFecha(vence)}).
+                Validez de la cotización: {d.validez_dias} días corridos (vence el {fmtFecha(vence)}).
               </Text>
             )}
             <Text>Medio de pago: {d.medio_pago ?? pTxt(p, "MedioPagoDefecto")}</Text>

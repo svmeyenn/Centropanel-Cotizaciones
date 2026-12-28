@@ -20,7 +20,7 @@ export function BannerSinTarea({
   return (
     <div className="bg-amber-50 border border-amber-400 text-amber-900 rounded px-3 py-2 text-xs flex flex-wrap items-center gap-x-3 gap-y-1" role="alert">
       <span>
-        <strong>Sin tarea de seguimiento:</strong> {sujeto === "lead" ? "este lead" : "esta cotizacion"} esta en «{estado}» y no tiene ninguna tarea pendiente. Mientras siga vivo,
+        <strong>Sin tarea de seguimiento:</strong> {sujeto === "lead" ? "este lead" : "esta cotización"} esta en «{estado}» y no tiene ninguna tarea pendiente. Mientras siga vivo,
         siempre debe tener una.
       </span>
       {puedeAgregar && (

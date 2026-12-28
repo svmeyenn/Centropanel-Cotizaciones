@@ -151,7 +151,7 @@ export default function Agenda({
     <section id="agenda" aria-labelledby="titulo-agenda" className="bg-white border border-gray-200 rounded overflow-hidden scroll-mt-4">
       <div className="bg-verde text-white px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
         <h2 id="titulo-agenda" className="text-xs font-semibold uppercase">
-          Agenda: esta semana y la proxima
+          Agenda: esta semana y la próxima
           <span className="ml-2 normal-case font-normal opacity-80">· la barra del calendario llega a semanas anteriores</span>
         </h2>
         <div className="flex flex-wrap gap-1 text-xs" role="group" aria-label="Que mostrar">
@@ -190,7 +190,7 @@ export default function Agenda({
               return (
                 <Semana
                   key={n}
-                  titulo={n === 0 ? "Esta" : n === 1 ? "Proxima" : n === -1 ? "Pasada" : diaCorto(inicio)}
+                  titulo={n === 0 ? "Esta" : n === 1 ? "Próxima" : n === -1 ? "Pasada" : diaCorto(inicio)}
                   actual={n === 0}
                   dias={Array.from({ length: 7 }, (_, i) => sumarDias(inicio, i))}
                   hoy={hoy}
@@ -237,7 +237,7 @@ export default function Agenda({
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar un nombre o una accion"
+            placeholder="Buscar un nombre o una acción"
             aria-label="Buscar en la agenda"
             className="border border-gray-300 rounded px-1.5 py-0.5 bg-white w-48"
           />
@@ -275,7 +275,7 @@ export default function Agenda({
       {visibles.length === 0 ? (
         <p className="px-3 py-6 text-center text-xs text-gray-500">
           {items.length === 0
-            ? "Nada comprometido para estas dos semanas. Al anotar una conversacion con un lead o una accion en una cotizacion, deje la proxima accion con fecha: aparece aqui."
+            ? "Nada comprometido para estas dos semanas. Al anotar una conversacion con un lead o una acción en una cotización, deje la próxima acción con fecha: aparece aquí."
             : "Nada en lo que eligio."}
         </p>
       ) : (

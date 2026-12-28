@@ -106,7 +106,7 @@ export default function GestorPropietarios({ personas }: { personas: PersonaFila
               {personas.length === 0 && (
                 <tr>
                   <td colSpan={4} className="text-center text-gray-500 py-6">
-                    Todavia no hay personas.
+                    Todavía no hay personas.
                   </td>
                 </tr>
               )}

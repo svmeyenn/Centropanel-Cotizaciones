@@ -110,7 +110,7 @@ export default function PanelRendiciones({
           className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
           onClick={() => setCreando(true)}
         >
-          Nueva rendicion
+          Nueva rendición
         </button>
       </div>
 
@@ -206,7 +206,7 @@ export default function PanelRendiciones({
 
       {creando && (
         <Ventana
-          titulo="Nueva rendicion"
+          titulo="Nueva rendición"
           subtitulo="El periodo puede ser un mes, un viaje o una obra"
           onCerrar={() => setCreando(false)}
           ancho="max-w-lg"
@@ -235,7 +235,7 @@ export default function PanelRendiciones({
               </div>
             ) : (
               <p className="sm:col-span-2 text-xs text-gray-600 bg-crema border border-gray-200 rounded px-3 py-2">
-                La rendicion queda a su nombre.
+                La rendición queda a su nombre.
               </p>
             )}
 

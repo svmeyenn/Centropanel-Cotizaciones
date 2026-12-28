@@ -299,7 +299,7 @@ export default function PanelMantenedores({
                     )}
                     <th scope="col" className="text-left px-3 py-2">Banco</th>
                     <th scope="col" className="text-left px-3 py-2">Alias</th>
-                    <th scope="col" className="text-left px-3 py-2">Numero</th>
+                    <th scope="col" className="text-left px-3 py-2">Número</th>
                     <th scope="col" className="text-left px-3 py-2">Titular</th>
                     <th scope="col" className="text-left px-3 py-2 w-24">Moneda</th>
                     <th scope="col" className="text-right px-3 py-2 w-36">Saldo inicial</th>
@@ -323,7 +323,7 @@ export default function PanelMantenedores({
                     {variosMercados && (
                       <th scope="col" className="text-left px-3 py-2 w-20">Mercado</th>
                     )}
-                    <th scope="col" className="text-left px-3 py-2">Categoria</th>
+                    <th scope="col" className="text-left px-3 py-2">Categoría</th>
                     <th scope="col" className="text-left px-3 py-2 w-32">Tipo</th>
                   </>
                 )}
@@ -332,7 +332,7 @@ export default function PanelMantenedores({
                     {variosMercados && (
                       <th scope="col" className="text-left px-3 py-2 w-20">Mercado</th>
                     )}
-                    <th scope="col" className="text-left px-3 py-2">Razon social</th>
+                    <th scope="col" className="text-left px-3 py-2">Razón social</th>
                     <th scope="col" className="text-left px-3 py-2">Nombre de referencia</th>
                     <th scope="col" className="text-left px-3 py-2 w-32">RUT</th>
                     <th scope="col" className="text-left px-3 py-2 w-28">Cuentas</th>
@@ -481,8 +481,8 @@ export default function PanelMantenedores({
                 <tr>
                   <td colSpan={9} className="text-center text-gray-500 py-8">
                     {busca
-                      ? "Nada coincide con la busqueda."
-                      : "Todavia no hay nada en esta lista."}
+                      ? "Nada coincide con la búsqueda."
+                      : "Todavía no hay nada en esta lista."}
                   </td>
                 </tr>
               )}
@@ -518,8 +518,8 @@ export default function PanelMantenedores({
             <input aria-label="Alias" name="alias" className={CAMPO} defaultValue={editandoCuenta?.alias ?? ""} />
           </div>
           <div>
-            <label className={ROTULO}>Numero de cuenta</label>
-            <input aria-label="Numero de cuenta"
+            <label className={ROTULO}>Número de cuenta</label>
+            <input aria-label="Número de cuenta"
               name="numero_cuenta"
               className={CAMPO}
               defaultValue={editandoCuenta?.numero_cuenta ?? ""}
@@ -638,7 +638,7 @@ export default function PanelMantenedores({
                 ))}
             </select>
             <p className="text-xs text-gray-600 mt-0.5">
-              De aqui salen la unidad de negocio y el mercado de todo lo que se
+              De aquí salen la unidad de negocio y el mercado de todo lo que se
               imputa al proyecto. Debe ser del mismo mercado que el proyecto.
             </p>
           </div>
@@ -655,7 +655,7 @@ export default function PanelMantenedores({
 
       {(creando || editandoCategoria) && pestana === "Categorias" && (
         <FichaSimple
-          titulo={editandoCategoria ? "Editar categoria" : "Nueva categoria"}
+          titulo={editandoCategoria ? "Editar categoría" : "Nueva categoría"}
           onCerrar={() => {
             setCreando(false);
             setEditandoCategoria(null);
