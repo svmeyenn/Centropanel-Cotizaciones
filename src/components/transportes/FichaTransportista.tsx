@@ -15,6 +15,7 @@ import {
   type DatosTransportista,
   type DatosVehiculo,
 } from "@/app/transportistas/acciones";
+import { confirmar } from "@/components/dialogos";
 
 interface Vehiculo extends DatosVehiculo {
   id: number;
@@ -205,7 +206,7 @@ export default function FichaTransportista({
                   <th scope="col" className="text-right px-3 py-2">Volumen (m³)</th>
                   <th scope="col" className="text-right px-3 py-2">Largo de carga (m)</th>
                   <th scope="col" className="text-left px-3 py-2">Estado</th>
-                  <th className="w-16" />
+                  <th scope="col" className="w-16" />
                 </tr>
               </thead>
               <tbody>
@@ -299,7 +300,7 @@ export default function FichaTransportista({
                   <th scope="col" className="text-right px-3 py-2">Monto</th>
                   <th scope="col" className="text-left px-3 py-2">Vigencia</th>
                   <th scope="col" className="text-left px-3 py-2">Estado</th>
-                  <th className="w-32" />
+                  <th scope="col" className="w-32" />
                 </tr>
               </thead>
               <tbody>
@@ -324,7 +325,7 @@ export default function FichaTransportista({
                           <button
                             className={BTN_CLARO}
                             disabled={pendiente}
-                            onClick={() => window.confirm("Eliminar esta tarifa?") && correr(() => eliminarTarifa(id, t.id), "Tarifa eliminada.")}
+                            onClick={async () => await confirmar("Eliminar esta tarifa?") && correr(() => eliminarTarifa(id, t.id), "Tarifa eliminada.")}
                           >
                             quitar
                           </button>
@@ -400,7 +401,7 @@ function Numero({ label, value, onChange, ayuda }: { label: string; value: numbe
           onChange(t === "" ? null : Number(t.replace(/\./g, "").replace(",", ".")));
         }}
       />
-      {ayuda && <span className="block text-[11px] text-gray-500 mt-0.5">{ayuda}</span>}
+      {ayuda && <span className="block text-xs text-gray-500 mt-0.5">{ayuda}</span>}
     </label>
   );
 }

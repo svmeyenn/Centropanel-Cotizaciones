@@ -113,19 +113,19 @@ export default function TablaIngresos({
         {m.detalle && (
           <button
             type="button"
-            className="text-[11px] font-semibold text-dorado-osc underline underline-offset-2"
+            className="text-xs font-semibold text-dorado-osc underline underline-offset-2"
             onClick={() => desplegar(m.id_mov)}
           >
             {abiertos.has(m.id_mov) ? "▾" : "▸"} Abono en {m.detalle.length} partes
           </button>
         )}
         {m.servicio_prestado ? (
-          <span className="block text-[11px] text-verde font-semibold">Servicio prestado</span>
+          <span className="block text-xs text-verde font-semibold">Servicio prestado</span>
         ) : (
-          <span className="block text-[11px] text-gray-500">Servicio por prestar</span>
+          <span className="block text-xs text-gray-500">Servicio por prestar</span>
         )}
         {m.fecha_pago_acordada && (
-          <span className="block text-[11px] text-gray-600">Pago acordado: {fechaCorta(m.fecha_pago_acordada)}</span>
+          <span className="block text-xs text-gray-600">Pago acordado: {fechaCorta(m.fecha_pago_acordada)}</span>
         )}
       </td>
       <td className="px-3 py-2 text-right tabular-nums whitespace-nowrap">
@@ -175,7 +175,7 @@ export default function TablaIngresos({
   );
 
   const filaParte = (p: Movimiento) => (
-    <tr key={`parte-${p.id_mov}`} className="border-t border-gray-100 bg-crema/60 text-[11px] align-top">
+    <tr key={`parte-${p.id_mov}`} className="border-t border-gray-100 bg-crema/60 text-xs align-top">
       <td />
       <td className="px-3 py-1.5 pl-6 text-gray-700 break-words">↳ {p.comentario || "Sin concepto"}</td>
       <td className="px-3 py-1.5 text-right tabular-nums whitespace-nowrap">{pesos(p.monto)}</td>
@@ -214,7 +214,7 @@ export default function TablaIngresos({
       >
         <button
           type="button"
-          className={`w-full flex items-center justify-between gap-3 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide ${
+          className={`w-full flex items-center justify-between gap-3 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide ${
             tono === "verde" ? "text-verde" : "text-dorado-osc"
           }`}
           onClick={() => alternar(clave)}
@@ -270,23 +270,23 @@ export default function TablaIngresos({
           <table className="w-full table-fixed text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2 w-[12%]">Fecha</th>
-                <th className="text-left px-3 py-2 w-[22%]">Origen</th>
-                <th className="text-right px-3 py-2 w-[12%]">Monto</th>
-                <th className="text-left px-3 py-2 hidden md:table-cell w-[11%]">
+                <th scope="col" className="text-left px-3 py-2 w-[12%]">Fecha</th>
+                <th scope="col" className="text-left px-3 py-2 w-[22%]">Origen</th>
+                <th scope="col" className="text-right px-3 py-2 w-[12%]">Monto</th>
+                <th scope="col" className="text-left px-3 py-2 hidden md:table-cell w-[11%]">
                   Cuenta
                 </th>
-                <th className="text-left px-3 py-2 hidden md:table-cell w-[15%]">
+                <th scope="col" className="text-left px-3 py-2 hidden md:table-cell w-[15%]">
                   Proyecto / Cliente
                 </th>
-                <th className="text-left px-3 py-2 hidden lg:table-cell w-[12%]">
+                <th scope="col" className="text-left px-3 py-2 hidden lg:table-cell w-[12%]">
                   Categoria
                 </th>
-                <th className="text-left px-3 py-2 hidden xl:table-cell w-[14%]">
+                <th scope="col" className="text-left px-3 py-2 hidden xl:table-cell w-[14%]">
                   Comentario
                 </th>
                 {puedeEditar && (
-                  <th className="px-3 py-2 w-[12%] min-w-[7.5rem] sticky right-0 bg-verde" />
+                  <th scope="col" className="px-3 py-2 w-[12%] min-w-[7.5rem] sticky right-0 bg-verde" />
                 )}
               </tr>
             </thead>

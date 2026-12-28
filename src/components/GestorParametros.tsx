@@ -99,7 +99,7 @@ export default function GestorParametros({
           )}
         </div>
         {esNumerico ? (
-          <input
+          <input aria-label={clave}
             type="number"
             step="any"
             className="border border-gray-300 rounded px-2 py-1 text-sm w-40"
@@ -115,7 +115,7 @@ export default function GestorParametros({
             }
           />
         ) : (
-          <textarea
+          <textarea aria-label={clave}
             rows={(p.valor_texto ?? "").length > 70 ? 2 : 1}
             className="border border-gray-300 rounded px-2 py-1 text-sm w-full"
             value={p.valor_texto ?? ""}

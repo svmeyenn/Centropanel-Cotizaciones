@@ -30,11 +30,11 @@ export default async function RegistrosEstado({
 
   return (
     <section className="bg-white border border-gray-200 rounded overflow-hidden">
-      <h2 className="bg-verde text-white text-[11px] font-semibold px-2.5 py-px flex justify-between items-center">
+      <h2 className="bg-verde text-white text-xs font-semibold px-2.5 py-px flex justify-between items-center">
         <span>{titulo}</span>
         <span className="font-normal">{filas.length}</span>
       </h2>
-      <ul className="divide-y divide-gray-100 text-[11px]">
+      <ul className="divide-y divide-gray-100 text-xs">
         {filas.map((r) => (
           <li key={r.id} className="px-3 py-1.5">
             <div className="flex flex-wrap items-baseline gap-x-2">

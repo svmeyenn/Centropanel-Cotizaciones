@@ -260,7 +260,7 @@ export default function GestorFichas({
       </div>
 
       <div className="flex flex-wrap gap-2 items-center justify-between">
-        <input
+        <input aria-label={`Buscar por nombre, ${etiquetaLista}, contacto o telefono`}
           className="border border-gray-300 rounded px-3 py-1.5 text-sm w-80"
           placeholder={`Buscar por nombre, ${etiquetaLista}, contacto o telefono`}
           value={busca}
@@ -283,7 +283,7 @@ export default function GestorFichas({
           ))}
           <option value="sin">Clientes sin tipo</option>
         </select>
-        <select
+        <select aria-label="Vigencia"
           className="border border-gray-300 rounded px-2 py-1.5 text-xs bg-white"
           value={vigencia}
           onChange={(e) => setVigencia(e.target.value as typeof vigencia)}
@@ -332,13 +332,13 @@ export default function GestorFichas({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2">Nombre</th>
-                <th className="text-left px-3 py-2 w-44">Es</th>
-                <th className="text-left px-3 py-2 w-28">{etiquetaLista}</th>
-                <th className="text-left px-3 py-2">Contacto</th>
-                <th className="text-left px-3 py-2 w-32">Telefono</th>
-                <th className="text-left px-3 py-2 w-16">Estado</th>
-                <th className="w-56" />
+                <th scope="col" className="text-left px-3 py-2">Nombre</th>
+                <th scope="col" className="text-left px-3 py-2 w-44">Es</th>
+                <th scope="col" className="text-left px-3 py-2 w-28">{etiquetaLista}</th>
+                <th scope="col" className="text-left px-3 py-2">Contacto</th>
+                <th scope="col" className="text-left px-3 py-2 w-32">Telefono</th>
+                <th scope="col" className="text-left px-3 py-2 w-16">Estado</th>
+                <th scope="col" className="w-56" />
               </tr>
             </thead>
             <tbody>
@@ -361,7 +361,7 @@ export default function GestorFichas({
                       {f.razon_social}
                     </button>
                     {f.nombre_referencia !== f.razon_social && (
-                      <span className="block text-[11px] font-normal text-gray-500">
+                      <span className="block text-xs font-normal text-gray-500">
                         {f.nombre_referencia}
                       </span>
                     )}
@@ -371,13 +371,13 @@ export default function GestorFichas({
                       {f.tipos.map((t) => (
                         <span
                           key={t}
-                          className="bg-crema border border-gray-300 rounded px-1.5 py-0.5 text-[11px]"
+                          className="bg-crema border border-gray-300 rounded px-1.5 py-0.5 text-xs"
                         >
                           {ETIQUETA_TIPO[t]}
                         </span>
                       ))}
                       {nombresRubro(f.rubros).map((n) => (
-                        <span key={n} className="bg-dorado-osc text-white rounded px-1.5 py-0.5 text-[11px]">
+                        <span key={n} className="bg-dorado-osc text-white rounded px-1.5 py-0.5 text-xs">
                           {n}
                         </span>
                       ))}
@@ -454,7 +454,7 @@ export default function GestorFichas({
             Se elimina la ficha con sus marcas y sus datos bancarios. No se puede
             deshacer.
           </p>
-          <p className="text-[11px] text-gray-500 mt-1">
+          <p className="text-xs text-gray-500 mt-1">
             Si tiene cotizaciones, pedidos o movimientos detras no se va a poder:
             el historial quedaria sin nombre. Para esas use <strong>desactivar</strong>,
             que la saca de los selectores y deja todo lo demas intacto.
@@ -533,7 +533,7 @@ export default function GestorFichas({
                     setForm({ ...form, nombre_referencia: e.target.value })
                   }
                 />
-                <span className="block text-[11px] text-gray-500 mt-0.5">
+                <span className="block text-xs text-gray-500 mt-0.5">
                   Como se la nombra aqui dentro: &quot;El Alba&quot;, &quot;Huerta&quot;.
                 </span>
               </label>
@@ -555,13 +555,13 @@ export default function GestorFichas({
                     />
                     <span>
                       {t.texto}
-                      <span className="block text-[11px] text-gray-500">{t.nota}</span>
+                      <span className="block text-xs text-gray-500">{t.nota}</span>
                     </span>
                   </label>
                 ))}
               </div>
               {!veFinanzas && (
-                <p className="text-[11px] text-gray-500 mt-1">
+                <p className="text-xs text-gray-500 mt-1">
                   Las demas marcas --proveedor, empleado, socio-- las maneja quien
                   trabaja con la plata.
                 </p>
@@ -718,7 +718,7 @@ export default function GestorFichas({
                   />
                   <span>
                     Registrar datos de transferencia
-                    <span className="block text-[11px] text-gray-600">
+                    <span className="block text-xs text-gray-600">
                       Si se activa, el {etiquetaId} y los datos de cada cuenta pasan a
                       ser obligatorios: media ficha bancaria no sirve para pagar.
                     </span>
@@ -838,7 +838,7 @@ export default function GestorFichas({
                     </li>
                   ))}
                 </ul>
-                <p className="text-[11px] text-amber-900">
+                <p className="text-xs text-amber-900">
                   Si es la misma, cancele y use la que ya existe. Si de verdad es otra
                   --dos personas pueden llamarse igual-- siga adelante.
                 </p>
@@ -907,13 +907,13 @@ export default function GestorFichas({
                 <p className="text-xs font-semibold text-dorado-osc">
                   Esta ficha esta repetida
                 </p>
-                <p className="text-[11px] text-gray-600">
+                <p className="text-xs text-gray-600">
                   Elija la otra: sus cotizaciones, pedidos y movimientos pasan a esta, y
                   esta se queda con lo que la otra tenga y a ella le falte. La otra
                   desaparece y no se puede deshacer.
                 </p>
                 <div className="flex flex-wrap gap-2 items-center">
-                  <select
+                  <select aria-label="Ficha a juntar"
                     className="border border-gray-300 rounded px-2 py-1 text-xs bg-white max-w-md"
                     value={juntarCon}
                     onChange={(e) =>

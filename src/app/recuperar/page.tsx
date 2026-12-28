@@ -81,7 +81,7 @@ function Formulario() {
               <label className="block text-sm font-semibold text-dorado-osc mb-1">
                 Correo
               </label>
-              <input
+              <input aria-label="Correo"
                 type="email"
                 required
                 autoFocus

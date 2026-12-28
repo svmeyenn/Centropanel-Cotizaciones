@@ -120,7 +120,7 @@ export default function DespachoPedido({
               <option value="">-- elija --</option>
               {transportistas.map((x) => <option key={x.id} value={x.id}>{x.nombre}</option>)}
             </select>
-            {transportistas.length === 0 && <span className="block text-[11px] text-amber-700 mt-0.5">No hay transportistas activos en este mercado.</span>}
+            {transportistas.length === 0 && <span className="block text-xs text-amber-700 mt-0.5">No hay transportistas activos en este mercado.</span>}
           </label>
           <label className="text-sm">
             <span className="block text-dorado-osc font-semibold mb-1">Vehiculo</span>

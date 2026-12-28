@@ -11,6 +11,7 @@ import {
   eliminarTipoMateria,
   renombrarParametroMateria,
 } from "@/app/parametros-materias/acciones";
+import { pedirTexto } from "@/components/dialogos";
 
 export interface ValorLista {
   clase: string;
@@ -89,13 +90,13 @@ export default function GestorParametrosMaterias({
       )}
 
       <div className="flex flex-wrap items-center gap-3">
-        <input
+        <input aria-label="Buscar valor"
           className={`${input} w-64`}
           placeholder="Buscar valor"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
         />
-        <select
+        <select aria-label="Clase"
           className={input}
           value={clase}
           onChange={(e) => setClase(e.target.value)}
@@ -133,7 +134,7 @@ export default function GestorParametrosMaterias({
               </div>
               <div className="p-3 space-y-2">
                 <div className="flex items-center gap-2">
-                  <input
+                  <input aria-label={`Nueva ${c.toLowerCase()}`}
                     className={`${input} flex-1 min-w-0`}
                     placeholder={`Nueva ${c.toLowerCase()}`}
                     value={nuevos[c] ?? ""}
@@ -160,12 +161,12 @@ export default function GestorParametrosMaterias({
                   </button>
                 </div>
 
-                <table className="w-full text-xs table-fixed">
+                <div className="overflow-x-auto"><table className="w-full text-xs table-fixed">
                   <thead className="text-gray-500">
                     <tr>
-                      <th className="text-left font-semibold py-1">Valor</th>
-                      <th className="text-right font-semibold py-1 w-12">Usos</th>
-                      <th className="py-1 w-36" />
+                      <th scope="col" className="text-left font-semibold py-1">Valor</th>
+                      <th scope="col" className="text-right font-semibold py-1 w-12">Usos</th>
+                      <th scope="col" className="py-1 w-36" />
                     </tr>
                   </thead>
                   <tbody>
@@ -186,8 +187,8 @@ export default function GestorParametrosMaterias({
                           <button
                             className={botonClaro}
                             disabled={pendiente}
-                            onClick={() => {
-                              const n = window.prompt("Nuevo nombre", v.nombre);
+                            onClick={async () => {
+                              const n = await pedirTexto("Nuevo nombre", v.nombre);
                               if (n) {
                                 correr(() =>
                                   renombrarParametroMateria(idPais, c, v.nombre, n)
@@ -212,7 +213,7 @@ export default function GestorParametrosMaterias({
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
             </div>
           );
@@ -225,7 +226,7 @@ export default function GestorParametrosMaterias({
         </div>
         <div className="p-3 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <input
+            <input aria-label="Nuevo tipo"
               className={`${input} w-56`}
               placeholder="Nuevo tipo"
               value={tipoNuevo}
@@ -278,15 +279,15 @@ export default function GestorParametrosMaterias({
             />
           </div>
 
-          <table className="w-full text-xs table-fixed">
+          <div className="overflow-x-auto"><table className="w-full text-xs table-fixed">
             <thead className="text-gray-500">
               <tr>
-                <th className="text-left font-semibold py-1">Tipo</th>
-                <th className="text-center font-semibold py-1 w-20">Nucleo</th>
-                <th className="text-center font-semibold py-1 w-20">Cara</th>
-                <th className="text-center font-semibold py-1 w-20">Activo</th>
-                <th className="text-right font-semibold py-1 w-16">Usos</th>
-                <th className="py-1 w-40" />
+                <th scope="col" className="text-left font-semibold py-1">Tipo</th>
+                <th scope="col" className="text-center font-semibold py-1 w-20">Nucleo</th>
+                <th scope="col" className="text-center font-semibold py-1 w-20">Cara</th>
+                <th scope="col" className="text-center font-semibold py-1 w-20">Activo</th>
+                <th scope="col" className="text-right font-semibold py-1 w-16">Usos</th>
+                <th scope="col" className="py-1 w-40" />
               </tr>
             </thead>
             <tbody>
@@ -303,7 +304,7 @@ export default function GestorParametrosMaterias({
                     ] as const
                   ).map(([campo, valor]) => (
                     <td key={campo} className="py-1 text-center">
-                      <input
+                      <input aria-label={`Activar ${campo}`}
                         type="checkbox"
                         checked={valor}
                         disabled={pendiente}
@@ -326,8 +327,8 @@ export default function GestorParametrosMaterias({
                     <button
                       className={botonClaro}
                       disabled={pendiente}
-                      onClick={() => {
-                        const n = window.prompt("Nuevo nombre del tipo", t.nombre);
+                      onClick={async () => {
+                        const n = await pedirTexto("Nuevo nombre del tipo", t.nombre);
                         if (n) {
                           correr(() =>
                             actualizarTipoMateria(t.id, {
@@ -354,7 +355,7 @@ export default function GestorParametrosMaterias({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
 

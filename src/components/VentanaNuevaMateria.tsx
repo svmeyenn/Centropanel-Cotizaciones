@@ -5,7 +5,7 @@ import Ventana from "@/components/Ventana";
 import { crearMateriaDesdeNecesidad, crearTipoDesdeNecesidad, listasMateria, type ItemBuscado, type ListasMateria } from "@/app/necesidades/acciones";
 
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
+const ROTULO = "block text-xs font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
 
 // Ventana para dar de alta una materia prima sin salir de la necesidad. Entra con costo cero --lo fija la
 // cotizacion o quien administra la maestra de materias primas--; al guardar, vuelve a la necesidad con el item
@@ -90,7 +90,7 @@ export default function VentanaNuevaMateria({
               ))}
             </select>
             {nuevoTipo === null ? (
-              <button type="button" onClick={() => setNuevoTipo("")} className="mt-1 text-verde underline text-[11px]">
+              <button type="button" onClick={() => setNuevoTipo("")} className="mt-1 text-verde underline text-xs">
                 + Nuevo tipo
               </button>
             ) : (
@@ -110,10 +110,10 @@ export default function VentanaNuevaMateria({
                   placeholder="Nombre del tipo"
                   autoFocus
                 />
-                <button type="button" onClick={agregarTipo} disabled={pendiente} className="bg-verde text-white text-[11px] font-semibold px-2 rounded disabled:opacity-50">
+                <button type="button" onClick={agregarTipo} disabled={pendiente} className="bg-verde text-white text-xs font-semibold px-2 rounded disabled:opacity-50">
                   Agregar
                 </button>
-                <button type="button" onClick={() => setNuevoTipo(null)} className="border border-gray-300 bg-white text-[11px] px-2 rounded">
+                <button type="button" onClick={() => setNuevoTipo(null)} className="border border-gray-300 bg-white text-xs px-2 rounded">
                   x
                 </button>
               </div>
@@ -150,10 +150,10 @@ export default function VentanaNuevaMateria({
         <p className="text-gray-600">Entra con costo cero: el costo lo fija la cotizacion del proveedor o quien administra la maestra de materias primas.</p>
         {error && <p className="bg-red-50 border border-red-200 text-red-700 rounded px-3 py-2" role="alert">{error}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={alCerrar} disabled={pendiente} className="border border-gray-300 bg-white text-[11px] font-semibold px-2 py-1 rounded">
+          <button type="button" onClick={alCerrar} disabled={pendiente} className="border border-gray-300 bg-white text-xs font-semibold px-2 py-1 rounded">
             Cancelar
           </button>
-          <button type="submit" disabled={pendiente} className="bg-verde text-white text-[11px] font-semibold px-2.5 py-1 rounded disabled:opacity-50">
+          <button type="submit" disabled={pendiente} className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded disabled:opacity-50">
             {pendiente ? "Creando..." : "Crear y agregar"}
           </button>
         </div>

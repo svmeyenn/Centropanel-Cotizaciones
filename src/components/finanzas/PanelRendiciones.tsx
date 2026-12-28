@@ -119,20 +119,20 @@ export default function PanelRendiciones({
           <table className="w-full table-fixed text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2 w-[18%]">Periodo</th>
-                <th className="text-left px-3 py-2 w-[20%]">Rinde</th>
-                <th className="text-left px-3 py-2 hidden lg:table-cell w-[16%]">
+                <th scope="col" className="text-left px-3 py-2 w-[18%]">Periodo</th>
+                <th scope="col" className="text-left px-3 py-2 w-[20%]">Rinde</th>
+                <th scope="col" className="text-left px-3 py-2 hidden lg:table-cell w-[16%]">
                   Cargada por
                 </th>
-                <th className="text-right px-3 py-2 w-[13%]">Rendido</th>
-                <th className="text-right px-3 py-2 hidden md:table-cell w-[13%]">
+                <th scope="col" className="text-right px-3 py-2 w-[13%]">Rendido</th>
+                <th scope="col" className="text-right px-3 py-2 hidden md:table-cell w-[13%]">
                   Anticipos
                 </th>
-                <th className="text-left px-3 py-2 hidden md:table-cell w-[14%]">
+                <th scope="col" className="text-left px-3 py-2 hidden md:table-cell w-[14%]">
                   Resultado
                 </th>
-                <th className="text-left px-3 py-2 w-[12%]">Estado</th>
-                <th className="px-3 py-2 w-[9%] min-w-[5rem]" />
+                <th scope="col" className="text-left px-3 py-2 w-[12%]">Estado</th>
+                <th scope="col" className="px-3 py-2 w-[9%] min-w-[5rem]" />
               </tr>
             </thead>
             <tbody>
@@ -162,7 +162,7 @@ export default function PanelRendiciones({
                     <td className="px-3 py-2 hidden lg:table-cell text-gray-600 truncate">
                       {r.vendedor_nombre}
                       {r.cargada_por_tercero && (
-                        <span className="block text-[11px] text-dorado-osc">
+                        <span className="block text-xs text-dorado-osc">
                           en nombre de un tercero
                         </span>
                       )}
@@ -180,7 +180,7 @@ export default function PanelRendiciones({
                     >
                       {d.texto}
                       {Number(r.saldo) !== 0 && (
-                        <span className="block text-[11px] tabular-nums">
+                        <span className="block text-xs tabular-nums">
                           {pesos(Math.abs(Number(r.saldo)))}
                         </span>
                       )}
@@ -218,7 +218,7 @@ export default function PanelRendiciones({
             {puedePagar ? (
               <div className="sm:col-span-2">
                 <label className={ROTULO}>Quien rinde *</label>
-                <select
+                <select aria-label="Quien rinde "
                   name="id_interlocutor"
                   className={CAMPO}
                   required
@@ -241,7 +241,7 @@ export default function PanelRendiciones({
 
             <div>
               <label className={ROTULO}>Desde *</label>
-              <input
+              <input aria-label="Desde "
                 type="date"
                 name="periodo_desde"
                 className={CAMPO}
@@ -251,7 +251,7 @@ export default function PanelRendiciones({
             </div>
             <div>
               <label className={ROTULO}>Hasta *</label>
-              <input
+              <input aria-label="Hasta "
                 type="date"
                 name="periodo_hasta"
                 className={CAMPO}

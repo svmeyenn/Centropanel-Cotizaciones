@@ -46,7 +46,7 @@ export default function LoginPage() {
             <label className="block text-sm font-semibold text-dorado-osc mb-1">
               Correo
             </label>
-            <input
+            <input aria-label="Correo"
               type="email"
               required
               autoFocus
@@ -60,7 +60,7 @@ export default function LoginPage() {
             <label className="block text-sm font-semibold text-dorado-osc mb-1">
               Contrasena
             </label>
-            <input
+            <input aria-label="Contrasena"
               type="password"
               required
               value={clave}
@@ -85,7 +85,7 @@ export default function LoginPage() {
               Olvide mi contrasena
             </a>
           </p>
-          <p className="text-center text-[11px] text-gray-500">Version {VERSION}</p>
+          <p className="text-center text-xs text-gray-500">Version {VERSION}</p>
         </form>
       </div>
     </div>

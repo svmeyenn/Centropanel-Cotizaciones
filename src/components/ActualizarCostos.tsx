@@ -11,6 +11,7 @@ import {
   type FilaHistorial,
 } from "@/app/proveedores/acciones";
 import type { ItemMaestra } from "@/components/MaestraProveedor";
+import { confirmar } from "@/components/dialogos";
 
 const input = "border border-gray-300 rounded px-2 py-1 text-xs bg-white";
 const boton = "border border-gray-300 text-gray-700 text-xs font-semibold px-2.5 py-1 rounded bg-white disabled:opacity-50";
@@ -170,7 +171,7 @@ export default function ActualizarCostos({
     });
   }
 
-  function guardar() {
+  async function guardar() {
     setError(null);
     setAviso(null);
     if (cambios.invalidos) {
@@ -192,7 +193,7 @@ export default function ActualizarCostos({
       (preferentes
         ? `\n${preferentes} son preferentes: se recostean los paneles y las cotizaciones sin pedido (los pedidos no se tocan).`
         : "");
-    if (!window.confirm(texto)) return;
+    if (!await confirmar(texto)) return;
     empezar(async () => {
       const r = await actualizarCostosProveedor(
         idProveedor,
@@ -270,7 +271,7 @@ export default function ActualizarCostos({
             onChange={(e) => cargarArchivo(e.target.files?.[0])}
             aria-label="Archivo de lista de precios"
           />
-          <span className="block text-[11px] text-gray-500 mt-0.5">
+          <span className="block text-xs text-gray-500 mt-0.5">
             Columnas: &quot;SKU&quot; o &quot;Codigo&quot; (el del proveedor) y &quot;Costo&quot; o &quot;Precio&quot;. No guarda: solo rellena la columna de costo nuevo.
           </span>
         </div>
@@ -289,16 +290,16 @@ export default function ActualizarCostos({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="px-3 py-2 w-8">
+                <th scope="col" className="px-3 py-2 w-8">
                   <input type="checkbox" aria-label="Marcar todas las filas" checked={todosVisiblesMarcados} onChange={alternarTodos} />
                 </th>
-                <th className="text-left px-3 py-2 w-28">SKU</th>
-                <th className="text-left px-3 py-2">Producto</th>
-                <th className="text-left px-3 py-2">Codigo del proveedor</th>
-                <th className="text-right px-3 py-2">Costo actual</th>
-                <th className="text-right px-3 py-2 w-40">Costo nuevo</th>
-                <th className="text-right px-3 py-2 w-24">Variacion</th>
-                <th className="px-3 py-2 w-24" />
+                <th scope="col" className="text-left px-3 py-2 w-28">SKU</th>
+                <th scope="col" className="text-left px-3 py-2">Producto</th>
+                <th scope="col" className="text-left px-3 py-2">Codigo del proveedor</th>
+                <th scope="col" className="text-right px-3 py-2">Costo actual</th>
+                <th scope="col" className="text-right px-3 py-2 w-40">Costo nuevo</th>
+                <th scope="col" className="text-right px-3 py-2 w-24">Variacion</th>
+                <th scope="col" className="px-3 py-2 w-24" />
               </tr>
             </thead>
             <tbody>
@@ -312,7 +313,7 @@ export default function ActualizarCostos({
               {grupos.map(([grupo, lista]) => (
                 <Fragment key={grupo}>
                   <tr className="bg-crema border-t border-dorado">
-                    <td colSpan={8} className="px-3 py-1.5 text-[11px] font-semibold text-verde uppercase tracking-wide">
+                    <td colSpan={8} className="px-3 py-1.5 text-xs font-semibold text-verde uppercase tracking-wide">
                       {grupo}
                       <span className="ml-2 font-normal normal-case text-gray-500">{lista.length}</span>
                     </td>
@@ -328,11 +329,11 @@ export default function ActualizarCostos({
                         <td className="px-3 py-1.5 text-center">
                           <input type="checkbox" aria-label={`Marcar ${it.descripcion}`} checked={marcados.has(it.id)} onChange={() => alternar(it.id)} />
                         </td>
-                        <td className="px-3 py-1.5 font-mono text-[11px] text-gray-600 whitespace-nowrap">{it.sku ?? ""}</td>
+                        <td className="px-3 py-1.5 font-mono text-xs text-gray-600 whitespace-nowrap">{it.sku ?? ""}</td>
                         <td className="px-3 py-1.5">
                           {it.descripcion}
-                          {it.preferente && <span className="ml-1.5 text-[10px] bg-verde text-white rounded px-1.5 py-0.5">preferente</span>}
-                          {!it.activo && <span className="ml-1.5 text-[10px] bg-gray-200 text-gray-700 rounded px-1.5 py-0.5">inactivo</span>}
+                          {it.preferente && <span className="ml-1.5 text-xs bg-verde text-white rounded px-1.5 py-0.5">preferente</span>}
+                          {!it.activo && <span className="ml-1.5 text-xs bg-gray-200 text-gray-700 rounded px-1.5 py-0.5">inactivo</span>}
                         </td>
                         <td className="px-3 py-1.5 text-gray-600">{it.codigo ?? ""}</td>
                         <td className="px-3 py-1.5 text-right tabular-nums">
@@ -431,12 +432,12 @@ function HistorialCostos({
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2">Rige desde</th>
-                  <th className="text-left px-3 py-2">Hasta</th>
-                  <th className="text-right px-3 py-2">Costo</th>
-                  <th className="text-left px-3 py-2">Origen</th>
-                  <th className="text-left px-3 py-2">Registrado</th>
-                  <th className="text-left px-3 py-2">Nota</th>
+                  <th scope="col" className="text-left px-3 py-2">Rige desde</th>
+                  <th scope="col" className="text-left px-3 py-2">Hasta</th>
+                  <th scope="col" className="text-right px-3 py-2">Costo</th>
+                  <th scope="col" className="text-left px-3 py-2">Origen</th>
+                  <th scope="col" className="text-left px-3 py-2">Registrado</th>
+                  <th scope="col" className="text-left px-3 py-2">Nota</th>
                 </tr>
               </thead>
               <tbody>

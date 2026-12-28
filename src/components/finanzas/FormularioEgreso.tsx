@@ -120,7 +120,7 @@ export default function FormularioEgreso({
         {movimiento?.estado_pago === "Pagado" && puedePagar && (
           <div className="sm:col-span-2">
             <label className={ROTULO}>Fecha de pago</label>
-            <input
+            <input aria-label="Fecha de pago"
               type="date"
               name="fecha"
               className={CAMPO}
@@ -133,7 +133,7 @@ export default function FormularioEgreso({
         {!dividir && (
         <div>
           <label className={ROTULO}>Monto *</label>
-          <input
+          <input aria-label="Monto "
             name="monto"
             inputMode="decimal"
             className={CAMPO}
@@ -146,7 +146,7 @@ export default function FormularioEgreso({
 
         <div>
           <label className={ROTULO}>Cuenta *</label>
-          <select
+          <select aria-label="Cuenta "
             name="id_cuenta"
             className={CAMPO}
             defaultValue={movimiento?.id_cuenta ?? ""}
@@ -192,7 +192,7 @@ export default function FormularioEgreso({
           <>
         <div>
           <label className={ROTULO}>Proyecto / Cliente</label>
-          <select
+          <select aria-label="Proyecto / Cliente"
             name="id_proyecto"
             className={CAMPO}
             defaultValue={movimiento?.id_proyecto ?? inicial?.id_proyecto ?? ""}
@@ -208,7 +208,7 @@ export default function FormularioEgreso({
 
         <div>
           <label className={ROTULO}>Categoria *</label>
-          <select
+          <select aria-label="Categoria "
             name="id_categoria"
             className={CAMPO}
             defaultValue={movimiento?.id_categoria ?? inicial?.id_categoria ?? ""}
@@ -228,7 +228,7 @@ export default function FormularioEgreso({
 
         <div className="sm:col-span-2">
           <label className={ROTULO}>N cotizacion o factura</label>
-          <input
+          <input aria-label="N cotizacion o factura"
             name="documento"
             className={CAMPO}
             defaultValue={movimiento?.documento ?? ""}
@@ -238,13 +238,13 @@ export default function FormularioEgreso({
 
         <div className="sm:col-span-2">
           <label className={ROTULO}>Fecha de pago de la factura o boleta</label>
-          <input
+          <input aria-label="Fecha de pago de la factura o boleta"
             type="date"
             name="fecha_pago_acordada"
             className={CAMPO}
             defaultValue={movimiento?.fecha_pago_acordada?.slice(0, 10) ?? ""}
           />
-          <span className="block text-[11px] text-gray-600 mt-0.5">
+          <span className="block text-xs text-gray-600 mt-0.5">
             Cuando se debe pagar. La fecha en que se paga de verdad la fija quien paga.
           </span>
         </div>
@@ -270,7 +270,7 @@ export default function FormularioEgreso({
             />
             <span>
               Es un <strong>anticipo o fondo a rendir</strong>
-              <span className="block text-[11px] text-gray-600">
+              <span className="block text-xs text-gray-600">
                 Plata que se entrega para que la persona gaste, no el pago de
                 algo ya comprado. No cuenta como gasto del proyecto: el gasto
                 aparece cuando rinde sus boletas.
@@ -282,7 +282,7 @@ export default function FormularioEgreso({
         {!dividir && (
         <div className="sm:col-span-2">
           <label className={ROTULO}>Comentario *</label>
-          <textarea
+          <textarea aria-label="Comentario "
             name="comentario"
             className={CAMPO}
             rows={2}
@@ -305,7 +305,7 @@ export default function FormularioEgreso({
               ? "Agregar mas respaldo (opcional)"
               : "Respaldo: cotizacion o factura (obligatorio)"}
           </label>
-          <input
+          <input aria-label="Adjuntos"
             type="file"
             name="adjuntos"
             className="text-xs w-full"
@@ -324,7 +324,7 @@ export default function FormularioEgreso({
             }}
           />
           {pesoAdjuntos > TOPE_ADJUNTOS && (
-            <p className="text-[11px] text-red-700 mt-0.5">
+            <p className="text-xs text-red-700 mt-0.5">
               Los archivos suman {(pesoAdjuntos / 1024 / 1024).toFixed(1)} MB y el
               maximo es 4 MB. Suba menos archivos, o comprima el PDF antes.
             </p>

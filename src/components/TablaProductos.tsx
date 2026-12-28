@@ -275,7 +275,7 @@ export default function TablaProductos({
         </div>
       )}
       <div className="flex flex-wrap gap-3 items-center">
-        <input
+        <input aria-label="Buscar por descripcion o SKU"
           className="border border-gray-300 rounded px-3 py-1.5 text-sm w-72"
           placeholder="Buscar por descripcion o SKU"
           value={busca}
@@ -299,7 +299,7 @@ export default function TablaProductos({
             Sin peso para el flete
           </label>
         )}
-        <select
+        <select aria-label="Familia"
           className="border border-gray-300 rounded px-2 py-1 text-sm"
           value={familia}
           onChange={(e) => setFamilia(e.target.value)}
@@ -429,7 +429,7 @@ export default function TablaProductos({
                 </label>
               </div>
               {advComp && (
-                <div className="text-[11px] bg-amber-50 border border-amber-400 text-amber-900 rounded p-2" role="alert">
+                <div className="text-xs bg-amber-50 border border-amber-400 text-amber-900 rounded p-2" role="alert">
                   <strong>Advertencia:</strong> {advComp}
                 </div>
               )}
@@ -460,13 +460,13 @@ export default function TablaProductos({
                 >
                   Actualizar composicion
                 </button>
-                <span className="text-[11px] text-gray-600">
+                <span className="text-xs text-gray-600">
                   Recalcula descripcion, espesor, costo y precio. Si esa
                   composicion ya existe, se avisa y no se graba.
                 </span>
               </div>
               {avisoComp && (
-                <div className="text-[11px] text-verde font-semibold">
+                <div className="text-xs text-verde font-semibold">
                   {avisoComp}
                 </div>
               )}
@@ -506,7 +506,7 @@ export default function TablaProductos({
                 ))}
               </select>
               {!esAdminGeneral && (
-                <span className="block text-[11px] text-gray-500 mt-0.5">
+                <span className="block text-xs text-gray-500 mt-0.5">
                   Solo el administrador general puede cambiar de mercado.
                 </span>
               )}
@@ -720,7 +720,7 @@ export default function TablaProductos({
                   {pesoUsado[enEdicion.id]?.peso != null ? (
                     <span className="tabular-nums">
                       {kg(pesoUsado[enEdicion.id].peso as number)}
-                      <span className="block text-[11px] text-gray-500">
+                      <span className="block text-xs text-gray-500">
                         {pesoUsado[enEdicion.id].origen === "calculado" ? "calculado de sus placas y EPS" : "de esta ficha"}
                       </span>
                     </span>
@@ -729,7 +729,7 @@ export default function TablaProductos({
                   )}
                 </div>
               </div>
-              <p className="text-[11px] text-gray-500 mt-1">
+              <p className="text-xs text-gray-500 mt-1">
                 {esPanel
                   ? "En un panel SIP el peso se calcula solo de sus placas y su EPS: cargue el peso de las placas y la densidad del EPS en Materias primas. Complete el peso aqui solo si quiere fijarlo a mano."
                   : "Si no se carga, el flete de este producto no se puede calcular."}
@@ -790,16 +790,16 @@ export default function TablaProductos({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2 w-24">SKU</th>
-                <th className="text-left px-3 py-2">Descripcion</th>
-                {esAdmin && <th className="text-right px-3 py-2">Espesor</th>}
-                {esAdmin && <th className="text-right px-3 py-2">Costo</th>}
-                <th className="text-right px-3 py-2">Precio neto</th>
-                <th className="text-right px-3 py-2">PVP c/{impuestoLista}</th>
-                {esAdmin && <th className="text-right px-3 py-2">Margen</th>}
-                {esAdmin && <th className="text-right px-3 py-2">Peso</th>}
-                <th className="text-left px-3 py-2">Estado</th>
-                {esAdmin && <th className="px-3" />}
+                <th scope="col" className="text-left px-3 py-2 w-24">SKU</th>
+                <th scope="col" className="text-left px-3 py-2">Descripcion</th>
+                {esAdmin && <th scope="col" className="text-right px-3 py-2">Espesor</th>}
+                {esAdmin && <th scope="col" className="text-right px-3 py-2">Costo</th>}
+                <th scope="col" className="text-right px-3 py-2">Precio neto</th>
+                <th scope="col" className="text-right px-3 py-2">PVP c/{impuestoLista}</th>
+                {esAdmin && <th scope="col" className="text-right px-3 py-2">Margen</th>}
+                {esAdmin && <th scope="col" className="text-right px-3 py-2">Peso</th>}
+                <th scope="col" className="text-left px-3 py-2">Estado</th>
+                {esAdmin && <th scope="col" className="px-3" />}
               </tr>
             </thead>
             <tbody>
@@ -818,7 +818,7 @@ export default function TablaProductos({
                   <tr className="bg-crema border-t border-dorado">
                     <td
                       colSpan={esAdmin ? 10 : 5}
-                      className="px-3 py-1.5 text-[11px] font-semibold text-verde uppercase tracking-wide"
+                      className="px-3 py-1.5 text-xs font-semibold text-verde uppercase tracking-wide"
                     >
                       <button
                         onClick={() => plegar(g.familia)}
@@ -846,7 +846,7 @@ export default function TablaProductos({
                         <tr className="border-t border-gray-100">
                           <td
                             colSpan={esAdmin ? 10 : 5}
-                            className="px-3 pt-2 pb-1 pl-6 text-[11px] font-semibold text-dorado-osc"
+                            className="px-3 pt-2 pb-1 pl-6 text-xs font-semibold text-dorado-osc"
                           >
                             <button
                               onClick={() => plegar(`${g.familia}/${sg.subfamilia}`)}
@@ -872,7 +872,7 @@ export default function TablaProductos({
                           key={p.id}
                           className="border-t border-gray-100 hover:bg-crema"
                         >
-                          <td className="px-3 py-2 pl-6 text-gray-500 font-mono text-[11px]">
+                          <td className="px-3 py-2 pl-6 text-gray-500 font-mono text-xs">
                             <BanderaDe idPais={p.id_pais} />
                             {p.sku ?? ""}
                           </td>
@@ -904,7 +904,7 @@ export default function TablaProductos({
                             )}
                             {advertencias[p.id] && (
                               <span
-                                className="ml-2 text-[11px] bg-amber-100 text-amber-900 border border-amber-400 px-1.5 py-0.5 rounded"
+                                className="ml-2 text-xs bg-amber-100 text-amber-900 border border-amber-400 px-1.5 py-0.5 rounded"
                                 title={advertencias[p.id]}
                               >
                                 EPS no calza
@@ -912,14 +912,14 @@ export default function TablaProductos({
                             )}
                             {p.precio_manual && (
                               <span
-                                className="ml-2 text-[11px] bg-dorado text-white px-1.5 py-0.5 rounded"
+                                className="ml-2 text-xs bg-dorado text-white px-1.5 py-0.5 rounded"
                                 title="Precio fijado a mano: no se recalcula con el margen"
                               >
                                 precio manual
                               </span>
                             )}
                           {textoMedidas(medidas[p.id]?.largo, medidas[p.id]?.ancho) && (
-                              <span className="block text-[10px] leading-tight text-gray-500">{textoMedidas(medidas[p.id]?.largo, medidas[p.id]?.ancho)}</span>
+                              <span className="block text-xs leading-tight text-gray-500">{textoMedidas(medidas[p.id]?.largo, medidas[p.id]?.ancho)}</span>
                             )}
                           </td>
                           {esAdmin && (
@@ -934,7 +934,7 @@ export default function TablaProductos({
                               {pesos(p.costo_unitario)}
                               {preferentes[p.id] != null && (
                                 <div
-                                  className="text-[11px] text-gray-500 max-w-[10rem] ml-auto truncate"
+                                  className="text-xs text-gray-500 max-w-[10rem] ml-auto truncate"
                                   title={`Proveedor preferente: ${preferentes[p.id].proveedor}`}
                                 >
                                   {preferentes[p.id].proveedor}
@@ -1078,7 +1078,7 @@ function SelectorGrupoDescuento({
             }
           });
         }}
-        className="border border-gray-300 rounded bg-white text-[11px] px-1 py-0.5"
+        className="border border-gray-300 rounded bg-white text-xs px-1 py-0.5"
         title="Descuento de la cotizacion al que se aplica esta familia"
       >
         {GRUPOS_DESCUENTO.map((x) => (
@@ -1110,7 +1110,7 @@ function GrupoDelProducto({
 
   return (
     <div className="space-y-1">
-      <select
+      <select aria-label="Opcion del producto"
         value={valor}
         disabled={pendiente}
         onChange={(e) => {
@@ -1135,11 +1135,11 @@ function GrupoDelProducto({
           </option>
         ))}
       </select>
-      <p className="text-[11px] text-gray-500">
+      <p className="text-xs text-gray-500">
         Decide a cual de los tres descuentos de la cotizacion se le aplica este
         producto. Se graba al elegirlo.
       </p>
-      {error && <p className="text-[11px] text-red-700">{error}</p>}
+      {error && <p className="text-xs text-red-700">{error}</p>}
     </div>
   );
 }

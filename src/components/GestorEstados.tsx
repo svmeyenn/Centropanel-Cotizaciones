@@ -192,7 +192,7 @@ function Fila({
             aria-label={`Nombre del estado ${e.codigo}`}
             className={`${CAMPO} w-full min-w-[9rem]`}
           />
-          <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-gray-500">
+          <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
             <code className="font-mono">{e.codigo}</code>
             {e.es_sistema && (
               <span className="border border-gray-300 rounded px-1" title="Viene con el sistema: se renombra y se reordena, pero no cambia lo que significa">
@@ -213,18 +213,18 @@ function Fila({
           {e.es_sistema ? (
             <div className="space-y-1">
               {e.protegido ? (
-                <p className="text-[11px] text-dorado-osc">{e.motivo}</p>
+                <p className="text-xs text-dorado-osc">{e.motivo}</p>
               ) : (
-                e.rol && <p className="text-[11px] text-dorado-osc">{ROLES[e.rol]}</p>
+                e.rol && <p className="text-xs text-dorado-osc">{ROLES[e.rol]}</p>
               )}
               <p className="flex flex-wrap gap-1">
                 {e.marcas.length === 0 && !e.rol && !e.protegido && (
-                  <span className="text-[11px] text-gray-500">Sin efecto en los tableros.</span>
+                  <span className="text-xs text-gray-500">Sin efecto en los tableros.</span>
                 )}
                 {MARCAS[tipo]
                   .filter((m) => e.marcas.includes(m.marca))
                   .map((m) => (
-                    <span key={m.marca} title={m.ayuda} className="text-[11px] border border-gray-300 rounded px-1.5 py-0.5 bg-white text-gray-700">
+                    <span key={m.marca} title={m.ayuda} className="text-xs border border-gray-300 rounded px-1.5 py-0.5 bg-white text-gray-700">
                       {m.texto}
                     </span>
                   ))}
@@ -259,7 +259,7 @@ function Fila({
             <span>{activo ? "Si" : "No, no se ofrece"}</span>
           </label>
           {porDesactivar && (
-            <p className="mt-1 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-1.5 py-1" role="note">
+            <p className="mt-1 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded px-1.5 py-1" role="note">
               Dejara de ofrecerse al elegir un estado.{" "}
               {uso > 0
                 ? `Los ${uso.toLocaleString("es-CL")} ${unidad} que ya lo tienen lo conservan y siguen contando igual en los tableros.`
@@ -268,7 +268,7 @@ function Fila({
             </p>
           )}
           {!e.activo && !porDesactivar && (
-            <p className="mt-1 text-[11px] text-gray-500">Los registros que lo tienen lo conservan.</p>
+            <p className="mt-1 text-xs text-gray-500">Los registros que lo tienen lo conservan.</p>
           )}
         </td>
 
@@ -282,7 +282,7 @@ function Fila({
             Guardar
           </button>
           {e.protegido ? (
-            <span className="ml-1 inline-block text-[11px] text-gray-500 align-middle" title={e.motivo ?? undefined}>
+            <span className="ml-1 inline-block text-xs text-gray-500 align-middle" title={e.motivo ?? undefined}>
               no se elimina
             </span>
           ) : (
@@ -376,7 +376,7 @@ function Nuevo({ tipo, bloqueado, ejecutar }: { tipo: TipoEstado; bloqueado: boo
       }}
       className="bg-white border border-gray-200 rounded p-3 space-y-2"
     >
-      <h3 className="text-[11px] font-semibold text-dorado-osc uppercase tracking-wide">Agregar un estado</h3>
+      <h3 className="text-xs font-semibold text-dorado-osc uppercase tracking-wide">Agregar un estado</h3>
       <div className="flex flex-wrap items-start gap-x-6 gap-y-2">
         <label className="flex flex-col gap-0.5 text-[12px]">
           <span className="font-semibold text-gray-700">Nombre</span>
@@ -409,7 +409,7 @@ function Nuevo({ tipo, bloqueado, ejecutar }: { tipo: TipoEstado; bloqueado: boo
           Agregar
         </button>
       </div>
-      <p className="text-[11px] text-gray-500">
+      <p className="text-xs text-gray-500">
         Lo que marque decide en que cuentas entra: sin ninguna marca el estado se puede elegir, pero no suma en los
         tableros. Despues de agregarlo no se puede cambiar su codigo; el nombre, el orden y lo que significa si.
       </p>

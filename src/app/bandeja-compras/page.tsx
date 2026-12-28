@@ -197,14 +197,14 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2">Cliente</th>
-                  <th className="text-left px-3 py-2">Documento</th>
-                  <th className="text-left px-3 py-2">Proyecto</th>
-                  <th className="text-left px-3 py-2">Proveedor / productos</th>
-                  <th className="text-left px-3 py-2">Estado</th>
-                  <th className="text-right px-3 py-2">Total</th>
-                  <th className="text-right px-3 py-2">Espera</th>
-                  <th className="text-left px-3 py-2">Siguiente paso</th>
+                  <th scope="col" className="text-left px-3 py-2">Cliente</th>
+                  <th scope="col" className="text-left px-3 py-2">Documento</th>
+                  <th scope="col" className="text-left px-3 py-2">Proyecto</th>
+                  <th scope="col" className="text-left px-3 py-2">Proveedor / productos</th>
+                  <th scope="col" className="text-left px-3 py-2">Estado</th>
+                  <th scope="col" className="text-right px-3 py-2">Total</th>
+                  <th scope="col" className="text-right px-3 py-2">Espera</th>
+                  <th scope="col" className="text-left px-3 py-2">Siguiente paso</th>
                 </tr>
               </thead>
               <tbody>
@@ -215,13 +215,13 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
                       <td className="px-3 py-2">{f.cliente ?? <span className="text-gray-500">—</span>}</td>
                       <td className="px-3 py-2 font-semibold whitespace-nowrap">
                         <Link href={f.href} className="text-verde hover:underline">{f.documento}</Link>{" "}
-                        <span className="text-[11px] font-normal text-gray-500">{f.tipo}</span>
+                        <span className="text-xs font-normal text-gray-500">{f.tipo}</span>
                       </td>
                       <td className="px-3 py-2">{f.proyecto ?? <span className="text-gray-500">—</span>}</td>
                       <td className="px-3 py-2">{f.contraparte}</td>
                       <td className="px-3 py-2">
-                        <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${f.colorEstado}`}>{f.estado}</span>
-                        {f.etiqueta && <span className="ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">{f.etiqueta}</span>}
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${f.colorEstado}`}>{f.estado}</span>
+                        {f.etiqueta && <span className="ml-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">{f.etiqueta}</span>}
                       </td>
                       <td className="px-3 py-2 text-right tabular-nums">{f.monto ?? <span className="text-gray-500">—</span>}</td>
                       <td className={`px-3 py-2 text-right tabular-nums ${d != null && d >= 7 ? "text-amber-800 font-semibold" : ""}`} title={f.desde ? `Desde el ${fecha(f.desde)}` : undefined}>
@@ -244,7 +244,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
             </table>
           </div>
         </div>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-xs text-gray-500">
           Las listas completas siguen en{" "}
           <Link href="/necesidades" className="underline">Necesidades de material</Link> y{" "}
           <Link href="/compras" className="underline">Ordenes de compra</Link>.

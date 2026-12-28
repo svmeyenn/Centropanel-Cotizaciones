@@ -231,12 +231,12 @@ export default function CalculoCostoProveedor({
             <table className="w-full">
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
-                  <th className="px-3 py-1.5 text-left font-semibold">SKU</th>
-                  <th className="px-3 py-1.5 text-left font-semibold">Descripcion</th>
-                  <th className="px-3 py-1.5 text-right font-semibold">Volumen m³</th>
-                  <th className="px-3 py-1.5 text-left font-semibold">Calculo</th>
-                  <th className="px-3 py-1.5 text-right font-semibold">Costo actual neto</th>
-                  <th className="px-3 py-1.5 text-right font-semibold">Costo por m³ neto</th>
+                  <th scope="col" className="px-3 py-1.5 text-left font-semibold">SKU</th>
+                  <th scope="col" className="px-3 py-1.5 text-left font-semibold">Descripcion</th>
+                  <th scope="col" className="px-3 py-1.5 text-right font-semibold">Volumen m³</th>
+                  <th scope="col" className="px-3 py-1.5 text-left font-semibold">Calculo</th>
+                  <th scope="col" className="px-3 py-1.5 text-right font-semibold">Costo actual neto</th>
+                  <th scope="col" className="px-3 py-1.5 text-right font-semibold">Costo por m³ neto</th>
                 </tr>
               </thead>
               <tbody>
@@ -255,7 +255,7 @@ export default function CalculoCostoProveedor({
                       <td className="px-3 py-1.5 font-mono">{it.sku ?? ""}</td>
                       <td className="px-3 py-1.5">
                         {it.descripcion}
-                        {!it.activo && <span className="ml-1.5 text-[10px] text-gray-500">(inactivo)</span>}
+                        {!it.activo && <span className="ml-1.5 text-xs text-gray-500">(inactivo)</span>}
                       </td>
                       <td className="px-3 py-1.5 text-right tabular-nums">
                         {it.volumen != null ? it.volumen.toLocaleString("es-CL", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : <span className="text-gray-400">sin medidas</span>}

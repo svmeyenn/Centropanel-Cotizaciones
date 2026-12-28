@@ -33,7 +33,7 @@ export default async function CotizacionesEnJuego({ g }: { g: Gestion }) {
   return (
     <section id="cotizaciones" aria-labelledby="titulo-cot" className="bg-white border border-gray-200 rounded overflow-hidden scroll-mt-4">
       <div className="bg-verde text-white px-3 py-1.5">
-        <h2 id="titulo-cot" className="text-[11px] font-semibold uppercase">
+        <h2 id="titulo-cot" className="text-xs font-semibold uppercase">
           Cotizaciones en juego
         </h2>
       </div>
@@ -49,7 +49,7 @@ export default async function CotizacionesEnJuego({ g }: { g: Gestion }) {
               href={`/cotizaciones?estado=${encodeURIComponent(estado.codigo)}`}
               className="px-3 py-2 hover:bg-crema"
             >
-              <span className="block text-[11px] uppercase tracking-wide text-gray-500">{estado.etiqueta}</span>
+              <span className="block text-xs uppercase tracking-wide text-gray-500">{estado.etiqueta}</span>
               {/* Una linea por moneda: pesos y soles juntos no caben ni se suman. */}
               {e && Object.keys(e.montos ?? {}).length > 1 ? (
                 Object.entries(e.montos).map(([mon, v]) => (
@@ -60,7 +60,7 @@ export default async function CotizacionesEnJuego({ g }: { g: Gestion }) {
               ) : (
                 <span className="block font-bold tabular-nums break-words">{e ? montos(e.montos) : importe(0, "CLP")}</span>
               )}
-              <span className="block text-[11px] text-gray-600">
+              <span className="block text-xs text-gray-600">
                 {e?.n ?? 0} cotizacion{(e?.n ?? 0) === 1 ? "" : "es"}
                 {e && e.n > 0 && (
                   <>
@@ -69,7 +69,7 @@ export default async function CotizacionesEnJuego({ g }: { g: Gestion }) {
                   </>
                 )}
               </span>
-              <span className="block text-[11px] text-dorado-osc">
+              <span className="block text-xs text-dorado-osc">
                 Falta: {(estado.rol && QUE_HACER[estado.rol]) || "darle seguimiento"}
               </span>
             </Link>
@@ -77,7 +77,7 @@ export default async function CotizacionesEnJuego({ g }: { g: Gestion }) {
         })}
       </div>
 
-      <p className="px-3 py-1.5 text-[11px] text-gray-500">
+      <p className="px-3 py-1.5 text-xs text-gray-500">
         Las cotizaciones que nadie tiene comprometidas salen en{" "}
         <a href="#seguimiento" className="text-verde underline">
           Sin seguimiento

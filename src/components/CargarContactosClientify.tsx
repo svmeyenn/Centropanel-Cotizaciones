@@ -213,7 +213,7 @@ export default function CargarContactosClientify() {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <input
+      <input aria-label="Archivo de contactos"
         ref={entrada}
         id="archivo-contactos"
         type="file"

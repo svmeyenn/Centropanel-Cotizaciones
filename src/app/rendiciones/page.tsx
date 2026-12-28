@@ -68,15 +68,15 @@ export default async function Pagina({
                 <table className="w-full table-fixed text-xs">
                   <thead className="bg-verde text-white">
                     <tr>
-                      <th className="text-left px-3 py-2 w-[28%]">Persona</th>
-                      <th className="text-right px-3 py-2 w-[16%]">
+                      <th scope="col" className="text-left px-3 py-2 w-[28%]">Persona</th>
+                      <th scope="col" className="text-right px-3 py-2 w-[16%]">
                         Anticipos
                       </th>
-                      <th className="text-right px-3 py-2 hidden md:table-cell w-[16%]">
+                      <th scope="col" className="text-right px-3 py-2 hidden md:table-cell w-[16%]">
                         Reintegros
                       </th>
-                      <th className="text-right px-3 py-2 w-[16%]">Rendido</th>
-                      <th className="text-left px-3 py-2 w-[24%]">Saldo</th>
+                      <th scope="col" className="text-right px-3 py-2 w-[16%]">Rendido</th>
+                      <th scope="col" className="text-left px-3 py-2 w-[24%]">Saldo</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -130,7 +130,7 @@ export default async function Pagina({
               </div>
             </div>
 
-            <p className="text-[11px] text-gray-500">
+            <p className="text-xs text-gray-500">
               Saldo positivo: esa persona tiene plata de la empresa que todavia
               no rinde. Negativo: la empresa le debe.
             </p>

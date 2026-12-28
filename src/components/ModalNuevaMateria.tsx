@@ -6,6 +6,7 @@ import { crearMateria, type DatosMateria } from "@/app/materias-primas/acciones"
 import type { Pais, TipoMateria } from "@/types/database";
 import CamposMateria, { type ReglaM3 } from "@/components/CamposMateria";
 import { monedaDelPais } from "@/lib/formato";
+import useDialogo from "@/components/useDialogo";
 
 const vacio = (pais: number | null): DatosMateria => ({
   nombre: "",
@@ -58,6 +59,8 @@ export default function ModalNuevaMateria({
   const [proveedor, setProveedor] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pendiente, empezar] = useTransition();
+
+  const dialogo = useDialogo<HTMLDivElement>(abierto);
 
   useEffect(() => {
     if (!abierto) return;
@@ -114,7 +117,7 @@ export default function ModalNuevaMateria({
 
       {abierto && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center p-4 overflow-y-auto" onClick={() => setAbierto(false)}>
-          <div role="dialog" aria-modal="true" aria-label="Nueva materia prima" className="bg-white rounded shadow-lg w-full max-w-3xl mt-6 text-left" onClick={(e) => e.stopPropagation()}>
+          <div ref={dialogo} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Nueva materia prima" className="bg-white rounded shadow-lg w-full max-w-3xl mt-6 text-left" onClick={(e) => e.stopPropagation()}>
             <div className="bg-verde text-white px-4 py-2.5 rounded-t flex items-center justify-between">
               <span className="text-sm font-semibold">Nueva materia prima</span>
               <button onClick={() => setAbierto(false)} className="text-white/80 hover:text-white text-lg leading-none" title="Cerrar (Esc)" aria-label="Cerrar">
@@ -154,7 +157,7 @@ export default function ModalNuevaMateria({
                       <option key={p.id} value={p.id}>{p.nombre}</option>
                     ))}
                 </select>
-                <span className="block text-[11px] text-gray-500 mt-1">
+                <span className="block text-xs text-gray-500 mt-1">
                   {proveedor
                     ? `Entra a la maestra del proveedor como preferente y el costo de arriba (${form.costo > 0 ? "neto" : "aun en 0"}) queda como su primer costo.`
                     : "Sin proveedor, el costo queda solo en la ficha del insumo. Se puede vincular despues desde la ficha."}
@@ -166,7 +169,7 @@ export default function ModalNuevaMateria({
                 <input type="checkbox" className="mt-0.5" checked={form.activo} onChange={(e) => setForm({ ...form, activo: e.target.checked })} />
                 <span className="text-gray-700">
                   Activo
-                  <span className="block text-[11px] text-gray-500">Un insumo inactivo no se ofrece en el configurador ni al pedir materiales.</span>
+                  <span className="block text-xs text-gray-500">Un insumo inactivo no se ofrece en el configurador ni al pedir materiales.</span>
                 </span>
               </label>
 

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { buscarDuplicados, fusionarLeads, type Candidato } from "@/app/leads/fusion";
 import { etiquetaDe, type Estado } from "@/lib/catalogoEstados";
 
-const CAMPO = "border border-gray-300 rounded px-2 py-1 text-[11px] w-full bg-white";
+const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
 
 const lista = (xs: { email?: string; phone?: string }[] | null) =>
   (xs ?? []).map((x) => x.email ?? x.phone ?? "").filter(Boolean).join(", ");
@@ -43,28 +43,28 @@ export default function FusionLead({ idLead, estados }: { idLead: number; estado
 
   if (aviso)
     return (
-      <p className="text-[11px] text-green-700" role="status">
+      <p className="text-xs text-green-700" role="status">
         {aviso}
       </p>
     );
 
   if (!abierto)
     return (
-      <button type="button" onClick={() => setAbierto(true)} className="border border-gray-300 text-gray-700 bg-white text-[11px] font-semibold px-2.5 py-1 rounded">
+      <button type="button" onClick={() => setAbierto(true)} className="border border-gray-300 text-gray-700 bg-white text-xs font-semibold px-2.5 py-1 rounded">
         Fusionar con un duplicado
       </button>
     );
 
   return (
-    <section aria-label="Fusionar con un duplicado" className="bg-white border border-gray-200 rounded overflow-hidden text-[11px]">
+    <section aria-label="Fusionar con un duplicado" className="bg-white border border-gray-200 rounded overflow-hidden text-xs">
       <div className="bg-verde text-white px-3 py-1 flex items-center justify-between">
-        <h2 className="text-[11px] font-semibold uppercase">Fusionar con un duplicado</h2>
-        <button type="button" onClick={() => setAbierto(false)} className="text-[11px] underline">
+        <h2 className="text-xs font-semibold uppercase">Fusionar con un duplicado</h2>
+        <button type="button" onClick={() => setAbierto(false)} className="text-xs underline">
           Cerrar
         </button>
       </div>
       <div className="p-3 space-y-2">
-        <p className="text-[11px] text-gray-600">
+        <p className="text-xs text-gray-600">
           Este lead se conserva. El duplicado que elija deja de aparecer en las listas y sus conversaciones, compromisos,
           oportunidades, cotizaciones, archivos y datos que falten pasan a este. Queda anotado en el historial.
         </p>
@@ -111,13 +111,13 @@ export default function FusionLead({ idLead, estados }: { idLead: number; estado
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline gap-x-2">
                         <span className="font-semibold">{c.nombre}</span>
-                        {c.coincide && <span className="text-[11px] border border-amber-400 bg-amber-50 text-amber-900 rounded px-1">{c.coincide}</span>}
+                        {c.coincide && <span className="text-xs border border-amber-400 bg-amber-50 text-amber-900 rounded px-1">{c.coincide}</span>}
                         <span className="text-gray-500">{etiquetaDe(estados, c.estado)}</span>
                       </div>
-                      <p className="text-[11px] text-gray-600 break-words">
+                      <p className="text-xs text-gray-600 break-words">
                         {[c.empresa, lista(c.emails), lista(c.telefonos)].filter(Boolean).join(" · ") || "sin datos de contacto"}
                       </p>
-                      <p className="text-[11px] text-gray-500">
+                      <p className="text-xs text-gray-500">
                         {c.conversaciones} conversaciones · {c.oportunidades} oportunidades
                         {c.propietario ? ` · ${c.propietario}` : ""}
                         {c.creado ? ` · creado ${c.creado.slice(0, 10)}` : ""}
@@ -152,7 +152,7 @@ export default function FusionLead({ idLead, estados }: { idLead: number; estado
               lead. Dejara de aparecer en las listas.
             </p>
             <div>
-              <label htmlFor="fusion-motivo" className="block text-[11px] font-semibold text-dorado-osc mb-0.5">
+              <label htmlFor="fusion-motivo" className="block text-xs font-semibold text-dorado-osc mb-0.5">
                 Motivo (opcional)
               </label>
               <input id="fusion-motivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} className={CAMPO} placeholder="Ej.: mismo cliente cargado dos veces" />

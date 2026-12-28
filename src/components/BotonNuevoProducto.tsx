@@ -11,6 +11,7 @@ import {
   type DatosProductoNuevo,
   type MateriaReventa,
 } from "@/app/productos/acciones";
+import useDialogo from "@/components/useDialogo";
 
 const vacio = (pais: number | null): DatosProductoNuevo => ({
   descripcion: "",
@@ -84,6 +85,8 @@ export default function BotonNuevoProducto({
     });
   }
 
+  const dialogo = useDialogo<HTMLDivElement>(abierto);
+
   useEffect(() => {
     if (!abierto) return;
     const h = (e: KeyboardEvent) => {
@@ -129,7 +132,12 @@ export default function BotonNuevoProducto({
           onClick={() => setAbierto(false)}
         >
           <div
-            className="bg-white rounded shadow-lg w-full max-w-xl mt-10 text-left"
+            ref={dialogo}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Nuevo producto"
+        tabIndex={-1}
+        className="bg-white rounded shadow-lg w-full max-w-xl mt-10 text-left"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-verde text-white px-4 py-2.5 rounded-t flex items-center justify-between">
@@ -138,6 +146,7 @@ export default function BotonNuevoProducto({
                 onClick={() => setAbierto(false)}
                 className="text-white/80 hover:text-white text-lg leading-none"
                 title="Cerrar (Esc)"
+              aria-label="Cerrar"
               >
                 ×
               </button>

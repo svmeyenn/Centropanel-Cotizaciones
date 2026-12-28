@@ -31,7 +31,7 @@ function Cuadro({ t, v, nota }: { t: string; v: string; nota?: string }) {
     <div className="bg-white border border-gray-200 rounded px-4 py-3">
       <div className="text-xs text-dorado-osc font-semibold">{t}</div>
       <div className="text-lg font-semibold text-gray-900 tabular-nums">{v}</div>
-      {nota && <div className="text-[11px] text-gray-600">{nota}</div>}
+      {nota && <div className="text-xs text-gray-600">{nota}</div>}
     </div>
   );
 }

@@ -353,7 +353,7 @@ export default function GestorVendedores({
                   </option>
                 ))}
               </select>
-              <span className="block text-[11px] text-gray-500 mt-0.5">
+              <span className="block text-xs text-gray-500 mt-0.5">
                 {perfiles.find((p) => p.id === form.id_perfil)?.ejemplo
                   ? `Por ejemplo: ${perfiles.find((p) => p.id === form.id_perfil)?.ejemplo}. `
                   : ""}
@@ -392,7 +392,7 @@ export default function GestorVendedores({
                 <option value="Peru">Peru</option>
                 <option value="Ambos">Ambos</option>
               </select>
-              <span className="block text-[11px] text-gray-500 mt-0.5">
+              <span className="block text-xs text-gray-500 mt-0.5">
                 Decide que clientes, productos e insumos ve. Administrador con
                 Ambos es el administrador general.
               </span>
@@ -497,13 +497,13 @@ export default function GestorVendedores({
       )}
 
       <div className="flex flex-wrap gap-3 items-center">
-        <input
+        <input aria-label="Buscar por nombre o correo"
           className="border border-gray-300 rounded px-3 py-1.5 text-sm w-64"
           placeholder="Buscar por nombre o correo"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
         />
-        <select
+        <select aria-label="Filtrar por rol"
           className="border border-gray-300 rounded px-2 py-1 text-sm"
           value={rolFiltro}
           onChange={(e) => setRolFiltro(e.target.value)}
@@ -547,14 +547,14 @@ export default function GestorVendedores({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2">Nombre</th>
-                <th className="text-left px-3 py-2">Cargo</th>
-                <th className="text-left px-3 py-2">Correo</th>
-                <th className="text-left px-3 py-2 w-48">Perfil de acceso</th>
-                <th className="text-left px-3 py-2 w-24">Mercado</th>
-                <th className="text-center px-3 py-2 w-40">Privilegios</th>
-                <th className="text-left px-3 py-2 w-20">Estado</th>
-                <th className="w-20" />
+                <th scope="col" className="text-left px-3 py-2">Nombre</th>
+                <th scope="col" className="text-left px-3 py-2">Cargo</th>
+                <th scope="col" className="text-left px-3 py-2">Correo</th>
+                <th scope="col" className="text-left px-3 py-2 w-48">Perfil de acceso</th>
+                <th scope="col" className="text-left px-3 py-2 w-24">Mercado</th>
+                <th scope="col" className="text-center px-3 py-2 w-40">Privilegios</th>
+                <th scope="col" className="text-left px-3 py-2 w-20">Estado</th>
+                <th scope="col" className="w-20" />
               </tr>
             </thead>
             <tbody>
@@ -563,7 +563,7 @@ export default function GestorVendedores({
                   <td className="px-3 py-2 font-semibold">
                     {v.nombre}
                     {v.id === miId && (
-                      <span className="ml-2 text-[11px] bg-dorado text-white px-1.5 py-0.5 rounded">
+                      <span className="ml-2 text-xs bg-dorado text-white px-1.5 py-0.5 rounded">
                         usted
                       </span>
                     )}
@@ -575,7 +575,7 @@ export default function GestorVendedores({
                       <span className="text-gray-500">{v.rol}</span>
                     )}
                     {esSuperAdmin(v) && (
-                      <span className="ml-2 text-[11px] bg-verde text-white px-1.5 py-0.5 rounded">
+                      <span className="ml-2 text-xs bg-verde text-white px-1.5 py-0.5 rounded">
                         socio
                       </span>
                     )}

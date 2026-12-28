@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { borrarPartida, guardarPartida } from "@/app/proyectos/acciones";
 import { dinero } from "@/lib/formato";
+import { confirmar } from "@/components/dialogos";
 
 export const CATEGORIAS = ["Materiales", "Mano de obra", "Subcontratos", "Transporte", "Equipos", "Otros"];
 
@@ -66,8 +67,8 @@ export default function PresupuestoProyecto({
       else setEditando(null);
     });
   }
-  function borrar(p: FilaPartida) {
-    if (!confirm(`Borrar la partida "${p.nombre}"?`)) return;
+  async function borrar(p: FilaPartida) {
+    if (!await confirmar(`Borrar la partida "${p.nombre}"?`)) return;
     empezar(async () => {
       const r = await borrarPartida(idProyecto, p.id);
       if (r?.error) setError(r.error);
@@ -134,14 +135,14 @@ export default function PresupuestoProyecto({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2">Codigo</th>
-                <th className="text-left px-3 py-2">Partida</th>
-                <th className="text-left px-3 py-2">Categoria</th>
-                <th className="text-right px-3 py-2">Presupuesto</th>
-                <th className="text-right px-3 py-2">Comprometido</th>
-                <th className="text-right px-3 py-2">Por aprobar</th>
-                <th className="text-right px-3 py-2">Disponible</th>
-                <th className="px-3" />
+                <th scope="col" className="text-left px-3 py-2">Codigo</th>
+                <th scope="col" className="text-left px-3 py-2">Partida</th>
+                <th scope="col" className="text-left px-3 py-2">Categoria</th>
+                <th scope="col" className="text-right px-3 py-2">Presupuesto</th>
+                <th scope="col" className="text-right px-3 py-2">Comprometido</th>
+                <th scope="col" className="text-right px-3 py-2">Por aprobar</th>
+                <th scope="col" className="text-right px-3 py-2">Disponible</th>
+                <th scope="col" className="px-3" />
               </tr>
             </thead>
             <tbody>

@@ -66,7 +66,7 @@ export default async function PanelLeads({
 
   return (
     <div className="space-y-2.5">
-      <p className="text-[11px] text-gray-500">
+      <p className="text-xs text-gray-500">
         Cartera de <b className="text-gray-700">{rango}</b>: el mes elegido y los dos anteriores. Los leads mas
         antiguos no se cuentan aqui; se trabajan en{" "}
         <Link href="/leads/depurar" className="underline text-verde">
@@ -112,16 +112,16 @@ export default async function PanelLeads({
 
       <div className="grid gap-2.5 lg:grid-cols-2">
         <Caja titulo={`Cartera por estado · ${n(k.total)} leads de ${rango}`}>
-          <ul className="p-3 space-y-1 text-[11px]">
+          <ul className="p-3 space-y-1 text-xs">
             {CAMINO.map((e) => (
               <BarraEstado key={e} estado={e} nombre={etiquetaDe(cat.lead, e)} valor={d.embudo[e] ?? 0} total={k.total} max={maxCamino} vivo />
             ))}
-            <li className="pt-1 text-[11px] uppercase tracking-wide text-gray-500">Fuera del camino</li>
+            <li className="pt-1 text-xs uppercase tracking-wide text-gray-500">Fuera del camino</li>
             {FUERA.filter((e) => (d.embudo[e] ?? 0) > 0).map((e) => (
               <BarraEstado key={e} estado={e} nombre={etiquetaDe(cat.lead, e)} valor={d.embudo[e] ?? 0} total={k.total} max={maxCamino} />
             ))}
           </ul>
-          <p className="px-3 pb-2 text-[11px] text-gray-500">
+          <p className="px-3 pb-2 text-xs text-gray-500">
             Pulse un estado para ver esos leads. La lista los trae todos, tambien los que entraron antes.
           </p>
         </Caja>
@@ -136,7 +136,7 @@ export default async function PanelLeads({
                   <div key={s.semana} className="flex-1 flex flex-col items-center gap-1 h-full">
                     <div className="relative w-full flex-1">
                       <span
-                        className="absolute inset-x-0 text-center text-[11px] tabular-nums text-gray-700 leading-none"
+                        className="absolute inset-x-0 text-center text-xs tabular-nums text-gray-700 leading-none"
                         style={{ bottom: `calc(${alto}% + 2px)` }}
                       >
                         {s.total}
@@ -161,12 +161,12 @@ export default async function PanelLeads({
                         })}
                       </div>
                     </div>
-                    <span className="text-[11px] text-gray-500 whitespace-nowrap">{diaCorto(s.semana)}</span>
+                    <span className="text-xs text-gray-500 whitespace-nowrap">{diaCorto(s.semana)}</span>
                   </div>
                 );
               })}
             </div>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[11px] text-gray-600">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-xs text-gray-600">
               {[...d.origenes_top, "Otros"].map((o) => (
                 <span key={o} className="inline-flex items-center gap-1">
                   <i className="inline-block w-2.5 h-2.5 rounded-sm" style={{ background: origenesColor.get(o) ?? COLOR_OTROS }} />
@@ -186,7 +186,7 @@ export default async function PanelLeads({
 
       <Caja titulo={`Como trabaja la cartera cada propietario · ${rango}`}>
         <div className="overflow-x-auto">
-          <table className="w-full text-[11px]">
+          <table className="w-full text-xs">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
                 {PROPIETARIOS.columnas.map((c) => (
@@ -234,7 +234,7 @@ export default async function PanelLeads({
             </tbody>
           </table>
         </div>
-        <p className="px-2.5 py-1.5 text-[11px] text-gray-500">
+        <p className="px-2.5 py-1.5 text-xs text-gray-500">
           Conversion: oportunidades y clientes sobre el total asignado. Sin seguimiento: contactados, calientes u
           oportunidades sin compromiso ni accion pendiente y sin contacto hace mas de 7 dias. Los compromisos vencidos se cuentan por su fecha, de toda
           la cartera de la persona.
@@ -246,12 +246,12 @@ export default async function PanelLeads({
 
       <div className="grid gap-2.5 lg:grid-cols-[1fr_1.4fr]">
         <Caja titulo={`Paneles y proyecto · ${rango}`}>
-          <div className="p-3 space-y-2 text-[11px]">
+          <div className="p-3 space-y-2 text-xs">
             <div className="flex h-6 w-full overflow-hidden rounded" role="img" aria-label={`Paneles ${paneles}, proyecto ${proyecto}`}>
-              <div className="bg-verde text-white text-[11px] font-semibold flex items-center justify-center" style={{ width: `${pct(paneles, totalLinea)}%` }}>
+              <div className="bg-verde text-white text-xs font-semibold flex items-center justify-center" style={{ width: `${pct(paneles, totalLinea)}%` }}>
                 {pct(paneles, totalLinea) >= 12 ? `${pct(paneles, totalLinea)} %` : ""}
               </div>
-              <div className="bg-dorado text-negro text-[11px] font-semibold flex items-center justify-center" style={{ width: `${pct(proyecto, totalLinea)}%` }}>
+              <div className="bg-dorado text-negro text-xs font-semibold flex items-center justify-center" style={{ width: `${pct(proyecto, totalLinea)}%` }}>
                 {pct(proyecto, totalLinea) >= 12 ? `${pct(proyecto, totalLinea)} %` : ""}
               </div>
             </div>
@@ -270,7 +270,7 @@ export default async function PanelLeads({
           {d.origenes.length === 0 ? (
             <p className="px-3 py-5 text-center text-xs text-gray-500">Sin leads en este periodo.</p>
           ) : (
-            <table className="w-full text-[11px]">
+            <div className="overflow-x-auto"><table className="w-full text-xs">
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
                   {ORIGENES.columnas.map((c) => (
@@ -307,7 +307,7 @@ export default async function PanelLeads({
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
           )}
         </Caja>
       </div>
@@ -341,7 +341,7 @@ function Razones({
           Sin oportunidades cerradas en {rango}. La razon viene de la planilla del CRM.
         </p>
       ) : (
-        <ul className="p-3 space-y-1.5 text-[11px]">
+        <ul className="p-3 space-y-1.5 text-xs">
           {filas.map((f) => (
             <li key={f.razon} className="grid grid-cols-[8rem_1fr_auto] items-center gap-2">
               <span className="truncate" title={f.razon}>
@@ -397,7 +397,7 @@ function BarraEstado({
 function Caja({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <section className="bg-white border border-gray-200 rounded overflow-hidden">
-      <h3 className="bg-verde text-white text-[11px] font-semibold px-2.5 py-1.5 uppercase">{titulo}</h3>
+      <h3 className="bg-verde text-white text-xs font-semibold px-2.5 py-1.5 uppercase">{titulo}</h3>
       {children}
     </section>
   );
@@ -420,16 +420,16 @@ function Kpi({
 }) {
   const cuerpo = (
     <>
-      <span className="block text-[11px] uppercase tracking-wide text-gray-500">{titulo}</span>
+      <span className="block text-xs uppercase tracking-wide text-gray-500">{titulo}</span>
       <span className="block text-lg font-bold leading-tight tabular-nums">
         {valor}
         {nota && (
-          <span className={`ml-1.5 text-[11px] font-semibold ${signo > 0 ? "text-green-700" : signo < 0 ? "text-red-700" : "text-gray-500"}`}>
+          <span className={`ml-1.5 text-xs font-semibold ${signo > 0 ? "text-green-700" : signo < 0 ? "text-red-700" : "text-gray-500"}`}>
             {nota}
           </span>
         )}
       </span>
-      <span className={`block text-[11px] ${signo < 0 && !nota ? "text-red-700" : "text-gray-600"}`}>{pie}</span>
+      <span className={`block text-xs ${signo < 0 && !nota ? "text-red-700" : "text-gray-600"}`}>{pie}</span>
     </>
   );
   const clase = "block bg-white border border-gray-200 rounded px-2.5 py-2";

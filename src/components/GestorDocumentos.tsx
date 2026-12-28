@@ -20,9 +20,9 @@ export interface DocumentoFila {
   subido_por: string | null;
 }
 
-const TITULO = "bg-verde text-white text-[11px] font-semibold px-3 py-1 flex justify-between";
+const TITULO = "bg-verde text-white text-xs font-semibold px-3 py-1 flex justify-between";
 const BOTON = "bg-verde text-white text-xs font-semibold px-3 py-1 rounded disabled:opacity-40";
-const BOTON_CLARO = "border border-gray-300 text-gray-700 text-[11px] font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
+const BOTON_CLARO = "border border-gray-300 text-gray-700 text-xs font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
 const INPUT = "w-full border border-gray-300 rounded px-2 py-1 text-sm";
 
 const peso = (b: number) =>
@@ -167,7 +167,7 @@ export default function GestorDocumentos({
                 aria-label="Elegir documentos"
                 onChange={(e) => agregar(Array.from(e.target.files ?? []))}
               />
-              <p className="mt-1 text-[11px] text-gray-500">Varios a la vez; hasta 25 MB cada uno.</p>
+              <p className="mt-1 text-xs text-gray-500">Varios a la vez; hasta 25 MB cada uno.</p>
             </div>
 
             {pendientes.length > 0 && (
@@ -195,7 +195,7 @@ export default function GestorDocumentos({
                     </li>
                   ))}
                 </ul>
-                <p className="text-[11px] text-gray-500">La nota es lo que se ve al elegirlo en el lead: diga que es, para reconocerlo.</p>
+                <p className="text-xs text-gray-500">La nota es lo que se ve al elegirlo en el lead: diga que es, para reconocerlo.</p>
                 <div className="flex flex-wrap items-end gap-3">
                   <label className="text-xs">
                     <span className="block font-semibold text-dorado-osc mb-0.5">Mercado</span>
@@ -236,12 +236,12 @@ export default function GestorDocumentos({
             <table className="w-full text-xs">
               <thead className="bg-crema text-dorado-osc">
                 <tr>
-                  <th className="text-left px-3 py-1">Nota</th>
-                  <th className="text-left px-3 py-1">Archivo</th>
-                  <th className="text-right px-3 py-1 w-20">Peso</th>
-                  <th className="text-left px-3 py-1 w-20">Mercado</th>
-                  <th className="text-left px-3 py-1 w-32">Subido</th>
-                  {esAdmin && <th className="px-3 py-1 w-40" />}
+                  <th scope="col" className="text-left px-3 py-1">Nota</th>
+                  <th scope="col" className="text-left px-3 py-1">Archivo</th>
+                  <th scope="col" className="text-right px-3 py-1 w-20">Peso</th>
+                  <th scope="col" className="text-left px-3 py-1 w-20">Mercado</th>
+                  <th scope="col" className="text-left px-3 py-1 w-32">Subido</th>
+                  {esAdmin && <th scope="col" className="px-3 py-1 w-40" />}
                 </tr>
               </thead>
               <tbody>
@@ -271,7 +271,7 @@ export default function GestorDocumentos({
                       ) : (
                         <span className="font-semibold">
                           {d.nota}
-                          {!d.activo && <span className="ml-2 font-normal text-[11px]">(fuera de uso: no se ofrece en los leads)</span>}
+                          {!d.activo && <span className="ml-2 font-normal text-xs">(fuera de uso: no se ofrece en los leads)</span>}
                         </span>
                       )}
                     </td>
@@ -284,7 +284,7 @@ export default function GestorDocumentos({
                     <td className="px-3 py-1.5">{nombrePais(d.id_pais)}</td>
                     <td className="px-3 py-1.5">
                       {fecha(d.creado.slice(0, 10))}
-                      {d.subido_por && <span className="block text-[11px] text-gray-500">{d.subido_por}</span>}
+                      {d.subido_por && <span className="block text-xs text-gray-500">{d.subido_por}</span>}
                     </td>
                     {esAdmin && (
                       <td className="px-3 py-1.5 text-right whitespace-nowrap">
@@ -296,7 +296,7 @@ export default function GestorDocumentos({
                         ) : confirmando === d.id ? (
                           <span className="inline-flex items-center gap-1">
                             <span>¿Quitar?</span>
-                            <button type="button" disabled={pendiente} onClick={() => quitar(d.id)} className="border border-red-300 text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded bg-white">Si</button>
+                            <button type="button" disabled={pendiente} onClick={() => quitar(d.id)} className="border border-red-300 text-red-700 text-xs font-semibold px-2 py-0.5 rounded bg-white">Si</button>
                             <button type="button" onClick={() => setConfirmando(null)} className={BOTON_CLARO}>No</button>
                           </span>
                         ) : (

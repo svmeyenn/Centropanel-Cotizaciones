@@ -61,7 +61,7 @@ export default function PanelTopes({
         >
           <div>
             <label className={ROTULO}>Categoria</label>
-            <select name="id_categoria" className={CAMPO} defaultValue="">
+            <select aria-label="Categoria" name="id_categoria" className={CAMPO} defaultValue="">
               <option value="">Todas las categorias</option>
               {deEgreso.map((c) => (
                 <option key={c.id_categoria} value={c.id_categoria}>
@@ -74,7 +74,7 @@ export default function PanelTopes({
 
           <div>
             <label className={ROTULO}>Tope por boleta</label>
-            <input
+            <input aria-label="Tope por boleta"
               name="tope"
               className={CAMPO}
               inputMode="decimal"
@@ -87,7 +87,7 @@ export default function PanelTopes({
             <input type="checkbox" name="bloquea" className="mt-0.5" />
             <span>
               Bloquear
-              <span className="block text-[11px] text-gray-600">
+              <span className="block text-xs text-gray-600">
                 Impide cargar la boleta, no solo marcarla
               </span>
             </span>
@@ -124,13 +124,13 @@ export default function PanelTopes({
       )}
 
       <div className="bg-white border border-gray-200 rounded overflow-hidden">
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead className="bg-verde text-white">
             <tr>
-              <th className="text-left px-3 py-2">Categoria</th>
-              <th className="text-right px-3 py-2 w-32">Tope</th>
-              <th className="text-left px-3 py-2 w-32">Sobre el tope</th>
-              {puedeEditar && <th className="px-3 py-2 w-20" />}
+              <th scope="col" className="text-left px-3 py-2">Categoria</th>
+              <th scope="col" className="text-right px-3 py-2 w-32">Tope</th>
+              <th scope="col" className="text-left px-3 py-2 w-32">Sobre el tope</th>
+              {puedeEditar && <th scope="col" className="px-3 py-2 w-20" />}
             </tr>
           </thead>
           <tbody>
@@ -177,7 +177,7 @@ export default function PanelTopes({
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
   );

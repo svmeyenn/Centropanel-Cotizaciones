@@ -14,21 +14,21 @@ import { antiguedad, diasEntre, type ListasLeadsDatos, type LeadDeLista } from "
 
 function Fila({ l, hoy, verPropietario, estado, dato }: { l: LeadDeLista; hoy: string; verPropietario: boolean; estado: string; dato: { texto: string; alerta: boolean } }) {
   return (
-    <li className="px-3 py-1.5 text-[11px] flex items-start gap-1.5">
+    <li className="px-3 py-1.5 text-xs flex items-start gap-1.5">
       <BanderaDe idPais={l.id_pais} />
       <PildoraLinea linea={l.linea} />
       <div className="min-w-0 flex-1">
         <Link href={`/leads/${l.id_clientify}`} className="font-semibold text-verde underline break-words">
           {l.nombre_completo || "(sin nombre)"}
         </Link>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-xs text-gray-500">
           {estado}
           {verPropietario && <span className="text-gray-600"> · {l.propietario ?? "sin propietario"}</span>}
           {l.origen && <span> · {l.origen}</span>}
         </p>
-        {l.nota && <p className="text-[11px] text-gray-700 mt-0.5 break-words">{l.nota}</p>}
+        {l.nota && <p className="text-xs text-gray-700 mt-0.5 break-words">{l.nota}</p>}
       </div>
-      <span className={`shrink-0 text-[11px] text-right ${dato.alerta ? "text-red-700 font-semibold" : "text-gray-600"}`}>{dato.texto}</span>
+      <span className={`shrink-0 text-xs text-right ${dato.alerta ? "text-red-700 font-semibold" : "text-gray-600"}`}>{dato.texto}</span>
     </li>
   );
 }
@@ -56,14 +56,14 @@ function Cuadro({
     <section id={id} aria-labelledby={`${id}-t`} className="bg-white border border-gray-200 rounded overflow-hidden flex flex-col scroll-mt-4">
       <div className="bg-verde text-white px-3 py-1.5 flex items-center gap-1.5">
         {icono}
-        <h2 id={`${id}-t`} className="text-[11px] font-semibold uppercase">
+        <h2 id={`${id}-t`} className="text-xs font-semibold uppercase">
           {titulo} · {n.toLocaleString("es-CL")}
         </h2>
       </div>
-      <p className="px-3 pt-1.5 text-[11px] text-gray-500">{explicacion}</p>
+      <p className="px-3 pt-1.5 text-xs text-gray-500">{explicacion}</p>
       {mostradas === 0 ? <p className="px-3 py-5 text-center text-xs text-gray-500">{vacio}</p> : <ul className="divide-y divide-gray-100 flex-1">{children}</ul>}
       {n > mostradas && (
-        <p className="px-3 py-1.5 text-[11px] text-gray-500 border-t border-gray-100">
+        <p className="px-3 py-1.5 text-xs text-gray-500 border-t border-gray-100">
           Se muestran {mostradas} de {n.toLocaleString("es-CL")}.
         </p>
       )}

@@ -66,15 +66,15 @@ export default async function Pagina({
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th className="text-left px-3 py-2">Proyecto</th>
-                  <th className="text-left px-3 py-2">Cliente</th>
-                  <th className="text-left px-3 py-2">Estado</th>
-                  <th className="text-left px-3 py-2">Responsable</th>
-                  <th className="text-left px-3 py-2">Plazo</th>
-                  <th className="text-right px-3 py-2">Avance</th>
-                  <th className="text-right px-3 py-2">Presupuesto</th>
-                  <th className="text-right px-3 py-2">Comprometido</th>
-                  <th className="text-right px-3 py-2">Disponible</th>
+                  <th scope="col" className="text-left px-3 py-2">Proyecto</th>
+                  <th scope="col" className="text-left px-3 py-2">Cliente</th>
+                  <th scope="col" className="text-left px-3 py-2">Estado</th>
+                  <th scope="col" className="text-left px-3 py-2">Responsable</th>
+                  <th scope="col" className="text-left px-3 py-2">Plazo</th>
+                  <th scope="col" className="text-right px-3 py-2">Avance</th>
+                  <th scope="col" className="text-right px-3 py-2">Presupuesto</th>
+                  <th scope="col" className="text-right px-3 py-2">Comprometido</th>
+                  <th scope="col" className="text-right px-3 py-2">Disponible</th>
                 </tr>
               </thead>
               <tbody>
@@ -91,7 +91,7 @@ export default async function Pagina({
                           {p.nombre}
                         </Link>
                         {p.tipo === "centro_costo" && (
-                          <span className="ml-2 text-[11px] text-gray-500">centro de costo</span>
+                          <span className="ml-2 text-xs text-gray-500">centro de costo</span>
                         )}
                       </td>
                       <td className="px-3 py-2">{p.cliente ?? ""}</td>

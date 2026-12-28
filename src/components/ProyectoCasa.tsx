@@ -23,9 +23,9 @@ export interface Valorizacion {
 
 type Fila = { clave: number; descripcion: string; uf: string; clp: string; usd: string; pen: string };
 
-const CAMPO = "border border-gray-300 rounded px-2 py-1 text-[11px] w-full bg-white";
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
-const TITULO = "bg-verde text-white text-[11px] font-semibold px-3 py-0.5 flex justify-between";
+const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
+const ROTULO = "block text-xs font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
+const TITULO = "bg-verde text-white text-xs font-semibold px-3 py-0.5 flex justify-between";
 
 const texto = (n: number | null | undefined) => (n == null ? "" : String(n));
 
@@ -82,7 +82,7 @@ function Numero({
           onChange={(e) => onChange(e.target.value)}
           onWheel={(e) => e.currentTarget.blur()}
         />
-        {sufijo && <span className="text-[11px] text-gray-500 whitespace-nowrap">{sufijo}</span>}
+        {sufijo && <span className="text-xs text-gray-500 whitespace-nowrap">{sufijo}</span>}
       </div>
     </div>
   );
@@ -171,7 +171,7 @@ export default function ProyectoCasa({
             <Numero id="casa-m2" rotulo="Metros cuadrados" valor={m2} onChange={setM2} paso="0.01" sufijo="m²" deshabilitado={!puedeEditar} />
             <div>
               <div className={ROTULO}>{esPeru ? "Dolares por m²" : "UF por m²"}</div>
-              <div className="text-[11px] py-1">
+              <div className="text-xs py-1">
                 {porM2 != null ? dinero(porM2, esPeru ? "USD" : "UF") : <span className="text-gray-500">—</span>}
               </div>
             </div>
@@ -180,10 +180,10 @@ export default function ProyectoCasa({
           <fieldset className="space-y-1.5">
             <legend className={ROTULO}>Valorizaciones</legend>
             {filas.length === 0 ? (
-              <p className="text-[11px] text-gray-500">Todavia no hay valorizaciones.{puedeEditar ? " Agregue la primera." : ""}</p>
+              <p className="text-xs text-gray-500">Todavia no hay valorizaciones.{puedeEditar ? " Agregue la primera." : ""}</p>
             ) : (
               <>
-                <div className="hidden sm:grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_2rem] gap-2 text-[11px] font-semibold text-dorado-osc uppercase tracking-wide">
+                <div className="hidden sm:grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_2rem] gap-2 text-xs font-semibold text-dorado-osc uppercase tracking-wide">
                   <span>Que es</span>
                   {columnas.map((c) => (
                     <span key={c.k}>{c.rotulo}</span>
@@ -234,7 +234,7 @@ export default function ProyectoCasa({
                   ))}
                 </ul>
                 {filas.length > 1 && (
-                  <p className="text-[11px] text-gray-700 pt-1">
+                  <p className="text-xs text-gray-700 pt-1">
                     <strong>Total:</strong>{" "}
                     {columnas.map((c, i) => (
                       <span key={c.k}>
@@ -247,7 +247,7 @@ export default function ProyectoCasa({
               </>
             )}
             {puedeEditar && (
-              <button type="button" onClick={agregar} className="text-[11px] font-semibold text-verde underline">
+              <button type="button" onClick={agregar} className="text-xs font-semibold text-verde underline">
                 + Agregar valorizacion
               </button>
             )}
@@ -258,21 +258,21 @@ export default function ProyectoCasa({
               <button
                 type="submit"
                 disabled={!sucio || guardando}
-                className="bg-verde text-white text-[11px] font-semibold px-3 py-1 rounded disabled:opacity-50"
+                className="bg-verde text-white text-xs font-semibold px-3 py-1 rounded disabled:opacity-50"
               >
                 {guardando ? "Guardando..." : "Guardar proyecto"}
               </button>
               {mensaje && (
-                <span className={`text-[11px] ${mensaje.ok ? "text-green-700" : "text-red-600"}`} role={mensaje.ok ? "status" : "alert"}>
+                <span className={`text-xs ${mensaje.ok ? "text-green-700" : "text-red-600"}`} role={mensaje.ok ? "status" : "alert"}>
                   {mensaje.texto}
                 </span>
               )}
             </div>
           ) : (
-            <p className="text-[11px] text-gray-500">Su perfil solo puede consultar el proyecto.</p>
+            <p className="text-xs text-gray-500">Su perfil solo puede consultar el proyecto.</p>
           )}
           {!esPeru && (
-            <p className="text-[11px] text-gray-500">
+            <p className="text-xs text-gray-500">
               Anote los dos valores: la UF cambia cada dia, y el valor en pesos es el de la fecha en que se cotizo.
             </p>
           )}

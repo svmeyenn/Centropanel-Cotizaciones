@@ -13,7 +13,7 @@ import {
 import { dinero } from "@/lib/formato";
 import { etiquetaDe, type Estado } from "@/lib/catalogoEstados";
 
-const CAMPO = "border border-gray-300 rounded px-2 py-1 text-[11px] w-full bg-white";
+const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
 const lista = (xs: { email?: string; phone?: string }[] | null) =>
   (xs ?? []).map((x) => x.email ?? x.phone ?? "").filter(Boolean).join(", ");
 
@@ -28,13 +28,13 @@ export function VincularLeadACotizacion({ idCot, estadosLead }: { idCot: number;
 
   if (!abierto)
     return (
-      <button type="button" onClick={() => setAbierto(true)} className="border border-gray-300 text-gray-700 bg-white text-[11px] font-semibold px-2.5 py-1 rounded">
+      <button type="button" onClick={() => setAbierto(true)} className="border border-gray-300 text-gray-700 bg-white text-xs font-semibold px-2.5 py-1 rounded">
         Vincular a un lead
       </button>
     );
 
   return (
-    <div className="border border-gray-200 rounded p-2 space-y-1.5 text-[11px]">
+    <div className="border border-gray-200 rounded p-2 space-y-1.5 text-xs">
       <form
         className="flex gap-2"
         onSubmit={(e) => {
@@ -71,7 +71,7 @@ export function VincularLeadACotizacion({ idCot, estadosLead }: { idCot: number;
               <div className="min-w-0 flex-1">
                 <span className="font-semibold">{l.nombre}</span>{" "}
                 <span className="text-gray-500">{etiquetaDe(estadosLead, l.estado)}</span>
-                <p className="text-[11px] text-gray-600 break-words">
+                <p className="text-xs text-gray-600 break-words">
                   {[l.empresa, lista(l.emails), lista(l.telefonos), l.propietario].filter(Boolean).join(" · ")}
                 </p>
               </div>
@@ -109,12 +109,12 @@ export function QuitarVinculo({ idCot, idLead }: { idCot: number; idLead: number
   const [pendiente, empezar] = useTransition();
   if (!confirmando)
     return (
-      <button type="button" onClick={() => setConfirmando(true)} className="text-red-700 underline text-[11px]">
+      <button type="button" onClick={() => setConfirmando(true)} className="text-red-700 underline text-xs">
         Quitar vinculo
       </button>
     );
   return (
-    <span className="inline-flex flex-wrap items-center gap-1.5 text-[11px] text-red-700">
+    <span className="inline-flex flex-wrap items-center gap-1.5 text-xs text-red-700">
       ¿Quitar el vinculo manual?
       <button
         type="button"
@@ -149,13 +149,13 @@ export function VincularCotizacionALead({ idLead, estadosCotizacion }: { idLead:
 
   if (!abierto)
     return (
-      <button type="button" onClick={() => setAbierto(true)} className="border border-gray-300 text-gray-700 bg-white text-[11px] font-semibold px-2.5 py-1 rounded">
+      <button type="button" onClick={() => setAbierto(true)} className="border border-gray-300 text-gray-700 bg-white text-xs font-semibold px-2.5 py-1 rounded">
         Vincular una cotizacion
       </button>
     );
 
   return (
-    <div className="border border-gray-200 rounded p-2 space-y-1.5 text-[11px] bg-white">
+    <div className="border border-gray-200 rounded p-2 space-y-1.5 text-xs bg-white">
       <form
         className="flex gap-2"
         onSubmit={(e) => {
@@ -192,10 +192,10 @@ export function VincularCotizacionALead({ idLead, estadosCotizacion }: { idLead:
               <div className="min-w-0 flex-1">
                 <span className="font-semibold">{c.folio ?? c.id}</span>{" "}
                 <span className="text-gray-500">{etiquetaDe(estadosCotizacion, c.estado)}</span>
-                <p className="text-[11px] text-gray-600 break-words">
+                <p className="text-xs text-gray-600 break-words">
                   {[c.cliente, c.fecha?.slice(0, 10), c.total != null ? dinero(c.total, c.moneda ?? "CLP") : null, c.vendedor].filter(Boolean).join(" · ")}
                 </p>
-                {c.vinculada_a_otro && <p className="text-[11px] text-amber-800">Esta vinculada a mano a otro lead: al vincularla aqui pasa a este.</p>}
+                {c.vinculada_a_otro && <p className="text-xs text-amber-800">Esta vinculada a mano a otro lead: al vincularla aqui pasa a este.</p>}
               </div>
               {c.ya_vinculada ? (
                 <span className="text-green-700">Ya vinculada</span>

@@ -51,12 +51,12 @@ export default function MotivoYComentario({
     <div className="space-y-1">
       {motivos.length > 0 && (
         <div>
-          <label htmlFor={`${id}-motivo`} className="block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide">
+          <label htmlFor={`${id}-motivo`} className="block text-xs font-semibold text-dorado-osc uppercase tracking-wide">
             Motivo{obligatorio ? " (obligatorio)" : ""}
           </label>
           <select
             id={`${id}-motivo`}
-            className="border border-gray-300 rounded px-1.5 py-0.5 text-[11px] w-full bg-white"
+            className="border border-gray-300 rounded px-1.5 py-0.5 text-xs w-full bg-white"
             value={motivo ?? ""}
             disabled={deshabilitado}
             onChange={(e) => {
@@ -75,14 +75,14 @@ export default function MotivoYComentario({
         </div>
       )}
       <div>
-        <label htmlFor={`${id}-comentario`} className="block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide">
+        <label htmlFor={`${id}-comentario`} className="block text-xs font-semibold text-dorado-osc uppercase tracking-wide">
           Comentario (opcional)
         </label>
         <textarea
           id={`${id}-comentario`}
           rows={2}
           maxLength={COMENTARIO_MAX}
-          className="border border-gray-300 rounded px-1.5 py-0.5 text-[11px] w-full bg-white"
+          className="border border-gray-300 rounded px-1.5 py-0.5 text-xs w-full bg-white"
           value={comentario}
           disabled={deshabilitado}
           onChange={(e) => {

@@ -119,14 +119,14 @@ export default function GestorMediosPago({
       )}
 
       <div className="bg-white border border-gray-200 rounded overflow-hidden">
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead className="bg-verde text-white">
             <tr>
-              <th className="text-left px-3 py-2">Medio</th>
-              <th className="text-right px-3 py-2 w-28">Comision</th>
-              <th className="text-left px-3 py-2 w-48">Gasto para la empresa</th>
-              <th className="text-left px-3 py-2 w-20">Estado</th>
-              {esAdmin && <th className="w-28" />}
+              <th scope="col" className="text-left px-3 py-2">Medio</th>
+              <th scope="col" className="text-right px-3 py-2 w-28">Comision</th>
+              <th scope="col" className="text-left px-3 py-2 w-48">Gasto para la empresa</th>
+              <th scope="col" className="text-left px-3 py-2 w-20">Estado</th>
+              {esAdmin && <th scope="col" className="w-28" />}
             </tr>
           </thead>
           <tbody>
@@ -134,7 +134,7 @@ export default function GestorMediosPago({
               <tr key={m.id} className="border-t border-gray-100 hover:bg-crema">
                 <td className="px-3 py-2">
                   {edit === m.id ? (
-                    <input
+                    <input aria-label="Nombre del medio de pago"
                       className={`${input} w-48`}
                       value={nombre}
                       onChange={(e) => setNombre(e.target.value)}
@@ -145,7 +145,7 @@ export default function GestorMediosPago({
                 </td>
                 <td className="px-3 py-2 text-right">
                   {edit === m.id ? (
-                    <input
+                    <input aria-label="Valor"
                       type="number"
                       step="0.01"
                       className={`${input} w-24 text-right`}
@@ -256,7 +256,7 @@ export default function GestorMediosPago({
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
   );

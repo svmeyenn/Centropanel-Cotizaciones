@@ -151,7 +151,7 @@ export default function GestorParametrosRRHH({
         nota="Cada cifra rige desde su fecha hasta que se cargue una nueva. Las liquidaciones usan la vigente al ultimo dia del mes."
         accion={<Boton onClick={() => { setFp({ id: null, codigo: "", id_institucion: "", valor: "", vigente_desde: hoyISO(), nota: "", validado: false }); setError(null); setVentana("parametro"); }}>Agregar</Boton>}
       >
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead className="text-left text-gray-500">
             <tr>
               <th scope="col" className="py-1 pr-3">Codigo</th>
@@ -180,7 +180,7 @@ export default function GestorParametrosRRHH({
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         {ventana === null && <div className="mt-2"><Alerta error={error} /></div>}
       </Seccion>
 
@@ -188,7 +188,7 @@ export default function GestorParametrosRRHH({
         titulo={pais.id === 1 ? "Tramos del impuesto unico (en UTM mensuales)" : "Tramos del impuesto a la renta de 5ta categoria (en UIT anuales)"}
         accion={<Boton onClick={() => { setFt({ id: null, vigente_desde: hoyISO(), desde: "", hasta: "", factor: "", rebaja: "0", validado: false }); setError(null); setVentana("tramo"); }}>Agregar</Boton>}
       >
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead className="text-left text-gray-500">
             <tr>
               <th scope="col" className="py-1 pr-3">Vigente desde</th>
@@ -217,7 +217,7 @@ export default function GestorParametrosRRHH({
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Seccion>
 
       <Seccion
@@ -225,7 +225,7 @@ export default function GestorParametrosRRHH({
         nota="AFP, Fonasa e isapres, mutuales y otras: son las que se eligen en el contrato de cada persona."
         accion={<Boton onClick={() => { setFi({ id: null, tipo: "AFP", nombre: "", activo: true }); setError(null); setVentana("institucion"); }}>Agregar</Boton>}
       >
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <tbody>
             {instituciones.map((i) => (
               <tr key={i.id} className="border-t border-gray-100">
@@ -237,7 +237,7 @@ export default function GestorParametrosRRHH({
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Seccion>
 
       {ventana === "parametro" && (

@@ -31,11 +31,11 @@ export default async function EnEsperaCliente({
       className="bg-white border border-amber-300 rounded overflow-hidden flex flex-col scroll-mt-4"
     >
       <div className="bg-amber-700 text-white px-3 py-1.5">
-        <h2 id="titulo-espera" className="text-[11px] font-semibold uppercase">
+        <h2 id="titulo-espera" className="text-xs font-semibold uppercase">
           En espera del cliente · {e.n.toLocaleString("es-CL")}
         </h2>
       </div>
-      <p className="px-3 pt-1.5 text-[11px] text-gray-500">
+      <p className="px-3 pt-1.5 text-xs text-gray-500">
         Pidieron que no los molesten y se espera su respuesta. No aparecen en los pendientes ni en la agenda; agendar un
         compromiso nuevo, o &quot;Retomar&quot;, los devuelve.
       </p>
@@ -50,7 +50,7 @@ export default async function EnEsperaCliente({
         </ul>
       )}
       {e.n > e.lista.length && (
-        <p className="px-3 py-1.5 text-[11px] text-gray-500 border-t border-gray-100">
+        <p className="px-3 py-1.5 text-xs text-gray-500 border-t border-gray-100">
           Se muestran {e.lista.length} de {e.n.toLocaleString("es-CL")}, de la mas reciente a la mas antigua.
         </p>
       )}
@@ -72,10 +72,10 @@ function Fila({
   const esLead = f.tipo === "lead";
   const href = esLead ? `/leads/${f.id_lead}` : `/cotizaciones/${f.id_cot}`;
   return (
-    <li className="px-3 py-1.5 text-[11px] flex items-start gap-1.5">
+    <li className="px-3 py-1.5 text-xs flex items-start gap-1.5">
       <BanderaDe idPais={f.id_pais} />
       <span
-        className={`shrink-0 text-[11px] font-semibold border rounded px-1 mt-0.5 ${
+        className={`shrink-0 text-xs font-semibold border rounded px-1 mt-0.5 ${
           esLead ? "text-verde border-verde" : "text-dorado-osc border-dorado-osc"
         }`}
       >
@@ -85,7 +85,7 @@ function Fila({
         <Link href={href} className="font-semibold text-verde underline break-words">
           {f.nombre}
         </Link>
-        <p className="text-[11px] text-gray-500">
+        <p className="text-xs text-gray-500">
           {esLead ? etiquetaDe(cat.lead, f.estado) : etiquetaDe(cat.cotizacion, f.estado)}
           {!esLead && f.folio && (
             <span className="text-gray-600">
@@ -95,10 +95,10 @@ function Fila({
           )}
           {verResponsable && f.quien && <span className="text-gray-600"> · lo dejo {f.quien}</span>}
         </p>
-        {f.motivo && <p className="text-[11px] text-gray-700 mt-0.5 whitespace-pre-wrap break-words">{f.motivo}</p>}
+        {f.motivo && <p className="text-xs text-gray-700 mt-0.5 whitespace-pre-wrap break-words">{f.motivo}</p>}
       </div>
       <div className="shrink-0 flex flex-col items-end gap-1">
-        <span className="text-[11px] text-gray-600">{f.dias <= 0 ? "desde hoy" : `hace ${antiguedad(f.dias)}`}</span>
+        <span className="text-xs text-gray-600">{f.dias <= 0 ? "desde hoy" : `hace ${antiguedad(f.dias)}`}</span>
         {puedeEditar && <BotonRetomar id={f.id} idLead={f.id_lead} idCot={f.id_cot} />}
       </div>
     </li>

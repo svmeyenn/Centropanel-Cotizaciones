@@ -21,8 +21,8 @@ export function alrededorDeFinDeSemana(iso: string): { viernes: string; lunes: s
   return { viernes: sumarDias(iso, sabado ? -1 : -2), lunes: sumarDias(iso, sabado ? 2 : 1) };
 }
 
-const BOTON = "border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-0.5 rounded bg-white disabled:opacity-50";
-const BOTON_VERDE = "bg-verde text-white text-[11px] font-semibold px-2.5 py-0.5 rounded disabled:opacity-50";
+const BOTON = "border border-gray-300 text-gray-800 text-xs font-semibold px-2.5 py-0.5 rounded bg-white disabled:opacity-50";
+const BOTON_VERDE = "bg-verde text-white text-xs font-semibold px-2.5 py-0.5 rounded disabled:opacity-50";
 
 export function PanelFinDeSemana({
   fecha,
@@ -42,7 +42,7 @@ export function PanelFinDeSemana({
   const { viernes, lunes } = alrededorDeFinDeSemana(fecha);
   const dia = `${diaSemana(fecha).toLowerCase()} ${diaCorto(fecha)}`;
   return (
-    <div className={`bg-amber-50 border border-amber-400 text-amber-900 rounded px-3 py-2 text-[11px] space-y-1.5 ${className}`} role="alertdialog" aria-label="Gestion en fin de semana">
+    <div className={`bg-amber-50 border border-amber-400 text-amber-900 rounded px-3 py-2 text-xs space-y-1.5 ${className}`} role="alertdialog" aria-label="Gestion en fin de semana">
       <p>
         <strong>No se realizan gestiones los sabados ni los domingos.</strong> ¿Quiere agendarla igual para el {dia}?
       </p>

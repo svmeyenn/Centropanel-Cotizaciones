@@ -210,7 +210,7 @@ export default function GestorLiquidaciones({
                   </td>
                   <td className="px-3 py-2 text-gray-600">{f.tipo === "Honorarios" ? "Boleta de honorarios" : "Liquidacion de sueldo"} · {f.clase === "Obra" ? "Obra" : "Oficina"}</td>
                   <td className="px-3 py-2">
-                    <span className={`px-2 py-0.5 rounded text-[11px] ${COLOR_ESTADO_LIQ[f.estado] ?? ""}`}>{f.estado}</span>
+                    <span className={`px-2 py-0.5 rounded text-xs ${COLOR_ESTADO_LIQ[f.estado] ?? ""}`}>{f.estado}</span>
                     {!f.calculada && <span className="ml-2 text-amber-700">sin calcular</span>}
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums">{f.liquido != null ? importe(f.liquido, f.moneda ?? monedaDelPais(f.id_pais)) : ""}</td>

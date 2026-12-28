@@ -353,7 +353,7 @@ export default async function Pagina({
               Antiguedad
             </label>
             <span className="flex items-center gap-1">
-              <select
+              <select aria-label="Criterio de antiguedad"
                 id="campo"
                 name="campo"
                 defaultValue={campoEdad}
@@ -460,48 +460,48 @@ export default async function Pagina({
             el lado en vez de partir el texto; un dato fuera de lo normal se corta con
             "..." y se lee completo al dejar el cursor encima. */}
         <div className="bg-white border border-gray-200 rounded overflow-x-auto">
-          <table className="w-full min-w-[1790px] table-fixed text-[11px] whitespace-nowrap">
+          <table className="w-full min-w-[1950px] table-fixed text-xs whitespace-nowrap">
             <colgroup>
-              {puedeAsignar && <col className="w-[32px]" />}
-              <col className="w-[72px]" />
-              <col className="w-[84px]" />
-              <col className="w-[280px]" />
-              <col className="w-[130px]" />
-              <col className="w-[110px]" />
-              <col className="w-[236px]" />
-              <col className="w-[150px]" />
+              {puedeAsignar && <col className="w-[36px]" />}
+              <col className="w-[78px]" />
+              <col className="w-[92px]" />
+              <col className="w-[300px]" />
+              <col className="w-[142px]" />
               <col className="w-[120px]" />
-              <col className="w-[150px]" />
-              <col className="w-[150px]" />
-              <col className="w-[100px]" />
+              <col className="w-[256px]" />
+              <col className="w-[164px]" />
+              <col className="w-[130px]" />
+              <col className="w-[164px]" />
+              <col className="w-[164px]" />
               <col className="w-[108px]" />
-              <col className="w-[68px]" />
+              <col className="w-[116px]" />
+              <col className="w-[74px]" />
             </colgroup>
             <thead className="bg-verde text-white">
               <tr>
                 {puedeAsignar && (
-                  <th className="px-2 py-1.5">
+                  <th scope="col" className="px-2 py-1.5">
                     <input type="checkbox" data-sel-todos aria-label="Marcar todos los de esta pagina" />
                   </th>
                 )}
-                <th className="text-left px-2 py-1.5 truncate">ID</th>
-                <th className="text-left px-2 py-1.5 truncate">Creado</th>
-                <th className="text-left px-2 py-1.5 truncate">Nombre</th>
-                <th className="text-left px-2 py-1.5 truncate">Telefono</th>
-                <th className="text-left px-2 py-1.5 truncate">Pais</th>
-                <th className="text-left px-2 py-1.5 truncate">Email</th>
-                <th className="text-left px-2 py-1.5 truncate">Propietario</th>
-                <th className="text-left px-2 py-1.5 truncate">Estado</th>
-                <th className="text-left px-2 py-1.5 truncate">{esPeru ? "Distrito" : "Comuna"}</th>
-                <th className="text-left px-2 py-1.5 truncate">{esPeru ? "Departamento" : "Region"}</th>
-                <th className="text-center px-2 py-1.5 truncate">Cotizaciones</th>
-                <th
+                <th scope="col" className="text-left px-2 py-1.5 truncate">ID</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">Creado</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">Nombre</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">Telefono</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">Pais</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">Email</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">Propietario</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">Estado</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">{esPeru ? "Distrito" : "Comuna"}</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">{esPeru ? "Departamento" : "Region"}</th>
+                <th scope="col" className="text-center px-2 py-1.5 truncate">Cotizaciones</th>
+                <th scope="col"
                   className="text-center px-2 py-1.5"
                   title="Otros leads de este mismo contacto (mismo correo o telefono) creados antes que este"
                 >
                   Leads previos
                 </th>
-                <th
+                <th scope="col"
                   className="text-center px-2 py-1.5"
                   title="Pedidos que ha hecho este contacto, con este lead o con otros suyos"
                 >

@@ -23,7 +23,7 @@ export default async function LeadDeCotizacion({
   if (leads.length === 0) {
     return (
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <p className="text-[11px] text-gray-500">
+        <p className="text-xs text-gray-500">
           Sin lead asociado: nadie la ha vinculado y ninguna oportunidad del CRM menciona este folio.
         </p>
         {puedeVincular && idCotizacion != null && <VincularLeadACotizacion idCot={idCotizacion} estadosLead={estados} />}
@@ -67,7 +67,7 @@ function Grupo({
 }) {
   return (
     <div>
-      <h2 className="text-[11px] font-semibold text-dorado-osc uppercase tracking-wide flex flex-wrap items-center gap-x-3">
+      <h2 className="text-xs font-semibold text-dorado-osc uppercase tracking-wide flex flex-wrap items-center gap-x-3">
         {titulo}
         {quitar && <span className="normal-case tracking-normal font-normal">{quitar}</span>}
       </h2>
@@ -78,15 +78,15 @@ function Grupo({
             <Link href={`/leads/${l.id_clientify}`} className="font-semibold text-verde underline break-words">
               {l.nombre}
             </Link>
-            <span className="text-[11px] text-gray-600 tabular-nums">ID {l.id_clientify}</span>
-            <span className="text-[11px] border border-gray-300 rounded px-1 text-gray-700">{etiquetaDe(estados, l.estado)}</span>
-            {l.propietario && <span className="text-[11px] text-gray-600">· {l.propietario}</span>}
+            <span className="text-xs text-gray-600 tabular-nums">ID {l.id_clientify}</span>
+            <span className="text-xs border border-gray-300 rounded px-1 text-gray-700">{etiquetaDe(estados, l.estado)}</span>
+            {l.propietario && <span className="text-xs text-gray-600">· {l.propietario}</span>}
             {l.oportunidad && (
-              <span className="text-[11px] text-gray-500 break-words" title="Oportunidad del CRM que nombra esta cotizacion">
+              <span className="text-xs text-gray-500 break-words" title="Oportunidad del CRM que nombra esta cotizacion">
                 · {l.oportunidad}
               </span>
             )}
-            <Link href={`/leads/${l.id_clientify}`} className="ml-auto text-[11px] text-verde underline whitespace-nowrap">
+            <Link href={`/leads/${l.id_clientify}`} className="ml-auto text-xs text-verde underline whitespace-nowrap">
               Ir al lead →
             </Link>
           </li>

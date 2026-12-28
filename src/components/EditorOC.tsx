@@ -34,6 +34,7 @@ import {
 } from "@/app/compras/acciones";
 import { dinero, fecha as fmtFecha, unidades as fmtUnid } from "@/lib/formato";
 import { porcentajeImpuesto, rotuloDescuento } from "@/lib/factura";
+import { confirmar, pedirTexto } from "@/components/dialogos";
 
 export interface OcDatos {
   id: number;
@@ -319,8 +320,8 @@ export default function EditorOC({
             <button
               className={botonGris}
               disabled={pendiente}
-              onClick={() => {
-                const motivo = prompt("Motivo del rechazo:");
+              onClick={async () => {
+                const motivo = await pedirTexto("Motivo del rechazo:");
                 if (motivo) ejecutar(() => rechazarOC(oc.id, motivo));
               }}
             >
@@ -332,8 +333,8 @@ export default function EditorOC({
           <button
             className={botonGris}
             disabled={pendiente}
-            onClick={() => {
-              const motivo = prompt("Motivo para reversar la aprobacion:");
+            onClick={async () => {
+              const motivo = await pedirTexto("Motivo para reversar la aprobacion:");
               if (motivo) ejecutar(() => reversarAprobacionOC(oc.id, motivo));
             }}
           >
@@ -354,8 +355,8 @@ export default function EditorOC({
           <button
             className={botonGris}
             disabled={pendiente}
-            onClick={() => {
-              const motivo = prompt("Motivo para reversar todas las guias (se borran sus recepciones y la orden vuelve a Enviada):");
+            onClick={async () => {
+              const motivo = await pedirTexto("Motivo para reversar todas las guias (se borran sus recepciones y la orden vuelve a Enviada):");
               if (motivo) ejecutar(() => reversarRecepcionesOC(oc.id, motivo));
             }}
           >
@@ -368,8 +369,8 @@ export default function EditorOC({
           <button
             className={botonGris}
             disabled={pendiente}
-            onClick={() => {
-              const motivo = prompt(
+            onClick={async () => {
+              const motivo = await pedirTexto(
                 "Motivo de la anulacion. Se anula la orden y se eliminan sus egresos pendientes y recepciones; si salio de una solicitud, esta queda adjudicada y sin orden. Los pagos hechos hay que reversarlos antes en Egresos."
               );
               if (motivo) ejecutar(() => anularCascadaOC(oc.id, motivo));
@@ -382,7 +383,7 @@ export default function EditorOC({
           <button
             className={botonGris}
             disabled={pendiente}
-            onClick={() => confirm("Anular la orden?") && ejecutar(() => anularOC(oc.id))}
+            onClick={async () => await confirmar("Anular la orden?") && ejecutar(() => anularOC(oc.id))}
           >
             Anular
           </button>
@@ -391,8 +392,8 @@ export default function EditorOC({
           <button
             className="text-red-700 text-xs underline px-2"
             disabled={pendiente}
-            onClick={() =>
-              confirm("Eliminar el borrador?") && ejecutar(() => borrarOC(oc.id), () => router.push("/compras"))
+            onClick={async () =>
+              await confirmar("Eliminar el borrador?") && ejecutar(() => borrarOC(oc.id), () => router.push("/compras"))
             }
           >
             Eliminar borrador
@@ -504,25 +505,25 @@ export default function EditorOC({
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2">SKU</th>
-                <th className="text-left px-3 py-2">Descripcion</th>
-                <th className="text-right px-3 py-2">Unidades</th>
-                <th className="text-right px-3 py-2">Costo unit.</th>
-                <th className="text-right px-3 py-2">Subtotal</th>
-                <th className="text-right px-3 py-2">Recibido</th>
-                {recibible && <th className="text-right px-3 py-2">Recibir ahora</th>}
-                {borrador && <th className="px-3" />}
+                <th scope="col" className="text-left px-3 py-2">SKU</th>
+                <th scope="col" className="text-left px-3 py-2">Descripcion</th>
+                <th scope="col" className="text-right px-3 py-2">Unidades</th>
+                <th scope="col" className="text-right px-3 py-2">Costo unit.</th>
+                <th scope="col" className="text-right px-3 py-2">Subtotal</th>
+                <th scope="col" className="text-right px-3 py-2">Recibido</th>
+                {recibible && <th scope="col" className="text-right px-3 py-2">Recibir ahora</th>}
+                {borrador && <th scope="col" className="px-3" />}
               </tr>
             </thead>
             <tbody>
               {lineas.map((l) => (
                 <tr key={l.id} className="border-t border-gray-100">
-                  <td className="px-3 py-2 font-mono text-[11px] text-gray-600 whitespace-nowrap">{l.sku ?? ""}</td>
+                  <td className="px-3 py-2 font-mono text-xs text-gray-600 whitespace-nowrap">{l.sku ?? ""}</td>
                   <td className="px-3 py-2">
                     {l.descripcion}
-                    {l.esCargo && <span className="block text-[11px] text-gray-500">Cargo adicional</span>}
+                    {l.esCargo && <span className="block text-xs text-gray-500">Cargo adicional</span>}
                     {l.sinMaestra && (
-                      <span className="block text-[11px] text-amber-700">
+                      <span className="block text-xs text-amber-700">
                         No esta en la maestra del proveedor.
                         {puedeCrear && (
                           <button className="ml-1.5 underline disabled:opacity-40" disabled={pendiente} onClick={() => ejecutar(() => asignarMaestraOC(oc.id, [l.id]))}>
@@ -541,7 +542,7 @@ export default function EditorOC({
                       {l.esCargo ? (
                         ""
                       ) : l.recibido < l.unidades ? (
-                        <input
+                        <input aria-label={fmtUnid(l.unidades - l.recibido)}
                           className={`${input} w-20 text-right`}
                           inputMode="decimal"
                           placeholder={fmtUnid(l.unidades - l.recibido)}
@@ -733,8 +734,8 @@ export default function EditorOC({
                       className="ml-auto text-red-700 underline disabled:opacity-40 disabled:no-underline"
                       disabled={pendiente || Boolean(enFactura)}
                       title={enFactura ? `Reverse primero la factura ${enFactura.numero}` : undefined}
-                      onClick={() => {
-                        const motivo = prompt(`Motivo para reversar la guia ${g.numero ?? "sin numero"} (se borran sus recepciones):`);
+                      onClick={async () => {
+                        const motivo = await pedirTexto(`Motivo para reversar la guia ${g.numero ?? "sin numero"} (se borran sus recepciones):`);
                         if (motivo) ejecutar(() => reversarGuiaOC(oc.id, g.id, motivo));
                       }}
                     >
@@ -765,16 +766,16 @@ export default function EditorOC({
               <table className="w-full text-left">
                 <thead>
                   <tr className="text-gray-500">
-                    <th className="pr-2">Numero</th>
-                    <th className="pr-2">Fecha</th>
-                    <th className="pr-2 text-right">Neto</th>
-                    <th className="pr-2 text-right">{oc.impuesto}</th>
-                    <th className="pr-2 text-right">Total</th>
-                    <th className="pr-2">Guias</th>
-                    <th className="pr-2 text-right">Pagado</th>
-                    <th className="pr-2 text-right">Pendiente</th>
-                    <th className="pr-2 text-right">Saldo</th>
-                    <th />
+                    <th scope="col" className="pr-2">Numero</th>
+                    <th scope="col" className="pr-2">Fecha</th>
+                    <th scope="col" className="pr-2 text-right">Neto</th>
+                    <th scope="col" className="pr-2 text-right">{oc.impuesto}</th>
+                    <th scope="col" className="pr-2 text-right">Total</th>
+                    <th scope="col" className="pr-2">Guias</th>
+                    <th scope="col" className="pr-2 text-right">Pagado</th>
+                    <th scope="col" className="pr-2 text-right">Pendiente</th>
+                    <th scope="col" className="pr-2 text-right">Saldo</th>
+                    <th scope="col" />
                   </tr>
                 </thead>
                 <tbody>
@@ -799,8 +800,8 @@ export default function EditorOC({
                             <button
                               className="text-red-700 underline disabled:opacity-40"
                               disabled={pendiente}
-                              onClick={() => {
-                                const motivo = prompt(`Motivo para reversar la factura ${f.numero} (se borra la factura y su egreso pendiente; los pagos hechos hay que reversarlos antes):`);
+                              onClick={async () => {
+                                const motivo = await pedirTexto(`Motivo para reversar la factura ${f.numero} (se borra la factura y su egreso pendiente; los pagos hechos hay que reversarlos antes):`);
                                 if (motivo) ejecutar(() => reversarFacturaDocOC(oc.id, f.id, motivo));
                               }}
                             >
@@ -900,7 +901,7 @@ export default function EditorOC({
             .filter((gr) => gr.items.length > 0)
             .map((gr) => (
               <div key={gr.id ?? "cuenta"} className="space-y-1">
-                <div className="text-[11px] font-semibold text-gray-600">{gr.titulo}</div>
+                <div className="text-xs font-semibold text-gray-600">{gr.titulo}</div>
                 {gr.items.map((p) => {
                   const pagado = Boolean(p.fecha) || p.estado_pago === "Pagado";
                   return (
@@ -913,8 +914,8 @@ export default function EditorOC({
                         <button
                           className="text-red-700 underline disabled:opacity-40"
                           disabled={pendiente}
-                          onClick={() => {
-                            const motivo = prompt("Motivo para reversar el pago (vuelve a pendiente; no puede estar conciliado con el banco):");
+                          onClick={async () => {
+                            const motivo = await pedirTexto("Motivo para reversar el pago (vuelve a pendiente; no puede estar conciliado con el banco):");
                             if (motivo) ejecutar(() => reversarPagoOC(oc.id, p.id_mov, motivo));
                           }}
                         >
@@ -925,8 +926,8 @@ export default function EditorOC({
                         <button
                           className="text-red-700 underline disabled:opacity-40"
                           disabled={pendiente}
-                          onClick={() => {
-                            if (confirm(`Anular la solicitud de pago por ${dinero(p.monto, m)}? Se borra de Egresos.`)) ejecutar(() => anularPagoOC(oc.id, p.id_mov));
+                          onClick={async () => {
+                            if (await confirmar(`Anular la solicitud de pago por ${dinero(p.monto, m)}? Se borra de Egresos.`)) ejecutar(() => anularPagoOC(oc.id, p.id_mov));
                           }}
                         >
                           Anular pago
@@ -1054,7 +1055,7 @@ export default function EditorOC({
               </button>
             </div>
           </div>
-          <div className="text-[11px] text-gray-500">
+          <div className="text-xs text-gray-500">
             La solicitud queda pendiente en Egresos; sale cuando quien tiene permiso de pago la paga.
           </div>
         </div>

@@ -399,7 +399,7 @@ export default function FichaPersonal({
           accion={puedeOperar && <Boton onClick={() => { setFr({ id: null, id_concepto: 0, monto: "", desde: "", hasta: "", nota: "" }); setError(null); setVentana("recurrente"); }}>Agregar</Boton>}
         >
           <p className="text-xs text-gray-500 mb-2">Se incluyen solos en cada liquidacion mientras esten vigentes (asignaciones, cuota sindical, APV, retencion judicial, etc.).</p>
-          <table className="w-full text-xs">
+          <div className="overflow-x-auto"><table className="w-full text-xs">
             <tbody>
               {recurrentes.length === 0 && <tr><td className="py-3 text-center text-gray-500">Sin haberes ni descuentos fijos.</td></tr>}
               {recurrentes.map((r) => (
@@ -418,7 +418,7 @@ export default function FichaPersonal({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </Seccion>
       )}
 
@@ -428,7 +428,7 @@ export default function FichaPersonal({
           titulo={persona.clase === "Obra" ? "Novedades del mes: horas extra, jornales y bonos de obra" : "Novedades del mes: horas extra y bonos"}
           accion={puedeOperar && <Boton onClick={() => { setFn({ id: null, periodo: hoyISO().slice(0, 7), id_concepto: 0, cantidad: "", monto: "", id_proyecto: "", nota: "" }); setError(null); setVentana("novedad"); }}>Agregar</Boton>}
         >
-          <table className="w-full text-xs">
+          <div className="overflow-x-auto"><table className="w-full text-xs">
             <tbody>
               {novedades.length === 0 && <tr><td className="py-3 text-center text-gray-500">Sin novedades en los ultimos 12 meses.</td></tr>}
               {novedades.map((n) => (
@@ -447,7 +447,7 @@ export default function FichaPersonal({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </Seccion>
       )}
 
@@ -456,7 +456,7 @@ export default function FichaPersonal({
         titulo="Anticipos, prestamos y descuentos"
         accion={puedeOperar && <Boton onClick={() => { setFa({ tipo: "Anticipo de sueldo", fecha: hoyISO(), concepto: "", monto_total: "", cuotas: "1", desde_periodo: hoyISO().slice(0, 7), nota: "" }); setError(null); setVentana("anticipo"); }}>Registrar</Boton>}
       >
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead className="text-left text-gray-500">
             <tr>
               <th scope="col" className="py-1 pr-3">Tipo</th>
@@ -488,13 +488,13 @@ export default function FichaPersonal({
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         {ventana === null && <div className="mt-2"><Alerta error={error} /></div>}
       </Seccion>
 
       {/* Liquidaciones */}
       <Seccion titulo={honorarios ? "Boletas de honorarios" : "Liquidaciones de sueldo"}>
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <tbody>
             {liquidaciones.length === 0 && <tr><td className="py-3 text-center text-gray-500">Aun no se emite ninguna. Se generan en Liquidaciones y honorarios.</td></tr>}
             {liquidaciones.map((l) => (
@@ -503,12 +503,12 @@ export default function FichaPersonal({
                 <td className="py-1.5">
                   <Link href={`/rrhh/liquidaciones/${l.id}`} className="text-verde underline">{folioLiquidacion(l.tipo, l.id)}</Link>
                 </td>
-                <td className="py-1.5"><span className={`px-2 py-0.5 rounded text-[11px] ${COLOR_ESTADO_LIQ[l.estado] ?? ""}`}>{l.estado}</span></td>
+                <td className="py-1.5"><span className={`px-2 py-0.5 rounded text-xs ${COLOR_ESTADO_LIQ[l.estado] ?? ""}`}>{l.estado}</span></td>
                 <td className="py-1.5 text-right tabular-nums">{importe(l.liquido, l.moneda ?? moneda)}</td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Seccion>
 
       {/* Ventanas */}

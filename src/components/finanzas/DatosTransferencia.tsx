@@ -227,7 +227,7 @@ export default function DatosTransferencia({
               className="border border-gray-200 rounded p-2 mt-2 space-y-1.5"
             >
               {cuentas.length > 1 && (
-                <div className="text-[11px] font-semibold text-dorado-osc">
+                <div className="text-xs font-semibold text-dorado-osc">
                   Cuenta {i + 1} de {cuentas.length}
                 </div>
               )}

@@ -58,10 +58,10 @@ export default function SolicitudCostos({ idProveedor, items }: { idProveedor: n
 
   const fila = (i: ItemSolicitud, accion: React.ReactNode) => (
     <tr key={i.clave} className="border-t border-gray-100 hover:bg-crema">
-      <td className="px-2 py-1.5 font-mono text-[11px] text-gray-600 whitespace-nowrap">{i.sku ?? ""}</td>
+      <td className="px-2 py-1.5 font-mono text-xs text-gray-600 whitespace-nowrap">{i.sku ?? ""}</td>
       <td className="px-2 py-1.5">
         {i.descripcion}
-        <span className="block text-[11px] text-gray-500">
+        <span className="block text-xs text-gray-500">
           {i.categoria}{i.familia && i.familia !== i.categoria ? ` · ${i.familia}` : ""}
           {!i.enMaestra && <span className="ml-1.5 bg-gray-200 text-gray-700 rounded px-1">fuera de la maestra</span>}
         </span>
@@ -76,10 +76,10 @@ export default function SolicitudCostos({ idProveedor, items }: { idProveedor: n
       <table className="w-full text-xs">
         <thead className="bg-verde text-white sticky top-0">
           <tr>
-            <th className="text-left px-2 py-2 w-24">SKU</th>
-            <th className="text-left px-2 py-2">Producto</th>
-            <th className="text-right px-2 py-2">Costo actual</th>
-            <th className="px-2 py-2 w-20" />
+            <th scope="col" className="text-left px-2 py-2 w-24">SKU</th>
+            <th scope="col" className="text-left px-2 py-2">Producto</th>
+            <th scope="col" className="text-right px-2 py-2">Costo actual</th>
+            <th scope="col" className="px-2 py-2 w-20" />
           </tr>
         </thead>
         <tbody>

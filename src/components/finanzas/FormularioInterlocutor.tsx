@@ -114,7 +114,7 @@ export default function FormularioInterlocutor({
 
       <div>
         <label className={ROTULO}>Razon social *</label>
-        <input
+        <input aria-label="Razon social "
           name="razon_social"
           className={CAMPO}
           defaultValue={interlocutor?.razon_social ?? nombreSugerido ?? ""}
@@ -126,7 +126,7 @@ export default function FormularioInterlocutor({
 
       <div>
         <label className={ROTULO}>Nombre de referencia *</label>
-        <input
+        <input aria-label="Nombre de referencia "
           name="nombre_referencia"
           className={CAMPO}
           defaultValue={interlocutor?.nombre_referencia ?? nombreSugerido ?? ""}
@@ -137,7 +137,7 @@ export default function FormularioInterlocutor({
 
       <div>
         <label className={ROTULO}>{etiquetaId}</label>
-        <input
+        <input aria-label={etiquetaId}
           name="rut"
           className={CAMPO}
           defaultValue={interlocutor?.rut ?? ""}
@@ -148,7 +148,7 @@ export default function FormularioInterlocutor({
       {mercados.length > 1 && (
         <div>
           <label className={ROTULO}>Mercado</label>
-          <select
+          <select aria-label="Mercado"
             name="id_pais"
             className={CAMPO}
             defaultValue={
@@ -174,7 +174,7 @@ export default function FormularioInterlocutor({
         />
         <span>
           Registrar datos de transferencia
-          <span className="block text-[11px] text-gray-600">
+          <span className="block text-xs text-gray-600">
             Si se activa, el RUT y los datos de cada cuenta pasan a ser
             obligatorios: media ficha bancaria no sirve para pagar.
           </span>
@@ -190,7 +190,7 @@ export default function FormularioInterlocutor({
             >
               <div>
                 <label className={ROTULO}>Banco</label>
-                <input
+                <input aria-label="Banco"
                   name="cta_banco"
                   className={CAMPO}
                   value={c.banco}
@@ -199,7 +199,7 @@ export default function FormularioInterlocutor({
               </div>
               <div>
                 <label className={ROTULO}>Tipo</label>
-                <select
+                <select aria-label="Tipo"
                   name="cta_tipo"
                   className={CAMPO}
                   value={c.tipo_cuenta}
@@ -215,7 +215,7 @@ export default function FormularioInterlocutor({
               </div>
               <div>
                 <label className={ROTULO}>Numero</label>
-                <input
+                <input aria-label="Numero"
                   name="cta_numero"
                   className={CAMPO}
                   value={c.numero_cuenta}
@@ -225,7 +225,7 @@ export default function FormularioInterlocutor({
               <div className="flex gap-2 items-end">
                 <div className="flex-1">
                   <label className={ROTULO}>Correo</label>
-                  <input
+                  <input aria-label="Correo"
                     name="cta_email"
                     type="email"
                     className={CAMPO}
@@ -270,7 +270,7 @@ export default function FormularioInterlocutor({
               </li>
             ))}
           </ul>
-          <p className="text-[11px] text-amber-900">
+          <p className="text-xs text-amber-900">
             Si es la misma, cancele y use la que ya existe. Si de verdad es otra
             --dos personas pueden llamarse igual-- siga adelante.
           </p>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { buscarInterlocutores, type Interlocutor } from "@/lib/finanzas/tipos";
 import FormularioInterlocutor from "./FormularioInterlocutor";
+import useDialogo from "@/components/useDialogo";
 
 const MAX_SUGERENCIAS = 8;
 
@@ -44,6 +45,8 @@ export default function SelectorInterlocutor({
   const [creando, setCreando] = useState(false);
   const caja = useRef<HTMLDivElement>(null);
 
+  const dialogo = useDialogo<HTMLDivElement>(creando, () => setCreando(false));
+
   useEffect(() => {
     const fuera = (e: MouseEvent) => {
       if (caja.current && !caja.current.contains(e.target as Node))
@@ -79,7 +82,7 @@ export default function SelectorInterlocutor({
 
       <input type="hidden" name="id_interlocutor" value={valido ? elegido! : ""} />
 
-      <input
+      <input aria-label="Escriba para buscar"
         className="border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white"
         value={texto}
         placeholder="Escriba para buscar"
@@ -93,7 +96,7 @@ export default function SelectorInterlocutor({
       />
 
       {!valido && texto.trim() !== "" && !abierto && (
-        <p className="text-[11px] text-red-700 mt-0.5">
+        <p className="text-xs text-red-700 mt-0.5">
           Elija uno de la lista: no basta con escribir el nombre.
         </p>
       )}
@@ -115,14 +118,14 @@ export default function SelectorInterlocutor({
           ))}
 
           {filtrados.length > MAX_SUGERENCIAS && (
-            <p className="px-2 py-1 text-[11px] text-gray-500">
+            <p className="px-2 py-1 text-xs text-gray-500">
               y {filtrados.length - MAX_SUGERENCIAS} mas: siga escribiendo para
               acotar
             </p>
           )}
 
           {filtrados.length === 0 && (
-            <p className="px-2 py-1.5 text-[11px] text-gray-500">
+            <p className="px-2 py-1.5 text-xs text-gray-500">
               Ninguno coincide con «{texto}».
             </p>
           )}
@@ -146,10 +149,10 @@ export default function SelectorInterlocutor({
         typeof document !== "undefined" &&
         createPortal(
           <div className="fixed inset-0 z-[60] bg-black/40 flex items-start justify-center p-4 overflow-y-auto">
-            <div className="bg-white rounded shadow-lg w-full max-w-3xl my-6">
+            <div ref={dialogo} role="dialog" aria-modal="true" aria-label="Nuevo interlocutor" tabIndex={-1} className="bg-white rounded shadow-lg w-full max-w-3xl my-6">
               <div className="bg-verde text-white px-4 py-3 rounded-t">
                 <div className="text-sm font-semibold">Nuevo interlocutor</div>
-                <div className="text-[11px] text-white/80">
+                <div className="text-xs text-white/80">
                   Queda disponible de inmediato para este movimiento
                 </div>
               </div>

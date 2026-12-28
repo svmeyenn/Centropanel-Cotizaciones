@@ -9,7 +9,7 @@ export default function RutaProceso({ proceso }: { proceso: UbicacionProceso }) 
 
   return (
     <nav aria-label={def.nombre} className="bg-crema border-b border-gray-200 print:hidden">
-      <ol className="flex items-center gap-0 px-4 py-1.5 overflow-x-auto whitespace-nowrap text-[11px] leading-none">
+      <ol className="flex items-center gap-0 px-4 py-1.5 overflow-x-auto whitespace-nowrap text-xs leading-none">
         {def.etapas.map((e, i) => {
           const estado = i < actual ? "antes" : i === actual ? "actual" : "despues";
           const enlace = proceso.enlaces?.[e.clave];

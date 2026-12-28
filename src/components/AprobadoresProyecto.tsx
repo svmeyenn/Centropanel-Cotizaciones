@@ -72,7 +72,7 @@ export default function AprobadoresProyecto({
       </ul>
       {puedeEditar && candidatos.length > 0 && (
         <div className="flex gap-2 items-center">
-          <select
+          <select aria-label="Aprobador a agregar"
             className="border border-gray-300 rounded px-2 py-1 text-xs"
             value={elegido}
             onChange={(e) => setElegido(e.target.value)}

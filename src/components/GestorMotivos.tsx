@@ -10,6 +10,7 @@ import {
   moverMotivo,
   type Resultado,
 } from "@/app/estados/motivos";
+import { confirmar } from "@/components/dialogos";
 
 export interface MotivoFila {
   id: number;
@@ -26,7 +27,7 @@ export interface EstadoConMotivos {
   motivos: MotivoFila[];
 }
 
-const BOTON = "border border-gray-300 bg-white rounded px-1.5 py-0.5 text-[11px] disabled:opacity-40";
+const BOTON = "border border-gray-300 bg-white rounded px-1.5 py-0.5 text-xs disabled:opacity-40";
 
 function FilaMotivo({
   m,
@@ -53,7 +54,7 @@ function FilaMotivo({
         onChange={(e) => setNombre(e.target.value)}
       />
       {cambiado && (
-        <button type="button" className="bg-verde text-white font-semibold rounded px-2 py-0.5 text-[11px]" disabled={ocupado} onClick={() => ejecutar(() => guardarMotivo(m.id, { etiqueta: nombre }))}>
+        <button type="button" className="bg-verde text-white font-semibold rounded px-2 py-0.5 text-xs" disabled={ocupado} onClick={() => ejecutar(() => guardarMotivo(m.id, { etiqueta: nombre }))}>
           Guardar nombre
         </button>
       )}
@@ -70,8 +71,8 @@ function FilaMotivo({
         type="button"
         className={`${BOTON} text-red-700`}
         disabled={ocupado}
-        onClick={() => {
-          if (confirm(`Eliminar el motivo "${m.etiqueta}"? Los registros que ya lo usaron conservan su nombre.`)) ejecutar(() => eliminarMotivo(m.id));
+        onClick={async () => {
+          if (await confirmar(`Eliminar el motivo "${m.etiqueta}"? Los registros que ya lo usaron conservan su nombre.`)) ejecutar(() => eliminarMotivo(m.id));
         }}
       >
         Eliminar
@@ -115,7 +116,7 @@ function TarjetaEstado({
       </h3>
       <div className="px-3 py-1.5">
         {e.motivos.length === 0 ? (
-          <p className="text-[11px] text-gray-500">Sin motivos: al pasar a este estado solo se ofrece el comentario.</p>
+          <p className="text-xs text-gray-500">Sin motivos: al pasar a este estado solo se ofrece el comentario.</p>
         ) : (
           <ul className="divide-y divide-gray-100">
             {e.motivos.map((m, i) => (
@@ -143,7 +144,7 @@ function TarjetaEstado({
             maxLength={60}
             onChange={(ev) => setNuevo(ev.target.value)}
           />
-          <button className="bg-verde text-white font-semibold rounded px-2.5 py-0.5 text-[11px] disabled:opacity-50" disabled={ocupado || !nuevo.trim()}>
+          <button className="bg-verde text-white font-semibold rounded px-2.5 py-0.5 text-xs disabled:opacity-50" disabled={ocupado || !nuevo.trim()}>
             Agregar
           </button>
         </form>

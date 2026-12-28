@@ -182,7 +182,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
               <header className="flex flex-wrap items-center gap-2 px-3 py-2 bg-crema border-b border-gray-200">
                 <span className="font-semibold text-verde">{num}</span>
                 {num !== s.folio && <span className="text-gray-500">de {s.folio}</span>}
-                <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${COLOR_NM[s.estado] ?? "bg-gray-100 text-gray-700"}`}>{s.estado}</span>
+                <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${COLOR_NM[s.estado] ?? "bg-gray-100 text-gray-700"}`}>{s.estado}</span>
                 {s.estado === "Adjudicada" && <span>{suyo ? "Adjudicada a este proveedor" : "Adjudicada a otro proveedor"}</span>}
                 <span className="ml-auto flex flex-wrap items-center gap-1.5">
                   {comprador && !s.id_oc && prov.estado !== "Declino" && det.nm.estado !== "Cerrada" && det.nm.estado !== "Anulada" && !(envios ?? []).some((e) => e.tipo === "SC" && Number(e.id_sc) === s.id && !e.reversado_en && !e.anulado_en) && (
@@ -193,10 +193,10 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                       items={items.map((i) => ({ id: i.id, descripcion: i.descripcion, unidad: i.unidad, cantidad: cant(i) }))}
                       invitados={[]}
                       proveedor={{ id: idPart, nombre: prov.nombre }}
-                      className="bg-dorado text-negro text-[11px] font-semibold px-2 py-0.5 rounded"
+                      className="bg-dorado text-negro text-xs font-semibold px-2 py-0.5 rounded"
                     />
                   )}
-                  <a href={pdf} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
+                  <a href={pdf} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded">
                     PDF de la solicitud
                   </a>
                   {comprador && modo === "enviar" && s.estado === "En cotizacion" && (
@@ -228,11 +228,11 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                 <table className="w-full">
                   <thead className="bg-gray-50 text-gray-600">
                     <tr>
-                      <th className={TH}>Item</th>
-                      <th className={`${TH} w-20`}>Unidad</th>
-                      <th className={`${TH} w-24 text-right`}>Cantidad</th>
-                      <th className={`${TH} w-40 text-right`}>Precio de este proveedor</th>
-                      <th className={`${TH} w-32 text-right`}>Subtotal</th>
+                      <th scope="col" className={TH}>Item</th>
+                      <th scope="col" className={`${TH} w-20`}>Unidad</th>
+                      <th scope="col" className={`${TH} w-24 text-right`}>Cantidad</th>
+                      <th scope="col" className={`${TH} w-40 text-right`}>Precio de este proveedor</th>
+                      <th scope="col" className={`${TH} w-32 text-right`}>Subtotal</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -241,13 +241,13 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                       const valor = valorDe(i.id);
                       return (
                         <tr key={i.id} className="border-t border-gray-100">
-                          <td className="px-3 py-1.5">{i.sku && <span className="font-mono text-[11px] text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
+                          <td className="px-3 py-1.5">{i.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{i.sku}</span>}{i.descripcion}</td>
                           <td className="px-3 py-1.5">{i.unidad}</td>
                           <td className="px-3 py-1.5 text-right">{fmtUnid(cant(i))}</td>
                           <td className="px-3 py-1.5 text-right">
                             {valor != null ? dinero(valor, moneda) : <span className="text-gray-500">sin precio</span>}
-                            {pr == null && valor != null && <span className="block text-[11px] text-gray-500">segun maestra</span>}
-                            {(pr != null || valor == null) && (maestraProv.get(i.id) ?? 0) > 0 && <span className="block text-[11px] text-gray-500">maestra: {dinero(maestraProv.get(i.id) ?? 0, monedaMaestra.get(i.id) ?? moneda)}</span>}
+                            {pr == null && valor != null && <span className="block text-xs text-gray-500">segun maestra</span>}
+                            {(pr != null || valor == null) && (maestraProv.get(i.id) ?? 0) > 0 && <span className="block text-xs text-gray-500">maestra: {dinero(maestraProv.get(i.id) ?? 0, monedaMaestra.get(i.id) ?? moneda)}</span>}
                           </td>
                           <td className="px-3 py-1.5 text-right tabular-nums">{valor != null ? dinero(subtotalLinea(cant(i), valor, moneda), moneda) : ""}</td>
                         </tr>
@@ -282,10 +282,10 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                   <Link href={`/compras/${oc.id}`} className="text-verde underline">
                     {oc.num_oc}
                   </Link>
-                  <span className="px-2 py-0.5 rounded-full bg-gray-100 text-[11px] font-semibold">{oc.estado}</span>
+                  <span className="px-2 py-0.5 rounded-full bg-gray-100 text-xs font-semibold">{oc.estado}</span>
                   <span>{dinero(Number(oc.total), oc.moneda)}</span>
                   <span className="ml-auto flex flex-wrap items-center gap-1.5">
-                    <a href={`/compras/${oc.id}/pdf/archivo`} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded">
+                    <a href={`/compras/${oc.id}/pdf/archivo`} target="_blank" rel="noopener noreferrer" className="border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded">
                       PDF de la orden
                     </a>
                     {comprador && modo === "enviar" && oc.estado === "Enviada" && (
@@ -324,14 +324,14 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
           {(envios ?? []).length === 0 ? (
             <p className="px-3 py-3 text-gray-500">Todavia no se le ha enviado nada.</p>
           ) : (
-            <table className="w-full">
+            <div className="overflow-x-auto"><table className="w-full">
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
-                  <th className={TH}>Fecha</th>
-                  <th className={TH}>Documento</th>
-                  <th className={TH}>Canal</th>
-                  <th className={TH}>Destino</th>
-                  <th className={TH}>Enviado por</th>
+                  <th scope="col" className={TH}>Fecha</th>
+                  <th scope="col" className={TH}>Documento</th>
+                  <th scope="col" className={TH}>Canal</th>
+                  <th scope="col" className={TH}>Destino</th>
+                  <th scope="col" className={TH}>Enviado por</th>
                 </tr>
               </thead>
               <tbody>
@@ -343,13 +343,13 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
                     <td className="px-3 py-1.5">
                       {e.tipo === "OC" ? `Orden de compra ${e.id_oc ? (ocPor.get(Number(e.id_oc))?.num_oc ?? "") : ""}` : `Solicitud ${numeros.get(`${e.id_sc}:${idPart}`) ?? folioSc.get(Number(e.id_sc)) ?? ""}`}
                     </td>
-                    <td className="px-3 py-1.5">{e.canal === "email" ? "Correo" : "WhatsApp"}{e.reversado_en ? <span className="ml-1.5 px-1.5 rounded bg-gray-200 text-gray-600 text-[11px] font-semibold">Reversado</span> : null}</td>
+                    <td className="px-3 py-1.5">{e.canal === "email" ? "Correo" : "WhatsApp"}{e.reversado_en ? <span className="ml-1.5 px-1.5 rounded bg-gray-200 text-gray-600 text-xs font-semibold">Reversado</span> : null}</td>
                     <td className="px-3 py-1.5">{e.destino}</td>
                     <td className="px-3 py-1.5">{vendPor.get(Number(e.id_vendedor)) ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </section>
         )}
@@ -361,7 +361,7 @@ export default async function VistaProveedorNm({ idNm, idPart, modo }: { idNm: n
 function Dato({ rotulo, valor, extra }: { rotulo: string; valor?: string | null; extra?: string | null }) {
   return (
     <div>
-      <span className="block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide mb-0.5">{rotulo}</span>
+      <span className="block text-xs font-semibold text-dorado-osc uppercase tracking-wide mb-0.5">{rotulo}</span>
       <div className="font-semibold">{valor || "—"}</div>
       {extra ? <div className="text-gray-600">{extra}</div> : null}
     </div>

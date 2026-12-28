@@ -71,14 +71,14 @@ export default function PanelAnticipos({
       </h2>
 
       <div className="bg-white border border-gray-200 rounded overflow-hidden">
-        <table className="w-full text-xs">
+        <div className="overflow-x-auto"><table className="w-full text-xs">
           <thead className="bg-verde text-white">
             <tr>
-              <th className="text-left px-3 py-2 w-28">Fecha</th>
-              <th className="text-left px-3 py-2">Concepto</th>
-              <th className="text-right px-3 py-2 w-32">Entregado</th>
-              <th className="text-right px-3 py-2 w-32">Aplicado</th>
-              {editable && <th className="px-3 py-2 w-20" />}
+              <th scope="col" className="text-left px-3 py-2 w-28">Fecha</th>
+              <th scope="col" className="text-left px-3 py-2">Concepto</th>
+              <th scope="col" className="text-right px-3 py-2 w-32">Entregado</th>
+              <th scope="col" className="text-right px-3 py-2 w-32">Aplicado</th>
+              {editable && <th scope="col" className="px-3 py-2 w-20" />}
             </tr>
           </thead>
           <tbody>
@@ -124,7 +124,7 @@ export default function PanelAnticipos({
               );
             })}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {editable && disponibles.length > 0 && (
@@ -136,7 +136,7 @@ export default function PanelAnticipos({
 
           <div className="sm:col-span-2">
             <label className={ROTULO}>Anticipo por aplicar</label>
-            <select
+            <select aria-label="Anticipo por aplicar"
               name="id_mov"
               className={CAMPO}
               value={elegido}
@@ -156,7 +156,7 @@ export default function PanelAnticipos({
 
           <div>
             <label className={ROTULO}>Monto a aplicar</label>
-            <input
+            <input aria-label="Monto a aplicar"
               name="monto_aplicado"
               className={CAMPO}
               inputMode="decimal"

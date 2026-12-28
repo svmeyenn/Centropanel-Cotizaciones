@@ -10,6 +10,7 @@ import {
   guardarRespuestaFlete,
 } from "@/app/transportistas/cotizar/acciones";
 import type { OpcionTarifa, OpcionVehiculo } from "@/lib/transportes";
+import { confirmar } from "@/components/dialogos";
 
 interface Fila {
   id: number;
@@ -125,10 +126,10 @@ export default function CotizacionFlete({
       <section className="bg-white border border-gray-200 rounded p-4 space-y-2" aria-labelledby="t-viaje">
         <div className="flex flex-wrap items-center gap-3">
           <h2 id="t-viaje" className="text-sm font-semibold text-verde">El viaje</h2>
-          <span className={`inline-block rounded px-2 py-0.5 text-[11px] font-semibold ${estado === "Adjudicada" ? "bg-verde text-white" : estado === "Cancelada" ? "bg-gray-100 text-gray-700" : "bg-dorado/25 text-dorado-osc"}`}>{estado}</span>
+          <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${estado === "Adjudicada" ? "bg-verde text-white" : estado === "Cancelada" ? "bg-gray-100 text-gray-700" : "bg-dorado/25 text-dorado-osc"}`}>{estado}</span>
           {documento && <Link href={documento.href} className="text-xs text-verde underline">{documento.texto}</Link>}
           {editable && (
-            <button className={`${BTN_CLARO} ml-auto`} disabled={pendiente} onClick={() => window.confirm("Cancelar esta cotizacion de flete?") && correr(() => cancelarCotizacionFlete(id), "Cotizacion cancelada.")}>
+            <button className={`${BTN_CLARO} ml-auto`} disabled={pendiente} onClick={async () => await confirmar("Cancelar esta cotizacion de flete?") && correr(() => cancelarCotizacionFlete(id), "Cotizacion cancelada.")}>
               Cancelar cotizacion
             </button>
           )}
@@ -246,7 +247,7 @@ function FilaOferta({
         </select>
       </td>
       <td className="px-3 py-2 text-right tabular-nums text-gray-600">
-        {ref ? (<>{ref.moneda} {num(ref.monto)}<div className="text-[11px]">{ref.tipo_cobro.toLowerCase()}{f.tarifas.length > 1 ? ` · ${f.tarifas.length} tarifas` : ""}</div></>) : "—"}
+        {ref ? (<>{ref.moneda} {num(ref.monto)}<div className="text-xs">{ref.tipo_cobro.toLowerCase()}{f.tarifas.length > 1 ? ` · ${f.tarifas.length} tarifas` : ""}</div></>) : "—"}
       </td>
       <td className="px-3 py-2">
         <div className="space-y-1">
@@ -261,7 +262,7 @@ function FilaOferta({
               <button className={BTN} disabled={pendiente || valor == null} onClick={() => guardar(false)}>Registrar oferta</button>
               <button className={BTN_CLARO} disabled={pendiente} onClick={() => guardar(true)}>No cotiza</button>
               {f.estado === "Recibida" && f.monto != null && (
-                <button className="bg-dorado text-white text-xs font-semibold px-2.5 py-1 rounded disabled:opacity-40" disabled={pendiente} onClick={() => window.confirm(`Adjudicar el flete a ${f.nombre} por ${moneda} ${num(f.monto!)}?`) && correr(() => adjudicarFlete(id, f.id), "Flete adjudicado: el documento quedo con este transportista.")}>
+                <button className="bg-dorado text-white text-xs font-semibold px-2.5 py-1 rounded disabled:opacity-40" disabled={pendiente} onClick={async () => await confirmar(`Adjudicar el flete a ${f.nombre} por ${moneda} ${num(f.monto!)}?`) && correr(() => adjudicarFlete(id, f.id), "Flete adjudicado: el documento quedo con este transportista.")}>
                   Adjudicar
                 </button>
               )}
@@ -270,8 +271,8 @@ function FilaOferta({
         </div>
       </td>
       <td className="px-3 py-2">
-        <span className={`inline-block rounded px-2 py-0.5 text-[11px] font-semibold ${ESTADO[f.estado] ?? ""}`}>{f.estado === "Rechazada" && f.monto == null ? "No cotiza" : f.estado}</span>
-        {esMenor && <div className="text-[11px] text-green-800 font-semibold mt-1">La mas baja</div>}
+        <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${ESTADO[f.estado] ?? ""}`}>{f.estado === "Rechazada" && f.monto == null ? "No cotiza" : f.estado}</span>
+        {esMenor && <div className="text-xs text-green-800 font-semibold mt-1">La mas baja</div>}
       </td>
     </tr>
   );

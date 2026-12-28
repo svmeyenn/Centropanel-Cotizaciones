@@ -17,9 +17,9 @@ export interface ArchivoLead {
   vendedor: string | null;
 }
 
-const TITULO = "bg-verde text-white text-[11px] font-semibold px-3 py-0.5 flex justify-between";
+const TITULO = "bg-verde text-white text-xs font-semibold px-3 py-0.5 flex justify-between";
 const BOTON_CLARO =
-  "border border-gray-300 text-gray-700 text-[11px] font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
+  "border border-gray-300 text-gray-700 text-xs font-semibold px-2 py-0.5 rounded bg-white disabled:opacity-50";
 
 const peso = (b: number | null) =>
   b == null
@@ -133,7 +133,7 @@ export default function ArchivosLead({
               setArrastrando(false);
               subir(Array.from(e.dataTransfer.files));
             }}
-            className={`rounded border border-dashed px-3 py-3 text-center text-[11px] ${
+            className={`rounded border border-dashed px-3 py-3 text-center text-xs ${
               arrastrando ? "border-verde bg-crema" : "border-gray-300 bg-gray-50"
             }`}
           >
@@ -141,7 +141,7 @@ export default function ArchivosLead({
             <button
               type="button"
               onClick={() => entrada.current?.click()}
-              className="mt-1 bg-verde text-white text-[11px] font-semibold px-3 py-1 rounded"
+              className="mt-1 bg-verde text-white text-xs font-semibold px-3 py-1 rounded"
             >
               Elegir archivos
             </button>
@@ -153,10 +153,10 @@ export default function ArchivosLead({
               aria-label="Elegir archivos del lead"
               onChange={(e) => subir(Array.from(e.target.files ?? []))}
             />
-            <p className="mt-1 text-[11px] text-gray-500">Hasta 25 MB por archivo.</p>
+            <p className="mt-1 text-xs text-gray-500">Hasta 25 MB por archivo.</p>
           </div>
           {subidas.length > 0 && (
-            <ul className="mt-2 space-y-0.5 text-[11px]" aria-live="polite">
+            <ul className="mt-2 space-y-0.5 text-xs" aria-live="polite">
               {subidas.map((s, i) => (
                 <li key={i} className="flex gap-2">
                   <span className="truncate">{s.nombre}</span>
@@ -174,23 +174,23 @@ export default function ArchivosLead({
         </div>
       )}
       {errorArchivo && (
-        <p className="px-3 pt-2 text-[11px] text-red-600" role="alert">
+        <p className="px-3 pt-2 text-xs text-red-600" role="alert">
           {errorArchivo}
         </p>
       )}
 
       {archivos.length === 0 ? (
-        <p className="px-3 py-4 text-center text-[11px] text-gray-500">{vacio}</p>
+        <p className="px-3 py-4 text-center text-xs text-gray-500">{vacio}</p>
       ) : (
         <div className="p-3 overflow-x-auto">
-          <table className="w-full text-[11px]">
+          <table className="w-full text-xs">
             <thead className="bg-crema text-dorado-osc">
               <tr>
-                <th className="text-left px-3 py-0.5">Archivo</th>
-                <th className="text-right px-3 py-0.5 w-20">Peso</th>
-                <th className="text-left px-3 py-0.5 w-40">Subido por</th>
-                <th className="text-left px-3 py-0.5 w-24">Fecha</th>
-                <th className="px-3 py-0.5 w-32" />
+                <th scope="col" className="text-left px-3 py-0.5">Archivo</th>
+                <th scope="col" className="text-right px-3 py-0.5 w-20">Peso</th>
+                <th scope="col" className="text-left px-3 py-0.5 w-40">Subido por</th>
+                <th scope="col" className="text-left px-3 py-0.5 w-24">Fecha</th>
+                <th scope="col" className="px-3 py-0.5 w-32" />
               </tr>
             </thead>
             <tbody>
@@ -213,7 +213,7 @@ export default function ArchivosLead({
                           <button
                             type="button"
                             onClick={() => quitar(a.id)}
-                            className="border border-red-300 text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded bg-white"
+                            className="border border-red-300 text-red-700 text-xs font-semibold px-2 py-0.5 rounded bg-white"
                           >
                             Si
                           </button>

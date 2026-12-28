@@ -75,7 +75,7 @@ export default async function Pagina() {
                         {mejor ? `${Number(mejor.monto).toLocaleString("es-CL")} · ${uno<{ razon_social: string }>(mejor.entidades)?.razon_social ?? ""}` : "—"}
                       </td>
                       <td className="px-3 py-2">
-                        <span className={`inline-block rounded px-2 py-0.5 text-[11px] font-semibold ${COLOR[c.estado as string] ?? ""}`}>{c.estado}</span>
+                        <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${COLOR[c.estado as string] ?? ""}`}>{c.estado}</span>
                       </td>
                     </tr>
                   );

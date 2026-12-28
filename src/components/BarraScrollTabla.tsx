@@ -31,7 +31,7 @@ export default function BarraScrollTabla({ columnas }: { columnas: number }) {
 
   return (
     <tr ref={fila} className="bg-white" hidden={medidas.total > 0 && medidas.total <= medidas.visible}>
-      <th colSpan={columnas} className="p-0">
+      <th scope="col" colSpan={columnas} className="p-0">
         <div
           ref={barra}
           className="sticky left-0 overflow-x-scroll"

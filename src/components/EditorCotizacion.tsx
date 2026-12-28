@@ -607,7 +607,7 @@ export default function EditorCotizacion(p: Props) {
               <button
                 type="button"
                 onClick={() => setFichaCliente(true)}
-                className="mt-1 text-[11px] text-verde underline"
+                className="mt-1 text-xs text-verde underline"
                 title="Completar o corregir los datos del cliente sin salir de aqui"
               >
                 Editar datos del cliente
@@ -641,7 +641,7 @@ export default function EditorCotizacion(p: Props) {
               onChange={(e) => set("validez_dias", Number(e.target.value) || 0)}
             />
           </label>
-          <span className="sm:col-span-2 text-[11px] text-gray-500">
+          <span className="sm:col-span-2 text-xs text-gray-500">
             Vence el {fmtFecha(sumarDias(d.fecha, d.validez_dias))}
           </span>
         </GrupoCabecera>
@@ -730,7 +730,7 @@ export default function EditorCotizacion(p: Props) {
               value={d.tiempo_entrega}
               onChange={(e) => set("tiempo_entrega", e.target.value)}
             />
-            <span className="block text-[11px] text-gray-500 mt-0.5">
+            <span className="block text-xs text-gray-500 mt-0.5">
               La fecha comprometida se fija al generar el pedido.
             </span>
           </label>
@@ -746,7 +746,7 @@ export default function EditorCotizacion(p: Props) {
               value={d.distintivo ?? ""}
               onChange={(e) => set("distintivo", e.target.value)}
             />
-            <span className="block text-[11px] text-gray-500 mt-0.5">
+            <span className="block text-xs text-gray-500 mt-0.5">
               Va en el documento, en verde, sobre el detalle de la cotizacion.
             </span>
           </label>
@@ -824,28 +824,28 @@ export default function EditorCotizacion(p: Props) {
 
       {/* items */}
       <div className="bg-white border border-gray-200 rounded overflow-hidden">
-        <div className="bg-verde text-white text-[11px] font-semibold px-3 py-1">
+        <div className="bg-verde text-white text-xs font-semibold px-3 py-1">
           ITEMS DE LA COTIZACION
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                {!soloLectura && <th className="w-6" aria-label="Orden" />}
-                <th className="text-left px-2 py-1 w-8">N</th>
-                <th className="text-left px-2 py-1 w-20 whitespace-nowrap">Codigo</th>
-                <th className="text-left px-2 py-1">Descripcion</th>
-                <th className="text-right px-2 py-1 w-20 whitespace-nowrap">Unid.</th>
-                <th className="text-right px-2 py-1 w-28 whitespace-nowrap">P. lista</th>
-                <th className="text-right px-2 py-1 w-16 whitespace-nowrap">Desc. %</th>
-                <th className="text-right px-2 py-1 w-28 whitespace-nowrap">V. unit. neto</th>
-                <th className="text-right px-2 py-1 w-28 whitespace-nowrap">Subtotal</th>
+                {!soloLectura && <th scope="col" className="w-6" aria-label="Orden" />}
+                <th scope="col" className="text-left px-2 py-1 w-8">N</th>
+                <th scope="col" className="text-left px-2 py-1 w-20 whitespace-nowrap">Codigo</th>
+                <th scope="col" className="text-left px-2 py-1">Descripcion</th>
+                <th scope="col" className="text-right px-2 py-1 w-20 whitespace-nowrap">Unid.</th>
+                <th scope="col" className="text-right px-2 py-1 w-28 whitespace-nowrap">P. lista</th>
+                <th scope="col" className="text-right px-2 py-1 w-16 whitespace-nowrap">Desc. %</th>
+                <th scope="col" className="text-right px-2 py-1 w-28 whitespace-nowrap">V. unit. neto</th>
+                <th scope="col" className="text-right px-2 py-1 w-28 whitespace-nowrap">Subtotal</th>
                 {p.verMargen && (
-                  <th className="text-right px-2 py-1 whitespace-nowrap" title="Subtotal de la linea menos su costo, antes de los descuentos generales">
+                  <th scope="col" className="text-right px-2 py-1 whitespace-nowrap" title="Subtotal de la linea menos su costo, antes de los descuentos generales">
                     Margen
                   </th>
                 )}
-                {!soloLectura && <th className="w-16" />}
+                {!soloLectura && <th scope="col" className="w-16" />}
               </tr>
             </thead>
             <tbody>
@@ -891,13 +891,13 @@ export default function EditorCotizacion(p: Props) {
                     </td>
                   )}
                   <td className="px-2 py-1 text-gray-500">{i + 1}</td>
-                  <td className="px-2 py-1 text-gray-500 font-mono text-[11px] whitespace-nowrap">
+                  <td className="px-2 py-1 text-gray-500 font-mono text-xs whitespace-nowrap">
                     {skuDe(it)}
                   </td>
                   <td className="px-2 py-1">
                     {it.descripcion}
                     {it.id_producto != null && textoMedidas(p.medidas?.[it.id_producto]?.largo, p.medidas?.[it.id_producto]?.ancho) && (
-                      <span className="block text-[10px] leading-tight text-gray-500">
+                      <span className="block text-xs leading-tight text-gray-500">
                         {textoMedidas(p.medidas?.[it.id_producto]?.largo, p.medidas?.[it.id_producto]?.ancho)}
                       </span>
                     )}
@@ -906,7 +906,7 @@ export default function EditorCotizacion(p: Props) {
                     {soloLectura ? (
                       fmtUnid(it.unidades)
                     ) : (
-                      <input
+                      <input aria-label="Cantidad"
                         type="number"
                         min="0"
                         step="any"
@@ -1022,7 +1022,7 @@ export default function EditorCotizacion(p: Props) {
             <div key={f.rotulo} className="flex items-center justify-end gap-2">
               <span className="text-gray-700 mr-auto">
                 {f.rotulo}
-                <span className="block text-[11px] text-gray-500">
+                <span className="block text-xs text-gray-500">
                   sobre {f.sobre}: {importe(f.base, moneda)}
                 </span>
               </span>
@@ -1075,7 +1075,7 @@ export default function EditorCotizacion(p: Props) {
                 <span>
                   MARGEN {porcentaje(margenPct)} %
                   {itemsSinCosto > 0 && (
-                    <span className="ml-2 font-normal text-[11px] text-amber-700">
+                    <span className="ml-2 font-normal text-xs text-amber-700">
                       ({itemsSinCosto} linea{itemsSinCosto > 1 ? "s" : ""} sin costo
                       cargado)
                     </span>
@@ -1234,7 +1234,7 @@ function DatosDelCliente({
   if (!cliente) return null;
   const rut = cliente.rut?.trim();
   return (
-    <span className="block mt-1 text-[11px] leading-tight text-gray-600">
+    <span className="block mt-1 text-xs leading-tight text-gray-600">
       <span className="font-semibold text-gray-800">{cliente.razon_social}</span>
       {rut ? (
         <span> {"·"} {etiqueta} {rut}</span>

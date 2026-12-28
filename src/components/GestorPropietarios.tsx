@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { guardarPropietario, quitarPropietario, type Resultado } from "@/app/propietarios/acciones";
+import { confirmar } from "@/components/dialogos";
 
 export interface PersonaFila {
   email: string;
@@ -11,7 +12,7 @@ export interface PersonaFila {
 }
 
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
+const ROTULO = "block text-xs font-semibold text-dorado-osc uppercase tracking-wide mb-0.5";
 
 export default function GestorPropietarios({ personas }: { personas: PersonaFila[] }) {
   const router = useRouter();
@@ -95,10 +96,10 @@ export default function GestorPropietarios({ personas }: { personas: PersonaFila
           <table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2">Nombre</th>
-                <th className="text-left px-3 py-2">Correo</th>
-                <th className="text-right px-3 py-2">Leads</th>
-                <th className="px-3 py-2 w-40" />
+                <th scope="col" className="text-left px-3 py-2">Nombre</th>
+                <th scope="col" className="text-left px-3 py-2">Correo</th>
+                <th scope="col" className="text-right px-3 py-2">Leads</th>
+                <th scope="col" className="px-3 py-2 w-40" />
               </tr>
             </thead>
             <tbody>
@@ -141,7 +142,7 @@ function FilaPersona({ p, ocupado, ejecutar }: { p: PersonaFila; ocupado: boolea
           <button
             type="button"
             disabled={ocupado}
-            className="bg-verde text-white font-semibold rounded px-2 py-0.5 text-[11px] mr-2 disabled:opacity-50"
+            className="bg-verde text-white font-semibold rounded px-2 py-0.5 text-xs mr-2 disabled:opacity-50"
             onClick={() => ejecutar(() => guardarPropietario(p.email, nombre))}
           >
             Guardar nombre
@@ -151,9 +152,9 @@ function FilaPersona({ p, ocupado, ejecutar }: { p: PersonaFila; ocupado: boolea
           type="button"
           disabled={ocupado || p.leads > 0}
           title={p.leads > 0 ? "Tiene leads: reasignelos antes de quitarla" : "Quitar de la lista"}
-          className="border border-gray-300 text-gray-700 rounded px-2 py-0.5 text-[11px] disabled:opacity-40"
-          onClick={() => {
-            if (confirm(`Quitar a ${p.nombre} de la lista de propietarios?`)) ejecutar(() => quitarPropietario(p.email));
+          className="border border-gray-300 text-gray-700 rounded px-2 py-0.5 text-xs disabled:opacity-40"
+          onClick={async () => {
+            if (await confirmar(`Quitar a ${p.nombre} de la lista de propietarios?`)) ejecutar(() => quitarPropietario(p.email));
           }}
         >
           Quitar

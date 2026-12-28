@@ -19,8 +19,8 @@ export interface OtroGasto {
   estadoPago: string | null;
 }
 
-const BTN = "border border-gray-300 bg-white text-gray-800 text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40";
-const BTN_VERDE = "bg-verde text-white text-[11px] font-semibold px-2 py-0.5 rounded disabled:opacity-40";
+const BTN = "border border-gray-300 bg-white text-gray-800 text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40";
+const BTN_VERDE = "bg-verde text-white text-xs font-semibold px-2 py-0.5 rounded disabled:opacity-40";
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white";
 
 function estadoDe(g: OtroGasto): string {
@@ -91,7 +91,7 @@ export default function OtrosGastosPedido({
       {gastos.length > 0 && (
         <ul className="space-y-0.5">
           {gastos.map((g) => (
-            <li key={g.id} className="flex flex-wrap items-center gap-2 text-[11px]">
+            <li key={g.id} className="flex flex-wrap items-center gap-2 text-xs">
               <span className="font-semibold tabular-nums">{g.concepto} {importe(g.monto, moneda)}</span>
               <span className={g.idMov == null ? "text-amber-700" : "text-gray-600"}>{estadoDe(g)}</span>
               {g.comentario && <span className="text-gray-500 truncate max-w-[16rem]" title={g.comentario}>{g.comentario}</span>}
@@ -113,7 +113,7 @@ export default function OtrosGastosPedido({
         <button type="button" className={BTN} onClick={() => { setAviso(null); setError(null); setAbierto(true); }}>
           Asociar otro gasto
         </button>
-        {aviso && <span className="text-[11px] text-green-800">{aviso}</span>}
+        {aviso && <span className="text-xs text-green-800">{aviso}</span>}
       </div>
 
       {abierto && (

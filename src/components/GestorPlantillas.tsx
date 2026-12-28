@@ -5,7 +5,7 @@ import { crearPlantilla, eliminarPlantilla, guardarPlantilla, moverPlantilla, ty
 import type { Canal, Plantilla } from "@/lib/mensajes";
 
 const CAMPO = "border border-gray-300 rounded px-2 py-1 text-[12px] w-full bg-white";
-const ROTULO = "block text-[11px] font-semibold text-dorado-osc mb-0.5";
+const ROTULO = "block text-xs font-semibold text-dorado-osc mb-0.5";
 
 export default function GestorPlantillas({ linea, canal, plantillas }: { linea: string; canal: Canal; plantillas: Plantilla[] }) {
   const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null);
@@ -89,7 +89,7 @@ function Fila({
           </label>
           <input id={`n-${p.id}`} value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={60} className={CAMPO} />
         </div>
-        <span className="text-[11px] text-gray-600 pb-1 whitespace-nowrap" title="Lo que hay guardado">
+        <span className="text-xs text-gray-600 pb-1 whitespace-nowrap" title="Lo que hay guardado">
           Seguimiento guardado: <strong>{p.dias_seguimiento == null ? "los del mercado" : `${p.dias_seguimiento} ${p.dias_seguimiento === 1 ? "dia" : "dias"}`}</strong>
         </span>
         <label className="inline-flex items-center gap-1.5 text-[12px] pb-1">
@@ -136,7 +136,7 @@ function Fila({
             className={`${CAMPO} w-40`}
           />
         </div>
-        <p className="text-[11px] text-gray-500 pb-1 max-w-md">
+        <p className="text-xs text-gray-500 pb-1 max-w-md">
           Al enviar este mensaje se crea una tarea de seguimiento para esa cantidad de dias; si cae en fin de semana, pasa al lunes. Vacio: usa el
           parametro &quot;DiasSeguimientoEnvio&quot; de Parametros.
         </p>

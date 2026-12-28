@@ -119,13 +119,13 @@ function Lista({
   return (
     <section className="bg-white border border-gray-200 rounded overflow-hidden flex flex-col">
       <div className="bg-verde text-white px-3 py-1.5 flex items-center justify-between gap-2">
-        <h2 className="text-[11px] font-semibold uppercase">
+        <h2 className="text-xs font-semibold uppercase">
           Leads {titulo.toLowerCase()} · {total.toLocaleString("es-CL")}
         </h2>
       </div>
       {filtro}
       <div className="px-3 pt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <p className="text-[11px] text-gray-500">{explicacion}</p>
+        <p className="text-xs text-gray-500">{explicacion}</p>
         {barra}
       </div>
       {filas.length === 0 ? (
@@ -136,26 +136,26 @@ function Lista({
             const x = dato(l);
             const det = detalle(l);
             return (
-              <li key={l.id_clientify} className="px-3 py-1.5 text-[11px] flex items-start gap-1.5">
+              <li key={l.id_clientify} className="px-3 py-1.5 text-xs flex items-start gap-1.5">
                 <BanderaDe idPais={l.id_pais} />
                 <PildoraLinea linea={l.linea} />
                 <div className="min-w-0 flex-1">
                   <Link href={`/leads/${l.id_clientify}`} className="font-semibold text-verde underline break-words">
                     {l.nombre_completo || "(sin nombre)"}
                   </Link>
-                  <p className="text-[11px] text-gray-500 truncate" title={det}>
+                  <p className="text-xs text-gray-500 truncate" title={det}>
                     {det}
                     {verPropietario && <span className="text-gray-600"> · {l.propietario ?? "sin propietario"}</span>}
                   </p>
                 </div>
-                <span className={`shrink-0 text-[11px] ${x.alerta ? "text-red-700 font-semibold" : "text-gray-600"}`}>{x.texto}</span>
+                <span className={`shrink-0 text-xs ${x.alerta ? "text-red-700 font-semibold" : "text-gray-600"}`}>{x.texto}</span>
               </li>
             );
           })}
         </ul>
       )}
       {total > filas.length && (
-        <Link href={href} className="block px-3 py-1.5 text-[11px] text-verde underline border-t border-gray-100 hover:bg-crema">
+        <Link href={href} className="block px-3 py-1.5 text-xs text-verde underline border-t border-gray-100 hover:bg-crema">
           Ver los {total.toLocaleString("es-CL")} en la lista de leads →
         </Link>
       )}

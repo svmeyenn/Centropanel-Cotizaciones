@@ -194,7 +194,7 @@ export default function PanelPlanCuentas({
                   <th scope="col" className="text-left px-3 py-2">Qué entra</th>
                   <th scope="col" className="text-left px-3 py-2 w-28">Estado</th>
                   <th scope="col" className="text-left px-3 py-2 w-24">Naturaleza</th>
-                  <th className="w-20" />
+                  <th scope="col" className="w-20" />
                 </tr>
               </thead>
               <tbody>
@@ -226,7 +226,7 @@ export default function PanelPlanCuentas({
       <section className="space-y-2" aria-labelledby="t-flujo">
         <h2 id="t-flujo" className="text-sm font-semibold text-verde">Conceptos del flujo de efectivo (NIC 7)</h2>
         <div className="bg-white border border-gray-200 rounded overflow-hidden">
-          <table className="w-full text-xs">
+          <div className="overflow-x-auto"><table className="w-full text-xs">
             <thead className="bg-verde text-white">
               <tr>
                 <th scope="col" className="text-left px-3 py-2 w-24">Código</th>
@@ -245,7 +245,7 @@ export default function PanelPlanCuentas({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       </section>
     </div>

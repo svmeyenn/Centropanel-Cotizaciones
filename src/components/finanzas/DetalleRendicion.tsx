@@ -30,6 +30,7 @@ import {
 import ChipEstado from "./EstadoRendicion";
 import FormularioBoleta from "./FormularioBoleta";
 import PanelAnticipos, { type AnticipoDisponible } from "./PanelAnticipos";
+import { pedirTexto } from "@/components/dialogos";
 
 const BOTON_CLARO =
   "border border-gray-300 text-gray-700 text-xs font-semibold px-2.5 py-1 rounded bg-white disabled:opacity-50";
@@ -143,7 +144,7 @@ export default function DetalleRendicion({
       <section className="bg-white border border-gray-200 rounded p-4 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <span className="text-[11px] uppercase tracking-wide text-dorado-osc font-semibold">
+            <span className="text-xs uppercase tracking-wide text-dorado-osc font-semibold">
               Rinde
             </span>
             <h1 className="font-semibold text-base">
@@ -168,7 +169,7 @@ export default function DetalleRendicion({
             <span className="text-gray-500">Cargada por </span>
             <strong>{rendicion.vendedor_nombre}</strong>
             {rendicion.cargada_por_tercero && (
-              <span className="ml-2 border border-dorado text-dorado-osc rounded px-1.5 py-0.5 text-[11px] font-semibold">
+              <span className="ml-2 border border-dorado text-dorado-osc rounded px-1.5 py-0.5 text-xs font-semibold">
                 EN NOMBRE DE UN TERCERO
               </span>
             )}
@@ -320,8 +321,8 @@ export default function DetalleRendicion({
               <button
                 className={`${BOTON_CLARO} text-red-700`}
                 disabled={enCurso}
-                onClick={() => {
-                  const motivo = prompt("Motivo para reversar la aprobacion:");
+                onClick={async () => {
+                  const motivo = await pedirTexto("Motivo para reversar la aprobacion:");
                   if (motivo)
                     correr(() =>
                       reversarAprobacionRendicion(rendicion.id_rendicion, motivo)
@@ -350,21 +351,21 @@ export default function DetalleRendicion({
           <table className="w-full table-fixed text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th className="text-left px-3 py-2 w-[10%]">Fecha</th>
-                <th className="text-left px-3 py-2 w-[20%]">Comercio</th>
-                <th className="text-left px-3 py-2 hidden md:table-cell w-[12%]">
+                <th scope="col" className="text-left px-3 py-2 w-[10%]">Fecha</th>
+                <th scope="col" className="text-left px-3 py-2 w-[20%]">Comercio</th>
+                <th scope="col" className="text-left px-3 py-2 hidden md:table-cell w-[12%]">
                   Categoria
                 </th>
-                <th className="text-left px-3 py-2 hidden md:table-cell w-[15%]">
+                <th scope="col" className="text-left px-3 py-2 hidden md:table-cell w-[15%]">
                   Proyecto
                 </th>
-                <th className="text-right px-3 py-2 w-[11%]">Monto</th>
-                <th className="text-left px-3 py-2 w-[9%]">Boleta</th>
-                <th className="text-left px-3 py-2 hidden lg:table-cell w-[11%]">
+                <th scope="col" className="text-right px-3 py-2 w-[11%]">Monto</th>
+                <th scope="col" className="text-left px-3 py-2 w-[9%]">Boleta</th>
+                <th scope="col" className="text-left px-3 py-2 hidden lg:table-cell w-[11%]">
                   Cargo
                 </th>
-                <th className="text-left px-3 py-2 w-[10%]">Estado</th>
-                <th className="px-3 py-2 w-[14%] min-w-[8rem]" />
+                <th scope="col" className="text-left px-3 py-2 w-[10%]">Estado</th>
+                <th scope="col" className="px-3 py-2 w-[14%] min-w-[8rem]" />
               </tr>
             </thead>
             <tbody>
@@ -389,7 +390,7 @@ export default function DetalleRendicion({
                   <td className="px-3 py-2 truncate" title={b.comercio}>
                     {b.comercio}
                     {b.comentario && (
-                      <span className="block text-[11px] text-gray-500 truncate">
+                      <span className="block text-xs text-gray-500 truncate">
                         {b.comentario}
                       </span>
                     )}
@@ -419,7 +420,7 @@ export default function DetalleRendicion({
                     ) : (
                       <span className="text-gray-500">—</span>
                     )}
-                    <span className="block text-[11px] text-gray-500 truncate">
+                    <span className="block text-xs text-gray-500 truncate">
                       {b.documento}
                     </span>
                   </td>
@@ -442,7 +443,7 @@ export default function DetalleRendicion({
                         revisa donde mirar. */}
                     {b.fuera_politica && (
                       <span
-                        className="block mt-1 border border-dorado text-dorado-osc rounded px-1 py-0.5 text-[11px] font-semibold"
+                        className="block mt-1 border border-dorado text-dorado-osc rounded px-1 py-0.5 text-xs font-semibold"
                         title={b.politica_motivo ?? ""}
                       >
                         FUERA DE POLITICA
@@ -555,13 +556,13 @@ export default function DetalleRendicion({
         >
           <div className="space-y-3">
             <label className={ROTULO}>Por que se rechaza *</label>
-            <textarea
+            <textarea aria-label="Por que se rechaza "
               className={`${CAMPO} h-24`}
               value={motivoBoleta}
               onChange={(e) => setMotivoBoleta(e.target.value)}
               autoFocus
             />
-            <p className="text-[11px] text-gray-600">
+            <p className="text-xs text-gray-600">
               Lo va a leer quien rindio: rechazar una boleta no rechaza la
               rendicion entera.
             </p>
@@ -637,13 +638,13 @@ function Dato({
 }) {
   return (
     <div>
-      <span className="block text-[11px] uppercase tracking-wide text-dorado-osc font-semibold">
+      <span className="block text-xs uppercase tracking-wide text-dorado-osc font-semibold">
         {rotulo}
       </span>
       <strong className={`tabular-nums ${rojo ? "text-red-700" : ""}`}>
         {valor}
       </strong>
-      {nota && <span className="block text-[11px] text-gray-500">{nota}</span>}
+      {nota && <span className="block text-xs text-gray-500">{nota}</span>}
     </div>
   );
 }
@@ -714,7 +715,7 @@ function DialogoAprobar({
         {saldo > 0 && (
           <div>
             <label className={ROTULO}>Cuenta desde la que se pagara</label>
-            <select name="id_cuenta" className={CAMPO} defaultValue="">
+            <select aria-label="Cuenta desde la que se pagara" name="id_cuenta" className={CAMPO} defaultValue="">
               <option value="">Se decide al pagar</option>
               {activas.map((c) => (
                 <option key={c.id_cuenta} value={c.id_cuenta}>
@@ -722,7 +723,7 @@ function DialogoAprobar({
                 </option>
               ))}
             </select>
-            <p className="text-[11px] text-gray-600 mt-0.5">
+            <p className="text-xs text-gray-600 mt-0.5">
               El reintegro queda pendiente en Egresos: aprobar no paga.
             </p>
           </div>
@@ -787,7 +788,7 @@ function DialogoRechazar({
 
         <div>
           <label className={ROTULO}>Por que se rechaza *</label>
-          <textarea name="motivo" className={`${CAMPO} h-24`} required autoFocus />
+          <textarea aria-label="Por que se rechaza " name="motivo" className={`${CAMPO} h-24`} required autoFocus />
         </div>
 
         {estado && !estado.ok && (

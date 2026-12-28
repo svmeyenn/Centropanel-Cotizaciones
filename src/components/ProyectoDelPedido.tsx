@@ -49,7 +49,7 @@ export default function ProyectoDelPedido({
       )}
       {puedeEditar && (
         <>
-          <select
+          <select aria-label="Proyecto"
             className="border border-gray-300 rounded px-2 py-1"
             value={elegido}
             onChange={(e) => setElegido(e.target.value)}

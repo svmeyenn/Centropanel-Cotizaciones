@@ -216,7 +216,7 @@ export default function CuentaCorrientePedido({
                   {faltaPie > 0 && (
                     <button
                       onClick={() => setD({ ...d, monto: faltaPie })}
-                      className="bg-verde text-white text-[11px] font-semibold px-2 py-0.5 rounded mt-0.5"
+                      className="bg-verde text-white text-xs font-semibold px-2 py-0.5 rounded mt-0.5"
                     >
                       usar el pie que falta ({importe(faltaPie, moneda)})
                     </button>
@@ -262,7 +262,7 @@ export default function CuentaCorrientePedido({
                     value={gastoTexto}
                     onChange={(e) => setGastoTexto(e.target.value)}
                   />
-                  <span className="block text-[11px] text-gray-600 mt-0.5">
+                  <span className="block text-xs text-gray-600 mt-0.5">
                     Lo que cobra el procesador. Si aun no llega la liquidacion, dejelo vacio y se define despues; mientras tanto el margen real queda provisorio.
                     {gastoSugerido > 0 && (
                       <button type="button" className="ml-1 text-verde underline" onClick={() => setGastoTexto(String(gastoSugerido))}>
@@ -324,13 +324,13 @@ export default function CuentaCorrientePedido({
           <table className="w-full text-xs">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                <th className="text-left px-3 py-2 w-28">Fecha</th>
-                <th className="text-right px-3 py-2 w-32">Monto</th>
-                <th className="text-left px-3 py-2">Medio</th>
-                <th className="text-left px-3 py-2">Referencia</th>
-                <th className="text-left px-3 py-2">Registro</th>
-                {esAdmin && <th className="text-left px-3 py-2 w-44">Gasto financiero</th>}
-                {esAdmin && <th className="px-3" />}
+                <th scope="col" className="text-left px-3 py-2 w-28">Fecha</th>
+                <th scope="col" className="text-right px-3 py-2 w-32">Monto</th>
+                <th scope="col" className="text-left px-3 py-2">Medio</th>
+                <th scope="col" className="text-left px-3 py-2">Referencia</th>
+                <th scope="col" className="text-left px-3 py-2">Registro</th>
+                {esAdmin && <th scope="col" className="text-left px-3 py-2 w-44">Gasto financiero</th>}
+                {esAdmin && <th scope="col" className="px-3" />}
               </tr>
             </thead>
             <tbody>
@@ -393,10 +393,10 @@ export default function CuentaCorrientePedido({
                           {p.gasto != null ? (
                             <>
                               {importe(p.gasto, moneda)}
-                              <span className="block text-[11px] text-gray-500">sin {impuesto}: {importe(Math.round(p.gasto / (1 + tasaIva)), moneda)}</span>
+                              <span className="block text-xs text-gray-500">sin {impuesto}: {importe(Math.round(p.gasto / (1 + tasaIva)), moneda)}</span>
                             </>
                           ) : p.requiereGasto ? (
-                            <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-semibold">Por definir</span>
+                            <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-semibold">Por definir</span>
                           ) : (
                             <span className="text-gray-300">—</span>
                           )}

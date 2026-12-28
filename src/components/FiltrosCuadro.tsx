@@ -83,7 +83,7 @@ export default function FiltrosCuadro({
   }
 
   return (
-    <div className="px-3 py-1.5 border-b border-gray-100 bg-gray-50 text-[11px]">
+    <div className="px-3 py-1.5 border-b border-gray-100 bg-gray-50 text-xs">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"

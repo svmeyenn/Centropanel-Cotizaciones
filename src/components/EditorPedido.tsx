@@ -493,7 +493,7 @@ export default function EditorPedido({
         <GrupoCabecera titulo="CLIENTE" className="lg:col-span-2">
           <div className="sm:col-span-2">
             <Dato titulo="Razon social" valor={cliente} />
-            <span className="block mt-1 text-[11px] leading-tight text-gray-600">
+            <span className="block mt-1 text-xs leading-tight text-gray-600">
               {clienteRut ? (
                 <span>
                   {etiquetaId} {clienteRut}
@@ -511,7 +511,7 @@ export default function EditorPedido({
               <button
                 type="button"
                 onClick={() => setVerFicha(true)}
-                className="mt-1 text-[11px] text-verde underline"
+                className="mt-1 text-xs text-verde underline"
                 title="Completar o corregir los datos del cliente sin salir de aqui"
               >
                 Editar datos del cliente
@@ -660,7 +660,7 @@ export default function EditorPedido({
               el pedido tiene que ver de inmediato que se paso la fecha. */}
           {atraso != null && (
             <p
-              className={`sm:col-span-4 text-[11px] ${
+              className={`sm:col-span-4 text-xs ${
                 atraso > 0 ? "text-red-700 font-semibold" : "text-gray-600"
               }`}
             >
@@ -683,21 +683,21 @@ export default function EditorPedido({
           <table className="w-full text-xs">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                {editaLineas && <th className="w-6" aria-label="Orden" />}
-                <th className="text-left px-2 py-2 w-8">N</th>
-                <th className="text-left px-2 py-2 w-20 whitespace-nowrap">SKU</th>
-                <th className="text-left px-2 py-2">Descripcion</th>
-                <th className="text-right px-2 py-2 w-20 whitespace-nowrap">Unid.</th>
-                <th className="text-right px-2 py-2 w-28 whitespace-nowrap">P. lista</th>
-                <th className="text-right px-2 py-2 w-16 whitespace-nowrap">Desc. %</th>
-                <th className="text-right px-2 py-2 w-28 whitespace-nowrap">V. unit. neto</th>
-                <th className="text-right px-2 py-2 w-28 whitespace-nowrap">Subtotal</th>
+                {editaLineas && <th scope="col" className="w-6" aria-label="Orden" />}
+                <th scope="col" className="text-left px-2 py-2 w-8">N</th>
+                <th scope="col" className="text-left px-2 py-2 w-20 whitespace-nowrap">SKU</th>
+                <th scope="col" className="text-left px-2 py-2">Descripcion</th>
+                <th scope="col" className="text-right px-2 py-2 w-20 whitespace-nowrap">Unid.</th>
+                <th scope="col" className="text-right px-2 py-2 w-28 whitespace-nowrap">P. lista</th>
+                <th scope="col" className="text-right px-2 py-2 w-16 whitespace-nowrap">Desc. %</th>
+                <th scope="col" className="text-right px-2 py-2 w-28 whitespace-nowrap">V. unit. neto</th>
+                <th scope="col" className="text-right px-2 py-2 w-28 whitespace-nowrap">Subtotal</th>
                 {verMargen && (
-                  <th className="text-right px-2 py-2 whitespace-nowrap" title="Subtotal de la linea menos su costo, antes de los descuentos generales">
+                  <th scope="col" className="text-right px-2 py-2 whitespace-nowrap" title="Subtotal de la linea menos su costo, antes de los descuentos generales">
                     Margen
                   </th>
                 )}
-                {editaLineas && <th className="w-16" />}
+                {editaLineas && <th scope="col" className="w-16" />}
               </tr>
             </thead>
             <tbody>
@@ -718,20 +718,20 @@ export default function EditorPedido({
                     </td>
                   )}
                   <td className="px-2 py-2 text-gray-500">{i + 1}</td>
-                  <td className="px-2 py-2 text-gray-500 font-mono text-[11px] whitespace-nowrap">
+                  <td className="px-2 py-2 text-gray-500 font-mono text-xs whitespace-nowrap">
                     {l.sku ?? ""}
                   </td>
                   <td className="px-2 py-2">
                     {l.descripcion}
                     {textoMedidas(l.largo_max, l.ancho_max) && (
-                      <span className="block text-[10px] leading-tight text-gray-500">{textoMedidas(l.largo_max, l.ancho_max)}</span>
+                      <span className="block text-xs leading-tight text-gray-500">{textoMedidas(l.largo_max, l.ancho_max)}</span>
                     )}
                   </td>
                   <td className="px-2 py-2 whitespace-nowrap text-right">
                     {!editaLineas ? (
                       fmtUnid(l.unidades)
                     ) : (
-                      <input
+                      <input aria-label="Cantidad"
                         type="number"
                         className="border border-gray-300 rounded px-2 py-1 text-right w-16"
                         value={l.unidades}
@@ -891,7 +891,7 @@ export default function EditorPedido({
               <div key={x.rotulo} className="flex items-center justify-end gap-2 px-3">
                 <label htmlFor={`ped-desc-${x.i}`} className="mr-auto">
                   {x.rotulo}
-                  <span className="block text-[11px] text-gray-500">sobre {["los productos", "el flete", "las instalaciones"][x.i]}: {importe(bases[x.i], moneda)}</span>
+                  <span className="block text-xs text-gray-500">sobre {["los productos", "el flete", "las instalaciones"][x.i]}: {importe(bases[x.i], moneda)}</span>
                 </label>
                 <input
                   id={`ped-desc-pct-${x.i}`}
@@ -935,7 +935,7 @@ export default function EditorPedido({
             <div className="mt-2 flex justify-between px-3 py-1.5 rounded bg-verde text-white font-bold">
               <span>
                 MARGEN REAL {margenReal.margen_pct != null ? `${porcentaje(margenReal.margen_pct)} %` : ""}
-                <span className="ml-2 font-normal text-[11px]">con {margenReal.egresos} egreso{margenReal.egresos === 1 ? "" : "s"} aprobado{margenReal.egresos === 1 ? "" : "s"}</span>
+                <span className="ml-2 font-normal text-xs">con {margenReal.egresos} egreso{margenReal.egresos === 1 ? "" : "s"} aprobado{margenReal.egresos === 1 ? "" : "s"}</span>
               </span>
               <span>{importe(margenReal.margen, moneda)}</span>
             </div>
@@ -958,7 +958,7 @@ export default function EditorPedido({
                         <>
                           {l.descripcion}{" "}
                           {textoMedidas(l.largo_max, l.ancho_max) && (
-                            <span className="text-[10px] text-gray-500">[{textoMedidas(l.largo_max, l.ancho_max)}] </span>
+                            <span className="text-xs text-gray-500">[{textoMedidas(l.largo_max, l.ancho_max)}] </span>
                           )}
                           <span className="text-gray-500">
                             ({fmtUnid(l.unidades)} × {cu ? importe(cu, moneda) : "sin costo"})
@@ -974,7 +974,7 @@ export default function EditorPedido({
                 <span>
                   MARGEN TEORICO {porcentaje(margenPct)} %{margenReal && margenReal.con_costos && !margenReal.provisorio ? " (referencia: el real es el de arriba)" : ""}
                   {lineasSinCosto > 0 && (
-                    <span className="ml-2 font-normal text-[11px] text-amber-700">
+                    <span className="ml-2 font-normal text-xs text-amber-700">
                       ({lineasSinCosto} linea{lineasSinCosto > 1 ? "s" : ""} sin
                       costo cargado)
                     </span>
@@ -987,7 +987,7 @@ export default function EditorPedido({
 
           {margenReal && (
             <div className="mt-2 border-t border-gray-200 pt-2 space-y-0.5">
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-dorado-osc">Margen real, con los costos ya ingresados (sin {impuesto})</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-dorado-osc">Margen real, con los costos ya ingresados (sin {impuesto})</div>
               <Fila label="Venta neta" valor={importe(margenReal.neto_vendido, moneda)} />
               {margenReal.costos.map((c) => (
                 <FilaAbrible
@@ -1071,7 +1071,7 @@ export default function EditorPedido({
                 <span>{importe(margenReal.margen, moneda)}</span>
               </div>
               {margenReal.provisorio && (
-                <p className="text-[11px] text-amber-700">
+                <p className="text-xs text-amber-700">
                   {margenReal.gastos_financieros.por_definir > 0
                     ? "Provisorio: hay gastos financieros por definir."
                     : (margenReal.transporte_sin_factura?.n ?? 0) > 0
@@ -1143,8 +1143,8 @@ export default function EditorPedido({
             <table className="w-full text-xs">
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
-                  <th className="text-left px-3 py-2">Insumo</th>
-                  <th className="text-right px-3 py-2 w-24">Cantidad</th>
+                  <th scope="col" className="text-left px-3 py-2">Insumo</th>
+                  <th scope="col" className="text-right px-3 py-2 w-24">Cantidad</th>
                 </tr>
               </thead>
               <tbody>
@@ -1340,14 +1340,14 @@ export default function EditorPedido({
           <div className="bg-verde text-white text-xs font-semibold px-3 py-2">
             SOLICITUDES ANTERIORES (HISTORIAL)
           </div>
-          <table className="w-full text-xs">
+          <div className="overflow-x-auto"><table className="w-full text-xs">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
-                <th className="text-left px-3 py-2">N</th>
-                <th className="text-left px-3 py-2">Proveedor</th>
-                <th className="text-right px-3 py-2">Items</th>
-                <th className="text-left px-3 py-2">Estado</th>
-                <th className="px-3" />
+                <th scope="col" className="text-left px-3 py-2">N</th>
+                <th scope="col" className="text-left px-3 py-2">Proveedor</th>
+                <th scope="col" className="text-right px-3 py-2">Items</th>
+                <th scope="col" className="text-left px-3 py-2">Estado</th>
+                <th scope="col" className="px-3" />
               </tr>
             </thead>
             <tbody>
@@ -1365,7 +1365,7 @@ export default function EditorPedido({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
 
@@ -1495,7 +1495,7 @@ function FilaAbrible({
         </span>
         <span>{valor}</span>
       </button>
-      {abierto && <div className="ml-3 mt-0.5 mb-1 border-l border-gray-200 pl-2 space-y-0.5 text-[11px] text-gray-600">{children}</div>}
+      {abierto && <div className="ml-3 mt-0.5 mb-1 border-l border-gray-200 pl-2 space-y-0.5 text-xs text-gray-600">{children}</div>}
     </div>
   );
 }

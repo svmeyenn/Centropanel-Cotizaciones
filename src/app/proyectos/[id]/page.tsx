@@ -86,7 +86,7 @@ export default async function Pagina({
 
   const Kpi = ({ t, v: valor, rojo }: { t: string; v: string; rojo?: boolean }) => (
     <div className="bg-white border border-gray-200 rounded p-3">
-      <div className="text-[11px] text-gray-500 uppercase tracking-wide">{t}</div>
+      <div className="text-xs text-gray-500 uppercase tracking-wide">{t}</div>
       <div className={`text-lg font-bold ${rojo ? "text-red-700" : "text-verde"}`}>{valor}</div>
     </div>
   );
@@ -177,15 +177,15 @@ export default async function Pagina({
               </Link>
             </div>
             <div className="bg-white border border-gray-200 rounded overflow-hidden">
-              <table className="w-full text-xs">
+              <div className="overflow-x-auto"><table className="w-full text-xs">
                 <thead className="bg-verde text-white">
                   <tr>
-                    <th className="text-left px-3 py-2">OC</th>
-                    <th className="text-left px-3 py-2">Fecha</th>
-                    <th className="text-left px-3 py-2">Proveedor</th>
-                    <th className="text-left px-3 py-2">Partida</th>
-                    <th className="text-left px-3 py-2">Estado</th>
-                    <th className="text-right px-3 py-2">Total</th>
+                    <th scope="col" className="text-left px-3 py-2">OC</th>
+                    <th scope="col" className="text-left px-3 py-2">Fecha</th>
+                    <th scope="col" className="text-left px-3 py-2">Proveedor</th>
+                    <th scope="col" className="text-left px-3 py-2">Partida</th>
+                    <th scope="col" className="text-left px-3 py-2">Estado</th>
+                    <th scope="col" className="text-right px-3 py-2">Total</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -211,7 +211,7 @@ export default async function Pagina({
                     </tr>
                   )}
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </div>
         )}

@@ -38,7 +38,7 @@ export default function MarcaTrabajoPrevio({
   if (!marca && !puedeEditar) return null;
 
   return (
-    <section aria-label="Trabajo previo" className="bg-white border border-gray-200 rounded px-3 py-2 text-[11px]">
+    <section aria-label="Trabajo previo" className="bg-white border border-gray-200 rounded px-3 py-2 text-xs">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className={`inline-flex items-center gap-1.5 font-semibold ${marca ? "text-dorado-osc" : "text-gray-700"}`}>
           <IconoTrabajoPrevio className="h-4 w-4" />
@@ -69,7 +69,7 @@ export default function MarcaTrabajoPrevio({
       {abierto && (
         <div className="mt-2 flex flex-wrap items-end gap-2">
           <div className="flex-1 min-w-[16rem]">
-            <label htmlFor={`nota-tp-${idLead}`} className="block text-[11px] font-semibold text-dorado-osc uppercase tracking-wide mb-0.5">
+            <label htmlFor={`nota-tp-${idLead}`} className="block text-xs font-semibold text-dorado-osc uppercase tracking-wide mb-0.5">
               Que hay que hacer antes de responder
             </label>
             <input
@@ -79,7 +79,7 @@ export default function MarcaTrabajoPrevio({
               maxLength={300}
               autoFocus
               placeholder="Por ejemplo: calcular la luz libre del galpon"
-              className="border border-gray-300 rounded px-2 py-1 text-[11px] w-full bg-white"
+              className="border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white"
             />
           </div>
           <button type="button" disabled={pendiente} onClick={() => enviar(true)} className="bg-verde text-white font-semibold px-2.5 py-1 rounded disabled:opacity-50">

@@ -90,7 +90,7 @@ body {
 }
 
 .etiqueta {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -127,20 +127,20 @@ table.datos tbody tr:nth-child(even) {
 }
 
 /* ---------------------------------------------------------------------------
-   Modulo de Configuracion: letra mas chica y controles parejos en todas sus
-   pantallas. Se aplica desde PestanasLaterales, que envuelve cada una; asi no
-   hay que tocar las nueve, y lo que se corrija aqui queda corregido en todas.
+   Modulo de Configuracion: letra compacta y controles parejos en todas sus
+   pantallas. Se aplica desde PestanasLaterales, que envuelve cada una. Compacta
+   no es ilegible: nada baja de 12px.
    --------------------------------------------------------------------------- */
 .vista-config {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.25rem;
 }
-.vista-config .text-2xl { font-size: 1.0625rem; line-height: 1.4rem; }
-.vista-config .text-xl  { font-size: 0.9375rem; line-height: 1.3rem; }
-.vista-config .text-lg  { font-size: 0.875rem;  line-height: 1.25rem; }
-.vista-config .text-base { font-size: 0.75rem;  line-height: 1.15rem; }
-.vista-config .text-sm  { font-size: 0.6875rem; line-height: 1.1rem; }
-.vista-config .text-xs  { font-size: 0.625rem;  line-height: 1rem; }
+.vista-config .text-2xl { font-size: 1.125rem;  line-height: 1.5rem; }
+.vista-config .text-xl  { font-size: 1rem;      line-height: 1.4rem; }
+.vista-config .text-lg  { font-size: 0.9375rem; line-height: 1.35rem; }
+.vista-config .text-base { font-size: 0.875rem; line-height: 1.25rem; }
+.vista-config .text-sm  { font-size: 0.8125rem; line-height: 1.2rem; }
+.vista-config .text-xs  { font-size: 0.75rem;   line-height: 1.1rem; }
 
 /* Menos aire alrededor: la pantalla se aprovecha para la tabla, no para el margen. */
 .vista-config .min-h-screen > .p-6,
@@ -154,7 +154,7 @@ table.datos tbody tr:nth-child(even) {
 .vista-config input:not([type="checkbox"]):not([type="radio"]),
 .vista-config select,
 .vista-config textarea {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.1rem;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
@@ -168,7 +168,7 @@ table.datos tbody tr:nth-child(even) {
   box-shadow: 0 0 0 2px rgba(29, 78, 74, 0.18);
 }
 .vista-config button {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   transition: background-color 0.12s, opacity 0.12s, border-color 0.12s;
 }
 .vista-config button:focus-visible,
@@ -179,9 +179,9 @@ table.datos tbody tr:nth-child(even) {
 .vista-config button:disabled { cursor: not-allowed; }
 
 /* Tablas: encabezado discreto, filas compactas y resaltado al pasar */
-.vista-config table { font-size: 0.6875rem; border-collapse: separate; border-spacing: 0; }
+.vista-config table { font-size: 0.75rem; border-collapse: separate; border-spacing: 0; }
 .vista-config th {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -204,15 +204,6 @@ table.datos tbody tr:nth-child(even) {
 .ruta-tramo-falta { background: repeating-linear-gradient(90deg, #9CA3AF 0 4px, transparent 4px 8px); }
 @keyframes ruta-trazo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .ruta-tramo-hecho { animation: none; } }
-
-/* Pantallas de finanzas: en tablet y celular los controles llegan a 44px para poder tocarlos. */
-@media (pointer: coarse) {
-  .vista-fin button,
-  .vista-fin select,
-  .vista-fin input:not([type="checkbox"]) {
-    min-height: 44px;
-  }
-}
 
 /* Foco de teclado visible en toda la aplicacion. Antes solo lo tenian los campos de finanzas y
    configuracion: quien navegaba con Tab no veia donde estaba. El verde oscuro contrasta con la
@@ -241,11 +232,47 @@ summary:focus-visible,
   }
 }
 
-/* Botones de la barra superior de cada pantalla: 44px al tocar. */
-@media (pointer: coarse) {
+/* Zona minima de clic con cursor (WCAG 2.2): 24px. */
+button,
+select,
+.barra-nav a {
+  min-height: 24px;
+}
+[role="dialog"] button[aria-label="Cerrar"] {
+  min-width: 32px;
+  min-height: 32px;
+}
+
+/* En telefono y tablet se toca con el dedo: controles de 44px y campos de 16px,
+   que es lo que evita que el navegador haga zoom solo al enfocarlos. */
+@media screen and (pointer: coarse) {
+  button,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  summary,
+  [role="dialog"] button[aria-label="Cerrar"],
   .barra-nav a,
   .barra-nav button {
     min-height: 44px;
+  }
+  [role="dialog"] button[aria-label="Cerrar"] {
+    min-width: 44px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  .vista-config input:not([type="checkbox"]):not([type="radio"]),
+  .vista-config select,
+  .vista-config textarea {
+    font-size: 16px;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+  }
+  .barra-nav a,
+  .barra-nav button {
     display: inline-flex;
     align-items: center;
   }

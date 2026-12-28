@@ -168,13 +168,13 @@ export default function FacturaPedido({
             <table className="w-full text-xs">
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
-                  <th className="text-left px-2 py-1.5 w-28">Documento</th>
-                  <th className="text-left px-2 py-1.5 w-24">Numero</th>
-                  <th className="text-left px-2 py-1.5 w-24">Fecha</th>
-                  <th className="text-right px-2 py-1.5 w-28">Neto</th>
-                  <th className="text-right px-2 py-1.5 w-28">Total</th>
-                  <th className="text-left px-2 py-1.5">Archivo</th>
-                  {esAdmin && <th className="w-20" />}
+                  <th scope="col" className="text-left px-2 py-1.5 w-28">Documento</th>
+                  <th scope="col" className="text-left px-2 py-1.5 w-24">Numero</th>
+                  <th scope="col" className="text-left px-2 py-1.5 w-24">Fecha</th>
+                  <th scope="col" className="text-right px-2 py-1.5 w-28">Neto</th>
+                  <th scope="col" className="text-right px-2 py-1.5 w-28">Total</th>
+                  <th scope="col" className="text-left px-2 py-1.5">Archivo</th>
+                  {esAdmin && <th scope="col" className="w-20" />}
                 </tr>
               </thead>
               <tbody>
@@ -289,7 +289,7 @@ export default function FacturaPedido({
                     value={numero}
                     onChange={(e) => setNumero(e.target.value)}
                   />
-                  <span className="block text-[11px] text-gray-500 mt-0.5">
+                  <span className="block text-xs text-gray-500 mt-0.5">
                     {ultimos
                       ? ultimos[tipo]
                         ? `Ultimo folio de ${tipo === "Boleta" ? "boletas" : tipo === NOTA ? "notas de credito" : "facturas"}: ${ultimos[tipo]}`
@@ -326,7 +326,7 @@ export default function FacturaPedido({
                   con las cifras que ya calcula el pedido, que es de donde se
                   sacaba antes a pulso. */}
               <div className="flex flex-wrap gap-2 items-center">
-                <span className="text-[11px] text-gray-600">Usar:</span>
+                <span className="text-xs text-gray-600">Usar:</span>
                 {atajos
                   .filter((a) => a.valor > 0)
                   .map((a) => (
@@ -334,14 +334,14 @@ export default function FacturaPedido({
                       key={a.rotulo}
                       type="button"
                       onClick={() => setMonto(String(redondea(a.valor, moneda)))}
-                      className="border border-gray-300 bg-white text-gray-700 text-[11px] font-semibold px-2 py-0.5 rounded"
+                      className="border border-gray-300 bg-white text-gray-700 text-xs font-semibold px-2 py-0.5 rounded"
                     >
                       {a.rotulo}: {importe(a.valor, moneda)}
                     </button>
                   ))}
               </div>
 
-              <p className="text-[11px] text-gray-600">
+              <p className="text-xs text-gray-600">
                 {montoEfectivo > 0 ? (
                   <>
                     {esNota ? "Se acredita" : "Se factura"}{" "}
@@ -526,10 +526,10 @@ function ArchivoFactura({
   if (!puedeCrear) return <span className="text-gray-500">sin archivo</span>;
 
   return (
-    <input
+    <input aria-label="Archivo de la factura"
       type="file"
       accept={ACEPTA}
-      className="text-[11px]"
+      className="text-xs"
       onChange={(e) => {
         const f = e.target.files?.[0] ?? null;
         setArchivo(f);
