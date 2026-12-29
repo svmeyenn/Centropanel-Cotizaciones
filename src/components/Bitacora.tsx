@@ -56,7 +56,7 @@ export default function Bitacora({
       {abierta && (
         <Ventana
           titulo="Historial de cambios"
-          subtitulo="Lo mas reciente arriba"
+          subtitulo="Lo más reciente arriba"
           onCerrar={() => setAbierta(false)}
         >
           {cargando && <p className="text-xs text-gray-500">Buscando...</p>}
@@ -69,7 +69,7 @@ export default function Bitacora({
 
           {anotaciones && anotaciones.length === 0 && (
             <p className="text-xs text-gray-500">
-              Todavia no hay cambios anotados. El historial empieza a correr desde que
+              Todavía no hay cambios anotados. El historial empieza a correr desde que
               se puso en marcha: lo anterior a eso no quedo registrado.
             </p>
           )}

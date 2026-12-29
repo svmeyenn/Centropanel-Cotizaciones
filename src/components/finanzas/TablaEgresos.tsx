@@ -236,7 +236,7 @@ export default function TablaEgresos({
               <button
                 className="bg-verde text-white text-xs font-semibold px-2 py-1 rounded disabled:opacity-40 disabled:cursor-not-allowed"
                 disabled={m.aprobacion !== "Aprobado"}
-                title={m.aprobacion !== "Aprobado" ? "Falta la aprobacion del responsable del proyecto" : undefined}
+                title={m.aprobacion !== "Aprobado" ? "Falta la aprobación del responsable del proyecto" : undefined}
                 onClick={() => setPagando(m)}
               >
                 Pagar
@@ -278,7 +278,7 @@ export default function TablaEgresos({
                   <button
                     className="text-red-700 underline underline-offset-2 hover:text-red-900"
                     onClick={() => setReversandoAprob(m)}
-                    title="Deshacer la aprobacion: vuelve a Por aprobar"
+                    title="Deshacer la aprobación: vuelve a Por aprobar"
                   >
                     Reversar aprob.
                   </button>
@@ -409,7 +409,7 @@ export default function TablaEgresos({
                 <th scope="col" className="text-left px-3 py-2">Destino y comentario</th>
                 <th scope="col" className="text-left px-3 py-2">Documento</th>
                 <th scope="col" className="text-right px-3 py-2">Monto</th>
-                <th scope="col" className="text-left px-3 py-2">Proyecto / Categoria</th>
+                <th scope="col" className="text-left px-3 py-2">Proyecto / Categoría</th>
                 <th scope="col" className="text-left px-3 py-2">Cuenta / Solicitante</th>
                 <th scope="col" className="text-left px-3 py-2">Respaldo</th>
                 {conAcciones && <th scope="col" className="px-3 py-2 sticky right-0 bg-verde" aria-label="Acciones" />}
@@ -423,8 +423,8 @@ export default function TablaEgresos({
                     className="text-center text-gray-500 py-8"
                   >
                     {hayFiltro
-                      ? "Ningun egreso coincide con el filtro."
-                      : "Todavia no hay egresos."}
+                      ? "Ningún egreso coincide con el filtro."
+                      : "Todavía no hay egresos."}
                   </td>
                 </tr>
               )}

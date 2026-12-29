@@ -141,7 +141,7 @@ export default function ListadoPersonal({
         <Ventana titulo="Nueva persona" subtitulo={form.razon_social} onCerrar={() => setNuevo(false)} ancho="max-w-4xl">
           <div className="space-y-3">
             <FormularioPersona form={form} setForm={setForm} paises={paises} esAdminGeneral={esAdminGeneral} edicion={false} />
-            <p className="text-xs text-gray-500">El contrato, los descuentos previsionales y el centro de costo se cargan en la ficha, despues de grabar.</p>
+            <p className="text-xs text-gray-500">El contrato, los descuentos previsionales y el centro de costo se cargan en la ficha, después de grabar.</p>
             {error && (
               <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3">
                 {error}

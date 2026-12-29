@@ -105,7 +105,7 @@ export default async function Pagina({
         </div>
 
         <div className="bg-[#1D4E4A] text-white px-3 py-1.5 mt-3 flex justify-between text-[11px] font-bold">
-          <span>SOLICITUD DE COTIZACION {sol.num_solicitud}</span>
+          <span>SOLICITUD DE COTIZACIÓN {sol.num_solicitud}</span>
           <span>{fmtFecha(sol.fecha as string)}</span>
         </div>
 
@@ -114,14 +114,14 @@ export default async function Pagina({
             <div className="text-[11px] font-bold text-[#7A5C10] mb-1">
               PROVEEDOR
             </div>
-            <Campo rotulo="Razon social" valor={prov?.razon_social} />
+            <Campo rotulo="Razón social" valor={prov?.razon_social} />
             <Campo
               rotulo={pTxt(parametros, "EtiquetaIdTributario", "RUT")}
               valor={prov?.rut}
             />
             <Campo rotulo="Contacto" valor={prov?.contacto} />
             <Campo rotulo="Correo" valor={prov?.email} />
-            <Campo rotulo="Telefono" valor={prov?.telefono} />
+            <Campo rotulo="Teléfono" valor={prov?.telefono} />
           </div>
           <div>
             <div className="text-[11px] font-bold text-[#7A5C10] mb-1">
@@ -137,7 +137,7 @@ export default async function Pagina({
         </div>
 
         <p className="text-[11px] text-gray-600 mt-3">
-          Solicitamos cotizacion por los siguientes productos. Indique precio
+          Solicitamos cotización por los siguientes productos. Indique precio
           unitario neto, plazo de entrega y validez de la oferta.
         </p>
 
@@ -173,7 +173,7 @@ export default async function Pagina({
         </table>
 
         <div className="mt-4 text-[11px] text-gray-500 print:hidden">
-          Referencia interna segun la maestra de este proveedor:{" "}
+          Referencia interna según la maestra de este proveedor:{" "}
           {pesos(referencia)} netos. No se imprime en el documento.
         </div>
 

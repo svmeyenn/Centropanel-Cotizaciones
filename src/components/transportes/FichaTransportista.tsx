@@ -121,7 +121,7 @@ export default function FichaTransportista({
               <Campo label="Contacto" value={form.contacto} onChange={(v) => setForm({ ...form, contacto: v })} />
               <Campo label="Correo" value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
               <label className="text-sm">
-                <span className="block text-dorado-osc font-semibold mb-1">Telefono</span>
+                <span className="block text-dorado-osc font-semibold mb-1">Teléfono</span>
                 <CampoTelefono valor={form.telefono} onChange={(v) => setForm({ ...form, telefono: v })} prefijo={prefijo} className={input} />
               </label>
               <Campo label="Direccion" value={form.direccion} onChange={(v) => setForm({ ...form, direccion: v })} />
@@ -155,7 +155,7 @@ export default function FichaTransportista({
           </dl>
         )}
         <p className="text-xs text-gray-500">
-          Tambien es proveedor: sus facturas se cargan como egresos con este mismo nombre. Si ademas vende materiales, su maestra esta en{" "}
+          También es proveedor: sus facturas se cargan como egresos con este mismo nombre. Si además vende materiales, su maestra esta en{" "}
           <Link href={`/proveedores/${id}`} className="underline text-verde">Proveedores</Link>.
         </p>
       </section>
@@ -257,7 +257,7 @@ export default function FichaTransportista({
                 </select>
               </label>
               <Campo label="Origen" value={tar.d.origen} placeholder="Ej: Bodega Centro Panel" onChange={(v) => setTar({ ...tar, d: { ...tar.d, origen: v } })} />
-              <Campo label="Destino" value={tar.d.destino} placeholder="Ej: Region Metropolitana" onChange={(v) => setTar({ ...tar, d: { ...tar.d, destino: v } })} />
+              <Campo label="Destino" value={tar.d.destino} placeholder="Ej: Región Metropolitana" onChange={(v) => setTar({ ...tar, d: { ...tar.d, destino: v } })} />
               <label className="text-sm">
                 <span className="block text-dorado-osc font-semibold mb-1">Como se cobra</span>
                 <select className={input} value={tar.d.tipo_cobro} onChange={(e) => setTar({ ...tar, d: { ...tar.d, tipo_cobro: e.target.value } })}>

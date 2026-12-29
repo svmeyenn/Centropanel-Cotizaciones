@@ -41,8 +41,8 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
       <div className="max-w-[120rem] mx-auto p-4 space-y-3">
         <BarraNavegacion />
 
-        <nav aria-label="Linea" className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-xs font-semibold text-dorado-osc">Linea</span>
+        <nav aria-label="Línea" className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-xs font-semibold text-dorado-osc">Línea</span>
           {lineas.map((l) => (
             <Link
               key={l}
@@ -70,9 +70,9 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
 
         <div className="bg-white border border-gray-200 rounded px-3 py-2 text-[12px] text-gray-700 space-y-1">
           <p>
-            Cada linea tiene su juego de mensajes: en la ficha de un lead, &quot;Escribirle al contacto&quot; ofrece los de la linea de ese lead. Se llenan con los datos del lead y de quien
-            escribe, quedan a la vista para revisarlos y los envia la persona desde su correo o su telefono. Al armarlos queda anotado en
-            &quot;Conversaciones y compromisos&quot; del lead, con un seguimiento a tres dias. Se adjunta el PDF de la cotizacion, nunca un
+            Cada línea tiene su juego de mensajes: en la ficha de un lead, &quot;Escribirle al contacto&quot; ofrece los de la línea de ese lead. Se llenan con los datos del lead y de quien
+            escribe, quedan a la vista para revisarlos y los envia la persona desde su correo o su teléfono. Al armarlos queda anotado en
+            &quot;Conversaciones y compromisos&quot; del lead, con un seguimiento a tres días. Se adjunta el PDF de la cotización, nunca un
             enlace.
           </p>
           <p className="text-xs text-gray-600">

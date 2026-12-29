@@ -65,7 +65,7 @@ export const GRUPOS: Grupo[] = [
       // Conversaciones de todos los canales. Solo se muestra con el interruptor
       // flag.bandeja_web encendido (ver Estructura).
       { texto: "Bandeja", href: "/bandeja" },
-      { texto: "Nueva cotizacion", href: "/cotizaciones/nueva", nivel: "operar" },
+            { texto: "Nueva cotización", href: "/cotizaciones/nueva", nivel: "operar" },
       { texto: "Cotizaciones", href: "/cotizaciones" },
       { texto: "Pedidos", href: "/pedidos" },
       // La misma pantalla que "Clientes y proveedores" de Administracion: la
@@ -135,7 +135,7 @@ export const GRUPOS: Grupo[] = [
       { texto: "Estado de pago", href: "/cobranza" },
       { texto: "Cartola consolidada", href: "/cartola", ve: (v) => v.fin_ver_cartola },
       {
-        texto: "Conciliacion bancaria",
+        texto: "Conciliación bancaria",
         href: "/conciliacion",
         ve: (v) => v.fin_ver_cartola,
       },
@@ -147,7 +147,7 @@ export const GRUPOS: Grupo[] = [
     area: "contabilidad",
     nota: "Documentos tributarios y resultado",
     opciones: [
-      { texto: "Facturas y notas de credito", href: "/facturas" },
+      { texto: "Facturas y notas de crédito", href: "/facturas" },
       {
         texto: "Flujo de efectivo",
         href: "/flujo-efectivo",
@@ -217,7 +217,7 @@ export const GRUPOS: Grupo[] = [
         ve: (v) => v.fin_mantenedores,
       },
       {
-        texto: "Categorias",
+        texto: "Categorías",
         href: "/mantenedores/categorias",
         ve: (v) => v.fin_mantenedores,
       },

@@ -7,10 +7,10 @@ export default function EnlacesInicio() {
   return (
     <nav aria-label="Ir al inicio" className="flex flex-wrap gap-2">
       <Link href="/?vista=gestion" className={clase}>
-        Mi gestion
+        Mi gestión
       </Link>
       <Link href="/" className={clase}>
-        Desempeno
+        Desempeño
       </Link>
     </nav>
   );

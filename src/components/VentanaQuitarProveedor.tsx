@@ -45,7 +45,7 @@ export default function VentanaQuitarProveedor({
           Se borra la invitacion y lo que se le asigno en {donde}. No se puede deshacer.
           {nPrecios > 0 && (
             <strong className="block mt-1 text-red-700">
-              Ya cotizo: se borran sus {nPrecios} precios cotizados (quedan guardados en la bitacora).
+              Ya cotizo: se borran sus {nPrecios} precios cotizados (quedan guardados en la bitácora).
             </strong>
           )}
         </p>

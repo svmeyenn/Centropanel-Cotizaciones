@@ -146,7 +146,7 @@ export default function FacturaPedido({
   return (
     <div className="bg-white border border-gray-200 rounded overflow-hidden">
       <div className="bg-verde text-white text-xs font-semibold px-3 py-2">
-        FACTURACION
+        FACTURACIÓN
       </div>
 
       <div className="p-3 space-y-3">
@@ -169,7 +169,7 @@ export default function FacturaPedido({
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
                   <th scope="col" className="text-left px-2 py-1.5 w-28">Documento</th>
-                  <th scope="col" className="text-left px-2 py-1.5 w-24">Numero</th>
+                  <th scope="col" className="text-left px-2 py-1.5 w-24">Número</th>
                   <th scope="col" className="text-left px-2 py-1.5 w-24">Fecha</th>
                   <th scope="col" className="text-right px-2 py-1.5 w-28">Neto</th>
                   <th scope="col" className="text-right px-2 py-1.5 w-28">Total</th>
@@ -183,7 +183,7 @@ export default function FacturaPedido({
                     <td className="px-2 py-1.5">
                       {f.tipo === NOTA ? (
                         <span className="text-red-700 font-semibold">
-                          Nota de credito
+                          Nota de crédito
                         </span>
                       ) : f.tipo === "Boleta" ? (
                         <span className="text-dorado-osc font-semibold">Boleta</span>
@@ -238,8 +238,8 @@ export default function FacturaPedido({
           </div>
         ) : (
           <p className="text-xs text-gray-600">
-            Todavia no hay documentos. Se registra el numero del que ya se emitio
-            en el sistema de facturacion electronica; aqui no se emite el
+            Todavía no hay documentos. Se registra el número del que ya se emitio
+            en el sistema de facturación electronica; aquí no se emite el
             documento tributario.
           </p>
         )}
@@ -276,12 +276,12 @@ export default function FacturaPedido({
                   >
                     <option value="Factura">Factura</option>
                     <option value="Boleta">Boleta</option>
-                    <option value={NOTA}>Nota de credito</option>
+                    <option value={NOTA}>Nota de crédito</option>
                   </select>
                 </label>
                 <label className="text-xs">
                   <span className="block text-dorado-osc font-semibold mb-1">
-                    Numero
+                    Número
                   </span>
                   <input
                     className={input}
@@ -346,7 +346,7 @@ export default function FacturaPedido({
                   <>
                     {esNota ? "Se acredita" : "Se factura"}{" "}
                     <strong>{importe(montoEfectivo, moneda)}</strong>: neto{" "}
-                    {importe(netoPrevio, moneda)} mas impuesto {importe(ivaPrevio, moneda)}.
+                    {importe(netoPrevio, moneda)} más impuesto {importe(ivaPrevio, moneda)}.
                     {!esNota && monto.trim() === "" && " Es todo lo que falta."}
                   </>
                 ) : (
@@ -366,7 +366,7 @@ export default function FacturaPedido({
                     onChange={(e) => setEntrega(e.target.value)}
                   />
                   <span className="block text-gray-500 mt-1">
-                    El pedido todavia no la tiene anotada. Queda registrada con
+                    El pedido todavía no la tiene anotada. Queda registrada con
                     el documento; se puede corregir en la ficha.
                   </span>
                 </label>
@@ -383,7 +383,7 @@ export default function FacturaPedido({
                   className="text-xs"
                 />
                 <span className="block text-gray-500 mt-1">
-                  PDF, JPG, PNG o WEBP, hasta 10 MB. Se puede adjuntar despues.
+                  PDF, JPG, PNG o WEBP, hasta 10 MB. Se puede adjuntar después.
                 </span>
               </label>
 

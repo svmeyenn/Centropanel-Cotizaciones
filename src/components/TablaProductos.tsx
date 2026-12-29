@@ -266,7 +266,7 @@ export default function TablaProductos({
       {nAdvertidos > 0 && (
         <div className="bg-amber-50 border border-amber-400 text-amber-900 text-xs rounded p-3 flex flex-wrap items-center gap-x-4 gap-y-1" role="alert">
           <span>
-            <strong>Advertencia:</strong> {nAdvertidos} {nAdvertidos === 1 ? "panel esta hecho" : "paneles estan hechos"} con la plancha EPS de 230x115, que es para paneles con yeso (volcanita de 240x120) y no calza con placas de 244x122.
+            <strong>Advertencia:</strong> {nAdvertidos} {nAdvertidos === 1 ? "panel esta hecho" : "paneles están hechos"} con la plancha EPS de 230x115, que es para paneles con yeso (volcanita de 240x120) y no calza con placas de 244x122.
           </span>
           <label className="flex items-center gap-1.5 font-semibold">
             <input type="checkbox" checked={soloAdvertidos} onChange={(e) => setSoloAdvertidos(e.target.checked)} />
@@ -275,9 +275,9 @@ export default function TablaProductos({
         </div>
       )}
       <div className="flex flex-wrap gap-3 items-center">
-        <input aria-label="Buscar por descripcion o SKU"
+        <input aria-label="Buscar por descripción o SKU"
           className="border border-gray-300 rounded px-3 py-1.5 text-sm w-72"
-          placeholder="Buscar por descripcion o SKU"
+          placeholder="Buscar por descripción o SKU"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
         />
@@ -461,7 +461,7 @@ export default function TablaProductos({
                   Actualizar composicion
                 </button>
                 <span className="text-xs text-gray-600">
-                  Recalcula descripcion, espesor, costo y precio. Si esa
+                  Recalcula descripción, espesor, costo y precio. Si esa
                   composicion ya existe, se avisa y no se graba.
                 </span>
               </div>
@@ -513,7 +513,7 @@ export default function TablaProductos({
             </label>
             <label className="text-sm md:col-span-4">
               <span className="block text-dorado-osc font-semibold mb-1">
-                Descripcion
+                Descripción
               </span>
               <input
                 className={input}
@@ -559,7 +559,7 @@ export default function TablaProductos({
               {!esPanel && !esReventa && preferentes[enEdicion?.id ?? -1] != null && (
                 <span className="text-xs text-gray-500">
                   Es el costo del proveedor preferente: {preferentes[enEdicion?.id ?? -1].proveedor}.
-                  Si lo cambia aqui, se actualiza el costo de ese proveedor para este producto.
+                  Si lo cambia aquí, se actualiza el costo de ese proveedor para este producto.
                 </span>
               )}
             </label>
@@ -731,14 +731,14 @@ export default function TablaProductos({
               </div>
               <p className="text-xs text-gray-500 mt-1">
                 {esPanel
-                  ? "En un panel SIP el peso se calcula solo de sus placas y su EPS: cargue el peso de las placas y la densidad del EPS en Materias primas. Complete el peso aqui solo si quiere fijarlo a mano."
+                  ? "En un panel SIP el peso se calcula solo de sus placas y su EPS: cargue el peso de las placas y la densidad del EPS en Materias primas. Complete el peso aquí solo si quiere fijarlo a mano."
                   : "Si no se carga, el flete de este producto no se puede calcular."}
               </p>
             </fieldset>
           )}
 
           <p className="text-xs text-gray-500">
-            La composicion (EPS y placas) no se edita aqui: cambiarla
+            La composicion (EPS y placas) no se edita aquí: cambiarla
             convertiria el panel en otro y dejaria las cotizaciones viejas
             apuntando a algo distinto. Para un panel diferente use el
             configurador.
@@ -768,7 +768,7 @@ export default function TablaProductos({
                 className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded disabled:opacity-50"
                 title="Recalcula el precio desde el costo y el margen objetivo"
               >
-                Volver al precio automatico
+                Volver al precio automático
               </button>
             )}
             <button
@@ -791,7 +791,7 @@ export default function TablaProductos({
             <thead className="bg-verde text-white">
               <tr>
                 <th scope="col" className="text-left px-3 py-2 w-24">SKU</th>
-                <th scope="col" className="text-left px-3 py-2">Descripcion</th>
+                <th scope="col" className="text-left px-3 py-2">Descripción</th>
                 {esAdmin && <th scope="col" className="text-right px-3 py-2">Espesor</th>}
                 {esAdmin && <th scope="col" className="text-right px-3 py-2">Costo</th>}
                 <th scope="col" className="text-right px-3 py-2">Precio neto</th>
@@ -1025,7 +1025,7 @@ export default function TablaProductos({
                                     setConfirmarBorrar(p.id);
                                   }}
                                   className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded ml-2"
-                                  title="Elimina el producto. Se niega si ya figura en una cotizacion, pedido o solicitud"
+                                  title="Elimina el producto. Se niega si ya figura en una cotización, pedido o solicitud"
                                 >
                                   eliminar
                                 </button>
@@ -1079,7 +1079,7 @@ function SelectorGrupoDescuento({
           });
         }}
         className="border border-gray-300 rounded bg-white text-xs px-1 py-0.5"
-        title="Descuento de la cotizacion al que se aplica esta familia"
+        title="Descuento de la cotización al que se aplica esta familia"
       >
         {GRUPOS_DESCUENTO.map((x) => (
           <option key={x} value={x}>
@@ -1110,7 +1110,7 @@ function GrupoDelProducto({
 
   return (
     <div className="space-y-1">
-      <select aria-label="Opcion del producto"
+      <select aria-label="Opción del producto"
         value={valor}
         disabled={pendiente}
         onChange={(e) => {
@@ -1136,7 +1136,7 @@ function GrupoDelProducto({
         ))}
       </select>
       <p className="text-xs text-gray-500">
-        Decide a cual de los tres descuentos de la cotizacion se le aplica este
+        Decide a cual de los tres descuentos de la cotización se le aplica este
         producto. Se graba al elegirlo.
       </p>
       {error && <p className="text-xs text-red-700">{error}</p>}

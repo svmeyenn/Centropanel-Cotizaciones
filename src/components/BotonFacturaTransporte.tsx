@@ -128,7 +128,7 @@ export default function BotonFacturaTransporte({
             </div>
             <div>
               <label htmlFor="tr-com" className="block text-xs font-semibold text-dorado-osc mb-0.5">Detalle (opcional)</label>
-              <input id="tr-com" className="border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white" value={comentario} onChange={(e) => setComentario(e.target.value)} placeholder="Transportista, tramo, cotizacion..." />
+              <input id="tr-com" className="border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white" value={comentario} onChange={(e) => setComentario(e.target.value)} placeholder="Transportista, tramo, cotización..." />
             </div>
             {error && <p className="bg-red-50 border border-red-200 text-red-700 rounded px-3 py-2" role="alert">{error}</p>}
             <div className="flex justify-end gap-2">

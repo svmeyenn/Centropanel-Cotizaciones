@@ -125,7 +125,7 @@ export default function CotizarFlete({
                             <span className="font-semibold">{t.nombre}</span>
                             <span className="block text-xs text-gray-600">
                               {e === "cabe" && "Tiene un vehiculo en que cabe la carga"}
-                              {e === "no_cabe" && <span className="text-red-700">Ningun vehiculo aguanta esta carga</span>}
+                              {e === "no_cabe" && <span className="text-red-700">Ningún vehiculo aguanta esta carga</span>}
                               {e === "sin_datos" && "Sin capacidades cargadas en sus vehiculos"}
                               {tarifa != null && ` · tarifa desde ${tarifa.toLocaleString("es-CL")}`}
                             </span>

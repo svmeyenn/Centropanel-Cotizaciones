@@ -331,7 +331,7 @@ export default function FichaPersonal({
       {/* Centro de costo */}
       <Seccion titulo="Mercado, negocio y centro de costo">
         <p className="text-xs text-gray-600 mb-2">
-          Mercado: <strong>{pais?.nombre}</strong>. El costo de cada liquidacion se reparte entre estos centros (y proyectos de obra) en los porcentajes indicados.
+          Mercado: <strong>{pais?.nombre}</strong>. El costo de cada liquidación se reparte entre estos centros (y proyectos de obra) en los porcentajes indicados.
         </p>
         <div className="space-y-2">
           {filasCentro.map((f, i) => (
@@ -398,7 +398,7 @@ export default function FichaPersonal({
           titulo="Haberes y descuentos fijos"
           accion={puedeOperar && <Boton onClick={() => { setFr({ id: null, id_concepto: 0, monto: "", desde: "", hasta: "", nota: "" }); setError(null); setVentana("recurrente"); }}>Agregar</Boton>}
         >
-          <p className="text-xs text-gray-500 mb-2">Se incluyen solos en cada liquidacion mientras esten vigentes (asignaciones, cuota sindical, APV, retencion judicial, etc.).</p>
+          <p className="text-xs text-gray-500 mb-2">Se incluyen solos en cada liquidación mientras esten vigentes (asignaciones, cuota sindical, APV, retencion judicial, etc.).</p>
           <div className="overflow-x-auto"><table className="w-full text-xs">
             <tbody>
               {recurrentes.length === 0 && <tr><td className="py-3 text-center text-gray-500">Sin haberes ni descuentos fijos.</td></tr>}
@@ -430,7 +430,7 @@ export default function FichaPersonal({
         >
           <div className="overflow-x-auto"><table className="w-full text-xs">
             <tbody>
-              {novedades.length === 0 && <tr><td className="py-3 text-center text-gray-500">Sin novedades en los ultimos 12 meses.</td></tr>}
+              {novedades.length === 0 && <tr><td className="py-3 text-center text-gray-500">Sin novedades en los últimos 12 meses.</td></tr>}
               {novedades.map((n) => (
                 <tr key={n.id} className="border-t border-gray-100">
                   <td className="py-1.5 capitalize">{nombrePeriodo(n.periodo)}</td>
@@ -496,7 +496,7 @@ export default function FichaPersonal({
       <Seccion titulo={honorarios ? "Boletas de honorarios" : "Liquidaciones de sueldo"}>
         <div className="overflow-x-auto"><table className="w-full text-xs">
           <tbody>
-            {liquidaciones.length === 0 && <tr><td className="py-3 text-center text-gray-500">Aun no se emite ninguna. Se generan en Liquidaciones y honorarios.</td></tr>}
+            {liquidaciones.length === 0 && <tr><td className="py-3 text-center text-gray-500">Aún no se emite ninguna. Se generan en Liquidaciones y honorarios.</td></tr>}
             {liquidaciones.map((l) => (
               <tr key={l.id} className="border-t border-gray-100">
                 <td className="py-1.5 capitalize">{nombrePeriodo(l.periodo)}</td>
@@ -576,7 +576,7 @@ export default function FichaPersonal({
               <Boton onClick={cerrar}>Cancelar</Boton>
             </div>
             {fc.estado === "Vigente" && vigente && vigente.id !== idContrato && (
-              <p className="text-xs text-gray-500">Al grabar, el contrato vigente actual termina el dia anterior al inicio de este.</p>
+              <p className="text-xs text-gray-500">Al grabar, el contrato vigente actual termina el día anterior al inicio de este.</p>
             )}
           </div>
         </Ventana>
@@ -634,7 +634,7 @@ export default function FichaPersonal({
               <Campo label="Se descuenta desde *" type="month" value={fa.desde_periodo} onChange={(v) => setFa({ ...fa, desde_periodo: v })} />
               <Campo label="Concepto" value={fa.concepto} onChange={(v) => setFa({ ...fa, concepto: v })} />
             </div>
-            <p className="text-xs text-gray-500">La cuota se descuenta sola en cada liquidacion, desde el mes indicado, hasta saldar el monto.</p>
+            <p className="text-xs text-gray-500">La cuota se descuenta sola en cada liquidación, desde el mes indicado, hasta saldar el monto.</p>
             <Alerta error={error} />
             <div className="flex gap-2">
               <Boton disabled={pendiente} onClick={() => ejecutar(() => guardarAnticipo(persona.id, { tipo: fa.tipo, fecha: fa.fecha, concepto: fa.concepto, monto_total: Number(fa.monto_total), cuotas: Number(fa.cuotas), desde_periodo: fa.desde_periodo, nota: fa.nota }), cerrar)}>Grabar</Boton>

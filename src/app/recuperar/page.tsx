@@ -66,7 +66,7 @@ function Formulario() {
               llegara un correo con el enlace para elegir una clave nueva.
             </p>
             <p className="text-gray-600 text-xs">
-              Revise tambien la carpeta de spam. El enlace sirve una sola vez y
+              Revise también la carpeta de spam. El enlace sirve una sola vez y
               debe abrirse en este mismo navegador.
             </p>
             <p className="text-center text-xs">

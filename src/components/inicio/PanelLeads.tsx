@@ -67,8 +67,8 @@ export default async function PanelLeads({
   return (
     <div className="space-y-2.5">
       <p className="text-xs text-gray-500">
-        Cartera de <b className="text-gray-700">{rango}</b>: el mes elegido y los dos anteriores. Los leads mas
-        antiguos no se cuentan aqui; se trabajan en{" "}
+        Cartera de <b className="text-gray-700">{rango}</b>: el mes elegido y los dos anteriores. Los leads más
+        antiguos no se cuentan aquí; se trabajan en{" "}
         <Link href="/leads/depurar" className="underline text-verde">
           Depurar leads
         </Link>
@@ -122,7 +122,7 @@ export default async function PanelLeads({
             ))}
           </ul>
           <p className="px-3 pb-2 text-xs text-gray-500">
-            Pulse un estado para ver esos leads. La lista los trae todos, tambien los que entraron antes.
+            Pulse un estado para ver esos leads. La lista los trae todos, también los que entraron antes.
           </p>
         </Caja>
 
@@ -236,7 +236,7 @@ export default async function PanelLeads({
         </div>
         <p className="px-2.5 py-1.5 text-xs text-gray-500">
           Conversion: oportunidades y clientes sobre el total asignado. Sin seguimiento: contactados, calientes u
-          oportunidades sin compromiso ni accion pendiente y sin contacto hace mas de 7 dias. Los compromisos vencidos se cuentan por su fecha, de toda
+          oportunidades sin compromiso ni acción pendiente y sin contacto hace más de 7 días. Los compromisos vencidos se cuentan por su fecha, de toda
           la cartera de la persona.
           <Link href="/leads/depurar" className="underline text-verde ml-1">
             Depurar leads anteriores
@@ -338,7 +338,7 @@ function Razones({
     <Caja titulo={`${titulo} · oportunidades cerradas en ${rango}`}>
       {filas.length === 0 ? (
         <p className="px-3 py-5 text-center text-xs text-gray-500">
-          Sin oportunidades cerradas en {rango}. La razon viene de la planilla del CRM.
+          Sin oportunidades cerradas en {rango}. La razón viene de la planilla del CRM.
         </p>
       ) : (
         <ul className="p-3 space-y-1.5 text-xs">

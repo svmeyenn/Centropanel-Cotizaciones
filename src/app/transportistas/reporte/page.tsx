@@ -150,8 +150,8 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
           ))}
         </div>
         <p className="text-xs text-gray-600 max-w-3xl">
-          Sale de los egresos de la categoria <strong>Transporte y fletes</strong> (sin los rechazados), del costo cargado a cada pedido y del flete estimado de los pedidos. Lo que se
-          registra en Egresos o en el despacho del pedido aparece aqui solo.
+          Sale de los egresos de la categoría <strong>Transporte y fletes</strong> (sin los rechazados), del costo cargado a cada pedido y del flete estimado de los pedidos. Lo que se
+          registra en Egresos o en el despacho del pedido aparece aquí solo.
         </p>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <Cuadro t="Gastado en fletes" v={dinero(total, moneda)} nota={`${filas.length} egresos`} />

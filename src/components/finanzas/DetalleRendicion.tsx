@@ -245,7 +245,7 @@ export default function DetalleRendicion({
         {rendicion.estado === "Incompleta" && (
           <p className="bg-crema border border-gray-200 text-xs rounded px-3 py-2">
             Rindio menos de lo que se le adelanto. Queda pendiente de resolver: o
-            rinde la diferencia en otra rendicion, o devuelve{" "}
+            rinde la diferencia en otra rendición, o devuelve{" "}
             {pesos(Math.abs(saldo))} y eso entra como ingreso.
           </p>
         )}
@@ -268,7 +268,7 @@ export default function DetalleRendicion({
               disabled={enCurso}
               onClick={() => correr(() => enviarRendicion(rendicion.id_rendicion))}
             >
-              Enviar a revision
+              Enviar a revisión
             </button>
           )}
 
@@ -322,14 +322,14 @@ export default function DetalleRendicion({
                 className={`${BOTON_CLARO} text-red-700`}
                 disabled={enCurso}
                 onClick={async () => {
-                  const motivo = await pedirTexto("Motivo para reversar la aprobacion:");
+                  const motivo = await pedirTexto("Motivo para reversar la aprobación:");
                   if (motivo)
                     correr(() =>
                       reversarAprobacionRendicion(rendicion.id_rendicion, motivo)
                     );
                 }}
               >
-                Reversar aprobacion
+                Reversar aprobación
               </button>
             )}
 
@@ -339,7 +339,7 @@ export default function DetalleRendicion({
               disabled={enCurso}
               onClick={() => setConfirmandoBorrado(true)}
             >
-              Eliminar rendicion
+              Eliminar rendición
             </button>
           )}
         </div>
@@ -354,7 +354,7 @@ export default function DetalleRendicion({
                 <th scope="col" className="text-left px-3 py-2 w-[10%]">Fecha</th>
                 <th scope="col" className="text-left px-3 py-2 w-[20%]">Comercio</th>
                 <th scope="col" className="text-left px-3 py-2 hidden md:table-cell w-[12%]">
-                  Categoria
+                  Categoría
                 </th>
                 <th scope="col" className="text-left px-3 py-2 hidden md:table-cell w-[15%]">
                   Proyecto
@@ -372,7 +372,7 @@ export default function DetalleRendicion({
               {boletas.length === 0 && (
                 <tr>
                   <td colSpan={9} className="text-center text-gray-500 py-8">
-                    Todavia no hay boletas en esta rendicion.
+                    Todavía no hay boletas en esta rendición.
                   </td>
                 </tr>
               )}
@@ -564,7 +564,7 @@ export default function DetalleRendicion({
             />
             <p className="text-xs text-gray-600">
               Lo va a leer quien rindio: rechazar una boleta no rechaza la
-              rendicion entera.
+              rendición entera.
             </p>
             <div className="flex gap-2 justify-end">
               <button
@@ -594,13 +594,13 @@ export default function DetalleRendicion({
 
       {confirmandoBorrado && (
         <Ventana
-          titulo="Eliminar la rendicion"
+          titulo="Eliminar la rendición"
           onCerrar={() => setConfirmandoBorrado(false)}
           ancho="max-w-lg"
         >
           <div className="space-y-3">
             <p className="text-xs text-gray-700">
-              No tiene boletas ni anticipos, asi que no se pierde nada mas.
+              No tiene boletas ni anticipos, asi que no se pierde nada más.
             </p>
             <div className="flex gap-2 justify-end">
               <button
@@ -674,7 +674,7 @@ function DialogoAprobar({
 
   return (
     <Ventana
-      titulo="Aprobar la rendicion"
+      titulo="Aprobar la rendición"
       subtitulo={etiquetaInterlocutor(
         rendicion.razon_social,
         rendicion.nombre_referencia
@@ -731,7 +731,7 @@ function DialogoAprobar({
 
         {saldo < 0 && (
           <p className="text-xs text-gray-700">
-            Rindio menos de lo que se le adelanto: la rendicion queda{" "}
+            Rindio menos de lo que se le adelanto: la rendición queda{" "}
             <strong>Incompleta</strong> y la diferencia sigue a su nombre.
           </p>
         )}
@@ -778,7 +778,7 @@ function DialogoRechazar({
 
   return (
     <Ventana
-      titulo="Rechazar la rendicion"
+      titulo="Rechazar la rendición"
       subtitulo="Vuelve a quien la presento, con el motivo"
       onCerrar={() => alCerrar()}
       ancho="max-w-lg"

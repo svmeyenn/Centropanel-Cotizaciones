@@ -269,7 +269,7 @@ export default function BotonNuevoProducto({
                     type="text"
                     inputMode="numeric"
                     className={input}
-                    placeholder="Vacio = costo con el margen objetivo"
+                    placeholder="Vacío = costo con el margen objetivo"
                     value={rev.precio}
                     onChange={(e) => setRev({ ...rev, precio: e.target.value.replace(/\D/g, "") })}
                   />
@@ -293,13 +293,13 @@ export default function BotonNuevoProducto({
             <div className="p-4 space-y-3">
               <p className="text-xs text-gray-500">
                 Para fletes, mano de obra y otros servicios. Un panel SIP se
-                crea en el configurador, que arma su descripcion y su costo
+                crea en el configurador, que arma su descripción y su costo
                 desde la composicion.
               </p>
 
               <label className="text-sm block">
                 <span className="block text-dorado-osc font-semibold mb-1">
-                  Descripcion
+                  Descripción
                 </span>
                 <input
                   className={input}

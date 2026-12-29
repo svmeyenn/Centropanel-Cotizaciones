@@ -173,7 +173,7 @@ export default function DatosTransferencia({
           copiar={copiar}
         />
         <Dato
-          rotulo="Categoria"
+          rotulo="Categoría"
           muestra={categoria || "sin categoria"}
           copia={categoria}
           copiado={copiado}
@@ -218,7 +218,7 @@ export default function DatosTransferencia({
         {cuentas.length === 0 ? (
           <p className="bg-amber-50 border border-amber-300 text-amber-900 text-xs rounded px-3 py-2 mt-2">
             Este destinatario no tiene cuenta bancaria registrada. Cargue sus
-            datos en su ficha, en Cuentas, proyectos y categorias.
+            datos en su ficha, en Cuentas, proyectos y categorías.
           </p>
         ) : (
           cuentas.map((c, i) => (
@@ -246,7 +246,7 @@ export default function DatosTransferencia({
                 copiar={copiar}
               />
               <Dato
-                rotulo="Numero de cuenta"
+                rotulo="Número de cuenta"
                 muestra={c.numero_cuenta}
                 copia={c.numero_cuenta.replace(/[^0-9]/g, "")}
                 copiado={copiado}

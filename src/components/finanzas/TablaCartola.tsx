@@ -68,7 +68,7 @@ export default function TablaCartola({
                   Proyecto / Cliente
                 </th>
                 <th scope="col" className="text-left px-3 py-2 hidden lg:table-cell w-36">
-                  Categoria
+                  Categoría
                 </th>
                 <th scope="col" className="text-right px-3 py-2 w-28">Abono</th>
                 <th scope="col" className="text-right px-3 py-2 w-28">Cargo</th>
@@ -80,8 +80,8 @@ export default function TablaCartola({
                 <tr>
                   <td colSpan={8} className="text-center text-gray-500 py-8">
                     {hayFiltro
-                      ? "Ningun movimiento coincide con el filtro."
-                      : "Todavia no hay movimientos pagados."}
+                      ? "Ningún movimiento coincide con el filtro."
+                      : "Todavía no hay movimientos pagados."}
                   </td>
                 </tr>
               )}

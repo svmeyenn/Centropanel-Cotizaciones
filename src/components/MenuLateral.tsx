@@ -116,7 +116,7 @@ export default function MenuLateral({
         className="lg:hidden print:hidden fixed bottom-4 left-4 z-40 bg-verde text-white text-xs font-semibold px-3 py-2 rounded shadow-lg"
         aria-expanded={abierto}
       >
-        {abierto ? "Cerrar menu" : "Menu"}
+        {abierto ? "Cerrar menú" : "Menú"}
       </button>
 
       <nav
@@ -126,23 +126,23 @@ export default function MenuLateral({
         } lg:block print:hidden fixed lg:sticky top-0 left-0 z-30 w-56 h-screen shrink-0 bg-verde text-white overflow-y-auto`}
       >
         <div className="bg-white px-3 pt-2 pb-1.5">
-          <Link href="/" title="Volver al menu principal" className="flex items-center gap-2">
+          <Link href="/" title="Volver al menú principal" className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGO} alt="Centro Panel" className="h-14 w-auto shrink-0" />
             {/* El nombre va entero en una linea, al lado del logo. Con "SISTEMA
                 DE GESTION" --mas largo que el nombre anterior-- el cuerpo baja a
                 10px para que siga cabiendo sin partirse. */}
             <span className="text-[11px] font-bold leading-tight text-verde whitespace-nowrap">
-              SISTEMA DE GESTION
+              SISTEMA DE GESTIÓN
             </span>
           </Link>
           {/* Las dos caras del inicio, a un clic desde cualquier pantalla. */}
           <div className="mt-1.5 flex gap-1.5 text-[11px] font-semibold">
             <Link href="/?vista=gestion" className="flex-1 text-center rounded bg-verde text-white px-2 py-0.5 hover:opacity-90">
-              Mi gestion
+              Mi gestión
             </Link>
             <Link href="/" className="flex-1 text-center rounded bg-verde text-white px-2 py-0.5 hover:opacity-90">
-              Desempeno
+              Desempeño
             </Link>
           </div>
         </div>
@@ -247,11 +247,11 @@ export default function MenuLateral({
               type="submit"
               className="w-full bg-white/15 text-white text-xs font-semibold px-2.5 py-1.5 rounded"
             >
-              Cerrar sesion
+              Cerrar sesión
             </button>
           </form>
           <p className="text-[11px] text-white/60">
-            Version {version}
+            Versión {version}
             {sandbox ? " · pruebas" : ""}
           </p>
         </div>

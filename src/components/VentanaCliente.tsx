@@ -111,7 +111,7 @@ export default function VentanaCliente({
           {campo("Contacto *", "contacto")}
           {campo("Correo", "email")}
           <label className="text-sm">
-            <span className="block text-dorado-osc font-semibold mb-1">Telefono *</span>
+            <span className="block text-dorado-osc font-semibold mb-1">Teléfono *</span>
             <CampoTelefono
               valor={form.telefono}
               onChange={(v) => setForm({ ...form, telefono: v })}

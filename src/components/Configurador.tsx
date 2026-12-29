@@ -254,7 +254,7 @@ export default function Configurador({
           </div>
           <div className="p-4 space-y-3">
             <div>
-              <div className="text-xs text-gray-500">Descripcion</div>
+              <div className="text-xs text-gray-500">Descripción</div>
               <div className="text-base font-bold text-verde">
                 {res.descripcion ?? "--"}
               </div>
@@ -293,7 +293,7 @@ export default function Configurador({
                 {res.misma_config ? (
                   <>
                     <strong>Ya existe en el catalogo</strong> con esta misma
-                    configuracion. No hace falta guardarlo de nuevo.
+                    configuración. No hace falta guardarlo de nuevo.
                   </>
                 ) : (
                   <>
@@ -471,7 +471,7 @@ export default function Configurador({
                       className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
                       title={`Vuelve al margen del sistema (${Math.round(margenObjetivo * 100)} %)`}
                     >
-                      Volver al precio automatico
+                      Volver al precio automático
                     </button>
                   )}
                 </div>

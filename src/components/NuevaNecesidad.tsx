@@ -155,7 +155,7 @@ export default function NuevaNecesidad({
           </select>
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="nm-dir" className={ROTULO}>Direccion de destino</label>
+          <label htmlFor="nm-dir" className={ROTULO}>Dirección de destino</label>
           <input
             id="nm-dir"
             className={CAMPO}
@@ -180,7 +180,7 @@ export default function NuevaNecesidad({
             className={CAMPO}
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            placeholder={pais ? "Escriba el nombre o el SKU (minimo 2 letras)" : "Primero elija la obra o el pedido"}
+            placeholder={pais ? "Escriba el nombre o el SKU (mínimo 2 letras)" : "Primero elija la obra o el pedido"}
             disabled={!pais}
             autoComplete="off"
           />
@@ -222,7 +222,7 @@ export default function NuevaNecesidad({
         )}
 
         {lineas.length === 0 ? (
-          <p className="text-xs text-gray-500 py-3 text-center">Todavia no hay items.</p>
+          <p className="text-xs text-gray-500 py-3 text-center">Todavía no hay items.</p>
         ) : (
           <div className="overflow-x-auto"><table className="w-full text-xs">
             <thead className="bg-gray-50 text-gray-600">

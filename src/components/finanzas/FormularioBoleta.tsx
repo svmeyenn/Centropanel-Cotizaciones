@@ -250,8 +250,8 @@ export default function FormularioBoleta({
         </div>
 
         <div>
-          <label className={ROTULO}>Categoria *</label>
-          <select aria-label="Categoria "
+          <label className={ROTULO}>Categoría *</label>
+          <select aria-label="Categoría "
             name="id_categoria"
             className={CAMPO}
             defaultValue={boleta?.id_categoria ?? ""}

@@ -42,11 +42,11 @@ export function PanelFinDeSemana({
   const { viernes, lunes } = alrededorDeFinDeSemana(fecha);
   const dia = `${diaSemana(fecha).toLowerCase()} ${diaCorto(fecha)}`;
   return (
-    <div className={`bg-amber-50 border border-amber-400 text-amber-900 rounded px-3 py-2 text-xs space-y-1.5 ${className}`} role="alertdialog" aria-label="Gestion en fin de semana">
+    <div className={`bg-amber-50 border border-amber-400 text-amber-900 rounded px-3 py-2 text-xs space-y-1.5 ${className}`} role="alertdialog" aria-label="Gestión en fin de semana">
       <p>
         <strong>No se realizan gestiones los sabados ni los domingos.</strong> ¿Quiere agendarla igual para el {dia}?
       </p>
-      <p>Tambien puede programarla para:</p>
+      <p>También puede programarla para:</p>
       <div className="flex flex-wrap gap-2">
         {viernes >= hoy && (
           <button type="button" className={BOTON_VERDE} onClick={() => onElegir(viernes)}>

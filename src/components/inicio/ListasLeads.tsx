@@ -76,7 +76,7 @@ export async function SinSeguimientoReciente({ d, hoy, verPropietario }: { d: Li
   return (
     <Cuadro
       id="sin-seguimiento-15"
-      titulo="Leads sin seguimiento asignado · ultimos 15 dias"
+      titulo="Leads sin seguimiento asignado · últimos 15 días"
       n={d.n}
       mostradas={d.lista.length}
       explicacion="Leads que entraron de hoy a 15 dias atras y nadie tiene comprometidos. Del mas nuevo al mas antiguo."

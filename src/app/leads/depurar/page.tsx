@@ -59,18 +59,18 @@ export default async function Depurar() {
 
         <div className="bg-white border border-gray-200 rounded px-3 py-2 text-xs space-y-1">
           <p>
-            <b className="text-sm">{total.toLocaleString("es-CL")}</b> leads quedaron atras segun
+            <b className="text-sm">{total.toLocaleString("es-CL")}</b> leads quedaron atras según
             los plazos de {activo ? activo.nombre : "referencia"}. Un lead que nunca contesto o que
             nadie toco en meses infla la cartera y ensucia la conversion.
           </p>
           <p className="text-gray-600">
-            Los plazos se editan aqui y se guardan por mercado. Nada se borra: el lead cambia de
+            Los plazos se editan aquí y se guardan por mercado. Nada se borra: el lead cambia de
             estado, queda en su historial y se puede volver atras desde su ficha.
           </p>
           <p className="text-dorado-osc">
-            El CRM es el origen de los leads. Haga el mismo cambio en Clientify, o la proxima
+            El CRM es el origen de los leads. Haga el mismo cambio en Clientify, o la próxima
             importacion volvera a traer el estado antiguo para los leads que no se hayan corregido
-            a mano aqui.
+            a mano aquí.
           </p>
           {!activo && (
             <p className="text-gray-600">

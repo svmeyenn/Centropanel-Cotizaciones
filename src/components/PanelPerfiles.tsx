@@ -132,7 +132,7 @@ function FormPerfil({
         </label>
       </div>
       <fieldset>
-        <legend className="text-xs text-dorado-osc font-semibold mb-2">NIVEL EN CADA AREA</legend>
+        <legend className="text-xs text-dorado-osc font-semibold mb-2">NIVEL EN CADA ÁREA</legend>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {AREAS.map((a) => (
             <label key={a.k} className="text-sm">
@@ -300,8 +300,8 @@ export default function PanelPerfiles({
     <div className="space-y-6">
       <div className="bg-crema border border-dorado text-dorado-osc text-sm rounded p-3 space-y-1">
         <p>
-          Cada perfil es una <strong>plantilla</strong>: define el nivel que se tiene en cada area y
-          las casillas de finanzas con que parte la persona. Despues se ajusta caso a caso en{" "}
+          Cada perfil es una <strong>plantilla</strong>: define el nivel que se tiene en cada área y
+          las casillas de finanzas con que parte la persona. Después se ajusta caso a caso en{" "}
           <em>Vendedores y accesos</em>. Los niveles se acumulan: <strong>Operar</strong> incluye
           Ver, <strong>Aprobar</strong> incluye Operar, y asi hasta <strong>Administrar</strong>.
         </p>
@@ -326,7 +326,7 @@ export default function PanelPerfiles({
       <section className="space-y-2" aria-labelledby="t-plantillas">
         <div className="flex items-center justify-between gap-3">
           <h2 id="t-plantillas" className="text-sm font-semibold text-verde">
-            Plantillas por area
+            Plantillas por área
           </h2>
           {puedeEditar && editando !== "nuevo" && (
             <button
@@ -444,11 +444,11 @@ export default function PanelPerfiles({
 
       <section className="space-y-2" aria-labelledby="t-topes">
         <h2 id="t-topes" className="text-sm font-semibold text-verde">
-          Topes de aprobacion por perfil y mercado
+          Topes de aprobación por perfil y mercado
         </h2>
         <p className="text-xs text-gray-600 max-w-3xl">
           Hasta que monto aprueba cada perfil un egreso o una orden de compra. Sobre el tope, o con
-          el tope vacio, aprueba un socio. Para aprobar, la persona ademas debe estar nombrada como
+          el tope vacío, aprueba un socio. Para aprobar, la persona además debe estar nombrada como
           aprobador del proyecto.
         </p>
         <div className="bg-white border border-gray-200 rounded overflow-hidden">
@@ -529,7 +529,7 @@ export default function PanelPerfiles({
                 {excepciones.length === 0 && (
                   <tr>
                     <td colSpan={6} className="px-3 py-4 text-gray-500">
-                      Todavia no se ha usado ninguna excepcion.
+                      Todavía no se ha usado ninguna excepcion.
                     </td>
                   </tr>
                 )}

@@ -65,7 +65,7 @@ export default function FiltrosDocumentos({
       <Campo rotulo={etiquetaId}>
         <input name="rut" defaultValue={valores.rut ?? ""} className={campo} />
       </Campo>
-      <Campo rotulo="Razon social">
+      <Campo rotulo="Razón social">
         <input
           name="razon"
           defaultValue={valores.razon ?? ""}
@@ -79,12 +79,12 @@ export default function FiltrosDocumentos({
           className={campo}
         />
       </Campo>
-      <Campo rotulo="Telefono">
+      <Campo rotulo="Teléfono">
         <input
           name="fono"
           defaultValue={valores.fono ?? ""}
           className={campo}
-          placeholder="Numero completo o parte"
+          placeholder="Número completo o parte"
         />
       </Campo>
       <Campo rotulo="Estado">

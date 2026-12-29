@@ -35,14 +35,14 @@ export default async function Pagina() {
         <BarraNavegacion />
         <PestanasTransportes activa="/transportistas/cotizar" />
         <p className="text-xs text-gray-600 max-w-3xl">
-          Una cotizacion de flete se abre desde el pedido (su despacho) o desde la orden de compra con retiro: lleva la carga calculada de los catalogos.
+          Una cotización de flete se abre desde el pedido (su despacho) o desde la orden de compra con retiro: lleva la carga calculada de los catalogos.
         </p>
         <div className="bg-white border border-gray-200 rounded overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th scope="col" className="text-left px-3 py-2">Cotizacion</th>
+                  <th scope="col" className="text-left px-3 py-2">Cotización</th>
                   <th scope="col" className="text-left px-3 py-2">Documento</th>
                   <th scope="col" className="text-left px-3 py-2">Ruta</th>
                   <th scope="col" className="text-right px-3 py-2">Peso (kg)</th>
@@ -53,7 +53,7 @@ export default async function Pagina() {
               </thead>
               <tbody>
                 {(data ?? []).length === 0 && (
-                  <tr><td colSpan={7} className="px-3 py-8 text-center text-gray-500">Todavia no hay cotizaciones de flete.</td></tr>
+                  <tr><td colSpan={7} className="px-3 py-8 text-center text-gray-500">Todavía no hay cotizaciones de flete.</td></tr>
                 )}
                 {(data ?? []).map((c) => {
                   const resp = (Array.isArray(c.flete_cotizacion_respuestas) ? c.flete_cotizacion_respuestas : []) as { estado: string; monto: number | null; entidades: unknown }[];

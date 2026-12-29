@@ -87,12 +87,12 @@ export default function EditarSolicitud({ idNm, idPais, sc, items, invitados, cl
     <>
       <button type="button" className={className} onClick={abrir}>{proveedor ? "Editar para este proveedor" : "Editar solicitud"}</button>
       {abierta && (
-        <Ventana titulo={`Editar ${sc.folio}`} subtitulo={proveedor ? `Solo lo que recibe ${proveedor.nombre}; los demas no cambian` : "Aun no se envia a ningun proveedor"} onCerrar={() => setAbierta(false)}>
+        <Ventana titulo={`Editar ${sc.folio}`} subtitulo={proveedor ? `Solo lo que recibe ${proveedor.nombre}; los demas no cambian` : "Aún no se envia a ningún proveedor"} onCerrar={() => setAbierta(false)}>
           <div className="space-y-3 text-xs text-gray-900">
-            {sc.estado === "Adjudicada" && <p className="text-amber-700">Esta adjudicada: al guardar vuelve a cotizacion y conserva los precios.</p>}
+            {sc.estado === "Adjudicada" && <p className="text-amber-700">Está adjudicada: al guardar vuelve a cotización y conserva los precios.</p>}
             {!proveedor && <div className="grid gap-2 sm:grid-cols-2">
               <label><span className={ROTULO}>Fecha de entrega</span><input type="date" className={CAMPO} value={fecha} onChange={(e) => setFecha(e.target.value)} /></label>
-              <label><span className={ROTULO}>Direccion de entrega</span><input className={CAMPO} value={direccion} onChange={(e) => setDireccion(e.target.value)} placeholder="La de la necesidad" /></label>
+              <label><span className={ROTULO}>Dirección de entrega</span><input className={CAMPO} value={direccion} onChange={(e) => setDireccion(e.target.value)} placeholder="La de la necesidad" /></label>
               <label className="sm:col-span-2"><span className={ROTULO}>Notas</span><textarea className={CAMPO} rows={2} value={notas} onChange={(e) => setNotas(e.target.value)} /></label>
             </div>}
             <div className="overflow-x-auto"><table className="w-full">
@@ -126,7 +126,7 @@ export default function EditarSolicitud({ idNm, idPais, sc, items, invitados, cl
             </table></div>
             <div>
               <label htmlFor="es-busca" className={ROTULO}>Agregar materia prima o producto</label>
-              <input id="es-busca" className={CAMPO} value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nombre o SKU (minimo 2 letras)" autoComplete="off" />
+              <input id="es-busca" className={CAMPO} value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nombre o SKU (mínimo 2 letras)" autoComplete="off" />
               {encontrados.length > 0 && (
                 <ul className="border border-gray-300 rounded mt-1 max-h-40 overflow-y-auto">
                   {encontrados.map((it) => (

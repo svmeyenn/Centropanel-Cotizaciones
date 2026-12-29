@@ -23,7 +23,7 @@ export default function ResumenGestion({
           <Cifra href="#agenda" ancla="atrasado" titulo="Atrasado" n={c.atrasado} tono={c.atrasado > 0 ? "critico" : "neutro"} pie="vencido, sin hacer" />
           <Cifra href="#agenda" ancla="hoy" titulo="Hoy" n={c.hoy} tono={c.hoy > 0 ? "acento" : "neutro"} pie="para hoy" />
           <Cifra href="#agenda" ancla="semana" titulo="Esta semana" n={c.semana} pie="de manana al domingo" />
-          <Cifra href="#agenda" ancla="proxima" titulo="Proxima semana" n={c.proxima} pie="para planificar" />
+          <Cifra href="#agenda" ancla="proxima" titulo="Próxima semana" n={c.proxima} pie="para planificar" />
         </div>
       </section>
 

@@ -26,7 +26,7 @@ export default function LoginPage() {
 
     setCargando(false);
     if (error) {
-      setMensaje("Correo o contrasena incorrectos.");
+      setMensaje("Correo o contraseña incorrectos.");
       return;
     }
     router.push("/");
@@ -37,8 +37,8 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center">
       <div className="w-full max-w-sm bg-white rounded-lg shadow-sm overflow-hidden">
         <Cabecera
-          titulo="SISTEMA DE GESTION"
-          subtitulo="Ingrese con su correo y contrasena"
+          titulo="SISTEMA DE GESTIÓN"
+          subtitulo="Ingrese con su correo y contraseña"
           enlazarLogo={false}
         />
         <form onSubmit={entrar} className="p-6 space-y-4">
@@ -58,9 +58,9 @@ export default function LoginPage() {
           </div>
           <div>
             <label className="block text-sm font-semibold text-dorado-osc mb-1">
-              Contrasena
+              Contraseña
             </label>
-            <input aria-label="Contrasena"
+            <input aria-label="Contraseña"
               type="password"
               required
               value={clave}
@@ -82,10 +82,10 @@ export default function LoginPage() {
           </button>
           <p className="text-center text-xs">
             <a href="/recuperar" className="text-verde underline">
-              Olvide mi contrasena
+              Olvidé mi contraseña
             </a>
           </p>
-          <p className="text-center text-xs text-gray-500">Version {VERSION}</p>
+          <p className="text-center text-xs text-gray-500">Versión {VERSION}</p>
         </form>
       </div>
     </div>

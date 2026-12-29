@@ -291,7 +291,7 @@ export default function GestorVendedores({
                 </button>
               </div>
               <div className="text-gray-600">
-                Antela o copiela ahora: despues de grabar no se vuelve a
+                Antela o copiela ahora: después de grabar no se vuelve a
                 mostrar. El correo es con lo que entra al sistema.
               </div>
             </div>
@@ -318,7 +318,7 @@ export default function GestorVendedores({
             />
             <label className="text-sm">
               <span className="block text-dorado-osc font-semibold mb-1">
-                Telefono
+                Teléfono
               </span>
               <CampoTelefono
                 valor={form.telefono}
@@ -334,7 +334,7 @@ export default function GestorVendedores({
                 value={form.genero}
                 onChange={(e) => setForm({ ...form, genero: e.target.value as "" | "F" | "M" })}
               >
-                <option value="">Segun el nombre</option>
+                <option value="">Según el nombre</option>
                 <option value="F">Femenino</option>
                 <option value="M">Masculino</option>
               </select>
@@ -368,7 +368,7 @@ export default function GestorVendedores({
                 onChange={(e) => cambiarRol(e.target.value as Rol)}
               >
                 <option value="Administrador">Administrador</option>
-                <option value="Supervisor">Supervisor (sin gestion de usuarios)</option>
+                <option value="Supervisor">Supervisor (sin gestión de usuarios)</option>
                 <option value="Vendedor">Vendedor</option>
                 <option value="Comprador">Comprador (necesidades, cotizaciones y ordenes de compra)</option>
                 <option value="Consulta">Consulta</option>
@@ -408,7 +408,7 @@ export default function GestorVendedores({
           </div>
 
           <div className="border-t border-gray-100 pt-3 space-y-3">
-            <div className="text-xs text-dorado-osc font-semibold">ACCESO POR AREA</div>
+            <div className="text-xs text-dorado-osc font-semibold">ACCESO POR ÁREA</div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {AREAS.map((a) => (
                 <label key={a.k} className="text-sm">

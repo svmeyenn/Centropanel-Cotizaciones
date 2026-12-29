@@ -228,7 +228,7 @@ export default function CargarContactosClientify() {
       <button
         onClick={() => entrada.current?.click()}
         disabled={trabajando}
-        className="bg-verde text-white text-xs font-semibold px-3 py-1.5 rounded hover:opacity-90 disabled:opacity-50"
+        className="border border-verde bg-white text-verde text-xs font-semibold px-3 py-1.5 rounded hover:opacity-90 disabled:opacity-50"
       >
         {trabajando ? "Importando..." : "Importar desde Clientify"}
       </button>

@@ -121,7 +121,7 @@ export default function OtrosGastosPedido({
           <div className="space-y-3 text-xs">
             <div>
               <label htmlFor="og-concepto" className="block text-xs font-semibold text-dorado-osc mb-0.5">Concepto *</label>
-              <input id="og-concepto" className={CAMPO} value={concepto} onChange={(e) => setConcepto(e.target.value)} placeholder="Instalacion, comision, viaticos..." maxLength={80} autoFocus />
+              <input id="og-concepto" className={CAMPO} value={concepto} onChange={(e) => setConcepto(e.target.value)} placeholder="Instalación, comision, viaticos..." maxLength={80} autoFocus />
             </div>
             <div>
               <label htmlFor="og-monto" className="block text-xs font-semibold text-dorado-osc mb-0.5">Valor, con IVA incluido *</label>

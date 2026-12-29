@@ -91,15 +91,15 @@ export default function PartesGiro({
           </div>
           <div>
             <label className="block text-xs font-semibold text-dorado-osc mb-0.5">
-              Categoria{categoriaObligatoria ? " *" : ""}
+              Categoría{categoriaObligatoria ? " *" : ""}
             </label>
-            <select aria-label="Categoria"
+            <select aria-label="Categoría"
               className={CAMPO}
               value={p.id_categoria}
               onChange={(e) => cambiar(i, "id_categoria", e.target.value)}
               required={categoriaObligatoria}
             >
-              <option value="">{categoriaObligatoria ? "Elija una categoria" : "Sin categoria"}</option>
+              <option value="">{categoriaObligatoria ? "Elija una categoría" : "Sin categoría"}</option>
               {categorias.map((c) => (
                 <option key={c.id_categoria} value={c.id_categoria}>
                   {c.etiqueta}

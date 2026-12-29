@@ -85,7 +85,7 @@ export default async function Pagina({
   return (
     <div className="min-h-screen">
       <Cabecera proceso={{ tipo: "venta", etapa: "factura" }}
-        titulo="Facturas y notas de credito"
+        titulo="Facturas y notas de crédito"
         subtitulo="Lo emitido, por cuanto y contra que pedido"
       />
       <div className="max-w-[120rem] mx-auto p-6 space-y-4">
@@ -177,7 +177,7 @@ export default async function Pagina({
             {sinArchivo === 1
               ? "Hay 1 factura sin el documento adjunto."
               : `Hay ${sinArchivo} facturas sin el documento adjunto.`}{" "}
-            Se sube desde el pedido, en el bloque de facturacion.
+            Se sube desde el pedido, en el bloque de facturación.
           </div>
         )}
 
@@ -186,7 +186,7 @@ export default async function Pagina({
             <table className="w-full text-xs">
               <thead className="bg-verde text-white">
                 <tr>
-                  <th scope="col" className="text-left px-3 py-2 w-28">Numero</th>
+                  <th scope="col" className="text-left px-3 py-2 w-28">Número</th>
                   <th scope="col" className="text-left px-3 py-2 w-28">Documento</th>
                   <th scope="col" className="text-left px-3 py-2 w-28">Fecha</th>
                   <th scope="col" className="text-left px-3 py-2">Cliente</th>
@@ -223,7 +223,7 @@ export default async function Pagina({
                       <td className="px-3 py-2">
                         {f.tipo === "Nota de credito" ? (
                           <span className="text-red-700 font-semibold">
-                            Nota de credito
+                            Nota de crédito
                           </span>
                         ) : f.tipo === "Boleta" ? (
                           <span className="text-dorado-osc font-semibold">Boleta</span>

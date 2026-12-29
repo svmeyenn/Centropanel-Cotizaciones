@@ -27,15 +27,15 @@ export default function BarraNavegacion({
     <div className="barra-nav flex flex-wrap gap-2 items-center">
       <button
         onClick={atras}
-        className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
+        className="border border-verde bg-white text-verde text-xs font-semibold px-2.5 py-1 rounded"
       >
         ← Volver
       </button>
       <Link
         href="/"
-        className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
+        className="border border-verde bg-white text-verde text-xs font-semibold px-2.5 py-1 rounded"
       >
-        Menu principal
+        Menú principal
       </Link>
       {children && <div className="ml-auto flex gap-2">{children}</div>}
     </div>

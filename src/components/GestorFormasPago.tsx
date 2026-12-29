@@ -89,7 +89,7 @@ export default function GestorFormasPago({
           <div className="grid md:grid-cols-[1fr_auto_auto] gap-3">
             <label className="text-sm">
               <span className="block text-dorado-osc font-semibold mb-1">
-                Descripcion
+                Descripción
               </span>
               <input
                 className="border border-gray-300 rounded px-2 py-1 text-sm w-full"
@@ -145,7 +145,7 @@ export default function GestorFormasPago({
           <thead className="bg-verde text-white">
             <tr>
               <th scope="col" className="text-left px-3 py-2 w-20">Orden</th>
-              <th scope="col" className="text-left px-3 py-2">Descripcion</th>
+              <th scope="col" className="text-left px-3 py-2">Descripción</th>
               <th scope="col" className="text-right px-3 py-2 w-20">Pie</th>
               <th scope="col" className="text-left px-3 py-2 w-20">Estado</th>
               <th scope="col" className="text-left px-3 py-2 w-28">Por defecto</th>
@@ -178,7 +178,7 @@ export default function GestorFormasPago({
                         })
                       }
                       className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
-                      title="Sera la propuesta al abrir una cotizacion nueva"
+                      title="Sera la propuesta al abrir una cotización nueva"
                     >
                       usar esta
                     </button>

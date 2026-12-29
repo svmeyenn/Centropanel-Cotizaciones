@@ -29,7 +29,7 @@ export default async function Pagina() {
         <BarraNavegacion volverA="/leads">
           <Link
             href="/leads"
-            className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
+            className="border border-verde bg-white text-verde text-xs font-semibold px-2.5 py-1 rounded"
           >
             Lista de leads
           </Link>

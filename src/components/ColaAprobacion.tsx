@@ -68,7 +68,7 @@ export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
   if (items.length === 0)
     return (
       <div className="bg-white border border-gray-200 rounded p-8 text-center text-gray-500 text-sm">
-        No hay nada esperando aprobacion.
+        No hay nada esperando aprobación.
       </div>
     );
 
@@ -97,7 +97,7 @@ export default function ColaAprobacion({ items }: { items: ItemCola[] }) {
       </div>
       {visibles.length === 0 ? (
         <div className="bg-white border border-gray-200 rounded p-8 text-center text-gray-500 text-sm">
-          Ningun documento coincide con la busqueda.
+          Ningún documento coincide con la búsqueda.
         </div>
       ) : (
       <div className="bg-white border border-gray-200 rounded overflow-hidden">

@@ -483,7 +483,7 @@ export default function MensajeLead({
           </div>
           <div className="p-3 space-y-2">
             <p className="text-xs text-gray-600">
-              Mensajes de la linea <strong>{lineaTexto}</strong>. El mensaje no se envia solo: queda a la vista para que lo revise y lo envie usted. Se adjunta el PDF de las
+              Mensajes de la línea <strong>{lineaTexto}</strong>. El mensaje no se envia solo: queda a la vista para que lo revise y lo envie usted. Se adjunta el PDF de las
               cotizaciones que elija, no un enlace.
             </p>
 
@@ -504,13 +504,13 @@ export default function MensajeLead({
 
             {sinContacto ? (
               <p className="text-amber-700">
-                El lead no tiene {canal === "email" ? "correo" : "telefono"} registrado: agreguelo en los datos del lead.
+                El lead no tiene {canal === "email" ? "correo" : "teléfono"} registrado: agréguelo en los datos del lead.
               </p>
             ) : (
               <div className="grid gap-2 sm:grid-cols-2">
                 <div>
                   <label htmlFor="msg-destino" className={ROTULO}>
-                    {canal === "email" ? "Para" : "Al numero"}
+                    {canal === "email" ? "Para" : "Al número"}
                   </label>
                   <select id="msg-destino" value={destino} onChange={(e) => setDestino(e.target.value)} className={CAMPO}>
                     {(canal === "email" ? emails : telefonos.map((t) => t.phone)).map((x) => (
@@ -669,7 +669,7 @@ export default function MensajeLead({
               <span className="text-xs text-gray-600">
                 {canal === "email"
                   ? "Queda en la bandeja de salida de Outlook y sale a esa hora (Outlook debe estar abierto)."
-                  : "Queda en Mi gestion: a esa hora se abre el chat del contacto con un clic."}
+                  : "Queda en Mi gestión: a esa hora se abre el chat del contacto con un clic."}
               </span>
             </div>
 
@@ -759,7 +759,7 @@ export default function MensajeLead({
                     <p className="basis-full text-xs text-gray-600">
                       {puedeCompartir
                         ? "\"Compartir con los archivos\" manda el texto y los archivos juntos: en la hoja que se abre elija WhatsApp y el chat del contacto. \"Abrir WhatsApp\" abre el chat del contacto con el texto y baja los archivos para adjuntarlos a mano."
-                        : "Este navegador no puede mandar archivos a WhatsApp de una vez: se bajan a la carpeta de descargas para adjuntarlos en el chat. Desde el telefono si se pueden compartir juntos."}
+                        : "Este navegador no puede mandar archivos a WhatsApp de una vez: se bajan a la carpeta de descargas para adjuntarlos en el chat. Desde el teléfono si se pueden compartir juntos."}
                     </p>
                   )}
                 </>

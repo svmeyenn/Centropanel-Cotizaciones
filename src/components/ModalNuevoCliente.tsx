@@ -167,7 +167,7 @@ export default function ModalNuevoCliente({
             />
             <label className="text-sm">
               <span className="block text-dorado-osc font-semibold mb-1">
-                Telefono *
+                Teléfono *
               </span>
               <CampoTelefono
                 valor={form.telefono}
@@ -197,7 +197,7 @@ export default function ModalNuevoCliente({
             />
             <label className="text-sm">
               <span className="block text-dorado-osc font-semibold mb-1">
-                Pais *
+                País *
               </span>
               <select
                 className={input}
@@ -240,7 +240,7 @@ export default function ModalNuevoCliente({
               {!choque.activo && (
                 <>
                   {" "}
-                  Ademas esta desactivado: reactivelo en Clientes en vez de crear
+                  Además esta desactivado: reactivelo en Clientes en vez de crear
                   uno nuevo.
                 </>
               )}

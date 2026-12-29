@@ -171,7 +171,7 @@ export default function PanelEstructura({
                 );
               })}
               {uns.length === 0 && (
-                <p className="text-xs text-gray-500 lg:col-span-3">Este mercado todavia no tiene unidades de negocio.</p>
+                <p className="text-xs text-gray-500 lg:col-span-3">Este mercado todavía no tiene unidades de negocio.</p>
               )}
             </div>
           </section>
@@ -190,7 +190,7 @@ export default function PanelEstructura({
                 <tr>
                   <th scope="col" className="text-left px-3 py-2 w-[10%]">Fecha</th>
                   <th scope="col" className="text-left px-3 py-2 w-[26%]">Origen / Destino</th>
-                  <th scope="col" className="text-left px-3 py-2 w-[14%]">Categoria</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[14%]">Categoría</th>
                   <th scope="col" className="text-right px-3 py-2 w-[12%]">Monto</th>
                   <th scope="col" className="text-left px-3 py-2 w-[38%]">Centro de costo</th>
                 </tr>
@@ -254,7 +254,7 @@ export default function PanelEstructura({
           </div>
         </div>
         <p className="text-xs text-gray-500">
-          Los movimientos de un proyecto toman el centro de costo del proyecto: se cambia en el proyecto, no aqui.
+          Los movimientos de un proyecto toman el centro de costo del proyecto: se cambia en el proyecto, no aquí.
         </p>
       </section>
 
@@ -262,11 +262,11 @@ export default function PanelEstructura({
       <section className="space-y-2">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-xs font-semibold uppercase tracking-wide text-dorado-osc">
-            Paises ({paises.length})
+            Países ({paises.length})
           </h2>
           {esAdminGeneral && (
             <button className={BOTON} onClick={() => setEdicion({ que: "pais", fila: null })}>
-              + Pais
+              + País
             </button>
           )}
         </div>
@@ -274,8 +274,8 @@ export default function PanelEstructura({
           <div className="overflow-x-auto"><table className="w-full table-fixed text-xs">
             <thead className="bg-verde text-white">
               <tr>
-                <th scope="col" className="text-left px-3 py-2 w-[10%]">Codigo</th>
-                <th scope="col" className="text-left px-3 py-2 w-[26%]">Pais</th>
+                <th scope="col" className="text-left px-3 py-2 w-[10%]">Código</th>
+                <th scope="col" className="text-left px-3 py-2 w-[26%]">País</th>
                 <th scope="col" className="text-left px-3 py-2 w-[10%]">Moneda</th>
                 <th scope="col" className="text-left px-3 py-2 w-[24%]">Uso</th>
                 <th scope="col" className="text-left px-3 py-2 w-[14%]">Estado</th>
@@ -303,7 +303,7 @@ export default function PanelEstructura({
           </table></div>
         </div>
         <p className="text-xs text-gray-500">
-          Un pais nuevo sirve para clasificar de donde viene un lead. Habilitarlo como mercado donde se
+          Un país nuevo sirve para clasificar de donde viene un lead. Habilitarlo como mercado donde se
           opera --con sus precios, impuestos, usuarios y unidades-- es un paso aparte.
         </p>
       </section>
@@ -324,7 +324,7 @@ export default function PanelEstructura({
           ) : (
             <input type="hidden" name="id_pais" value={edicion.idPais} />
           )}
-          <Campo rotulo="Codigo *" name="codigo" defecto={edicion.fila?.codigo} maxLength={8} placeholder="OBR" />
+          <Campo rotulo="Código *" name="codigo" defecto={edicion.fila?.codigo} maxLength={8} placeholder="OBR" />
           <Campo rotulo="Nombre *" name="nombre" defecto={edicion.fila?.nombre} />
           <Campo rotulo="Orden" name="orden" defecto={String(edicion.fila?.orden ?? 0)} />
           <Vigente name="activa" marcado={edicion.fila?.activa ?? true} texto="Vigente: se ofrece al clasificar" />
@@ -347,7 +347,7 @@ export default function PanelEstructura({
           ) : (
             <input type="hidden" name="id_unidad" value={edicion.idUnidad} />
           )}
-          <Campo rotulo="Codigo *" name="codigo" defecto={edicion.fila?.codigo} maxLength={10} placeholder="OBR-05" />
+          <Campo rotulo="Código *" name="codigo" defecto={edicion.fila?.codigo} maxLength={10} placeholder="OBR-05" />
           <Campo rotulo="Nombre *" name="nombre" defecto={edicion.fila?.nombre} />
           <Campo rotulo="Orden" name="orden" defecto={String(edicion.fila?.orden ?? 0)} />
           <Vigente name="activo" marcado={edicion.fila?.activo ?? true} texto="Vigente: se ofrece al clasificar" />
@@ -356,7 +356,7 @@ export default function PanelEstructura({
 
       {edicion?.que === "pais" && (
         <FichaEstructura
-          titulo={edicion.fila ? "Editar pais" : "Nuevo pais"}
+          titulo={edicion.fila ? "Editar país" : "Nuevo país"}
           accion={guardarPais}
           onCerrar={() => setEdicion(null)}
           alGuardar={(t) => {
@@ -366,7 +366,7 @@ export default function PanelEstructura({
           }}
         >
           {edicion.fila && <input type="hidden" name="id" value={edicion.fila.id} />}
-          <Campo rotulo="Codigo *" name="codigo" defecto={edicion.fila?.codigo} maxLength={3} placeholder="AR" />
+          <Campo rotulo="Código *" name="codigo" defecto={edicion.fila?.codigo} maxLength={3} placeholder="AR" />
           <Campo rotulo="Nombre *" name="nombre" defecto={edicion.fila?.nombre} />
           <Campo rotulo="Moneda" name="moneda_base" defecto={edicion.fila?.moneda_base} placeholder="USD" maxLength={3} />
           <Campo rotulo="Prefijo telefonico" name="prefijo_telefono" defecto={edicion.fila?.prefijo_telefono} placeholder="+54" />

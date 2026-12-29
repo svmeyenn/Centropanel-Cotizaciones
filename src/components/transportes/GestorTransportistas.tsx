@@ -91,7 +91,7 @@ export default function GestorTransportistas({
         if (r?.error) setError(r.error);
         else router.push(`/transportistas/${existente}`);
       } catch {
-        setError("No se pudo marcar al proveedor como transportista. Recargue la pagina e intente de nuevo.");
+        setError("No se pudo marcar al proveedor como transportista. Recargue la página e intente de nuevo.");
       }
     });
   }
@@ -170,7 +170,7 @@ export default function GestorTransportistas({
               <Campo label="Contacto" value={form.contacto} onChange={(v) => setForm({ ...form, contacto: v })} />
               <Campo label="Correo" value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
               <label className="text-sm">
-                <span className="block text-dorado-osc font-semibold mb-1">Telefono</span>
+                <span className="block text-dorado-osc font-semibold mb-1">Teléfono</span>
                 <CampoTelefono
                   valor={form.telefono}
                   onChange={(v) => setForm({ ...form, telefono: v })}
@@ -180,7 +180,7 @@ export default function GestorTransportistas({
               </label>
               <Campo label="Direccion" value={form.direccion} onChange={(v) => setForm({ ...form, direccion: v })} />
               <label className="text-sm">
-                <span className="block text-dorado-osc font-semibold mb-1">Pais *</span>
+                <span className="block text-dorado-osc font-semibold mb-1">País *</span>
                 <select
                   className={input}
                   value={form.id_pais ?? ""}
@@ -200,11 +200,11 @@ export default function GestorTransportistas({
                   label="Zonas que cubre"
                   value={form.cobertura}
                   onChange={(v) => setForm({ ...form, cobertura: v })}
-                  placeholder="Ej: Region Metropolitana, Valparaiso, ruta sur hasta Los Angeles"
+                  placeholder="Ej: Región Metropolitana, Valparaiso, ruta sur hasta Los Angeles"
                 />
               </div>
             </div>
-            <p className="text-xs text-gray-500">Los vehiculos y las tarifas se cargan en la ficha, despues de grabar.</p>
+            <p className="text-xs text-gray-500">Los vehiculos y las tarifas se cargan en la ficha, después de grabar.</p>
             {error && (
               <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3">
                 {error}

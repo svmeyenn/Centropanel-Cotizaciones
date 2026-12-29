@@ -51,7 +51,7 @@ export default async function Pagina({
   return (
     <div className="min-h-screen">
       <Cabecera
-        titulo="Rendicion de gastos"
+        titulo="Rendición de gastos"
         subtitulo="Las boletas del periodo y como termina la cuenta"
       />
 

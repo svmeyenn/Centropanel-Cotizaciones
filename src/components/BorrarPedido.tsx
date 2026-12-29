@@ -43,7 +43,7 @@ export default function BorrarPedido({
         {!abierto ? (
           <div className="flex flex-wrap gap-3 items-center">
             <span className="text-xs text-gray-600">
-              Para el pedido emitido por error. La cotizacion queda aceptada y
+              Para el pedido emitido por error. La cotización queda aceptada y
               sin pedido, lista para volver a generarlo.
             </span>
             <button
@@ -60,7 +60,7 @@ export default function BorrarPedido({
         ) : (
           <div className="space-y-2">
             <p className="text-xs text-gray-700">
-              Se elimina <strong>{num}</strong> con sus lineas
+              Se elimina <strong>{num}</strong> con sus líneas
               {solicitudes > 0 && (
                 <>
                   {" "}

@@ -85,7 +85,7 @@ export default function FusionLead({ idLead, estados }: { idLead: number; estado
                 id="fusion-buscar"
                 value={texto}
                 onChange={(e) => setTexto(e.target.value)}
-                placeholder="Buscar por nombre, correo, telefono o empresa"
+                placeholder="Buscar por nombre, correo, teléfono o empresa"
                 className={CAMPO}
               />
               <button type="submit" disabled={pendiente} className="bg-verde text-white font-semibold px-2.5 py-1 rounded disabled:opacity-50">
@@ -101,7 +101,7 @@ export default function FusionLead({ idLead, estados }: { idLead: number; estado
             {pendiente && candidatos === null && <p className="text-gray-500">Buscando…</p>}
             {candidatos && candidatos.length === 0 && !pendiente && !error && (
               <p className="text-gray-500">
-                {texto.trim() ? "Ningun lead coincide con lo que busco." : "No hay leads con el mismo correo, telefono o nombre. Busque uno a mano."}
+                {texto.trim() ? "Ningún lead coincide con lo que busco." : "No hay leads con el mismo correo, teléfono o nombre. Busque uno a mano."}
               </p>
             )}
             {candidatos && candidatos.length > 0 && (

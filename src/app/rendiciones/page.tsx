@@ -131,7 +131,7 @@ export default async function Pagina({
             </div>
 
             <p className="text-xs text-gray-500">
-              Saldo positivo: esa persona tiene plata de la empresa que todavia
+              Saldo positivo: esa persona tiene plata de la empresa que todavía
               no rinde. Negativo: la empresa le debe.
             </p>
           </section>

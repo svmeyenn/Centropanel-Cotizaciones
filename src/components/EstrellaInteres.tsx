@@ -67,7 +67,7 @@ export default function EstrellaInteres({
           <path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8L12 3.2z" />
         </svg>
       </button>
-      {conTexto && <span className={`font-semibold ${marcada ? "text-dorado-osc" : "text-gray-700"}`}>{marcada ? "Alto interes" : "Marcar alto interes"}</span>}
+      {conTexto && <span className={`font-semibold ${marcada ? "text-dorado-osc" : "text-gray-700"}`}>{marcada ? "Alto interés" : "Marcar alto interés"}</span>}
       {error && <span className="text-red-700" role="alert">{error}</span>}
     </span>
   );

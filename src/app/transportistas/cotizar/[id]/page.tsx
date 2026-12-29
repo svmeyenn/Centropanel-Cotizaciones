@@ -77,7 +77,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
 
   return (
     <div className="min-h-screen">
-      <Cabecera titulo={folioFlete(id)} subtitulo={ped ? `Flete del pedido ${ped.num_pedido}` : oc ? `Retiro de la orden de compra ${oc.num_oc}` : "Cotizacion de flete"} />
+      <Cabecera titulo={folioFlete(id)} subtitulo={ped ? `Flete del pedido ${ped.num_pedido}` : oc ? `Retiro de la orden de compra ${oc.num_oc}` : "Cotización de flete"} />
       <div className="max-w-[120rem] mx-auto p-6 space-y-4">
         <BarraNavegacion />
         <PestanasTransportes activa="/transportistas/cotizar" />

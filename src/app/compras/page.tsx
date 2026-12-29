@@ -52,7 +52,7 @@ export default async function Pagina({
 
   return (
     <div className="min-h-screen">
-      <Cabecera proceso={{ tipo: "compras", etapa: "oc" }} titulo="Ordenes de compra" subtitulo="Compras a proveedores por proyecto, con aprobacion" />
+      <Cabecera proceso={{ tipo: "compras", etapa: "oc" }} titulo="Ordenes de compra" subtitulo="Compras a proveedores por proyecto, con aprobación" />
       <div className="max-w-[120rem] mx-auto p-6 space-y-4">
         <BarraNavegacion />
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -78,7 +78,7 @@ export default async function Pagina({
         </div>
         {!estado && porAprobar > 0 && (
           <div className="bg-amber-50 border border-amber-200 text-amber-800 text-sm rounded p-3">
-            {porAprobar} orden{porAprobar > 1 ? "es" : ""} esperando aprobacion.{" "}
+            {porAprobar} orden{porAprobar > 1 ? "es" : ""} esperando aprobación.{" "}
             <Link href="/compras?estado=Pendiente%20aprobacion" className="underline font-semibold">
               Ver
             </Link>
@@ -93,8 +93,8 @@ export default async function Pagina({
               {anticipos.map((a) => (
                 <li key={a.id}>
                   <Link href={`/compras/${a.idOc}`} className="inline-block py-2 text-verde font-semibold hover:underline">{a.numOc}</Link>{" "}
-                  {a.proveedor}: {dinero(a.monto, monedaDelPais(a.pais))}, {a.pagado ? "pagado" : "pendiente de pago"} desde el {fecha(a.desde)} ({a.dias} dias)
-                  {a.alerta && <strong className="text-red-700"> - ALERTA: mas de 30 dias sin factura</strong>}
+                  {a.proveedor}: {dinero(a.monto, monedaDelPais(a.pais))}, {a.pagado ? "pagado" : "pendiente de pago"} desde el {fecha(a.desde)} ({a.dias} días)
+                  {a.alerta && <strong className="text-red-700"> - ALERTA: más de 30 días sin factura</strong>}
                 </li>
               ))}
             </ul>

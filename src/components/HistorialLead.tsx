@@ -274,7 +274,7 @@ export default function HistorialLead({
                   name="proxima_accion"
                   className={CAMPO}
                   rows={2}
-                  placeholder="Enviar la cotizacion con el flete"
+                  placeholder="Enviar la cotización con el flete"
                   maxLength={200}
                   required
                 />
@@ -365,7 +365,7 @@ export default function HistorialLead({
           <PanelSinTarea
             texto={
               <>
-                <strong>Es la ultima tarea pendiente de este lead.</strong> Al cumplirla quedaria sin tarea de seguimiento, y en «{estadoTexto}» siempre debe tener una.
+                <strong>Es la última tarea pendiente de este lead.</strong> Al cumplirla quedaria sin tarea de seguimiento, y en «{estadoTexto}» siempre debe tener una.
               </>
             }
             acciones={[
@@ -402,7 +402,7 @@ export default function HistorialLead({
 
       {entradas.length === 0 ? (
         <p className="px-3 py-5 text-center text-xs text-gray-500">
-          Sin conversaciones todavia. Lo que se converse con este lead se anota aqui.
+          Sin conversaciones todavía. Lo que se converse con este lead se anota aquí.
         </p>
       ) : (
         <ul className="divide-y divide-gray-100">
@@ -420,7 +420,7 @@ export default function HistorialLead({
                       rel="noopener noreferrer"
                       className="font-semibold text-verde underline"
                     >
-                      Cotizacion {e.folio}
+                      Cotización {e.folio}
                     </Link>
                   )}
                   {!propia && e.id_cotizacion != null && autoresCotizacion[e.id_cotizacion] && (

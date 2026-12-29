@@ -34,7 +34,7 @@ export default function BotonEnlazarClientes() {
       <button
         onClick={enlazar}
         disabled={pendiente}
-        title="Une cada lead con la ficha de cliente que es la misma persona (mismo email, o mismo telefono y nombre parecido)"
+        title="Une cada lead con la ficha de cliente que es la misma persona (mismo email, o mismo teléfono y nombre parecido)"
         className="border border-verde text-verde text-xs font-semibold px-3 py-1.5 rounded hover:bg-crema disabled:opacity-50"
       >
         {pendiente ? "Enlazando..." : "Enlazar leads con clientes"}

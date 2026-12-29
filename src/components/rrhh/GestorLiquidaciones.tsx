@@ -135,7 +135,7 @@ export default function GestorLiquidaciones({
       {error && <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3">{error}</div>}
       {aviso && (
         <div role="status" className="bg-white border border-gray-200 rounded p-3 text-sm space-y-1">
-          <div><strong>{aviso.creadas}</strong> {aviso.creadas === 1 ? "liquidacion creada" : "liquidaciones creadas"} en borrador.</div>
+          <div><strong>{aviso.creadas}</strong> {aviso.creadas === 1 ? "liquidación creada" : "liquidaciones creadas"} en borrador.</div>
           {aviso.errores.length > 0 && (
             <div className="text-red-700">
               <div className="font-semibold">No se pudieron crear {aviso.errores.length}:</div>
@@ -150,16 +150,16 @@ export default function GestorLiquidaciones({
       )}
 
       {individual && (
-        <Ventana titulo="Emitir una liquidacion o boleta" subtitulo={nombrePeriodo(periodo)} onCerrar={() => setIndividual(false)} ancho="max-w-xl">
+        <Ventana titulo="Emitir una liquidación o boleta" subtitulo={nombrePeriodo(periodo)} onCerrar={() => setIndividual(false)} ancho="max-w-xl">
           <div className="space-y-3">
             <div>
               <span className="block text-dorado-osc font-semibold text-sm mb-1">Persona *</span>
               <ListaBuscable etiqueta="Persona" placeholder="Escribir para buscar" opciones={pendientes.map((p) => ({ id: p.id, texto: p.texto }))} valor={persona} onChange={setPersona} />
-              {pendientes.length === 0 && <p className="text-xs text-gray-500 mt-1">Todo el personal activo ya tiene liquidacion este mes.</p>}
+              {pendientes.length === 0 && <p className="text-xs text-gray-500 mt-1">Todo el personal activo ya tiene liquidación este mes.</p>}
             </div>
             <div className="grid grid-cols-2 gap-3">
               <label className="text-sm">
-                <span className="block text-dorado-osc font-semibold mb-1">Dias trabajados</span>
+                <span className="block text-dorado-osc font-semibold mb-1">Días trabajados</span>
                 <input type="number" className={`${campo} w-full`} value={dias} onChange={(e) => setDias(e.target.value)} />
               </label>
               {sel?.honorarios && (
@@ -208,7 +208,7 @@ export default function GestorLiquidaciones({
                   <td className="px-3 py-2">
                     <Link href={`/rrhh/${f.id_personal}`} className="underline">{f.nombre}</Link>
                   </td>
-                  <td className="px-3 py-2 text-gray-600">{f.tipo === "Honorarios" ? "Boleta de honorarios" : "Liquidacion de sueldo"} · {f.clase === "Obra" ? "Obra" : "Oficina"}</td>
+                  <td className="px-3 py-2 text-gray-600">{f.tipo === "Honorarios" ? "Boleta de honorarios" : "Liquidación de sueldo"} · {f.clase === "Obra" ? "Obra" : "Oficina"}</td>
                   <td className="px-3 py-2">
                     <span className={`px-2 py-0.5 rounded text-xs ${COLOR_ESTADO_LIQ[f.estado] ?? ""}`}>{f.estado}</span>
                     {!f.calculada && <span className="ml-2 text-amber-700">sin calcular</span>}

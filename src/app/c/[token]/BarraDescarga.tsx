@@ -7,7 +7,7 @@ export default function BarraDescarga({ num }: { num: string }) {
   return (
     <div className="print:hidden bg-crema border-b border-gray-200 px-6 py-3 flex flex-wrap gap-3 items-center">
       <span className="text-sm text-gray-700">
-        Cotizacion <strong className="text-verde">{num}</strong>
+        Cotización <strong className="text-verde">{num}</strong>
       </span>
       <button
         onClick={() => window.print()}

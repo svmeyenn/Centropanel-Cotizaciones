@@ -93,8 +93,8 @@ export default async function Home({
         {/* Version vigente: sube con cada entrega a produccion (VERSIONES.md).
             En pruebas se aclara que hay cambios que aun no estan en ella. */}
         <p className="text-xs text-gray-500">
-          Sesion: {v.nombre} ({v.rol}) · Version {VERSION}
-          {ES_SANDBOX ? " · con cambios en prueba aun no publicados" : ""}
+          Sesión: {v.nombre} ({v.rol}) · Versión {VERSION}
+          {ES_SANDBOX ? " · con cambios en prueba aún no publicados" : ""}
         </p>
       </div>
     </div>
@@ -203,7 +203,7 @@ async function VistaGestion({
     return (
       <>
         <PestanasInicio vista="gestion" />
-        <p className="text-sm text-red-700">No se pudo cargar la gestion{error ? `: ${error.message}` : ""}.</p>
+        <p className="text-sm text-red-700">No se pudo cargar la gestión{error ? `: ${error.message}` : ""}.</p>
       </>
     );
   }
@@ -231,9 +231,9 @@ async function VistaGestion({
         <div className="flex flex-wrap items-center gap-3 pb-1">
           <span className="text-xs text-gray-600">
             {verEquipo
-              ? "Gestion de todo el equipo"
+              ? "Gestión de todo el equipo"
               : g.quien === v.id
-                ? "Su gestion"
+                ? "Su gestión"
                 : `Gestion de ${nombreDe ?? "la persona elegida"}`}
           </span>
           {esJefe && <SelectorAlcance valor={alcance} yo={v.id} equipo={equipo} />}
@@ -345,7 +345,7 @@ async function BloqueVentas({
   return d ? (
     <PanelDesempeno d={d} qs={qs} ordenEquipo={ordenEquipo} ordenClientes={ordenClientes} />
   ) : (
-    <p className="text-sm text-gray-500">No se pudo cargar el desempeno de ventas.</p>
+    <p className="text-sm text-gray-500">No se pudo cargar el desempeño de ventas.</p>
   );
 }
 
@@ -364,7 +364,7 @@ async function BloqueLeads({
   return d ? (
     <PanelLeads d={d} qs={qs} ordenPropietarios={ordenPropietarios} ordenOrigenes={ordenOrigenes} />
   ) : (
-    <p className="text-sm text-gray-500">No se pudo cargar el desempeno de leads.</p>
+    <p className="text-sm text-gray-500">No se pudo cargar el desempeño de leads.</p>
   );
 }
 

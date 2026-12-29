@@ -53,7 +53,7 @@ export default function RecordatorioDatos({
         <div className="bg-verde text-white px-4 py-3">
           <div className="text-sm font-semibold">Datos pendientes de clientes</div>
           <div className="text-xs text-white/80">
-            Pidalos hoy: sin correo no se puede enviar la cotizacion, y sin
+            Pidalos hoy: sin correo no se puede enviar la cotización, y sin
             ciudad y comuna no se cotiza el despacho.
           </div>
         </div>

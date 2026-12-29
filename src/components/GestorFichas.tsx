@@ -336,7 +336,7 @@ export default function GestorFichas({
                 <th scope="col" className="text-left px-3 py-2 w-44">Es</th>
                 <th scope="col" className="text-left px-3 py-2 w-28">{etiquetaLista}</th>
                 <th scope="col" className="text-left px-3 py-2">Contacto</th>
-                <th scope="col" className="text-left px-3 py-2 w-32">Telefono</th>
+                <th scope="col" className="text-left px-3 py-2 w-32">Teléfono</th>
                 <th scope="col" className="text-left px-3 py-2 w-16">Estado</th>
                 <th scope="col" className="w-56" />
               </tr>
@@ -505,7 +505,7 @@ export default function GestorFichas({
           <div className="space-y-3">
             <div className="grid md:grid-cols-2 gap-3">
               <label className="text-sm">
-                <span className={ROTULO}>Razon social *</span>
+                <span className={ROTULO}>Razón social *</span>
                 <input
                   className={CAMPO}
                   disabled={bloqueado}
@@ -534,7 +534,7 @@ export default function GestorFichas({
                   }
                 />
                 <span className="block text-xs text-gray-500 mt-0.5">
-                  Como se la nombra aqui dentro: &quot;El Alba&quot;, &quot;Huerta&quot;.
+                  Como se la nombra aquí dentro: &quot;El Alba&quot;, &quot;Huerta&quot;.
                 </span>
               </label>
             </div>
@@ -630,7 +630,7 @@ export default function GestorFichas({
               </label>
               <label className="text-sm">
                 <span className={ROTULO}>
-                  Telefono {form.tipos.includes("cliente") ? "*" : ""}
+                  Teléfono {form.tipos.includes("cliente") ? "*" : ""}
                 </span>
                 <CampoTelefono
                   valor={form.telefono}
@@ -642,7 +642,7 @@ export default function GestorFichas({
                 />
               </label>
               <label className="text-sm">
-                <span className={ROTULO}>Direccion</span>
+                <span className={ROTULO}>Dirección</span>
                 <input
                   className={CAMPO}
                   disabled={bloqueado}
@@ -769,7 +769,7 @@ export default function GestorFichas({
                         </select>
                       </label>
                       <label className="text-sm">
-                        <span className={ROTULO}>Numero</span>
+                        <span className={ROTULO}>Número</span>
                         <input
                           className={CAMPO}
                           disabled={bloqueado}

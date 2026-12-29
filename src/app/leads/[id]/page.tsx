@@ -317,7 +317,7 @@ export default async function Pagina({
           <EnlacesInicio />
           <Link
             href="/leads"
-            className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
+            className="border border-verde bg-white text-verde text-xs font-semibold px-2.5 py-1 rounded"
           >
             Lista de leads
           </Link>
@@ -339,7 +339,7 @@ export default async function Pagina({
           <ControlEspera idLead={c.id_clientify} idCot={null} vigente={espera} puedeEditar={puedeEscribir} zona={zona} />
         )}
 
-        <section aria-label="Alto interes" className="bg-white border border-gray-200 rounded px-3 py-2 text-xs">
+        <section aria-label="Alto interés" className="bg-white border border-gray-200 rounded px-3 py-2 text-xs">
           <EstrellaInteres idLead={c.id_clientify} activa={altoInteres} puedeEditar={puedeEscribir} conTexto />
         </section>
 
@@ -422,7 +422,7 @@ export default async function Pagina({
             )}
             {cotizaciones.length === 0 ? (
               <p className="px-3 py-4 text-center text-xs text-gray-500">
-                Este lead no tiene cotizaciones vinculadas. Use &quot;Crear cotizacion&quot; para
+                Este lead no tiene cotizaciones vinculadas. Use &quot;Crear cotización&quot; para
                 hacerle una, o ponga el folio en el nombre de su oportunidad (por
                 ejemplo &quot;Maria Perez - COT00118&quot;).
               </p>

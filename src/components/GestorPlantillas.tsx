@@ -122,7 +122,7 @@ function Fila({
       <div className="flex flex-wrap items-end gap-2">
         <div>
           <label htmlFor={`d-${p.id}`} className={ROTULO}>
-            Dias para el seguimiento
+            Días para el seguimiento
           </label>
           <input
             id={`d-${p.id}`}
@@ -137,7 +137,7 @@ function Fila({
           />
         </div>
         <p className="text-xs text-gray-500 pb-1 max-w-md">
-          Al enviar este mensaje se crea una tarea de seguimiento para esa cantidad de dias; si cae en fin de semana, pasa al lunes. Vacio: usa el
+          Al enviar este mensaje se crea una tarea de seguimiento para esa cantidad de días; si cae en fin de semana, pasa al lunes. Vacío: usa el
           parametro &quot;DiasSeguimientoEnvio&quot; de Parametros.
         </p>
       </div>
@@ -236,7 +236,7 @@ function Nuevo({ linea, canal, ocupado, ejecutar }: { linea: string; canal: Cana
       </div>
       <div>
         <label htmlFor="nuevo-dias" className={ROTULO}>
-          Dias para el seguimiento (opcional)
+          Días para el seguimiento (opcional)
         </label>
         <input id="nuevo-dias" type="number" min={1} max={60} step={1} value={dias} placeholder="Los del mercado" onChange={(e) => setDias(e.target.value)} className={`${CAMPO} w-40`} />
       </div>

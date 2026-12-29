@@ -123,8 +123,8 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
                 <th scope="col" className={TH}>Proveedor</th>
                 <th scope="col" className={TH}>Items que cubre</th>
                 <th scope="col" className={TH}>Correo</th>
-                <th scope="col" className={TH}>Telefono</th>
-                <th scope="col" className={TH}>Ultimo envio</th>
+                <th scope="col" className={TH}>Teléfono</th>
+                <th scope="col" className={TH}>Último envio</th>
                 <th scope="col" className="w-64" />
               </tr>
             </thead>
@@ -154,7 +154,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string;
                       {!out && nExcl > 0 && <span className="block text-xs text-gray-500">{nExcl} excluido{nExcl === 1 ? "" : "s"} a mano</span>}
                     </td>
                     <td className="px-3 py-1.5">{p.email ?? <span className="text-gray-500">sin correo</span>}</td>
-                    <td className="px-3 py-1.5">{p.telefono ?? <span className="text-gray-500">sin telefono</span>}</td>
+                    <td className="px-3 py-1.5">{p.telefono ?? <span className="text-gray-500">sin teléfono</span>}</td>
                     <td className="px-3 py-1.5">
                       {u ? `${u.canal === "email" ? "Correo" : "WhatsApp"} · ${new Date(u.creado).toLocaleString("es-CL", { timeZone: "America/Santiago", dateStyle: "short", timeStyle: "short" })}${u.reversado ? " (reversado)" : ""}` : <span className="text-gray-500">no enviada</span>}
                     </td>

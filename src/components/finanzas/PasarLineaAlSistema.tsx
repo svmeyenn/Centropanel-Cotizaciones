@@ -77,8 +77,8 @@ export default function PasarLineaAlSistema({
         </div>
 
         <div>
-          <label className={ROTULO}>Categoria</label>
-          <select aria-label="Categoria" name="id_categoria" className={CAMPO} defaultValue="">
+          <label className={ROTULO}>Categoría</label>
+          <select aria-label="Categoría" name="id_categoria" className={CAMPO} defaultValue="">
             <option value="">Sin clasificar</option>
             {propias.map((c) => (
               <option key={c.id_categoria} value={c.id_categoria}>
@@ -113,13 +113,13 @@ export default function PasarLineaAlSistema({
             ))}
           </select>
           <p className="text-xs text-gray-600 mt-0.5">
-            Sin ficha, el movimiento queda con la descripcion del banco. Se puede
-            completar despues desde {esEgreso ? "Egresos" : "Ingresos"}.
+            Sin ficha, el movimiento queda con la descripción del banco. Se puede
+            completar después desde {esEgreso ? "Egresos" : "Ingresos"}.
           </p>
         </div>
 
         <p className="sm:col-span-2 text-xs text-gray-600">
-          Nace pagado, con la fecha del banco, y queda cuadrado con esta linea.
+          Nace pagado, con la fecha del banco, y queda cuadrado con esta línea.
           Lo que se deje sin clasificar se puede corregir luego; el movimiento no
           va a faltar.
         </p>

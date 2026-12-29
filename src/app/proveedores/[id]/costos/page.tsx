@@ -53,7 +53,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
       <Cabecera titulo={prov.razon_social as string} subtitulo="Actualizar los costos del proveedor, todos juntos" />
       <div className="max-w-screen-2xl mx-auto p-6 space-y-4">
         <BarraNavegacion volverA={`/proveedores/${id}`}>
-          <Link href={`/proveedores/${id}`} className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded">
+          <Link href={`/proveedores/${id}`} className="border border-verde bg-white text-verde text-xs font-semibold px-2.5 py-1 rounded">
             Maestra del proveedor
           </Link>
           <Link href={`/proveedores/${id}/solicitud-costos`} className="bg-white border border-gray-300 text-gray-800 text-xs font-semibold px-2.5 py-1 rounded">

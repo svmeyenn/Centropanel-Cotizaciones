@@ -135,7 +135,7 @@ export default function DespachosPedido({
               <li key={d.id} className="border border-gray-200 rounded px-2 py-1.5 text-xs">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span className="font-semibold">{fmtFecha(d.fecha)}</span>
-                  {d.guia ? <span>Guia {d.guia}</span> : <span className="text-gray-500">sin guia</span>}
+                  {d.guia ? <span>Guía {d.guia}</span> : <span className="text-gray-500">sin guía</span>}
                   {d.quien && <span className="text-gray-500">registro {d.quien}</span>}
                   {(esAdmin || d.propio) && (
                     <button type="button" onClick={() => anular(d)} disabled={pendiente} className="ml-auto text-red-700 underline disabled:opacity-40">
@@ -166,8 +166,8 @@ export default function DespachosPedido({
                 <input id="desp-fecha" type="date" className={input} value={fecha} onChange={(e) => setFecha(e.target.value)} />
               </label>
               <label className="text-xs">
-                <span className="block text-dorado-osc font-semibold mb-0.5">Guia de despacho</span>
-                <input id="desp-guia" className={input} value={guia} onChange={(e) => setGuia(e.target.value)} placeholder="Numero de la guia" />
+                <span className="block text-dorado-osc font-semibold mb-0.5">Guía de despacho</span>
+                <input id="desp-guia" className={input} value={guia} onChange={(e) => setGuia(e.target.value)} placeholder="Número de la guía" />
               </label>
               <label className="text-xs">
                 <span className="block text-dorado-osc font-semibold mb-0.5">Notas</span>
@@ -201,7 +201,7 @@ export default function DespachosPedido({
                 ))}
               </tbody>
             </table></div>
-            <p className="text-xs text-gray-500">Deje en 0 o vacio lo que no sale en esta tanda.</p>
+            <p className="text-xs text-gray-500">Deje en 0 o vacío lo que no sale en esta tanda.</p>
             <div className="flex gap-2">
               <button type="button" onClick={guardar} disabled={pendiente} className="bg-verde text-white text-xs font-semibold px-3 py-1 rounded disabled:opacity-40">
                 {pendiente ? "Guardando..." : "Guardar despacho"}

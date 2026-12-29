@@ -180,7 +180,7 @@ export default function ProyectoCasa({
           <fieldset className="space-y-1.5">
             <legend className={ROTULO}>Valorizaciones</legend>
             {filas.length === 0 ? (
-              <p className="text-xs text-gray-500">Todavia no hay valorizaciones.{puedeEditar ? " Agregue la primera." : ""}</p>
+              <p className="text-xs text-gray-500">Todavía no hay valorizaciones.{puedeEditar ? " Agregue la primera." : ""}</p>
             ) : (
               <>
                 <div className="hidden sm:grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_2rem] gap-2 text-xs font-semibold text-dorado-osc uppercase tracking-wide">
@@ -273,7 +273,7 @@ export default function ProyectoCasa({
           )}
           {!esPeru && (
             <p className="text-xs text-gray-500">
-              Anote los dos valores: la UF cambia cada dia, y el valor en pesos es el de la fecha en que se cotizo.
+              Anote los dos valores: la UF cambia cada día, y el valor en pesos es el de la fecha en que se cotizo.
             </p>
           )}
         </form>

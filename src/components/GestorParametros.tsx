@@ -141,7 +141,7 @@ export default function GestorParametros({
   return (
     <div className="space-y-4">
       <div className="bg-amber-50 border border-amber-300 text-amber-900 text-sm rounded p-3">
-        <strong>Cuidado.</strong> Estos valores cambian el calculo de todo el
+        <strong>Cuidado.</strong> Estos valores cambian el cálculo de todo el
         sistema. <code>MargenObjetivo</code> e <code>IVA</code> van como fraccion
         (0,30 = 30 %). Cambiar el margen no recostea los paneles ya guardados: para
         eso use <em>Materias primas → Solo recalcular catalogo</em>.

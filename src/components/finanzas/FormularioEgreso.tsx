@@ -207,14 +207,14 @@ export default function FormularioEgreso({
         </div>
 
         <div>
-          <label className={ROTULO}>Categoria *</label>
-          <select aria-label="Categoria "
+          <label className={ROTULO}>Categoría *</label>
+          <select aria-label="Categoría "
             name="id_categoria"
             className={CAMPO}
             defaultValue={movimiento?.id_categoria ?? inicial?.id_categoria ?? ""}
             required
           >
-            <option value="">Elija una categoria</option>
+            <option value="">Elija una categoría</option>
             {propias.map((c) => (
               <option key={c.id_categoria} value={c.id_categoria}>
                 {c.etiqueta}
@@ -227,8 +227,8 @@ export default function FormularioEgreso({
         )}
 
         <div className="sm:col-span-2">
-          <label className={ROTULO}>N cotizacion o factura</label>
-          <input aria-label="N cotizacion o factura"
+          <label className={ROTULO}>N cotización o factura</label>
+          <input aria-label="N cotización o factura"
             name="documento"
             className={CAMPO}
             defaultValue={movimiento?.documento ?? ""}
@@ -302,8 +302,8 @@ export default function FormularioEgreso({
         <div className="sm:col-span-2">
           <label className={ROTULO}>
             {movimiento
-              ? "Agregar mas respaldo (opcional)"
-              : "Respaldo: cotizacion o factura (obligatorio)"}
+              ? "Agregar más respaldo (opcional)"
+              : "Respaldo: cotización o factura (obligatorio)"}
           </label>
           <input aria-label="Adjuntos"
             type="file"
@@ -326,7 +326,7 @@ export default function FormularioEgreso({
           {pesoAdjuntos > TOPE_ADJUNTOS && (
             <p className="text-xs text-red-700 mt-0.5">
               Los archivos suman {(pesoAdjuntos / 1024 / 1024).toFixed(1)} MB y el
-              maximo es 4 MB. Suba menos archivos, o comprima el PDF antes.
+              máximo es 4 MB. Suba menos archivos, o comprima el PDF antes.
             </p>
           )}
         </div>

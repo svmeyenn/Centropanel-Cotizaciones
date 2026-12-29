@@ -151,7 +151,7 @@ export default function FormProyecto({
           </select>
         </label>
         <label className="text-sm md:col-span-3">
-          <span className="block text-dorado-osc font-semibold mb-1">Direccion de la obra</span>
+          <span className="block text-dorado-osc font-semibold mb-1">Dirección de la obra</span>
           <input className={input} value={f.direccion} onChange={set("direccion")} disabled={!puedeEditar} />
         </label>
         <label className="text-sm">

@@ -463,13 +463,13 @@ export default function PanelConciliacion({
             <button
               className={`${BOTON_CLARO} text-red-700`}
               disabled={enCurso}
-              title="Las lineas se cargaron por error"
+              title="Las líneas se cargaron por error"
               onClick={async () => {
                 if (!await confirmar(`Eliminar ${marcadasBanco.length} lineas de la cartola? Se cargaron por error y no tienen movimiento.`)) return;
                 correrLote(() => borrarLineas(marcadasBanco), () => setSelBanco([]));
               }}
             >
-              Quitar {marcadasBanco.length} lineas
+              Quitar {marcadasBanco.length} líneas
             </button>
           </BarraLote>
         )}
@@ -483,14 +483,14 @@ export default function PanelConciliacion({
                     <th scope="col" className="px-3 py-2 w-[4%]">
                       <input
                         type="checkbox"
-                        aria-label="Marcar todas las lineas"
+                        aria-label="Marcar todas las líneas"
                         checked={pendientes.length > 0 && marcadasBanco.length === pendientes.length}
                         onChange={(e) => setSelBanco(e.target.checked ? pendientes.map((l) => l.id_linea) : [])}
                       />
                     </th>
                   )}
                   <th scope="col" className="text-left px-3 py-2 w-[10%]">Fecha</th>
-                  <th scope="col" className="text-left px-3 py-2 w-[28%]">Descripcion</th>
+                  <th scope="col" className="text-left px-3 py-2 w-[28%]">Descripción</th>
                   <th scope="col" className="text-right px-3 py-2 w-[12%]">Cargo</th>
                   <th scope="col" className="text-right px-3 py-2 w-[12%]">Abono</th>
                   <th scope="col" className="text-left px-3 py-2 w-[38%]">
@@ -602,7 +602,7 @@ export default function PanelConciliacion({
                             <button
                               className={`${BOTON_CLARO} text-red-700`}
                               disabled={enCurso}
-                              title="La linea se cargo por error"
+                              title="La línea se cargo por error"
                               onClick={() => correr(() => borrarLinea(l.id_linea))}
                             >
                               Quitar
@@ -846,7 +846,7 @@ export default function PanelConciliacion({
                     )}
                     <th scope="col" className="text-left px-3 py-2 w-[12%]">Fecha</th>
                     <th scope="col" className="text-left px-3 py-2 w-[30%]">
-                      Linea del banco
+                      Línea del banco
                     </th>
                     <th scope="col" className="text-right px-3 py-2 w-[14%]">Monto</th>
                     <th scope="col" className="text-left px-3 py-2 w-[32%]">Movimiento</th>

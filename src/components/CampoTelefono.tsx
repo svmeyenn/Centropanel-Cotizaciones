@@ -41,11 +41,11 @@ export default function CampoTelefono({
       />
       {malo ? (
         <span className="block text-xs text-red-600 mt-0.5">
-          Falta el codigo de area, por ejemplo {prefijo} 123 456 789.
+          Falta el código de área, por ejemplo {prefijo} 123 456 789.
         </span>
       ) : requerido && vacio ? (
         <span className="block text-xs text-gray-500 mt-0.5">
-          Obligatorio, con codigo de area.
+          Obligatorio, con código de área.
         </span>
       ) : null}
     </>

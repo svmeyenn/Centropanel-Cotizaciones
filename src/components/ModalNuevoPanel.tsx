@@ -159,7 +159,7 @@ export default function ModalNuevoPanel({
 
         <div className="p-4 space-y-3">
           <p className="text-xs text-gray-500">
-            La cotizacion que esta armando no se pierde: al aceptar, el panel
+            La cotización que esta armando no se pierde: al aceptar, el panel
             queda en el catalogo y se agrega como item.
           </p>
 
@@ -247,7 +247,7 @@ export default function ModalNuevoPanel({
               {res.existe_id != null && !res.misma_config && (
                 <div className="mt-2 text-xs text-amber-900 bg-amber-50 border border-amber-300 rounded p-2">
                   Ya hay un panel con este nombre pero hecho con otras materias
-                  primas. No se puede crear desde aqui: reviselo en Catalogo de
+                  primas. No se puede crear desde aquí: reviselo en Catalogo de
                   productos.
                 </div>
               )}

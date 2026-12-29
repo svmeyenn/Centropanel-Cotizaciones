@@ -309,7 +309,7 @@ export default async function PanelDesempeno({
                 Estado de pago
               </Link>
               <Link href="/facturas" className="text-verde font-semibold underline">
-                Facturas y notas de credito
+                Facturas y notas de crédito
               </Link>
             </div>
           </div>
@@ -385,7 +385,7 @@ export default async function PanelDesempeno({
               );
             })}
             <p className="text-xs text-gray-500">
-              Lo que todavia se puede ganar, al dia de hoy. Pulse un estado para ver esas
+              Lo que todavía se puede ganar, al día de hoy. Pulse un estado para ver esas
               cotizaciones.
             </p>
           </div>
@@ -449,7 +449,7 @@ export default async function PanelDesempeno({
           </div>
         </Caja>
 
-        <Caja titulo="Clientes con mas monto, 6 meses">
+        <Caja titulo="Clientes con más monto, 6 meses">
           <div className="px-2.5 pt-2">
             <BarraOrden qs={qs} param={CLIENTES.param} actual={ordenClientes} opciones={CLIENTES.columnas} />
           </div>

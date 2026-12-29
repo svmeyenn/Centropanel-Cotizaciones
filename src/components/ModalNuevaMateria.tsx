@@ -160,7 +160,7 @@ export default function ModalNuevaMateria({
                 <span className="block text-xs text-gray-500 mt-1">
                   {proveedor
                     ? `Entra a la maestra del proveedor como preferente y el costo de arriba (${form.costo > 0 ? "neto" : "aun en 0"}) queda como su primer costo.`
-                    : "Sin proveedor, el costo queda solo en la ficha del insumo. Se puede vincular despues desde la ficha."}
+                    : "Sin proveedor, el costo queda solo en la ficha del insumo. Se puede vincular después desde la ficha."}
                   {regla && proveedor === regla.id_proveedor && " Su regla por m³ mantiene el costo al dia."}
                 </span>
               </div>

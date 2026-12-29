@@ -202,13 +202,13 @@ export default function FormularioIngreso({
         </div>
 
         <div>
-          <label className={ROTULO}>Categoria</label>
-          <select aria-label="Categoria"
+          <label className={ROTULO}>Categoría</label>
+          <select aria-label="Categoría"
             name="id_categoria"
             className={CAMPO}
             defaultValue={movimiento?.id_categoria ?? ""}
           >
-            <option value="">Sin categoria</option>
+            <option value="">Sin categoría</option>
             {propias.map((c) => (
               <option key={c.id_categoria} value={c.id_categoria}>
                 {c.etiqueta}

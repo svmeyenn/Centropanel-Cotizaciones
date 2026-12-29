@@ -119,7 +119,7 @@ export default function SelectorInterlocutor({
 
           {filtrados.length > MAX_SUGERENCIAS && (
             <p className="px-2 py-1 text-xs text-gray-500">
-              y {filtrados.length - MAX_SUGERENCIAS} mas: siga escribiendo para
+              y {filtrados.length - MAX_SUGERENCIAS} más: siga escribiendo para
               acotar
             </p>
           )}

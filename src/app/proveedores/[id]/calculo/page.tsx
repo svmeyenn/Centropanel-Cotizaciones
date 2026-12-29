@@ -54,10 +54,10 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
 
   return (
     <div className="min-h-screen">
-      <Cabecera titulo={prov.razon_social as string} subtitulo="Calculo del costo: por metro cubico o por SKU" />
+      <Cabecera titulo={prov.razon_social as string} subtitulo="Cálculo del costo: por metro cubico o por SKU" />
       <div className="max-w-screen-2xl mx-auto p-6 space-y-4">
         <BarraNavegacion volverA={`/proveedores/${id}`}>
-          <Link href={`/proveedores/${id}`} className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded">
+          <Link href={`/proveedores/${id}`} className="border border-verde bg-white text-verde text-xs font-semibold px-2.5 py-1 rounded">
             Maestra del proveedor
           </Link>
           <Link href={`/proveedores/${id}/costos`} className="bg-dorado-osc text-white text-xs font-semibold px-2.5 py-1 rounded">

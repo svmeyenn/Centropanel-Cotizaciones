@@ -137,7 +137,7 @@ export default function ArchivosLead({
               arrastrando ? "border-verde bg-crema" : "border-gray-300 bg-gray-50"
             }`}
           >
-            <p className="text-gray-700">Arrastre aqui planos, fotos, presupuestos o lo que mande el cliente, o</p>
+            <p className="text-gray-700">Arrastre aquí planos, fotos, presupuestos o lo que mande el cliente, o</p>
             <button
               type="button"
               onClick={() => entrada.current?.click()}

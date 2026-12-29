@@ -237,15 +237,15 @@ export default async function Pagina({
               <thead className="bg-verde text-white">
                 <tr>
                   <th scope="col" className="text-left px-3 py-2">N pedido</th>
-                  <th scope="col" className="text-left px-3 py-2">Razon social</th>
+                  <th scope="col" className="text-left px-3 py-2">Razón social</th>
                   <th scope="col" className="text-left px-3 py-2">Fecha</th>
-                  <th scope="col" className="text-left px-3 py-2">Condicion</th>
+                  <th scope="col" className="text-left px-3 py-2">Condición</th>
                   <th scope="col" className="text-right px-3 py-2">Total</th>
                   <th scope="col" className="text-right px-3 py-2">Pie</th>
                   <th scope="col" className="text-right px-3 py-2">Abonado</th>
                   <th scope="col" className="text-right px-3 py-2">Saldo</th>
                   <th scope="col" className="text-left px-3 py-2 w-32">Avance</th>
-                  <th scope="col" className="text-left px-3 py-2">Ultimo abono</th>
+                  <th scope="col" className="text-left px-3 py-2">Último abono</th>
                   <th scope="col" className="text-left px-3 py-2">Estado</th>
                   <th scope="col" className="text-left px-3 py-2">Factura</th>
                 </tr>
@@ -255,8 +255,8 @@ export default async function Pagina({
                   <tr>
                     <td colSpan={12} className="text-center text-gray-500 py-8">
                       {filas.length === 0
-                        ? "Todavia no hay pedidos."
-                        : "Ningun pedido en ese estado."}
+                        ? "Todavía no hay pedidos."
+                        : "Ningún pedido en ese estado."}
                     </td>
                   </tr>
                 )}

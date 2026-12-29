@@ -121,7 +121,7 @@ export default function FiltrosMovimientos({
         )}
 
         {conAprobacion && (
-          <Campo rotulo="Aprobacion">
+          <Campo rotulo="Aprobación">
             <select
               name="aprobacion"
               defaultValue={params.get("aprobacion") ?? ""}

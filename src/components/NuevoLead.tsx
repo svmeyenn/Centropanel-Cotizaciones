@@ -128,7 +128,7 @@ export default function NuevoLead({
 
         <div className="p-4 space-y-3">
           <p className="text-xs text-gray-500">
-            Necesita al menos un nombre o una empresa. Queda como &quot;Nuevo&quot; y marcado como creado a mano; despues se
+            Necesita al menos un nombre o una empresa. Queda como &quot;Nuevo&quot; y marcado como creado a mano; después se
             edita desde su ficha.
           </p>
 
@@ -150,11 +150,11 @@ export default function NuevoLead({
               <input id="nl-cargo" className={CAMPO} value={form.cargo} onChange={poner("cargo")} maxLength={200} />
             </div>
             <div>
-              <label htmlFor="nl-emails" className={ROTULO}>Emails (uno por linea)</label>
+              <label htmlFor="nl-emails" className={ROTULO}>Emails (uno por línea)</label>
               <textarea id="nl-emails" className={CAMPO} rows={2} value={form.emails} onChange={poner("emails")} />
             </div>
             <div>
-              <label htmlFor="nl-tels" className={ROTULO}>Telefonos (uno por linea)</label>
+              <label htmlFor="nl-tels" className={ROTULO}>Telefonos (uno por línea)</label>
               <textarea
                 id="nl-tels"
                 className={CAMPO}
@@ -191,7 +191,7 @@ export default function NuevoLead({
               <SelectorRegion id="nl-region" className={CAMPO} value={form.region} idPais={form.id_pais} onChange={(v) => setForm((f) => ({ ...f, region: v }))} />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="nl-dir" className={ROTULO}>Direccion</label>
+              <label htmlFor="nl-dir" className={ROTULO}>Dirección</label>
               <input id="nl-dir" className={CAMPO} value={form.direccion} onChange={poner("direccion")} maxLength={200} />
             </div>
           </div>
@@ -202,13 +202,13 @@ export default function NuevoLead({
               <input id="nl-origen" className={CAMPO} value={form.origen} onChange={poner("origen")} placeholder="Manual" maxLength={200} />
             </div>
             <div>
-              <label htmlFor="nl-campana" className={ROTULO}>Campana</label>
+              <label htmlFor="nl-campana" className={ROTULO}>Campaña</label>
               <input id="nl-campana" className={CAMPO} value={form.campana} onChange={poner("campana")} maxLength={200} />
             </div>
             <div>
-              <label htmlFor="nl-linea" className={ROTULO}>Linea</label>
+              <label htmlFor="nl-linea" className={ROTULO}>Línea</label>
               <select id="nl-linea" className={CAMPO} value={form.linea} onChange={poner("linea")}>
-                <option value="">Segun la campana</option>
+                <option value="">Según la campaña</option>
                 <option value="paneles">{LINEAS.paneles}</option>
                 <option value="casas">{LINEAS.casas}</option>
               </select>
@@ -232,7 +232,7 @@ export default function NuevoLead({
           {duplicados && duplicados.length > 0 && (
             <div className="bg-amber-50 border border-amber-400 text-amber-900 text-xs rounded p-3 space-y-2" role="alert">
               <p>
-                <strong>Ya existe un lead con ese email o telefono:</strong>
+                <strong>Ya existe un lead con ese email o teléfono:</strong>
               </p>
               <ul className="list-disc pl-5">
                 {duplicados.map((d) => (

@@ -155,7 +155,7 @@ export default function GestorDocumentos({
               }}
               className={`rounded border border-dashed px-3 py-4 text-center text-xs ${arrastrando ? "border-verde bg-crema" : "border-gray-300 bg-gray-50"}`}
             >
-              <p className="text-gray-700">Arrastre aqui fichas tecnicas, catalogos o certificados, o</p>
+              <p className="text-gray-700">Arrastre aquí fichas tecnicas, catalogos o certificados, o</p>
               <button type="button" onClick={() => entrada.current?.click()} className={`${BOTON} mt-1`}>
                 Elegir archivos
               </button>
@@ -184,7 +184,7 @@ export default function GestorDocumentos({
                           id={`doc-nota-nueva-${i}`}
                           className={INPUT}
                           maxLength={500}
-                          placeholder="Que es: Ficha tecnica panel SIP 114 mm OSB/OSB"
+                          placeholder="Que es: Ficha técnica panel SIP 114 mm OSB/OSB"
                           value={x.nota}
                           onChange={(e) => setPendientes((l) => l.map((y, k) => (k === i ? { ...y, nota: e.target.value } : y)))}
                         />
@@ -229,7 +229,7 @@ export default function GestorDocumentos({
         </h2>
         {documentos.length === 0 ? (
           <p className="px-3 py-6 text-center text-xs text-gray-500">
-            Todavia no hay documentos. {esAdmin ? "Suba el primero arriba." : "El administrador los sube."}
+            Todavía no hay documentos. {esAdmin ? "Suba el primero arriba." : "El administrador los sube."}
           </p>
         ) : (
           <div className="overflow-x-auto">

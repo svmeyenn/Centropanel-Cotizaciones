@@ -69,7 +69,7 @@ export default async function Pagina({
     <div className="min-h-screen">
       <Cabecera
         titulo="Cartola consolidada"
-        subtitulo="El movimiento de todas las cuentas en una sola linea"
+        subtitulo="El movimiento de todas las cuentas en una sola línea"
       />
 
       <div className="p-6 space-y-4">

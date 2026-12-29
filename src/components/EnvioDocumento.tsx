@@ -198,13 +198,13 @@ export default function EnvioDocumento({
               <button type="button" onClick={porWhatsApp} disabled={ocupado !== null} className="bg-[#25D366] text-white font-semibold px-3 py-1.5 rounded disabled:opacity-40">
                 {ocupado === "wa" ? "Preparando..." : conAyudante && fono ? "Abrir WhatsApp con el PDF" : "Abrir WhatsApp y bajar el PDF"}
               </button>
-              {!fono && <span className="text-amber-700">Sin telefono registrado: se abrira WhatsApp para elegir el contacto.</span>}
+              {!fono && <span className="text-amber-700">Sin teléfono registrado: se abrira WhatsApp para elegir el contacto.</span>}
               {ayudante === null && <span className="text-gray-500">Sin el ayudante, el PDF se baja para adjuntarlo a mano (<a href="/ayudante" target="_blank" rel="noreferrer" className="underline">instalar</a>).</span>}
             </div>
             <p className="text-gray-500">El WhatsApp no se envia solo: queda a la vista para que lo revise y lo envie usted.</p>
             {espera != null && (
               <p className="text-amber-700">
-                Esperando {espera} s para que WhatsApp no bloquee el numero.{" "}
+                Esperando {espera} s para que WhatsApp no bloquee el número.{" "}
                 <button type="button" className="underline" onClick={cancelarEspera}>Cancelar</button>
               </p>
             )}

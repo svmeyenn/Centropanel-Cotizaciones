@@ -122,7 +122,7 @@ export default async function Pagina() {
     <div className="min-h-screen">
       <Cabecera
         titulo="Materias primas"
-        subtitulo="Insumos y sus costos netos; de aqui sale el costo de cada panel"
+        subtitulo="Insumos y sus costos netos; de aquí sale el costo de cada panel"
       />
       <div className="max-w-[120rem] mx-auto p-6 space-y-4">
         <BarraNavegacion>

@@ -227,7 +227,7 @@ export default async function Pagina({
                     : `Ultima sincronizacion: ${cuando(ultima.fin)}`}
               </p>
             ) : (
-              <p className="text-gray-500">Todavia no se ha sincronizado.</p>
+              <p className="text-gray-500">Todavía no se ha sincronizado.</p>
             )}
           </div>
           {puedeSincronizar ? (
@@ -239,7 +239,7 @@ export default async function Pagina({
                 miEmail={v.email ?? ""}
               />
               <CargarContactosClientify />
-              <Link href="/leads/meta" className="bg-verde text-white font-semibold px-3 py-1 rounded">
+              <Link href="/leads/meta" className="border border-verde bg-white text-verde font-semibold px-3 py-1 rounded">
                 Subir leads de Meta
               </Link>
               <BotonEnlazarClientes />
@@ -268,7 +268,7 @@ export default async function Pagina({
               id="q"
               name="q"
               defaultValue={busqueda}
-              placeholder="Nombre, correo, telefono o empresa"
+              placeholder="Nombre, correo, teléfono o empresa"
               className="border border-gray-300 rounded px-2 py-1 w-72"
             />
           </div>
@@ -312,7 +312,7 @@ export default async function Pagina({
           </div>
           <div>
             <label htmlFor="linea" className="block font-semibold text-dorado-osc mb-0.5">
-              Linea
+              Línea
             </label>
             <select
               id="linea"
@@ -327,7 +327,7 @@ export default async function Pagina({
           </div>
           <div>
             <label htmlFor="pais" className="block font-semibold text-dorado-osc mb-0.5">
-              Pais
+              País
             </label>
             <select id="pais" name="pais" defaultValue={extranjeros ? "extranjeros" : ""} className="border border-gray-300 rounded px-2 py-1">
               <option value="">Todos</option>
@@ -336,7 +336,7 @@ export default async function Pagina({
           </div>
           <div>
             <label htmlFor="interes" className="block font-semibold text-dorado-osc mb-0.5">
-              Interes
+              Interés
             </label>
             <select
               id="interes"
@@ -345,15 +345,15 @@ export default async function Pagina({
               className="border border-gray-300 rounded px-2 py-1"
             >
               <option value="">Todos</option>
-              <option value="1">★ Alto interes</option>
+              <option value="1">★ Alto interés</option>
             </select>
           </div>
           <div>
             <label htmlFor="dias" className="block font-semibold text-dorado-osc mb-0.5">
-              Antiguedad
+              Antigüedad
             </label>
             <span className="flex items-center gap-1">
-              <select aria-label="Criterio de antiguedad"
+              <select aria-label="Criterio de antigüedad"
                 id="campo"
                 name="campo"
                 defaultValue={campoEdad}
@@ -369,10 +369,10 @@ export default async function Pagina({
                 min={0}
                 max={3650}
                 defaultValue={diasEdad || ""}
-                placeholder="dias"
+                placeholder="días"
                 className="border border-gray-300 rounded px-2 py-1 w-20 text-right"
               />
-              <span className="text-gray-500">dias</span>
+              <span className="text-gray-500">días</span>
             </span>
           </div>
           {gestion && GESTIONES[gestion] && (
@@ -388,7 +388,7 @@ export default async function Pagina({
               </Link>
             </span>
           )}
-          <button className="bg-verde text-white font-semibold px-3 py-1 rounded">Filtrar</button>
+          <button className="border border-verde bg-white text-verde font-semibold px-3 py-1 rounded">Filtrar</button>
           {(busqueda || estado || dueno || linea || extranjeros || gestion || soloInteres || diasEdad > 0) && (
             <Link href="/leads" className="text-verde underline py-1">
               Quitar filtros
@@ -481,23 +481,23 @@ export default async function Pagina({
               <tr>
                 {puedeAsignar && (
                   <th scope="col" className="px-2 py-1.5">
-                    <input type="checkbox" data-sel-todos aria-label="Marcar todos los de esta pagina" />
+                    <input type="checkbox" data-sel-todos aria-label="Marcar todos los de esta página" />
                   </th>
                 )}
                 <th scope="col" className="text-left px-2 py-1.5 truncate">ID</th>
                 <th scope="col" className="text-left px-2 py-1.5 truncate">Creado</th>
                 <th scope="col" className="text-left px-2 py-1.5 truncate">Nombre</th>
-                <th scope="col" className="text-left px-2 py-1.5 truncate">Telefono</th>
-                <th scope="col" className="text-left px-2 py-1.5 truncate">Pais</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">Teléfono</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">País</th>
                 <th scope="col" className="text-left px-2 py-1.5 truncate">Email</th>
                 <th scope="col" className="text-left px-2 py-1.5 truncate">Propietario</th>
                 <th scope="col" className="text-left px-2 py-1.5 truncate">Estado</th>
                 <th scope="col" className="text-left px-2 py-1.5 truncate">{esPeru ? "Distrito" : "Comuna"}</th>
-                <th scope="col" className="text-left px-2 py-1.5 truncate">{esPeru ? "Departamento" : "Region"}</th>
+                <th scope="col" className="text-left px-2 py-1.5 truncate">{esPeru ? "Departamento" : "Región"}</th>
                 <th scope="col" className="text-center px-2 py-1.5 truncate">Cotizaciones</th>
                 <th scope="col"
                   className="text-center px-2 py-1.5"
-                  title="Otros leads de este mismo contacto (mismo correo o telefono) creados antes que este"
+                  title="Otros leads de este mismo contacto (mismo correo o teléfono) creados antes que este"
                 >
                   Leads previos
                 </th>
@@ -515,8 +515,8 @@ export default async function Pagina({
                 <tr>
                   <td colSpan={14} className="px-3 py-8 text-center text-gray-500">
                     {totalMercado === 0
-                      ? "Todavia no hay leads. Importe el archivo de leads."
-                      : "Ningun contacto coincide con la busqueda."}
+                      ? "Todavía no hay leads. Importe el archivo de leads."
+                      : "Ningún contacto coincide con la búsqueda."}
                   </td>
                 </tr>
               ) : (
@@ -591,7 +591,7 @@ export default async function Pagina({
               <span className="text-gray-300">← Anterior</span>
             )}
             <span>
-              Pagina {actual} de {paginas}
+              Página {actual} de {paginas}
             </span>
             {actual < paginas ? (
               <Link href={enlace(actual + 1)} className="text-verde underline">

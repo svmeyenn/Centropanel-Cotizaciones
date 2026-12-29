@@ -347,15 +347,15 @@ export default function PanelMeta({ filas }: { filas: FilaMeta[] }) {
       <section className="bg-white border border-gray-200 rounded p-3 space-y-2">
         <SubirArchivo />
         <p className="text-gray-500">
-          Descargue los leads desde Meta como CSV y subalos aqui. Cada fila se compara con los leads por email,
-          despues por telefono y, solo como pista, por nombre. Lo que ya estaba cargado no se repite ni pierde lo
+          Descargue los leads desde Meta como CSV y subalos aquí. Cada fila se compara con los leads por email,
+          después por teléfono y, solo como pista, por nombre. Lo que ya estaba cargado no se repite ni pierde lo
           que ya resolvio.
         </p>
       </section>
 
       {filas.length === 0 ? (
         <p className="bg-white border border-gray-200 rounded p-6 text-center text-gray-500">
-          Todavia no se ha subido ningun archivo de Meta.
+          Todavía no se ha subido ningún archivo de Meta.
         </p>
       ) : (
         <>
@@ -434,7 +434,7 @@ export default function PanelMeta({ filas }: { filas: FilaMeta[] }) {
                 ← Anterior
               </button>
               <span>
-                Pagina {pagina} de {paginas}
+                Página {pagina} de {paginas}
               </span>
               <button className={BOTON} disabled={pagina >= paginas} onClick={() => setPagina(pagina + 1)}>
                 Siguiente →

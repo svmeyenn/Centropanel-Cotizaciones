@@ -128,11 +128,11 @@ export default function CamposMateria({
     <div className="space-y-4">
       <fieldset className="space-y-3">
         <legend className="text-xs font-semibold text-verde">Identificacion y categorizacion</legend>
-        <Dato rotulo="Descripcion *" para="Nombre del insumo; no se puede repetir. Sale en listas, necesidades, solicitudes y ordenes de compra, y la carga masiva de costos empareja por el.">
+        <Dato rotulo="Descripción *" para="Nombre del insumo; no se puede repetir. Sale en listas, necesidades, solicitudes y ordenes de compra, y la carga masiva de costos empareja por el.">
           <input id={`${prefijo}-nombre`} className={input} value={form.nombre} onChange={(ev) => setForm({ ...form, nombre: ev.target.value })} />
         </Dato>
         <div className="grid md:grid-cols-2 gap-3">
-          <Dato rotulo="Tipo *" para="Su papel en el panel: el tipo nucleo (EPS) va al centro y el tipo cara (Placa) a los lados. El configurador ofrece cada insumo segun su tipo.">
+          <Dato rotulo="Tipo *" para="Su papel en el panel: el tipo nucleo (EPS) va al centro y el tipo cara (Placa) a los lados. El configurador ofrece cada insumo según su tipo.">
             <select id={`${prefijo}-tipo`} className={input} value={form.tipo} onChange={(ev) => setForm({ ...form, tipo: ev.target.value })}>
               <option value="">-- elija --</option>
               {tipos.map((t) => (
@@ -143,7 +143,7 @@ export default function CamposMateria({
             </select>
           </Dato>
           {conPais && (
-            <Dato rotulo="Pais *" para="Mercado del insumo: solo lo ven, compran y cotizan los usuarios de ese pais.">
+            <Dato rotulo="País *" para="Mercado del insumo: solo lo ven, compran y cotizan los usuarios de ese país.">
               <select
                 id={`${prefijo}-pais`}
                 className={input}
@@ -163,7 +163,7 @@ export default function CamposMateria({
           <Dato rotulo="Familia" para="Agrupa insumos parecidos en la lista y sus filtros, y es el grupo al que un proveedor le aplica su regla de costo por m³.">
             <Lista id={`${prefijo}-familia`} value={form.familia} opciones={familias} onChange={(v) => setForm({ ...form, familia: v })} />
           </Dato>
-          <Dato rotulo="Etiqueta" para="Nombre corto que forma la descripcion de los paneles que usan este insumo (p. ej. APA, EPS15). Use siempre la misma para lo mismo.">
+          <Dato rotulo="Etiqueta" para="Nombre corto que forma la descripción de los paneles que usan este insumo (p. ej. APA, EPS15). Use siempre la misma para lo mismo.">
             <Lista id={`${prefijo}-etiqueta`} value={form.etiqueta} opciones={etiquetas} onChange={(v) => setForm({ ...form, etiqueta: v })} />
           </Dato>
           <Dato rotulo="Unidad" para="Unidad en que se compra y se cuenta (Uni, m², kg). Pasa a las necesidades, solicitudes y ordenes de compra.">
@@ -176,7 +176,7 @@ export default function CamposMateria({
       <fieldset className="border-t border-gray-200 pt-3 space-y-3">
         <legend className="text-xs font-semibold text-verde pr-2">Medidas y peso</legend>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          <Dato rotulo="Espesor (mm)" para="Admite decimales (12,7). Suma al espesor del panel y sale en su descripcion; con ancho y largo da el volumen.">
+          <Dato rotulo="Espesor (mm)" para="Admite decimales (12,7). Suma al espesor del panel y sale en su descripción; con ancho y largo da el volumen.">
             <input id={`${prefijo}-espesor`} type="number" step="any" min="0" className={input} value={form.espesor_mm ?? ""} onChange={(ev) => cambiarMedida("espesor_mm", num(ev.target.value))} />
           </Dato>
           <Dato rotulo="Ancho (mm)" para="Medida de la unidad. Con el largo da la superficie; con el espesor, el volumen para el costo por m³ y el flete.">

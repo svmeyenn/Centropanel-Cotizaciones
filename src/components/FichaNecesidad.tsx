@@ -317,7 +317,7 @@ export default function FichaNecesidad({
         </div>
         {comprador && abierta && sinSolicitud.length > 0 && (
           <div className="px-3 py-2 bg-amber-50 border-t border-amber-200 text-amber-900 flex flex-wrap items-center gap-2">
-            {sinSolicitud.length} item{sinSolicitud.length > 1 ? "s" : ""} sin solicitud de cotizacion.
+            {sinSolicitud.length} item{sinSolicitud.length > 1 ? "s" : ""} sin solicitud de cotización.
             <button type="button" className={BTN_VERDE} disabled={pendiente} onClick={() => ejecutar(() => crearSolicitud(nm.id, null), "Solicitud creada con esos items.")}>
               Crear solicitud con esos items
             </button>
@@ -339,7 +339,7 @@ export default function FichaNecesidad({
                 <th scope="col" className="text-left px-3 py-1.5">Plazo</th>
                 <th scope="col" className="text-left px-3 py-1.5">Condiciones de pago</th>
                 <th scope="col" className="text-left px-3 py-1.5">Valida hasta</th>
-                <th scope="col" className="text-left px-3 py-1.5">Cotizacion</th>
+                <th scope="col" className="text-left px-3 py-1.5">Cotización</th>
                 <th scope="col" className="w-56" />
               </tr>
             </thead>
@@ -391,7 +391,7 @@ export default function FichaNecesidad({
                     )}
                     {comprador && abierta && p.estado !== "Declino" && (
                       <button type="button" className={BTN_VERDE} onClick={() => setCotizando(p)}>
-                        {p.estado === "Respondio" ? "Editar cotizacion" : "Registrar cotizacion"}
+                        {p.estado === "Respondio" ? "Editar cotización" : "Registrar cotización"}
                       </button>
                     )}
                     {comprador && abierta && p.estado !== "Declino" && (
@@ -658,7 +658,7 @@ function CuadroComparativo({
               {proveedores.map((p) => (
                 <th scope="col" key={p.id} className="text-right px-3 py-1.5">{p.nombre}</th>
               ))}
-              <th scope="col" className="text-center px-3 py-1.5">Despues</th>
+              <th scope="col" className="text-center px-3 py-1.5">Después</th>
             </tr>
           </thead>
           <tbody>
@@ -941,7 +941,7 @@ function TarjetaSolicitud({
             {comprador && enCotizacion && (
               <tr className="bg-white">
                 <td className="px-3 py-1.5" colSpan={2}>
-                  {!hayCotizaciones && <span className="text-gray-500 font-normal">Todavia no hay cotizaciones registradas.</span>}
+                  {!hayCotizaciones && <span className="text-gray-500 font-normal">Todavía no hay cotizaciones registradas.</span>}
                 </td>
                 {proveedores.map((p, k) => (
                   <td key={p.id} className="px-3 py-1.5 text-right">
@@ -1059,7 +1059,7 @@ function VentanaCotizacion({
     return (
       <Ventana titulo="El costo cotizado difiere de la maestra" subtitulo={`${prov.nombre}: ¿actualiza su costo en la maestra de proveedores?`} onCerrar={() => alCerrar(true)} ancho="max-w-3xl">
         <div className="space-y-3 text-xs">
-          <p className="text-gray-700">La cotizacion ya quedo guardada. Elija los items cuyo costo en la maestra del proveedor pasa a ser el cotizado.</p>
+          <p className="text-gray-700">La cotización ya quedo guardada. Elija los items cuyo costo en la maestra del proveedor pasa a ser el cotizado.</p>
           <div className="overflow-x-auto"><table className="w-full">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
@@ -1093,7 +1093,7 @@ function VentanaCotizacion({
                       {x.sku && <span className="font-mono text-xs text-gray-500 mr-1.5">{x.sku}</span>}
                       {x.descripcion}
                       {x.es_preferente && <span className="ml-1.5 text-xs text-amber-700">preferente: recostea paneles y cotizaciones sin pedido</span>}
-                      {!x.misma_moneda && <span className="ml-1.5 text-xs text-gray-500">moneda distinta ({x.moneda}): no se actualiza aqui</span>}
+                      {!x.misma_moneda && <span className="ml-1.5 text-xs text-gray-500">moneda distinta ({x.moneda}): no se actualiza aquí</span>}
                     </td>
                     <td className="px-2 py-1 text-right tabular-nums">{dinero(x.costo_actual, x.moneda)}</td>
                     <td className="px-2 py-1 text-right tabular-nums">{dinero(x.precio, x.moneda)}</td>
@@ -1127,7 +1127,7 @@ function VentanaCotizacion({
             <input id="cz-moneda" className={CAMPO} value={cab.moneda} onChange={(e) => setCab({ ...cab, moneda: e.target.value.toUpperCase() })} maxLength={3} />
           </div>
           <div>
-            <label htmlFor="cz-plazo" className={ROTULO}>Plazo de entrega (dias)</label>
+            <label htmlFor="cz-plazo" className={ROTULO}>Plazo de entrega (días)</label>
             <input id="cz-plazo" inputMode="numeric" className={CAMPO} value={cab.plazo_dias} onChange={(e) => setCab({ ...cab, plazo_dias: e.target.value.replace(/\D/g, "") })} />
           </div>
           <div>
@@ -1145,7 +1145,7 @@ function VentanaCotizacion({
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
           <div>
-            <label htmlFor="cz-cargo-desc" className={ROTULO}>Flete u otro cargo (descripcion)</label>
+            <label htmlFor="cz-cargo-desc" className={ROTULO}>Flete u otro cargo (descripción)</label>
             <input id="cz-cargo-desc" className={CAMPO} placeholder="Flete" value={cab.cargo_descripcion} onChange={(e) => setCab({ ...cab, cargo_descripcion: e.target.value })} />
           </div>
           <div>
@@ -1188,7 +1188,7 @@ function VentanaCotizacion({
         </div>
         {otros.length > 0 && (
           <details>
-            <summary className="cursor-pointer font-semibold text-verde">Agregar producto a esta cotizacion ({otros.length})</summary>
+            <summary className="cursor-pointer font-semibold text-verde">Agregar producto a esta cotización ({otros.length})</summary>
             <ul className="mt-1 border border-gray-200 rounded divide-y divide-gray-100">
               {otros.map((i) => (
                 <li key={i.id} className="flex items-center gap-2 px-3 py-1">
@@ -1223,7 +1223,7 @@ function VentanaCotizacion({
             <input id="cz-notas" className={CAMPO} value={cab.notas} onChange={(e) => setCab({ ...cab, notas: e.target.value })} />
           </div>
           <div>
-            <label htmlFor="cz-pdf" className={ROTULO}>Cotizacion del proveedor (PDF, hasta 4 MB)</label>
+            <label htmlFor="cz-pdf" className={ROTULO}>Cotización del proveedor (PDF, hasta 4 MB)</label>
             <input id="cz-pdf" ref={archivo} type="file" accept="application/pdf,image/*" className="text-xs" />
             {prov.archivo_nombre && <span className="block text-xs text-gray-500 mt-0.5">Ya hay un archivo: {prov.archivo_nombre}. Subir otro lo reemplaza.</span>}
           </div>
@@ -1231,7 +1231,7 @@ function VentanaCotizacion({
         {error && <p className="bg-red-50 border border-red-200 text-red-700 rounded px-3 py-2" role="alert">{error}</p>}
         <div className="flex justify-end gap-2">
           <button type="button" className={BTN} onClick={() => alCerrar(false)} disabled={pendiente}>Cancelar</button>
-          <button type="button" className={BTN_VERDE} onClick={guardar} disabled={pendiente}>{pendiente ? "Guardando..." : "Guardar cotizacion"}</button>
+          <button type="button" className={BTN_VERDE} onClick={guardar} disabled={pendiente}>{pendiente ? "Guardando..." : "Guardar cotización"}</button>
         </div>
       </div>
     </Ventana>
@@ -1404,7 +1404,7 @@ function VentanaCabeceraNecesidad({ idNm, fecha, direccion, modalidad, notas, co
     });
   }
   return (
-    <Ventana titulo="Cabecera de la necesidad" subtitulo="La entrega y la direccion van en las solicitudes y en las ordenes de compra" onCerrar={() => alCerrar(false)} ancho="max-w-2xl">
+    <Ventana titulo="Cabecera de la necesidad" subtitulo="La entrega y la dirección van en las solicitudes y en las ordenes de compra" onCerrar={() => alCerrar(false)} ancho="max-w-2xl">
       <form className="space-y-3 text-xs" onSubmit={(e) => { e.preventDefault(); guardar(); }}>
         <div>
           <label htmlFor="nm-dest-mod" className={ROTULO}>Entrega</label>
@@ -1418,7 +1418,7 @@ function VentanaCabeceraNecesidad({ idNm, fecha, direccion, modalidad, notas, co
           <input id="nm-dest-fecha" type="date" className="border border-gray-300 rounded px-2 py-1 text-xs bg-white" value={f} onChange={(e) => setF(e.target.value)} />
         </div>
         <div>
-          <label htmlFor="nm-dest-dir" className={ROTULO}>Direccion de destino</label>
+          <label htmlFor="nm-dest-dir" className={ROTULO}>Dirección de destino</label>
           <textarea id="nm-dest-dir" rows={2} disabled={mod === "Retiro"} placeholder={mod === "Retiro" ? "Retira Centro Panel en el proveedor" : "Si queda vacia, la bodega de Centro Panel"} className="border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white disabled:bg-gray-100" value={d} onChange={(e) => setD(e.target.value)} maxLength={300} />
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
@@ -1427,7 +1427,7 @@ function VentanaCabeceraNecesidad({ idNm, fecha, direccion, modalidad, notas, co
             <input id="nm-dest-contacto" className="border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white" value={c.contacto} onChange={(e) => setC({ ...c, contacto: e.target.value })} maxLength={120} />
           </div>
           <div>
-            <label htmlFor="nm-dest-tel" className={ROTULO}>Telefono</label>
+            <label htmlFor="nm-dest-tel" className={ROTULO}>Teléfono</label>
             <input id="nm-dest-tel" className="border border-gray-300 rounded px-2 py-1 text-xs w-full bg-white" value={c.telefono} onChange={(e) => setC({ ...c, telefono: e.target.value })} maxLength={40} />
           </div>
           <div>
@@ -1466,7 +1466,7 @@ function VentanaCabeceraSolicitud({ s, idNm, destinoNm, alCerrar }: { s: Sol; id
     });
   }
   return (
-    <Ventana titulo={`Cabecera de ${s.folio}`} subtitulo="Lo que se deja vacio toma el valor de la necesidad" onCerrar={() => alCerrar(false)} ancho="max-w-lg">
+    <Ventana titulo={`Cabecera de ${s.folio}`} subtitulo="Lo que se deja vacío toma el valor de la necesidad" onCerrar={() => alCerrar(false)} ancho="max-w-lg">
       <form className="space-y-3 text-xs" onSubmit={(e) => { e.preventDefault(); guardar(); }}>
         <div>
           <label htmlFor="sc-fecha" className={ROTULO}>Fecha de entrega en destino</label>
@@ -1474,7 +1474,7 @@ function VentanaCabeceraSolicitud({ s, idNm, destinoNm, alCerrar }: { s: Sol; id
           <span className="ml-2 text-gray-500">{destinoNm.fecha ? `Necesidad: ${fmtFecha(destinoNm.fecha)}` : ""}</span>
         </div>
         <div>
-          <label htmlFor="sc-dir" className={ROTULO}>Direccion de destino</label>
+          <label htmlFor="sc-dir" className={ROTULO}>Dirección de destino</label>
           <textarea id="sc-dir" rows={2} className={CAMPO} value={d} onChange={(e) => setD(e.target.value)} maxLength={300} placeholder={destinoNm.direccion ?? ""} />
         </div>
         <div>
@@ -1557,7 +1557,7 @@ function VentanaAgregarItems({
       <div className="space-y-3 text-xs">
         {solicitud && solicitud.invitados.length > 0 && (
           <fieldset className="border border-gray-200 rounded p-2">
-            <legend className={ROTULO}>Agregar tambien a la maestra de</legend>
+            <legend className={ROTULO}>Agregar también a la maestra de</legend>
             <div className="flex flex-wrap gap-x-4 gap-y-1">
               {solicitud.invitados.map((p) => (
                 <label key={p.id} className="flex items-center gap-1.5">
@@ -1577,7 +1577,7 @@ function VentanaAgregarItems({
         )}
         <div className="relative">
           <label htmlFor="ai-busca" className={ROTULO}>Materia prima o producto</label>
-          <input id="ai-busca" className={CAMPO} value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nombre o SKU (minimo 2 letras)" autoComplete="off" autoFocus />
+          <input id="ai-busca" className={CAMPO} value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Nombre o SKU (mínimo 2 letras)" autoComplete="off" autoFocus />
           {busca.trim().length >= 2 && (encontrados.length > 0 || puedeCrearMateria) && (
             <ul className="absolute z-20 left-0 right-0 mt-1 bg-white border border-gray-300 rounded shadow max-h-56 overflow-y-auto">
               {encontrados.map((it) => (
