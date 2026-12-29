@@ -59,7 +59,7 @@ export default function CambiarClave() {
       <div className="w-full max-w-sm bg-white rounded-lg shadow-sm overflow-hidden">
         <Cabecera
           titulo="Elija su clave"
-          subtitulo="Reemplaza la clave temporal o la que olvido"
+          subtitulo="Reemplaza su clave actual"
           enlazarLogo={false}
         />
         <form onSubmit={guardar} className="p-6 space-y-4">
@@ -106,8 +106,8 @@ export default function CambiarClave() {
             {cargando ? "Guardando..." : "Guardar clave"}
           </button>
           <p className="text-center text-xs">
-            <Link href="/login" className="text-verde underline">
-              Volver al ingreso
+            <Link href="/" className="text-verde underline">
+              Volver sin cambiarla
             </Link>
           </p>
         </form>

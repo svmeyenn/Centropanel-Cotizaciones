@@ -5,13 +5,14 @@ import { useMemo, useState, useTransition } from "react";
 import {
   actualizarVendedor,
   crearVendedor,
-  blanquearClave,
+  asignarClave,
   type DatosVendedor,
 } from "@/app/vendedores/acciones";
 import type { PerfilAcceso, Rol, Vendedor } from "@/types/database";
 import { AREAS, CASILLAS_FIN, NIVELES, TEXTO_NIVEL, esSuperAdmin } from "@/lib/permisos";
 import CampoTelefono from "@/components/CampoTelefono";
 import BotonExportar from "@/components/BotonExportar";
+import Link from "next/link";
 
 // Perfiles predefinidos, los mismos tres de Access. Vive en el cliente porque
 // es logica pura: en un archivo "use server" toda exportacion debe ser async.
@@ -49,12 +50,13 @@ export default function GestorVendedores({
   const [rolFiltro, setRolFiltro] = useState("");
   const [soloActivos, setSoloActivos] = useState(false);
   const [editando, setEditando] = useState<number | "crear" | null>(null);
+  // Clave que escribe el administrador, al crear o al reasignar.
   const [clave, setClave] = useState("");
+  const [repetida, setRepetida] = useState("");
+  const [forzar, setForzar] = useState(true);
   const [aviso, setAviso] = useState<string | null>(null);
-  // Blanqueo en curso: a quien y con que clave temporal, a la espera de confirmar.
-  const [blanqueo, setBlanqueo] = useState<
-    { id: number; nombre: string; clave: string } | null
-  >(null);
+  // Cambio de clave ajena en curso: a quien.
+  const [cambio, setCambio] = useState<{ id: number; nombre: string } | null>(null);
   const [form, setForm] = useState<DatosVendedor | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
@@ -97,12 +99,25 @@ export default function GestorVendedores({
     });
   }
 
+  function limpiarClave() {
+    setClave("");
+    setRepetida("");
+    setForzar(true);
+  }
+
+  function errorDeClave() {
+    if (clave.length < 8) return "La clave debe tener al menos 8 caracteres.";
+    if (clave !== repetida) return "Las dos claves no coinciden.";
+    return null;
+  }
+
   function nuevo() {
     setEditando("crear");
+    setCambio(null);
     setError(null);
     setOk(false);
     setAviso(null);
-    setClave(claveTemporal());
+    limpiarClave();
     setForm({
       nombre: "",
       cargo: "",
@@ -143,18 +158,26 @@ export default function GestorVendedores({
     setError(null);
     setOk(false);
     setAviso(null);
+    const mala = editando === "crear" ? errorDeClave() : null;
+    if (mala) {
+      setError(mala);
+      return;
+    }
     empezar(async () => {
       if (editando === "crear") {
-        const r = await crearVendedor(form, clave);
+        const r = await crearVendedor(form, clave, forzar);
         if (r?.error) {
           setError(r.error);
           return;
         }
         setAviso(
-          r?.confirmacionPendiente
-            ? `${form.nombre} quedo creado. Le llego un correo a ${form.email} para confirmar la direccion; hasta que lo abra no podra entrar. Su clave temporal es ${clave}.`
-            : `${form.nombre} quedo creado. Entregue la clave temporal ${clave}: el sistema le pedira cambiarla al entrar.`
+          (r?.confirmacionPendiente
+            ? `${form.nombre} quedó creado. Le llegó un correo a ${form.email} para confirmar la dirección; hasta que lo abra no podrá entrar. `
+            : `${form.nombre} quedó creado. `) +
+            "Entréguele la clave que definió" +
+            (forzar ? ": el sistema le pedirá cambiarla al entrar." : ".")
         );
+        limpiarClave();
         setEditando(null);
         setForm(null);
         return;
@@ -178,8 +201,9 @@ export default function GestorVendedores({
         ve costos y parametros; <strong>Vendedor</strong> cotiza sin ver costos;{" "}
         <strong>Consulta</strong> solo mira. El <strong>mercado</strong> decide que
         clientes, productos y proveedores ve: Chile, Peru, o Ambos para quien
-        trabaja los dos. Al crear a alguien se genera una clave temporal que
-        usted le entrega; el sistema le pide cambiarla al entrar.
+        trabaja los dos. La clave de cada persona la define usted, al crearla o
+        con <strong>asignar clave</strong>; la suya se cambia en{" "}
+        <Link href="/cambiar-clave" className="underline">Cambiar mi clave</Link>.
       </div>
 
       <div className="flex justify-end">
@@ -202,59 +226,66 @@ export default function GestorVendedores({
         </div>
       )}
 
-      {blanqueo && (
-        <div className="bg-white border border-dorado rounded p-4 space-y-3">
-          <div className="text-sm font-semibold text-verde">
-            Blanquear la clave de {blanqueo.nombre}
-          </div>
+      {cambio && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setError(null);
+            setAviso(null);
+            const mala = errorDeClave();
+            if (mala) {
+              setError(mala);
+              return;
+            }
+            empezar(async () => {
+              const r = await asignarClave(cambio.id, clave, forzar);
+              if (r?.error) {
+                setError(r.error);
+                return;
+              }
+              setAviso(
+                `Clave de ${cambio.nombre} cambiada.` +
+                  (forzar ? " Al entrar el sistema le pedirá elegir una nueva." : "")
+              );
+              setCambio(null);
+              limpiarClave();
+            });
+          }}
+          className="bg-white border border-dorado rounded p-4 space-y-3"
+        >
+          <div className="text-sm font-semibold text-verde">Asignar clave a {cambio.nombre}</div>
           <p className="text-xs text-gray-600">
-            Su clave actual deja de servir, se cierran sus sesiones abiertas y al
-            entrar el sistema le pedira elegir una nueva.
+            Su clave actual deja de servir y se cierran sus sesiones abiertas. La clave es la
+            misma en el sistema real y en el de pruebas.
           </p>
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-dorado-osc font-semibold">Clave temporal</span>
-            <code className="bg-crema border border-dorado rounded px-2 py-1 text-sm">
-              {blanqueo.clave}
-            </code>
-            <button
-              type="button"
-              onClick={() => setBlanqueo({ ...blanqueo, clave: claveTemporal() })}
-              className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
-            >
-              otra
-            </button>
-          </div>
+          <CamposClave
+            clave={clave}
+            repetida={repetida}
+            forzar={forzar}
+            setClave={setClave}
+            setRepetida={setRepetida}
+            setForzar={setForzar}
+          />
           <div className="flex gap-2">
             <button
-              type="button"
+              type="submit"
               disabled={pendiente}
-              onClick={() =>
-                empezar(async () => {
-                  setError(null);
-                  const r = await blanquearClave(blanqueo.id, blanqueo.clave);
-                  if (r?.error) {
-                    setError(r.error);
-                    return;
-                  }
-                  setAviso(
-                    `Clave de ${blanqueo.nombre} blanqueada. Entreguele la clave temporal ${blanqueo.clave}: al entrar el sistema le pedira cambiarla.`
-                  );
-                  setBlanqueo(null);
-                })
-              }
               className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded disabled:opacity-40"
             >
-              {pendiente ? "Blanqueando..." : "Confirmar"}
+              {pendiente ? "Guardando..." : "Guardar clave"}
             </button>
             <button
               type="button"
-              onClick={() => setBlanqueo(null)}
-              className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
+              onClick={() => {
+                setCambio(null);
+                limpiarClave();
+              }}
+              className="border border-verde bg-white text-verde text-xs font-semibold px-2.5 py-1 rounded"
             >
               Cancelar
             </button>
           </div>
-        </div>
+        </form>
       )}
       {ok && (
         <div className="bg-green-50 border border-green-200 text-green-800 text-sm rounded p-3">
@@ -274,26 +305,16 @@ export default function GestorVendedores({
           </div>
 
           {editando === "crear" && (
-            <div className="bg-crema border border-dorado rounded p-3 text-xs space-y-1">
-              <div className="text-dorado-osc font-semibold">
-                Clave temporal
-              </div>
-              <div className="flex items-center gap-2">
-                <code className="bg-white border border-gray-200 rounded px-2 py-1 text-sm">
-                  {clave}
-                </code>
-                <button
-                  type="button"
-                  onClick={() => setClave(claveTemporal())}
-                  className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded"
-                >
-                  otra
-                </button>
-              </div>
-              <div className="text-gray-600">
-                Antela o copiela ahora: después de grabar no se vuelve a
-                mostrar. El correo es con lo que entra al sistema.
-              </div>
+            <div className="bg-crema border border-dorado rounded p-3 space-y-1">
+              <CamposClave
+                clave={clave}
+                repetida={repetida}
+                forzar={forzar}
+                setClave={setClave}
+                setRepetida={setRepetida}
+                setForzar={setForzar}
+              />
+              <div className="text-xs text-gray-600">El correo es con lo que entra al sistema.</div>
             </div>
           )}
 
@@ -605,22 +626,29 @@ export default function GestorVendedores({
                     )}
                   </td>
                   <td className="px-2 py-2 text-right whitespace-nowrap">
-                    {v.id !== miId && v.user_id && (
-                      <button
-                        onClick={() => {
-                          setError(null);
-                          setAviso(null);
-                          setBlanqueo({
-                            id: v.id,
-                            nombre: v.nombre,
-                            clave: claveTemporal(),
-                          });
-                        }}
+                    {v.id === miId ? (
+                      <Link
+                        href="/cambiar-clave"
                         className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded mr-2"
-                        title="Fija una clave temporal y obliga a cambiarla al entrar"
                       >
-                        blanquear clave
-                      </button>
+                        cambiar mi clave
+                      </Link>
+                    ) : (
+                      v.user_id && (soySuper || !esSuperAdmin(v)) && (
+                        <button
+                          onClick={() => {
+                            setError(null);
+                            setAviso(null);
+                            setEditando(null);
+                            setForm(null);
+                            limpiarClave();
+                            setCambio({ id: v.id, nombre: v.nombre });
+                          }}
+                          className="bg-verde text-white text-xs font-semibold px-2.5 py-1 rounded mr-2"
+                        >
+                          asignar clave
+                        </button>
+                      )
                     )}
                     <button
                       onClick={() => editar(v)}
@@ -666,17 +694,57 @@ function desdePlantilla(p?: PerfilAcceso) {
   };
 }
 
-// Clave de un solo uso para entrar la primera vez. Se muestra al administrador
-// para que se la entregue; el sistema obliga a cambiarla al primer ingreso.
-function claveTemporal() {
-  const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-  const minus = "abcdefghijkmnopqrstuvwxyz";
-  const digitos = "23456789";
-  const al = (s: string) => s[Math.floor(Math.random() * s.length)];
+function CamposClave({
+  clave,
+  repetida,
+  forzar,
+  setClave,
+  setRepetida,
+  setForzar,
+}: {
+  clave: string;
+  repetida: string;
+  forzar: boolean;
+  setClave: (v: string) => void;
+  setRepetida: (v: string) => void;
+  setForzar: (v: boolean) => void;
+}) {
+  const [ver, setVer] = useState(false);
+  const campo = "border border-gray-300 rounded px-2 py-1 text-sm w-56 bg-white";
   return (
-    al(letras) +
-    Array.from({ length: 5 }, () => al(minus)).join("") +
-    Array.from({ length: 3 }, () => al(digitos)).join("") +
-    "!"
+    <div className="space-y-2">
+      <div className="flex flex-wrap gap-3">
+        <label className="text-sm">
+          <span className="block text-dorado-osc font-semibold mb-1">Clave (mínimo 8 caracteres)</span>
+          <input
+            type={ver ? "text" : "password"}
+            autoComplete="new-password"
+            value={clave}
+            onChange={(e) => setClave(e.target.value)}
+            className={campo}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="block text-dorado-osc font-semibold mb-1">Repita la clave</span>
+          <input
+            type={ver ? "text" : "password"}
+            autoComplete="new-password"
+            value={repetida}
+            onChange={(e) => setRepetida(e.target.value)}
+            className={campo}
+          />
+        </label>
+      </div>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-700">
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={ver} onChange={(e) => setVer(e.target.checked)} />
+          Mostrar clave
+        </label>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={forzar} onChange={(e) => setForzar(e.target.checked)} />
+          Pedirle que la cambie al entrar
+        </label>
+      </div>
+    </div>
   );
 }
