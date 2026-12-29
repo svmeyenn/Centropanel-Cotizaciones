@@ -1376,6 +1376,17 @@ export default function EditorPedido({
         puedeRegistrar={puedeEditar}
         esAdmin={esAdmin}
         anulado={inicial.estado === "Anulado"}
+        puedeFacturar={puedeCrear}
+        facturas={facturas}
+        porCubrir={cuenta.por_facturar}
+        facturacion={{
+          moneda,
+          etiquetaId,
+          impuesto,
+          cliente,
+          clienteRut,
+          entregaEfectiva: d.fecha_entrega_efectiva || null,
+        }}
       />
 
       <FacturaPedido

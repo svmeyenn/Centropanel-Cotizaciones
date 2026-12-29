@@ -5,11 +5,14 @@ import { useRouter } from "next/navigation";
 import { fecha as fmtFecha, hoyISO, unidades as fmtUnid } from "@/lib/formato";
 import { anularDespacho, registrarDespacho } from "@/app/pedidos/acciones";
 import { confirmar } from "@/components/dialogos";
+import FacturarDespachos, { type DatosFacturacion } from "@/components/FacturarDespachos";
 
 export interface DespachoVista {
   id: number;
   fecha: string;
   guia: string | null;
+  // Documento que ya lo cubre; vacio mientras esta por facturar.
+  idFactura: number | null;
   notas: string | null;
   quien: string | null;
   // Es de quien mira: puede anularlo aunque no sea administrador.
@@ -27,6 +30,10 @@ export default function DespachosPedido({
   puedeRegistrar,
   esAdmin,
   anulado,
+  puedeFacturar,
+  facturas,
+  facturacion,
+  porCubrir,
 }: {
   idPedido: number;
   lineas: { id: number; sku?: string | null; descripcion: string; unidades: number }[];
@@ -34,6 +41,11 @@ export default function DespachosPedido({
   puedeRegistrar: boolean;
   esAdmin: boolean;
   anulado: boolean;
+  puedeFacturar: boolean;
+  facturas: { id: number; tipo: string; numero: string }[];
+  facturacion: DatosFacturacion;
+  // Lo que falta por facturar del pedido: en cero, no queda despacho que cobrar.
+  porCubrir: number;
 }) {
   const router = useRouter();
   const [pendiente, empezar] = useTransition();
@@ -43,6 +55,13 @@ export default function DespachosPedido({
   const [guia, setGuia] = useState("");
   const [notas, setNotas] = useState("");
   const [cantidades, setCantidades] = useState<Record<number, string>>({});
+  const [marcados, setMarcados] = useState<number[]>([]);
+  const [facturando, setFacturando] = useState<number[]>([]);
+  const porFacturar = porCubrir > 0 ? despachos.filter((d) => d.idFactura == null) : [];
+  const facturable = puedeFacturar && !anulado && porCubrir > 0;
+  const factura = new Map(facturas.map((f) => [f.id, f]));
+  const seleccion = porFacturar.filter((d) => marcados.includes(d.id));
+  const enPanel = porFacturar.filter((d) => facturando.includes(d.id));
 
   const despachado = new Map<number, number>();
   for (const d of despachos) for (const l of d.lineas) despachado.set(l.id_detalle, (despachado.get(l.id_detalle) ?? 0) + Number(l.cantidad));
@@ -134,10 +153,32 @@ export default function DespachosPedido({
             {despachos.map((d) => (
               <li key={d.id} className="border border-gray-200 rounded px-2 py-1.5 text-xs">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  {facturable && d.idFactura == null && porFacturar.length > 1 && (
+                    <input
+                      type="checkbox"
+                      aria-label={`Elegir el despacho del ${fmtFecha(d.fecha)} para facturar`}
+                      checked={marcados.includes(d.id)}
+                      onChange={(e) => setMarcados((m) => (e.target.checked ? [...m, d.id] : m.filter((x) => x !== d.id)))}
+                    />
+                  )}
                   <span className="font-semibold">{fmtFecha(d.fecha)}</span>
                   {d.guia ? <span>Guía {d.guia}</span> : <span className="text-gray-500">sin guía</span>}
                   {d.quien && <span className="text-gray-500">registro {d.quien}</span>}
-                  {(esAdmin || d.propio) && (
+                  {d.idFactura != null ? (
+                    <span className="bg-green-50 text-green-800 border border-green-200 rounded px-1.5">
+                      {factura.get(d.idFactura)?.tipo ?? "Factura"} {factura.get(d.idFactura)?.numero ?? ""}
+                    </span>
+                  ) : porCubrir <= 0 ? (
+                    <span className="text-gray-500">pedido ya facturado</span>
+                  ) : (
+                    <span className="bg-amber-50 text-amber-800 border border-amber-200 rounded px-1.5">por facturar</span>
+                  )}
+                  {facturable && d.idFactura == null && (
+                    <button type="button" onClick={() => setFacturando([d.id])} className="text-verde font-semibold underline">
+                      Facturar
+                    </button>
+                  )}
+                  {(esAdmin || d.propio) && d.idFactura == null && (
                     <button type="button" onClick={() => anular(d)} disabled={pendiente} className="ml-auto text-red-700 underline disabled:opacity-40">
                       anular
                     </button>
@@ -150,6 +191,25 @@ export default function DespachosPedido({
               </li>
             ))}
           </ul>
+        )}
+
+        {facturable && seleccion.length > 1 && (
+          <button type="button" onClick={() => setFacturando(seleccion.map((d) => d.id))} className="bg-verde text-white text-xs font-semibold px-3 py-1 rounded mr-2">
+            Facturar {seleccion.length} despachos juntos
+          </button>
+        )}
+
+        {enPanel.length > 0 && (
+          <FacturarDespachos
+            key={enPanel.map((d) => d.id).join(",")}
+            idPedido={idPedido}
+            despachos={enPanel}
+            datos={facturacion}
+            cerrar={() => {
+              setFacturando([]);
+              setMarcados([]);
+            }}
+          />
         )}
 
         {puedeRegistrar && !anulado && quedan.length > 0 && !abierto && (

@@ -105,7 +105,7 @@ export default async function Pagina({
       // Las tandas en que sale el pedido, cada una con lo que lleva de cada linea.
       supabase
         .from("pedido_despachos")
-        .select("id, fecha, guia, notas, id_vendedor, vendedores(nombre), pedido_despacho_detalle(id_detalle, cantidad)")
+        .select("id, fecha, guia, notas, id_factura, id_vendedor, vendedores(nombre), pedido_despacho_detalle(id_detalle, cantidad)")
         .eq("id_pedido", id)
         .order("fecha")
         .order("id"),
@@ -494,6 +494,7 @@ export default async function Pagina({
           id: Number(d.id),
           fecha: d.fecha as string,
           guia: (d.guia as string | null) ?? null,
+          idFactura: d.id_factura == null ? null : Number(d.id_factura),
           notas: (d.notas as string | null) ?? null,
           quien: uno<{ nombre: string }>(d.vendedores)?.nombre ?? null,
           propio: Number(d.id_vendedor) === Number(v.id),

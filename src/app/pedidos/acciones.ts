@@ -439,6 +439,57 @@ export async function facturarPedido(
   return { ok: true, id: Number(data) };
 }
 
+// Lo que debe decir el documento de los despachos elegidos; la cuenta la hace la base.
+export interface CuentaDespachos {
+  total: number;
+  neto: number;
+  iva: number;
+  anticipo: number;
+  lineas: { sku: string | null; descripcion: string; cantidad: number; neto: number }[];
+}
+
+export async function cuentaDespachos(idPedido: number, despachos: number[]): Promise<{ error: string } | { cuenta: CuentaDespachos }> {
+  await requerirVendedor();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("cuenta_despachos", { p_pedido: idPedido, p_despachos: despachos });
+  if (error) return { error: error.message };
+  return { cuenta: data as CuentaDespachos };
+}
+
+export async function facturarDespachos(
+  idPedido: number,
+  despachos: number[],
+  numero: string,
+  fecha: string,
+  tipo: "Factura" | "Boleta",
+  entrega?: string | null
+): Promise<{ error: string } | { id: number }> {
+  const v = await requerirVendedor();
+  if (!v.puede_crear && !tienePerfilAdmin(v)) return { error: "Su perfil no permite facturar." };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("facturar_despachos", {
+    p_pedido: idPedido,
+    p_despachos: despachos,
+    p_numero: numero,
+    p_fecha: fecha || null,
+    p_tipo: tipo,
+    p_entrega: entrega || null,
+  });
+  if (error) {
+    return {
+      error:
+        error.code === "23505" && !error.message.startsWith("Ya existe")
+          ? `Ya existe un documento de esa serie con el numero ${numero.trim()}.`
+          : error.message,
+    };
+  }
+  revalidatePath(`/pedidos/${idPedido}`);
+  revalidatePath("/pedidos");
+  revalidatePath("/cobranza");
+  revalidatePath("/facturas");
+  return { id: Number(data) };
+}
+
 // Anular un documento deja el pedido con lo que quede facturado: la base
 // devuelve el estado que corresponda y reabre la obra si la venta ya no esta
 // facturada entera. Solo el administrador.
