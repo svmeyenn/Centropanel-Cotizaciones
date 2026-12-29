@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v009.012-20261229**
+Version vigente: **v009.013-20261229**
 
 ## Grandes hitos
 
@@ -32,10 +32,11 @@ Version vigente: **v009.012-20261229**
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
 | 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.095 |
-| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.012 |
+| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.013 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v009.013-20261229 | claves_usuarios | 29-12-2026 | El administrador asigna a cada usuario la clave que el escriba (con opcion de pedir cambio al entrar) y cada persona cambia la suya desde el menu. Solo un super administrador cambia la clave de otro. | supabase/seguridad/0002 |
 | v009.012-20261229 | facturar_despachos | 29-12-2026 | En el pedido se factura uno o varios despachos: calcula lo que corresponde (descuentos, impuesto y anticipo en proporcion), muestra el detalle para emitir y registra el numero; un despacho facturado no se puede anular sin anular antes el documento. | supabase/facturacion/0001 |
 | v009.011-20261228 | tildes_botones_paginas | 28-12-2026 | Textos en pantalla con tildes, un solo boton principal por pantalla y Cotizaciones paginada (antes mostraba solo las ultimas 200). En la base: tres funciones internas dejan de ser llamables y las rendiciones solo las ve quien corresponde. | (este commit) |
 | v009.010-20261227 | mejoras_ux | 27-12-2026 | Letra minima de 12 px en pantalla, ventanas emergentes con foco y confirmaciones propias (en vez de las del navegador), nombres en los controles, tablas que se desplazan de lado y botones de 44 px en celular y tablet. | (este commit) |

@@ -128,7 +128,7 @@ export async function actualizarVendedor(id: number, d: DatosVendedor) {
 //
 // Registrarse por su cuenta no da acceso a nada: quien no tenga ficha en
 // vendedores queda fuera al primer intento.
-export async function crearVendedor(d: DatosVendedor, password: string) {
+export async function crearVendedor(d: DatosVendedor, password: string, forzarCambio: boolean) {
   const yo = await requerirVendedor();
   if (yo.rol !== "Administrador") {
     return { error: "Solo el administrador puede crear usuarios." };
@@ -142,7 +142,7 @@ export async function crearVendedor(d: DatosVendedor, password: string) {
   }
   const acceso = accesoLimpio(d);
   if (password.length < 8) {
-    return { error: "La clave temporal debe tener al menos 8 caracteres." };
+    return { error: "La clave debe tener al menos 8 caracteres." };
   }
 
   const supabase = await createClient();
@@ -205,7 +205,7 @@ export async function crearVendedor(d: DatosVendedor, password: string) {
     id_perfil: d.id_perfil,
     permisos: acceso.permisos,
     ...acceso.fin,
-    debe_cambiar_password: true,
+    debe_cambiar_password: forzarCambio,
   });
 
   // El acceso quedo creado; sin ficha no sirve de nada, asi que se avisa en vez
@@ -222,24 +222,24 @@ export async function crearVendedor(d: DatosVendedor, password: string) {
   return { ok: true, confirmacionPendiente: alta.session == null };
 }
 
-// Blanquea la clave de otra persona: le fija una clave temporal, le cierra las
-// sesiones abiertas y la obliga a cambiarla al entrar. Lo hace la base, porque
-// sin llave de administrador el servidor no puede tocar claves ajenas.
-export async function blanquearClave(id: number, clave: string) {
+// Asigna a otra persona la clave que escriba el administrador y le cierra las sesiones
+// abiertas. Lo hace la base, porque sin llave de administrador el servidor no puede tocar
+// claves ajenas; ahi mismo se valida quien puede (supabase/seguridad/0002).
+export async function asignarClave(id: number, clave: string, forzarCambio: boolean) {
   const yo = await requerirVendedor();
   if (yo.rol !== "Administrador") {
-    return { error: "Solo el administrador puede blanquear claves." };
+    return { error: "Solo el administrador puede asignar claves." };
   }
-  // La propia no: se cambia con "Olvide mi contrasena", y blanquearla cerraria
-  // la sesion con la que se esta trabajando.
   if (id === yo.id) {
-    return { error: "Su propia clave se cambia desde \"Olvide mi contrasena\"." };
+    return { error: "Su propia clave se cambia en \"Cambiar mi clave\"." };
   }
+  if (clave.length < 8) return { error: "La clave debe tener al menos 8 caracteres." };
 
   const supabase = await createClient();
   const { error } = await supabase.rpc("blanquear_clave", {
     p_vendedor: id,
     p_clave: clave,
+    p_forzar: forzarCambio,
   });
   if (error) return { error: error.message };
 

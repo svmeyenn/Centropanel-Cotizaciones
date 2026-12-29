@@ -242,6 +242,12 @@ export default function MenuLateral({
         </div>
 
         <div className="px-4 py-3 border-t border-white/15 space-y-2">
+          <Link
+            href="/cambiar-clave"
+            className="block text-center bg-white/15 text-white text-xs font-semibold px-2.5 py-1.5 rounded"
+          >
+            Cambiar mi clave
+          </Link>
           <form action="/api/auth/logout" method="post">
             <button
               type="submit"
