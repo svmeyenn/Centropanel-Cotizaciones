@@ -65,7 +65,7 @@ export const GRUPOS: Grupo[] = [
       // Conversaciones de todos los canales. Solo se muestra con el interruptor
       // flag.bandeja_web encendido (ver Estructura).
       { texto: "Bandeja", href: "/bandeja" },
-            { texto: "Nueva cotización", href: "/cotizaciones/nueva", nivel: "operar" },
+      { texto: "Nueva cotización", href: "/cotizaciones/nueva", nivel: "operar" },
       { texto: "Cotizaciones", href: "/cotizaciones" },
       { texto: "Pedidos", href: "/pedidos" },
       // La misma pantalla que "Clientes y proveedores" de Administracion: la
