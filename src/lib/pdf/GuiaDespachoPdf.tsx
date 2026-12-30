@@ -3,7 +3,7 @@ import { Document, Page, Text, View, renderToBuffer, type DocumentProps } from "
 import type { PersonaDoc } from "@/components/DocumentoCotizacion";
 import { pTxt, type Parametros } from "@/lib/parametros";
 import { fecha as fmtFecha, unidades as fmtUnid, textoMedidas } from "@/lib/formato";
-import { Cabecera, Campo, s, CREMA, DORADO_OSC, GRIS } from "@/lib/pdf/CotizacionPdf";
+import { Cabecera, Campo, s, DORADO_OSC, GRIS } from "@/lib/pdf/CotizacionPdf";
 
 // La guia de despacho en PDF, con el formato de la cotizacion y el pedido. Va sin
 // precios: acompana la carga y la firma quien la recibe.
@@ -22,9 +22,7 @@ export interface GuiaDoc {
     descripcion: string;
     largo_max: number | null;
     ancho_max: number | null;
-    pedidas: number;
-    despachadas: number;
-    pendientes: number;
+    cantidad: number;
   }[];
 }
 
@@ -42,7 +40,8 @@ export function GuiaDespachoPdf({ d, p }: { d: GuiaDoc; p: Parametros }) {
           p={p}
           rotulo="GUÍA DE DESPACHO"
           numero={d.numero}
-          fechas={`Pedido ${d.num_pedido}   Fecha ${fmtFecha(d.fecha)}`}
+          referencia={`Pedido ${d.num_pedido}`}
+          fechas={`Fecha ${fmtFecha(d.fecha)}`}
         />
 
         <View style={s.bloques}>
@@ -75,9 +74,7 @@ export function GuiaDespachoPdf({ d, p }: { d: GuiaDoc; p: Parametros }) {
           <View style={s.tablaCab} fixed>
             <Text style={[s.celda, s.cSku]}>SKU</Text>
             <Text style={[s.celda, s.cDesc]}>DESCRIPCIÓN</Text>
-            <Text style={[s.celda, num]}>PEDIDO</Text>
-            <Text style={[s.celda, num]}>EN ESTA GUÍA</Text>
-            <Text style={[s.celda, num]}>PENDIENTE</Text>
+            <Text style={[s.celda, num]}>CANTIDAD</Text>
           </View>
           {d.items.map((it, i) => (
             <View key={i} wrap={false} style={[s.fila, i % 2 ? { backgroundColor: "#F9FAFB" } : {}]}>
@@ -88,9 +85,7 @@ export function GuiaDespachoPdf({ d, p }: { d: GuiaDoc; p: Parametros }) {
                   <Text style={{ fontSize: 6.5, color: GRIS }}>{textoMedidas(it.largo_max, it.ancho_max)}</Text>
                 )}
               </View>
-              <Text style={[s.celda, num]}>{fmtUnid(it.pedidas)}</Text>
-              <Text style={[s.celda, num, { fontFamily: "Helvetica-Bold", backgroundColor: CREMA }]}>{fmtUnid(it.despachadas)}</Text>
-              <Text style={[s.celda, num]}>{fmtUnid(it.pendientes)}</Text>
+              <Text style={[s.celda, num]}>{fmtUnid(it.cantidad)}</Text>
             </View>
           ))}
         </View>

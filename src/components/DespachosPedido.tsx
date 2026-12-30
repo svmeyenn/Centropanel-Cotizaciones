@@ -2,13 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { fecha as fmtFecha, hoyISO, unidades as fmtUnid } from "@/lib/formato";
+import { fecha as fmtFecha, folioGuia, hoyISO, unidades as fmtUnid } from "@/lib/formato";
 import { anularDespacho, registrarDespacho } from "@/app/pedidos/acciones";
 import { confirmar } from "@/components/dialogos";
 import FacturarDespachos, { type DatosFacturacion } from "@/components/FacturarDespachos";
 
 export interface DespachoVista {
   id: number;
+  folio: number;
   fecha: string;
   guia: string | null;
   // Documento que ya lo cubre; vacio mientras esta por facturar.
@@ -97,7 +98,7 @@ export default function DespachosPedido({
   }
 
   async function anular(d: DespachoVista) {
-    if (!await confirmar(`Anular el despacho del ${fmtFecha(d.fecha)}${d.guia ? ` (guia ${d.guia})` : ""}? Sus cantidades vuelven a quedar pendientes.`)) return;
+    if (!await confirmar(`Anular el despacho ${folioGuia(d.folio)} del ${fmtFecha(d.fecha)}${d.guia ? ` (guia ${d.guia})` : ""}? Sus cantidades vuelven a quedar pendientes.`)) return;
     empezar(async () => {
       setError(null);
       const r = await anularDespacho(d.id, idPedido);
@@ -161,7 +162,8 @@ export default function DespachosPedido({
                       onChange={(e) => setMarcados((m) => (e.target.checked ? [...m, d.id] : m.filter((x) => x !== d.id)))}
                     />
                   )}
-                  <span className="font-semibold">{fmtFecha(d.fecha)}</span>
+                  <span className="font-semibold">{folioGuia(d.folio)}</span>
+                  <span>{fmtFecha(d.fecha)}</span>
                   {d.guia ? <span>Guía {d.guia}</span> : <span className="text-gray-500">sin guía</span>}
                   {d.quien && <span className="text-gray-500">registro {d.quien}</span>}
                   {d.idFactura != null ? (

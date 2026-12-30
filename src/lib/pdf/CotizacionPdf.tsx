@@ -112,11 +112,14 @@ export function Cabecera({
   p,
   rotulo,
   numero,
+  referencia,
   fechas,
 }: {
   p: Parametros;
   rotulo: string | null;
   numero: string | null;
+  // Documento del que proviene, mas chico bajo el folio.
+  referencia?: string;
   fechas: string;
 }) {
   return (
@@ -142,6 +145,7 @@ export function Cabecera({
             }
           />
         </View>
+        {referencia ? <Text style={{ fontSize: 8.5 }}>{referencia}</Text> : null}
         <Text style={{ fontSize: 7, color: DORADO }}>
           {pTxt(p, "EmpresaNombre")}   {pTxt(p, "EtiquetaIdTributario", "RUT")} {pTxt(p, "EmpresaRUT")}
         </Text>
