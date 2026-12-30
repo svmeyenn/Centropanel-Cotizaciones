@@ -36,7 +36,7 @@ Version vigente: **v009.014-20261230**
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
-| v009.014-20261230 | sin_aviso_datos | 30-12-2026 | Se elimina la ventana inicial "Datos pendientes de clientes". |
+| v009.014-20261230 | sin_aviso_datos | 30-12-2026 | Se elimina la ventana inicial "Datos pendientes de clientes". La busqueda por telefono acepta cualquier formato (con o sin +, espacios o codigo de pais). |
 | v009.013-20261229 | claves_usuarios | 29-12-2026 | El administrador asigna a cada usuario la clave que el escriba (con opcion de pedir cambio al entrar) y cada persona cambia la suya desde el menu. Solo un super administrador cambia la clave de otro. | supabase/seguridad/0002 |
 | v009.012-20261229 | facturar_despachos | 29-12-2026 | En el pedido se factura uno o varios despachos: calcula lo que corresponde (descuentos, impuesto y anticipo en proporcion), muestra el detalle para emitir y registra el numero; un despacho facturado no se puede anular sin anular antes el documento. | supabase/facturacion/0001 |
 | v009.011-20261228 | tildes_botones_paginas | 28-12-2026 | Textos en pantalla con tildes, un solo boton principal por pantalla y Cotizaciones paginada (antes mostraba solo las ultimas 200). En la base: tres funciones internas dejan de ser llamables y las rendiciones solo las ve quien corresponde. | (este commit) |
