@@ -265,6 +265,11 @@ export function pesosCorto(n: number | string | null | undefined): string {
 }
 
 // Leyenda chica bajo la descripcion de un panel: sus medidas maximas.
+// Folio de la guia de despacho: G00001.
+export function folioGuia(folio: number): string {
+  return `G${String(folio).padStart(5, "0")}`;
+}
+
 export function textoMedidas(largo?: number | null, ancho?: number | null): string | null {
   if (!largo || !ancho) return null;
   const f = (n: number) => Number(n).toLocaleString("es-CL", { maximumFractionDigits: 0 });
