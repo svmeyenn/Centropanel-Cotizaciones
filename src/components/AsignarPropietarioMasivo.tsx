@@ -3,7 +3,8 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { asignarPropietarioMasivo, cambiarEstadoMasivo } from "@/app/leads/asignacion-masiva";
-import { etiquetaDe, ofrecidos } from "@/lib/catalogoEstados";
+import { etiquetaDe, ofrecidos, tieneMarca } from "@/lib/catalogoEstados";
+import PreguntaTareas from "@/components/PreguntaTareas";
 import { useCatalogoEstados } from "@/components/ProveedorEstados";
 import type { FiltroLeads } from "@/lib/filtrosLeads";
 
@@ -48,6 +49,8 @@ export default function AsignarPropietarioMasivo({
     return () => document.removeEventListener("change", alCambiar);
   }, []);
 
+  const [cerrar, setCerrar] = useState<boolean | null>(null);
+  const pierde = que === "estado" && tieneMarca(estadosLead, elegido, "perdido");
   const cantidad = todos ? total : marcados;
   const nombreElegido =
     que === "estado"
@@ -72,7 +75,7 @@ export default function AsignarPropietarioMasivo({
       const alcance = todos ? { filtro } : { ids };
       const r =
         que === "estado"
-          ? await cambiarEstadoMasivo(alcance, elegido)
+          ? await cambiarEstadoMasivo(alcance, elegido, pierde && cerrar === true)
           : await asignarPropietarioMasivo(alcance, elegido === SIN_PROPIETARIO ? "" : elegido);
       setConfirmando(false);
       setAviso({ ok: r.ok, texto: r.mensaje ?? (r.ok ? "Listo." : "No se pudo.") });
@@ -149,7 +152,10 @@ export default function AsignarPropietarioMasivo({
         <button
           type="button"
           disabled={!elegido || cantidad === 0 || pendiente}
-          onClick={() => setConfirmando(true)}
+          onClick={() => {
+            setCerrar(null);
+            setConfirmando(true);
+          }}
           className="bg-verde text-white font-semibold px-3 py-1 rounded disabled:opacity-40"
         >
           Asignar
@@ -166,10 +172,18 @@ export default function AsignarPropietarioMasivo({
             <strong>{cantidad.toLocaleString("es-CL")}</strong> leads a <strong>{nombreElegido}</strong>.
             Cada uno queda anotado en su historial.
           </span>
+          {pierde && (
+            <PreguntaTareas
+              texto="¿Cerrar también los compromisos abiertos de esos leads?"
+              valor={cerrar}
+              onChange={setCerrar}
+              deshabilitado={pendiente}
+            />
+          )}
           <button
             type="button"
             onClick={confirmar}
-            disabled={pendiente}
+            disabled={pendiente || (pierde && cerrar === null)}
             className="bg-verde text-white font-semibold px-3 py-1 rounded disabled:opacity-50"
           >
             {pendiente ? "Cambiando..." : "Confirmar el cambio"}

@@ -50,6 +50,8 @@ export default async function Depurar() {
     })
   );
   const total = grupos.reduce((a, g) => a + g.n, 0);
+  const { data: pendientesDb } = await supabase.rpc("leads_cierre_pendiente");
+  const pendientes = (pendientesDb ?? []) as { id_clientify: number; nombre: string; folios: string }[];
 
   return (
     <div className="min-h-screen">
@@ -79,6 +81,24 @@ export default async function Depurar() {
             </p>
           )}
         </div>
+
+        {pendientes.length > 0 && (
+          <section className="bg-white border border-gray-200 rounded overflow-hidden">
+            <h2 className="bg-verde text-white text-xs font-semibold px-3 py-1.5 uppercase">
+              Leads cerrados con cotizaciones sin resolver ({pendientes.length})
+            </h2>
+            <ul className="p-3 space-y-1 text-xs">
+              {pendientes.map((p) => (
+                <li key={p.id_clientify}>
+                  <Link href={`/leads/${p.id_clientify}`} className="text-verde underline">
+                    {p.nombre}
+                  </Link>{" "}
+                  · {p.folios}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <DepurarLeads
           grupos={grupos}

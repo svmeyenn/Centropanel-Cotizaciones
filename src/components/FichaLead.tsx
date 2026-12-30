@@ -276,6 +276,7 @@ export default function FichaLead({
                     : "")
                 }
                 tipoMotivo="lead"
+                idLeadCierre={lead.id_clientify}
                 accion={(v, extra) => fijarEstadoLead(lead.id_clientify, v === "auto" ? null : v, extra)}
               />
               <CambioConfirmado

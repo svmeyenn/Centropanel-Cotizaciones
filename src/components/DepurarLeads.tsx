@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { cambiarEstadoMasivo } from "@/app/leads/asignacion-masiva";
 import { guardarDiasCaducidad } from "@/app/leads/depuracion";
-import { etiquetaDe } from "@/lib/catalogoEstados";
+import { etiquetaDe, tieneMarca } from "@/lib/catalogoEstados";
+import PreguntaTareas from "@/components/PreguntaTareas";
 import { useCatalogoEstados } from "@/components/ProveedorEstados";
 import { enlaceDeRegla, filtroDeRegla, textoRegla, type ReglaCaducidad } from "@/lib/caducidad";
 
@@ -39,6 +40,8 @@ export default function DepurarLeads({
   const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null);
   const [pendiente, comenzar] = useTransition();
 
+  const [cerrar, setCerrar] = useState<boolean | null>(null);
+  const pierde = (g: GrupoCaduco) => tieneMarca(estadosLead, g.destino, "perdido");
   const cambiado = (g: GrupoCaduco) => dias[g.clave] !== g.dias;
 
   function aplicar(g: GrupoCaduco) {
@@ -46,7 +49,8 @@ export default function DepurarLeads({
     comenzar(async () => {
       const r = await cambiarEstadoMasivo(
         { filtro: filtroDeRegla(g, dias[g.clave]) },
-        g.destino
+        g.destino,
+        pierde(g) && cerrar === true
       );
       setConfirmando(null);
       setAviso({ ok: r.ok, texto: r.mensaje ?? (r.ok ? "Listo." : "No se pudo.") });
@@ -147,7 +151,10 @@ export default function DepurarLeads({
                   {puedeEditar && g.destino && confirmando !== g.clave && (
                     <button
                       type="button"
-                      onClick={() => setConfirmando(g.clave)}
+                      onClick={() => {
+                        setCerrar(null);
+                        setConfirmando(g.clave);
+                      }}
                       className="bg-verde text-white font-semibold px-2.5 py-0.5 rounded"
                     >
                       Aplicar a los {g.n.toLocaleString("es-CL")}
@@ -172,10 +179,18 @@ export default function DepurarLeads({
                     importacion del CRM no lo deshace. Acuerdese de hacer el mismo cambio en
                     Clientify.
                   </span>
+                  {pierde(g) && (
+                    <PreguntaTareas
+                      texto="¿Cerrar también los compromisos abiertos de esos leads?"
+                      valor={cerrar}
+                      onChange={setCerrar}
+                      deshabilitado={pendiente}
+                    />
+                  )}
                   <button
                     type="button"
                     onClick={() => aplicar(g)}
-                    disabled={pendiente}
+                    disabled={pendiente || (pierde(g) && cerrar === null)}
                     className="bg-verde text-white font-semibold px-3 py-0.5 rounded disabled:opacity-50"
                   >
                     {pendiente ? "Cambiando..." : "Confirmar"}
