@@ -4,6 +4,7 @@ import { BanderaDe } from "@/components/Bandera";
 
 import { useMemo, useState, useTransition } from "react";
 import Ventana from "@/components/Ventana";
+import { coincideTelefono, patronTelefono } from "@/lib/formato";
 import Bitacora from "@/components/Bitacora";
 import CampoTelefono from "@/components/CampoTelefono";
 import BotonExportar from "@/components/BotonExportar";
@@ -127,7 +128,8 @@ export default function GestorFichas({
       if (!q) return true;
       return [f.razon_social, f.nombre_referencia, f.rut, f.contacto, f.telefono, f.email]
         .filter(Boolean)
-        .some((x) => String(x).toLowerCase().includes(q));
+        .some((x) => String(x).toLowerCase().includes(q)) ||
+        (patronTelefono(q) !== null && coincideTelefono(f.telefono, q));
     });
   }, [fichas, filtro, rubro, vigencia, busca]);
 
