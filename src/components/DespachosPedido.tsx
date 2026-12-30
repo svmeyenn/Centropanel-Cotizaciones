@@ -173,6 +173,9 @@ export default function DespachosPedido({
                   ) : (
                     <span className="bg-amber-50 text-amber-800 border border-amber-200 rounded px-1.5">por facturar</span>
                   )}
+                  <a href={`/pedidos/${idPedido}/despachos/${d.id}/pdf`} target="_blank" rel="noreferrer" className="text-verde font-semibold underline">
+                    PDF
+                  </a>
                   {facturable && d.idFactura == null && (
                     <button type="button" onClick={() => setFacturando([d.id])} className="text-verde font-semibold underline">
                       Facturar
