@@ -18,7 +18,7 @@ fila de la entrega que abre el hito; esa entrega sale como vHHH.001.
 
 La columna "Antes" guarda el numero con la nomenclatura anterior (vNNNN).
 
-Version vigente: **v009.015-20261230**
+Version vigente: **v009.016-20261230**
 
 ## Grandes hitos
 
@@ -32,10 +32,11 @@ Version vigente: **v009.015-20261230**
 | 006 | Leads y CRM: contactos, mensajes y oportunidades | v006.001 a v006.036 |
 | 007 | Proveedores, proyectos y compras | v007.001 a v007.061 |
 | 008 | Margen real, finanzas del pedido y conciliacion | v008.001 a v008.095 |
-| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.015 |
+| 009 | Captacion automatica de leads desde Meta | v009.001 a v009.016 |
 
 | Version | Antes | Fecha | Cambio | Referencia |
 |---|---|---|---|---|
+| v009.016-20261230 | guia_pdf | 30-12-2026 | Cada despacho del pedido tiene su guia en PDF, con el formato de la cotizacion y el pedido: sin precios, con pedido, despachado y pendiente, y recibi conforme. |  |
 | v009.015-20261230 | cierre_lead | 30-12-2026 | Al pasar un lead a perdido o no calificado se rechazan sus cotizaciones con motivo; al pasarlo a cliente se elige cual queda aceptada. Las que tienen pedido no se tocan. Se pregunta si se cierran sus compromisos abiertos. Los cambios masivos dejan avisados los pendientes. Motivos de rechazo igualados a los de lead perdido. | supabase/clientes/0003 y 0004 |
 | v009.014-20261230 | sin_aviso_datos | 30-12-2026 | Se elimina la ventana inicial "Datos pendientes de clientes". La busqueda por telefono acepta cualquier formato (con o sin +, espacios o codigo de pais). |
 | v009.013-20261229 | claves_usuarios | 29-12-2026 | El administrador asigna a cada usuario la clave que el escriba (con opcion de pedir cambio al entrar) y cada persona cambia la suya desde el menu. Solo un super administrador cambia la clave de otro. | supabase/seguridad/0002 |

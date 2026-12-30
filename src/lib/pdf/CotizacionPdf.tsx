@@ -28,14 +28,14 @@ import {
 // WhatsApp. Replica DocumentoCotizacion --la version en pantalla-- con las
 // primitivas de react-pdf; si cambia una, hay que cambiar la otra.
 
-const VERDE = "#1D4E4A";
+export const VERDE = "#1D4E4A";
 const DORADO = "#C9A84C";
-const DORADO_OSC = "#7A5C10";
-const CREMA = "#F8F6F0";
+export const DORADO_OSC = "#7A5C10";
+export const CREMA = "#F8F6F0";
 const TEXTO = "#1A1A1A";
-const GRIS = "#6B7280";
+export const GRIS = "#6B7280";
 
-const s = StyleSheet.create({
+export const s = StyleSheet.create({
   pagina: { padding: 40, fontFamily: "Helvetica", fontSize: 8, color: TEXTO },
   fila: { flexDirection: "row" },
   cabecera: { flexDirection: "row", justifyContent: "space-between", marginBottom: 14 },
@@ -71,7 +71,7 @@ const s = StyleSheet.create({
   tituloPie: { color: DORADO_OSC, fontFamily: "Helvetica-Bold", marginBottom: 3 },
 });
 
-function Campo({ rotulo, valor }: { rotulo: string; valor?: string | null }) {
+export function Campo({ rotulo, valor }: { rotulo: string; valor?: string | null }) {
   if (!valor) return null;
   return (
     <Text style={s.campo}>
@@ -107,6 +107,50 @@ function Total({
   );
 }
 
+// Cabecera comun a cotizacion, pedido y guia de despacho: se repite en cada hoja.
+export function Cabecera({
+  p,
+  rotulo,
+  numero,
+  fechas,
+}: {
+  p: Parametros;
+  rotulo: string | null;
+  numero: string | null;
+  fechas: string;
+}) {
+  return (
+    <View style={s.cabecera} fixed>
+      <View style={s.fila}>
+        {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <Image src={LOGO_PDF} style={s.logo} />
+        <View>
+          <Text style={s.marca}>{pTxt(p, "EmpresaMarca")}</Text>
+          <Text style={s.chico}>{pTxt(p, "EmpresaGiro")}</Text>
+          <Text style={s.chico}>{pTxt(p, "EmpresaDireccion")}</Text>
+        </View>
+      </View>
+      <View style={s.folio}>
+        {rotulo ? <Text style={{ fontSize: 7, color: DORADO, fontFamily: "Helvetica-Bold" }}>{rotulo}</Text> : null}
+        <View style={{ flexDirection: "row", alignItems: "flex-end" }}>
+          <Text style={s.folioNum}>{numero}</Text>
+          {/* "(Pagina n de m)" solo si el documento ocupa mas de una hoja. */}
+          <Text
+            style={{ fontSize: 7, marginLeft: 4, marginBottom: 2 }}
+            render={({ pageNumber, totalPages }) =>
+              totalPages > 1 ? `(Página ${pageNumber} de ${totalPages})` : ""
+            }
+          />
+        </View>
+        <Text style={{ fontSize: 7, color: DORADO }}>
+          {pTxt(p, "EmpresaNombre")}   {pTxt(p, "EtiquetaIdTributario", "RUT")} {pTxt(p, "EmpresaRUT")}
+        </Text>
+        <Text style={{ fontSize: 7 }}>{fechas}</Text>
+      </View>
+    </View>
+  );
+}
+
 export function CotizacionPdf({ d, p }: { d: CotizacionDoc; p: Parametros }) {
   const vence = sumarDias(d.fecha.slice(0, 10), d.validez_dias ?? 7);
   const hayDesc = d.items.some((it) => Number(it.descuento_pct ?? 0) > 0 && it.precio_lista != null);
@@ -117,37 +161,12 @@ export function CotizacionPdf({ d, p }: { d: CotizacionDoc; p: Parametros }) {
   return (
     <Document title={d.num_cotizacion ?? (d.pedido ? "Pedido" : "Cotizacion")} author={pTxt(p, "EmpresaNombre")}>
       <Page size="A4" style={s.pagina}>
-        {/* ---- cabecera: se repite en cada hoja ---- */}
-        <View style={s.cabecera} fixed>
-          <View style={s.fila}>
-            {/* eslint-disable-next-line jsx-a11y/alt-text */}
-            <Image src={LOGO_PDF} style={s.logo} />
-            <View>
-              <Text style={s.marca}>{pTxt(p, "EmpresaMarca")}</Text>
-              <Text style={s.chico}>{pTxt(p, "EmpresaGiro")}</Text>
-              <Text style={s.chico}>{pTxt(p, "EmpresaDireccion")}</Text>
-            </View>
-          </View>
-          <View style={s.folio}>
-            {d.pedido ? <Text style={{ fontSize: 7, color: DORADO, fontFamily: "Helvetica-Bold" }}>PEDIDO</Text> : null}
-            <View style={{ flexDirection: "row", alignItems: "flex-end" }}>
-              <Text style={s.folioNum}>{d.num_cotizacion}</Text>
-              {/* "(Pagina n de m)" solo si el documento ocupa mas de una hoja. */}
-              <Text
-                style={{ fontSize: 7, marginLeft: 4, marginBottom: 2 }}
-                render={({ pageNumber, totalPages }) =>
-                  totalPages > 1 ? `(Página ${pageNumber} de ${totalPages})` : ""
-                }
-              />
-            </View>
-            <Text style={{ fontSize: 7, color: DORADO }}>
-              {pTxt(p, "EmpresaNombre")}   {idTrib} {pTxt(p, "EmpresaRUT")}
-            </Text>
-            <Text style={{ fontSize: 7 }}>
-              {d.pedido ? `Fecha ${fmtFecha(d.fecha)}` : `Emitida ${fmtFecha(d.fecha)}   Vence ${fmtFecha(vence)}`}
-            </Text>
-          </View>
-        </View>
+        <Cabecera
+          p={p}
+          rotulo={d.pedido ? "PEDIDO" : null}
+          numero={d.num_cotizacion}
+          fechas={d.pedido ? `Fecha ${fmtFecha(d.fecha)}` : `Emitida ${fmtFecha(d.fecha)}   Vence ${fmtFecha(vence)}`}
+        />
 
         {/* ---- cliente / ejecutivo ---- */}
         <View style={s.bloques}>
