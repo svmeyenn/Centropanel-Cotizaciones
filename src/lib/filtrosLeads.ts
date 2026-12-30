@@ -2,6 +2,7 @@
 // cambio masivo de propietario, que tiene que alcanzar exactamente los mismos
 // leads que el usuario esta viendo.
 
+import { patronTelefono } from "@/lib/formato";
 import { CATALOGO_POR_DEFECTO, estadosParaFiltros } from "@/lib/catalogoEstados";
 
 export interface FiltroLeads {
@@ -63,8 +64,10 @@ export function aplicarFiltrosLeads<T>(consulta: T, f: FiltroLeads, estados: Est
   const busqueda = f.q.replace(/[,()%*]/g, " ").trim();
   if (busqueda) {
     const patron = `%${busqueda}%`;
+    const fono = patronTelefono(f.q.trim());
     c = c.or(
-      `nombre_completo.ilike.${patron},email.ilike.${patron},telefono.ilike.${patron},empresa.ilike.${patron},campana.ilike.${patron}`
+      `nombre_completo.ilike.${patron},email.ilike.${patron},telefono.ilike.${patron},empresa.ilike.${patron},campana.ilike.${patron}` +
+        (fono ? `,telefono.imatch.${fono}` : "")
     );
   }
   // Un lead con una cotizacion enviada ya es una oportunidad, diga lo que diga

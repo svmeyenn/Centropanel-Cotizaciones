@@ -170,6 +170,14 @@ export function coincideTelefono(
   return g.includes(b) || (sinCodigo !== b && g.includes(sinCodigo));
 }
 
+// El mismo criterio para filtrar en la base: una expresion que tolera cualquier separador entre los
+// digitos. Devuelve null si lo buscado no parece un telefono.
+export function patronTelefono(buscado: string): string | null {
+  if (!/^[\d\s+().-]+$/.test(buscado)) return null;
+  const d = buscado.replace(/\D/g, "").replace(/^(?:56|51)(?=\d{8})/, "");
+  return d.length >= 7 ? d.split("").join("[^0-9]*") : null;
+}
+
 // Un monto en su moneda. Cada moneda se escribe como la lee quien la usa:
 // pesos y UF a la chilena (1.234,56), soles y dolares a la peruana (1,234.56),
 // con los decimales que le corresponden --el peso no tiene, la UF y el sol dos--.

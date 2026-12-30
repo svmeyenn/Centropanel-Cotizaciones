@@ -1,24 +1,12 @@
-import { Suspense } from "react";
 import MenuLateral from "@/components/MenuLateral";
 import PestanasLaterales from "@/components/PestanasLaterales";
 import { ProveedorEstados } from "@/components/ProveedorEstados";
 import { catalogoEstados } from "@/lib/leerCatalogoEstados";
-import RecordatorioDatos from "@/components/RecordatorioDatos";
 import { menuDe } from "@/lib/menu";
 import { bandejaActiva } from "@/lib/omni/flags";
-import { clientesIncompletos } from "@/lib/recordatorio";
 import { requerirVendedor } from "@/lib/sesion";
 import { VERSION } from "@/lib/version";
 import { ES_SANDBOX } from "@/lib/supabase/esquema";
-import type { Vendedor } from "@/types/database";
-
-// El recordatorio de datos a medias recorre hasta 300 cotizaciones. Va aparte, en su propio
-// limite de carga, para que el menu y la pantalla no esperen esa consulta.
-async function Recordatorio({ v }: { v: Vendedor }) {
-  const incompletos = await clientesIncompletos(v);
-  if (incompletos.length === 0) return null;
-  return <RecordatorioDatos clientes={incompletos} idVendedor={v.id} />;
-}
 
 // Arma la pantalla de quien trabaja con sesion: el menu fijo a la izquierda y
 // el contenido a la derecha. Las pantallas sin sesion --ingreso, recuperar
@@ -46,9 +34,6 @@ export default async function Estructura({
       >
         Saltar al contenido
       </a>
-      <Suspense fallback={null}>
-        <Recordatorio v={v} />
-      </Suspense>
       <MenuLateral
         grupos={grupos}
         nombre={v.nombre}
