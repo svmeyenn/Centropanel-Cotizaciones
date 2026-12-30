@@ -1,10 +1,16 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Resultado } from "@/app/leads/actividad-lead";
 import MotivoYComentario from "@/components/MotivoYComentario";
 import type { ExtraEstado } from "@/lib/motivosEstado";
+import CierreCotizaciones from "@/components/CierreCotizaciones";
+import { useCatalogoEstados } from "@/components/ProveedorEstados";
+import { cierraLead, type Cierre } from "@/lib/cierreLead";
+import { tareasAbiertas } from "@/app/leads/cierre-lead";
+import { tieneMarca } from "@/lib/catalogoEstados";
+import PreguntaTareas from "@/components/PreguntaTareas";
 
 // Un valor que se cambia por su cuenta --el estado del lead, su linea--. El
 // cambio no se aplica al elegir: primero se muestra de que a que, y solo se
@@ -20,6 +26,7 @@ export default function CambioConfirmado({
   aviso,
   accion,
   tipoMotivo,
+  idLeadCierre,
 }: {
   etiqueta: string;
   // Lo que se lee hoy, ya en palabras.
@@ -37,6 +44,8 @@ export default function CambioConfirmado({
   accion: (valor: string, extra?: ExtraEstado) => Promise<Resultado>;
   // Si es un estado: ofrece el motivo y el comentario al cambiarlo.
   tipoMotivo?: "lead" | "cotizacion";
+  // El estado del lead: al pasar a uno de cierre se pregunta por sus cotizaciones.
+  idLeadCierre?: number;
 }) {
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
@@ -47,6 +56,28 @@ export default function CambioConfirmado({
   const [faltaMotivo, setFaltaMotivo] = useState(false);
 
   const cambia = elegido !== claveActual;
+  const catalogo = useCatalogoEstados();
+  const cierra = idLeadCierre != null && cambia && cierraLead(catalogo.lead, elegido);
+  const [cierre, setCierre] = useState<Cierre | null>(null);
+  // Al pasar a perdido se pregunta, siempre, por los compromisos abiertos.
+  const pierde = idLeadCierre != null && cambia && tieneMarca(catalogo.lead, elegido, "perdido");
+  const [abiertas, setAbiertas] = useState<number | null>(null);
+  const [conTareas, setConTareas] = useState<boolean | null>(null);
+  useEffect(() => {
+    setAbiertas(null);
+    setConTareas(null);
+    if (!pierde) return;
+    let vigente = true;
+    tareasAbiertas(idLeadCierre).then((r) => {
+      if (!vigente) return;
+      if ("error" in r) return setError(r.error);
+      setAbiertas(r.n);
+    });
+    return () => {
+      vigente = false;
+    };
+  }, [pierde, idLeadCierre, elegido]);
+  const faltaTareas = pierde && (abiertas === null || (abiertas > 0 && conTareas === null));
   // "Automatico" no dice nada por si solo: se aclara a que valor llevaria. Y el
   // valor vigente se nombra con lo que se lee hoy, no con el nombre de la opcion.
   const textoDe = (valor: string) => {
@@ -65,7 +96,8 @@ export default function CambioConfirmado({
   function confirmar() {
     setError("");
     comenzar(async () => {
-      const r = await accion(elegido, extra);
+      const base = cierra && cierre ? { ...extra, cierre } : extra;
+      const r = await accion(elegido, pierde && conTareas ? { ...base, cerrarTareas: true } : base);
       if (!r.ok) {
         setError(r.mensaje ?? "No se pudo cambiar.");
         return;
@@ -136,6 +168,24 @@ export default function CambioConfirmado({
               }}
             />
           )}
+          {cierra && (
+            <CierreCotizaciones
+              key={elegido}
+              idLead={idLeadCierre}
+              estado={elegido}
+              motivoLead={extra.motivo}
+              onChange={setCierre}
+              deshabilitado={pendiente}
+            />
+          )}
+          {pierde && abiertas !== null && abiertas > 0 && (
+            <PreguntaTareas
+              texto={`Tiene ${abiertas} compromiso(s) abierto(s). ¿Cerrarlos?`}
+              valor={conTareas}
+              onChange={setConTareas}
+              deshabilitado={pendiente}
+            />
+          )}
           {error && (
             <p className="text-xs text-red-600" role="alert">
               {error}
@@ -153,7 +203,7 @@ export default function CambioConfirmado({
             <button
               type="button"
               onClick={confirmar}
-              disabled={!cambia || pendiente || (faltaMotivo && elegido !== "auto")}
+              disabled={!cambia || pendiente || (faltaMotivo && elegido !== "auto") || (cierra && !cierre) || faltaTareas}
               className="bg-verde text-white text-xs font-semibold px-2.5 py-0.5 rounded disabled:opacity-50"
             >
               {pendiente ? "Guardando..." : "Confirmar cambio"}

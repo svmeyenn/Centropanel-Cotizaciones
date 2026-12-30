@@ -5,6 +5,8 @@ import Cabecera from "@/components/Cabecera";
 import BarraNavegacion from "@/components/BarraNavegacion";
 import BotonCotizarLead from "@/components/BotonCotizarLead";
 import FichaLead, { type DatosFicha } from "@/components/FichaLead";
+import CierrePendiente from "@/components/CierrePendiente";
+import TareasPendientesPerdido from "@/components/TareasPendientesPerdido";
 import ControlEspera from "@/components/ControlEspera";
 import MarcaTrabajoPrevio from "@/components/MarcaTrabajoPrevio";
 import EstrellaInteres from "@/components/EstrellaInteres";
@@ -263,6 +265,12 @@ export default async function Pagina({
     .order("programado_para");
   const programados = ((programadosDb ?? []) as Programado[]).map((x) => ({ ...x, nombre: c.nombre_completo || "(sin nombre)", prefijo: codigoPais === "PE" ? "51" : "56" }));
   const cotizaciones = (cots ?? []) as CotizacionVinculada[];
+  const { data: cierreDb } = await supabase.rpc("leads_cierre_pendiente", { p_ids: [idContacto] });
+  const pendienteCierre = (cierreDb as { estado: string; folios: string }[] | null)?.[0];
+  const perdido = tieneMarca(cat.lead, c.estado_efectivo, "perdido");
+  const { data: nAbiertas } = perdido
+    ? await supabase.rpc("leads_tareas_abiertas", { p_ids: [idContacto] })
+    : { data: 0 };
   const oportunidades = (ops ?? []) as Oportunidad[];
   const notasClientify = (acts ?? []) as Actividad[];
   const historial = (hist ?? []) as EntradaHistorial[];
@@ -378,6 +386,14 @@ export default async function Pagina({
 
         {exigeSeguimiento && !tieneTarea && (
           <BannerSinTarea sujeto="lead" estado={etiquetaDe(cat.lead, c.estado_efectivo)} ancla="conversaciones" puedeAgregar={puedeEscribir} />
+        )}
+
+        {puedeEscribir && pendienteCierre && (
+          <CierrePendiente idLead={c.id_clientify} estado={pendienteCierre.estado} folios={pendienteCierre.folios} />
+        )}
+
+        {puedeEscribir && Number(nAbiertas) > 0 && (
+          <TareasPendientesPerdido idLead={c.id_clientify} n={Number(nAbiertas)} />
         )}
 
         {/* Datos personales */}

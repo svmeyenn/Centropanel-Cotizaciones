@@ -1,6 +1,8 @@
 "use server";
 
 import { ofrecidos } from "@/lib/catalogoEstados";
+import { cierraLead } from "@/lib/cierreLead";
+import { cerrarTareas } from "@/app/leads/cierre-lead";
 import { catalogoEstados } from "@/lib/leerCatalogoEstados";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -221,9 +223,10 @@ export async function fijarEstadoLead(
   const v = await requerirVendedor();
   if (!puedeEscribirLeads(v))
     return { ok: false, mensaje: "Su perfil no permite cambiar el estado de un lead." };
+  const cat = await catalogoEstados();
   if (estado !== null) {
-    const cat = await catalogoEstados();
-    if (!ofrecidos(cat.lead).some((x) => x.codigo === estado))
+    // Resolver las cotizaciones pendientes vale tambien con un estado ya desactivado.
+    if (!extra?.cierre && !ofrecidos(cat.lead).some((x) => x.codigo === estado))
       return { ok: false, mensaje: "Ese estado no es valido." };
   }
 
@@ -233,16 +236,34 @@ export async function fijarEstadoLead(
     const falta = await exigirMotivo(supabase, "lead", estado, extra);
     if (falta) return { ok: false, mensaje: falta };
   }
-  const { data, error } = await supabase.rpc("lead_fijar_estado", { p_lead: idLead, p_estado: estado });
+  // Un estado de cierre resuelve tambien las cotizaciones, en un solo paso.
+  const cierra = estado !== null && cierraLead(cat.lead, estado);
+  const { data, error } = cierra
+    ? await supabase.rpc("lead_cerrar", {
+        p_lead: idLead,
+        p_estado: estado,
+        p_aceptada: extra?.cierre?.aceptada ?? null,
+        p_motivo: extra?.cierre?.motivo ?? null,
+        p_comentario: extra?.comentario ?? "",
+        p_rechazar_aceptadas: extra?.cierre?.rechazarAceptadas ?? false,
+      })
+    : await supabase.rpc("lead_fijar_estado", { p_lead: idLead, p_estado: estado });
   if (error) return { ok: false, mensaje: error.message };
   if (estado !== null) {
     const sinAnotar = await anotarEstado(supabase, "lead", idLead, estado, extra);
     if (sinAnotar) return { ok: false, mensaje: `El estado cambio, pero no se pudo guardar el motivo: ${sinAnotar}` };
   }
 
+  let aviso = "";
+  if (extra?.cerrarTareas) {
+    const r = await cerrarTareas([idLead]);
+    aviso = "error" in r ? ` No se pudieron cerrar los compromisos: ${r.error}` : ` Compromisos cerrados: ${r.n}.`;
+  }
+
   revalidatePath(`/leads/${idLead}`);
   revalidatePath("/leads");
-  return { ok: true, mensaje: (data as string) ?? "Estado actualizado." };
+  if (cierra) revalidatePath("/cotizaciones", "layout");
+  return { ok: true, mensaje: `${(data as string) ?? "Estado actualizado."}${aviso}` };
 }
 
 export async function fijarLineaLead(

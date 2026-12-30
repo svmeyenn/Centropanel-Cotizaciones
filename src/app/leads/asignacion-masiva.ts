@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { conPais, contextoMercado, requerirVendedor } from "@/lib/sesion";
 import { puedeEscribirLeads } from "@/lib/leads";
+import { cierraLead } from "@/lib/cierreLead";
+import { cerrarTareas } from "@/app/leads/cierre-lead";
 import { aplicarFiltrosLeads, type FiltroLeads } from "@/lib/filtrosLeads";
 import { estadosParaFiltros } from "@/lib/catalogoEstados";
 import { catalogoEstados } from "@/lib/leerCatalogoEstados";
@@ -88,7 +90,9 @@ export async function asignarPropietarioMasivo(
 // con el filtro que se esta mirando --que es como se depura un grupo entero--.
 export async function cambiarEstadoMasivo(
   alcance: { ids: number[] } | { filtro: FiltroLeads },
-  estado: string
+  estado: string,
+  // La respuesta a "¿cerrar sus compromisos abiertos?", al pasarlos a perdido.
+  conTareas = false
 ): Promise<Resultado> {
   const v = await requerirVendedor();
   if (!puedeEscribirLeads(v)) return { ok: false, mensaje: "Su perfil no permite editar leads." };
@@ -117,10 +121,35 @@ export async function cambiarEstadoMasivo(
   revalidatePath("/leads/depurar");
   revalidatePath("/");
   const sin = ids.lista.length - cambiados;
+  // En un cambio masivo no se pregunta por cada lead: las cotizaciones no se
+  // tocan y se avisa cuales quedaron por resolver.
+  let aviso = "";
+  if (cierraLead((await catalogoEstados()).lead, estado)) {
+    const { data, error } = await supabase.rpc("leads_cierre_pendiente", { p_ids: ids.lista });
+    const pendientes = (data ?? []) as { nombre: string; folios: string }[];
+    if (error) aviso = ` No se pudo revisar sus cotizaciones: ${error.message}`;
+    else if (pendientes.length > 0)
+      aviso = ` ${pendientes.length} quedaron con cotizaciones sin resolver (${pendientes
+        .slice(0, 5)
+        .map((p) => `${p.nombre}: ${p.folios}`)
+        .join("; ")}${pendientes.length > 5 ? "; ..." : ""}); resuelvalas desde Depurar leads.`;
+  }
+  if (conTareas) {
+    let cerradas = 0;
+    for (let i = 0; i < ids.lista.length; i += LOTE) {
+      const r = await cerrarTareas(ids.lista.slice(i, i + LOTE));
+      if ("error" in r) {
+        aviso += ` No se pudieron cerrar todos los compromisos: ${r.error}`;
+        break;
+      }
+      cerradas += r.n;
+    }
+    aviso += ` Compromisos cerrados: ${cerradas}.`;
+  }
   return {
     ok: true,
     mensaje: `${cambiados.toLocaleString("es-CL")} leads cambiados${
       sin > 0 ? `; ${sin.toLocaleString("es-CL")} ya estaban en ese estado` : ""
-    }.`,
+    }.${aviso}`,
   };
 }

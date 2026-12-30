@@ -1,11 +1,16 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { TipoEstado } from "@/lib/catalogoEstados";
+import type { Cierre } from "@/lib/cierreLead";
 
 // El motivo (de una lista que se administra en "Motivos de estado") y el comentario
 // libre que acompanan un cambio de estado.
 export interface ExtraEstado {
   motivo: number | null;
   comentario: string;
+  // Solo al cerrar un lead: que pasa con sus cotizaciones.
+  cierre?: Cierre;
+  // Solo al perder un lead: si ademas se cierran sus compromisos abiertos.
+  cerrarTareas?: boolean;
 }
 
 export interface MotivoOpcion {
